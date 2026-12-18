@@ -1,5 +1,1463 @@
 {
- "updated": null,
- "source": "Maryland Department of the Environment, BEPS covered buildings (opendata.maryland.gov b6vg-xryq)",
- "buildings": []
+ "updated": "2026-12-18T19:04Z",
+ "total_in_maryland": 16243,
+ "source": "Maryland Department of the Environment, Building Energy Performance Standards covered buildings (opendata.maryland.gov, b6vg-xryq). Buildings near JHU campuses only; ownership is not stated in the data.",
+ "buildings": [
+  {
+   "campus": "East Baltimore",
+   "lat": 39.29347,
+   "lon": -76.588188,
+   "properties": {
+    "objectid": "82770",
+    "ubid_combi": "87F57CV6+9PW-14-16-17-16",
+    "first_addr": "100 N CHESTER ST",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21231",
+    "espm_prope": "K-12 School",
+    "mde_sf": "94652",
+    "shape_starea": "6375.5779593750003"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.327843,
+   "lon": -76.617066,
+   "properties": {
+    "objectid": "80032",
+    "ubid_combi": "87F589HM+45J-4-8-3-8",
+    "first_addr": "3215 N.Charles street",
+    "first_city": "baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21218",
+    "espm_prope": "Hotel",
+    "mde_sf": "79604",
+    "shape_starea": "1132.0287655300001"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.337239,
+   "lon": -76.622152,
+   "properties": {
+    "objectid": "80136",
+    "ubid_combi": "87F589PH+V4H-16-13-19-12",
+    "first_addr": "106 W 39TH ST",
+    "first_city": "ROLAND PARK",
+    "jurscode": "BACI",
+    "first_zipc": "21210",
+    "espm_prope": "Multifamily Housing",
+    "mde_sf": "64000",
+    "shape_starea": "3860.4833909949998"
+   }
+  },
+  {
+   "campus": "East Baltimore",
+   "lat": 39.293772,
+   "lon": -76.591484,
+   "properties": {
+    "objectid": "85169",
+    "ubid_combi": "87F57CV5+G98-5-9-5-8",
+    "first_addr": "1801 E FAYETTE ST",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21231",
+    "espm_prope": "Data Center",
+    "mde_sf": "84085",
+    "shape_starea": "1954.050795115"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.328943,
+   "lon": -76.616928,
+   "properties": {
+    "objectid": "85297",
+    "ubid_combi": "87F589HM+H7F-6-16-5-16",
+    "first_addr": "3339 N CHARLES ST",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21218",
+    "espm_prope": "Unknown",
+    "mde_sf": "85606",
+    "shape_starea": "3238.4976160649999"
+   }
+  },
+  {
+   "campus": "Peabody",
+   "lat": 39.298015,
+   "lon": -76.617506,
+   "properties": {
+    "objectid": "79719",
+    "ubid_combi": "87F579XM+62V-13-9-13-9",
+    "first_addr": "103 W MADISON ST",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21201",
+    "espm_prope": "K-12 School",
+    "mde_sf": "149895",
+    "shape_starea": "5201.7117539000001"
+   }
+  },
+  {
+   "campus": "Peabody",
+   "lat": 39.298113,
+   "lon": -76.613221,
+   "properties": {
+    "objectid": "79723",
+    "ubid_combi": "87F579XP+5MX-13-8-11-6",
+    "first_addr": "700 N CALVERT ST",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21202",
+    "espm_prope": "Performing Arts",
+    "mde_sf": "42495",
+    "shape_starea": "3371.8652295649999"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.330476,
+   "lon": -76.615739,
+   "properties": {
+    "objectid": "80056",
+    "ubid_combi": "87F589JM+5P8-22-12-21-10",
+    "first_addr": "3501 ST. PAUL STREET,",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21218",
+    "espm_prope": "Multifamily Housing",
+    "mde_sf": "345860",
+    "shape_starea": "5521.8386796499999"
+   }
+  },
+  {
+   "campus": "East Baltimore",
+   "lat": 39.299671,
+   "lon": -76.598581,
+   "properties": {
+    "objectid": "85186",
+    "ubid_combi": "87F57CX2+VH3-5-14-4-14",
+    "first_addr": "1400 E Madison Street",
+    "first_city": "Baltimore",
+    "jurscode": "BACO",
+    "first_zipc": "21205",
+    "espm_prope": "Multifamily Housing",
+    "mde_sf": "112056",
+    "shape_starea": "2402.9099160750002"
+   }
+  },
+  {
+   "campus": "Peabody",
+   "lat": 39.296947,
+   "lon": -76.616176,
+   "properties": {
+    "objectid": "87292",
+    "ubid_combi": "87F579WM+PH2-19-8-14-10",
+    "first_addr": "1 W MOUNT VERNON PL",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21201",
+    "espm_prope": "Office",
+    "mde_sf": "42804",
+    "shape_starea": "5823.6395937799998"
+   }
+  },
+  {
+   "campus": "Peabody",
+   "lat": 39.297023,
+   "lon": -76.614876,
+   "properties": {
+    "objectid": "86870",
+    "ubid_combi": "87F579WP+Q4C-20-23-22-23",
+    "first_addr": "1 E Mt Vernon Pl",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21202",
+    "espm_prope": "College/University",
+    "mde_sf": "0",
+    "shape_starea": "21635.3390875"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.327598,
+   "lon": -76.615598,
+   "properties": {
+    "objectid": "80033",
+    "ubid_combi": "87F589GM+XQJ-17-7-18-8",
+    "first_addr": "3201 SAINT PAUL ST",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21218",
+    "espm_prope": "Retail Store",
+    "mde_sf": "104907",
+    "shape_starea": "5386.5877190600004"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.336631,
+   "lon": -76.622964,
+   "properties": {
+    "objectid": "85327",
+    "ubid_combi": "87F589PG+JRP-19-11-15-11",
+    "first_addr": "110 W 39th Street",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21210",
+    "espm_prope": "Multifamily Housing",
+    "mde_sf": "222304",
+    "shape_starea": "3365.7776542299998"
+   }
+  },
+  {
+   "campus": "East Baltimore",
+   "lat": 39.300714,
+   "lon": -76.592964,
+   "properties": {
+    "objectid": "79757",
+    "ubid_combi": "87F58C24+8Q7-7-19-7-19",
+    "first_addr": "1770 Ashland Avenue",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21205",
+    "espm_prope": "Laboratory",
+    "mde_sf": "240000",
+    "shape_starea": "5446.2022454549997"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.335467,
+   "lon": -76.620821,
+   "properties": {
+    "objectid": "81608",
+    "ubid_combi": "87F589PH+5MP-6-8-7-8",
+    "first_addr": "101 W 39TH ST",
+    "first_city": "ROLAND PARK",
+    "jurscode": "BACI",
+    "first_zipc": "21210",
+    "espm_prope": "Multifamily Housing",
+    "mde_sf": "0",
+    "shape_starea": "1121.819158945"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.335728,
+   "lon": -76.621987,
+   "properties": {
+    "objectid": "80115",
+    "ubid_combi": "87F589PH+76C-9-10-11-12",
+    "first_addr": "108 W University PKWY",
+    "first_city": "Roland Park",
+    "jurscode": "BACI",
+    "first_zipc": "21210",
+    "espm_prope": "Multifamily Housing",
+    "mde_sf": "40000",
+    "shape_starea": "1755.9111894800001"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.337273,
+   "lon": -76.624321,
+   "properties": {
+    "objectid": "85331",
+    "ubid_combi": "87F589PG+V7V-17-9-14-13",
+    "first_addr": "500  West University Parkway",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21210",
+    "espm_prope": "Multifamily Housing",
+    "mde_sf": "392280",
+    "shape_starea": "3922.7149687900001"
+   }
+  },
+  {
+   "campus": "Peabody",
+   "lat": 39.296853,
+   "lon": -76.614452,
+   "properties": {
+    "objectid": "85180",
+    "ubid_combi": "87F579WP+P6V-17-11-16-15",
+    "first_addr": "600 SAINT PAUL ST",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21202",
+    "espm_prope": "Unknown",
+    "mde_sf": "143008",
+    "shape_starea": "6631.4315078999998"
+   }
+  },
+  {
+   "campus": "East Baltimore",
+   "lat": 39.300071,
+   "lon": -76.590728,
+   "properties": {
+    "objectid": "80320",
+    "ubid_combi": "87F58C25+2PQ-18-8-17-8",
+    "first_addr": "855 N. Wolfe Street",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21205",
+    "espm_prope": "Laboratory",
+    "mde_sf": "278000",
+    "shape_starea": "6320.6396994750003"
+   }
+  },
+  {
+   "campus": "East Baltimore",
+   "lat": 39.301228,
+   "lon": -76.587472,
+   "properties": {
+    "objectid": "80831",
+    "ubid_combi": "87F58C27+F2M-6-5-5-6",
+    "first_addr": "901 N CHESTER ST",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21205",
+    "espm_prope": "Other - Education",
+    "mde_sf": "38745",
+    "shape_starea": "1214.0250827899999"
+   }
+  },
+  {
+   "campus": "East Baltimore",
+   "lat": 39.297503,
+   "lon": -76.594673,
+   "properties": {
+    "objectid": "87029",
+    "ubid_combi": "87F57CW4+X5R-4-8-4-9",
+    "first_addr": "600 N Broadway",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21205",
+    "espm_prope": "Transportation Terminal/Station",
+    "mde_sf": "581865",
+    "shape_starea": "1357.048967795"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.333534,
+   "lon": -76.621008,
+   "properties": {
+    "objectid": "73275",
+    "ubid_combi": "87F589MH+CHG-10-16-11-11",
+    "first_addr": "3200 N CHARLES ST",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21218",
+    "espm_prope": "Other - Other",
+    "mde_sf": "64106",
+    "shape_starea": "2120.2251450200001"
+   }
+  },
+  {
+   "campus": "East Baltimore",
+   "lat": 39.294032,
+   "lon": -76.596856,
+   "properties": {
+    "objectid": "86640",
+    "ubid_combi": "87F57CV3+P8V-28-74-31-69",
+    "first_addr": "1500 E Lexington Street",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21231",
+    "espm_prope": "Multifamily Housing",
+    "mde_sf": "362450",
+    "shape_starea": "91947.779230985005"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.33619,
+   "lon": -76.626461,
+   "properties": {
+    "objectid": "85323",
+    "ubid_combi": "87F589PF+FC7-18-11-19-12",
+    "first_addr": "3901 Beech Avenue",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21211",
+    "espm_prope": "Multifamily Housing",
+    "mde_sf": "130000",
+    "shape_starea": "4574.1627778000002"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.334575,
+   "lon": -76.619573,
+   "properties": {
+    "objectid": "80821",
+    "ubid_combi": "87F589MJ+R5F-6-6-5-5",
+    "first_addr": "3801 CANTERBURY RD",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21218",
+    "espm_prope": "Hotel",
+    "mde_sf": "85909",
+    "shape_starea": "1215.16330679"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.334548,
+   "lon": -76.621876,
+   "properties": {
+    "objectid": "80094",
+    "ubid_combi": "87F589MH+R7C-8-6-9-6",
+    "first_addr": "3200 N CHARLES ST",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21218",
+    "espm_prope": "Other - Other",
+    "mde_sf": "40077",
+    "shape_starea": "1325.5473313150001"
+   }
+  },
+  {
+   "campus": "East Baltimore",
+   "lat": 39.294515,
+   "lon": -76.588805,
+   "properties": {
+    "objectid": "85170",
+    "ubid_combi": "87F57CV6+RF3-10-5-10-6",
+    "first_addr": "201 N Washington Street",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21231",
+    "espm_prope": "Multifamily Housing",
+    "mde_sf": "84185",
+    "shape_starea": "1730.53994377"
+   }
+  },
+  {
+   "campus": "East Baltimore",
+   "lat": 39.297451,
+   "lon": -76.597512,
+   "properties": {
+    "objectid": "80829",
+    "ubid_combi": "87F57CW2+XXH-6-6-5-5",
+    "first_addr": "620 N CAROLINE ST",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21205",
+    "espm_prope": "Other - Other",
+    "mde_sf": "132289",
+    "shape_starea": "1213.8964853800001"
+   }
+  },
+  {
+   "campus": "East Baltimore",
+   "lat": 39.293307,
+   "lon": -76.589789,
+   "properties": {
+    "objectid": "74584",
+    "ubid_combi": "87F57CV6+82X-23-17-23-18",
+    "first_addr": "101 N Wolfe St",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21231",
+    "espm_prope": "Multifamily Housing",
+    "mde_sf": "278839",
+    "shape_starea": "17604.972677434998"
+   }
+  },
+  {
+   "campus": "East Baltimore",
+   "lat": 39.299095,
+   "lon": -76.594679,
+   "properties": {
+    "objectid": "85916",
+    "ubid_combi": "87F57CX4+M44-8-4-8-5",
+    "first_addr": "716 N Broadway",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21205",
+    "espm_prope": "Hospital (General Medical & Surgical)",
+    "mde_sf": "44800",
+    "shape_starea": "1625.7756782599999"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.331455,
+   "lon": -76.615091,
+   "properties": {
+    "objectid": "81604",
+    "ubid_combi": "87F589JM+HWH-15-11-14-12",
+    "first_addr": "3601 Greenway",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21218",
+    "espm_prope": "Multifamily Housing",
+    "mde_sf": "134995",
+    "shape_starea": "3027.3234457049998"
+   }
+  },
+  {
+   "campus": "East Baltimore",
+   "lat": 39.301079,
+   "lon": -76.590108,
+   "properties": {
+    "objectid": "85193",
+    "ubid_combi": "87F58C25+CWR-16-12-15-10",
+    "first_addr": "915 NORTH CHAPEL STREET NORTH",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21205",
+    "espm_prope": "Unknown",
+    "mde_sf": "237042",
+    "shape_starea": "7717.8888476149996"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.335335,
+   "lon": -76.619873,
+   "properties": {
+    "objectid": "80110",
+    "ubid_combi": "87F589PJ+42H-11-8-10-6",
+    "first_addr": "3811 Canterbury Rd",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21218",
+    "espm_prope": "Multifamily Housing",
+    "mde_sf": "149151",
+    "shape_starea": "2450.2727081349999"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.327751,
+   "lon": -76.615627,
+   "properties": {
+    "objectid": "81601",
+    "ubid_combi": "87F589GM+XPX-20-8-19-7",
+    "first_addr": "3201 Saint Paul St",
+    "first_city": "baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21218",
+    "espm_prope": "Multifamily Housing",
+    "mde_sf": "173907",
+    "shape_starea": "5771.6318907300001"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.329353,
+   "lon": -76.616788,
+   "properties": {
+    "objectid": "85299",
+    "ubid_combi": "87F589HM+Q75-5-14-6-15",
+    "first_addr": "3401 N CHARLES ST",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21218",
+    "espm_prope": "Unknown",
+    "mde_sf": "97197",
+    "shape_starea": "2909.4475098150001"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.325533,
+   "lon": -76.61507,
+   "properties": {
+    "objectid": "82964",
+    "ubid_combi": "87F589GM+6X7-10-6-9-6",
+    "first_addr": "3024 North Calvert Street",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21218",
+    "espm_prope": "Unknown",
+    "mde_sf": "44500",
+    "shape_starea": "1734.2749218500001"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.336395,
+   "lon": -76.625312,
+   "properties": {
+    "objectid": "85325",
+    "ubid_combi": "87F589PF+HWJ-14-13-16-15",
+    "first_addr": "501 W University Parkway",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21210",
+    "espm_prope": "Multifamily Housing",
+    "mde_sf": "78605",
+    "shape_starea": "3090.1313292149998"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.335291,
+   "lon": -76.621342,
+   "properties": {
+    "objectid": "80107",
+    "ubid_combi": "87F589PH+4F3-8-8-8-8",
+    "first_addr": "104 WEST UNIVERSITY PARKWAY",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21210",
+    "espm_prope": "Multifamily Housing",
+    "mde_sf": "60000",
+    "shape_starea": "1233.4618860850001"
+   }
+  },
+  {
+   "campus": "Peabody",
+   "lat": 39.297795,
+   "lon": -76.613697,
+   "properties": {
+    "objectid": "79708",
+    "ubid_combi": "87F579XP+4GC-5-7-5-7",
+    "first_addr": "701 St. Paul Street",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21202",
+    "espm_prope": "Office",
+    "mde_sf": "54944",
+    "shape_starea": "1545.4147463649999"
+   }
+  },
+  {
+   "campus": "East Baltimore",
+   "lat": 39.299268,
+   "lon": -76.588319,
+   "properties": {
+    "objectid": "85917",
+    "ubid_combi": "87F57CX6+JMV-17-11-17-11",
+    "first_addr": "2024 E Monument Street",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21287",
+    "espm_prope": "Laboratory",
+    "mde_sf": "93492",
+    "shape_starea": "7870.1464678049997"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.326105,
+   "lon": -76.616377,
+   "properties": {
+    "objectid": "85284",
+    "ubid_combi": "87F589GM+CCX-9-9-9-10",
+    "first_addr": "3100 St. Paul Street",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21218",
+    "espm_prope": "Multifamily Housing",
+    "mde_sf": "132000",
+    "shape_starea": "2765.394983875"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.336927,
+   "lon": -76.625647,
+   "properties": {
+    "objectid": "85329",
+    "ubid_combi": "87F589PF+QQ3-11-13-14-11",
+    "first_addr": "505 W University PKWY",
+    "first_city": "Roland Park",
+    "jurscode": "BACI",
+    "first_zipc": "21210",
+    "espm_prope": "Multifamily Housing",
+    "mde_sf": "60940",
+    "shape_starea": "3041.9490431700001"
+   }
+  },
+  {
+   "campus": "Peabody",
+   "lat": 39.298388,
+   "lon": -76.616244,
+   "properties": {
+    "objectid": "79722",
+    "ubid_combi": "87F579XM+8GM-3-7-3-7",
+    "first_addr": "700 Washington pl",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21201",
+    "espm_prope": "Multifamily Housing",
+    "mde_sf": "35000",
+    "shape_starea": "960.90335628499997"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.327067,
+   "lon": -76.616522,
+   "properties": {
+    "objectid": "86990",
+    "ubid_combi": "87F589GM+RC7-3-9-2-10",
+    "first_addr": "4 East 32nd Street",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21218",
+    "espm_prope": "Multifamily Housing",
+    "mde_sf": "46088",
+    "shape_starea": "1106.8832690199999"
+   }
+  },
+  {
+   "campus": "Peabody",
+   "lat": 39.297155,
+   "lon": -76.617263,
+   "properties": {
+    "objectid": "79700",
+    "ubid_combi": "87F579WM+V4J-6-4-7-3",
+    "first_addr": "101 W Monument Street",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACO",
+    "first_zipc": "21201",
+    "espm_prope": "Hotel",
+    "mde_sf": "50000",
+    "shape_starea": "1003.36205891"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.32717,
+   "lon": -76.617045,
+   "properties": {
+    "objectid": "85288",
+    "ubid_combi": "87F589GM+V57-3-6-2-7",
+    "first_addr": "3203 N CHARLES ST",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21218",
+    "espm_prope": "Unknown",
+    "mde_sf": "59856",
+    "shape_starea": "765.94013819500003"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.33482,
+   "lon": -76.62071,
+   "properties": {
+    "objectid": "80098",
+    "ubid_combi": "87F589MH+WP9-11-5-12-11",
+    "first_addr": "100 West University Parkway",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21210",
+    "espm_prope": "Multifamily Housing",
+    "mde_sf": "246596",
+    "shape_starea": "2083.8929343"
+   }
+  },
+  {
+   "campus": "East Baltimore",
+   "lat": 39.300953,
+   "lon": -76.591942,
+   "properties": {
+    "objectid": "73205",
+    "ubid_combi": "87F58C25+967-14-7-10-8",
+    "first_addr": "1812 Ashland Avenue",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21205",
+    "espm_prope": "Office",
+    "mde_sf": "170000",
+    "shape_starea": "3220.614451805"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.335055,
+   "lon": -76.622496,
+   "properties": {
+    "objectid": "80105",
+    "ubid_combi": "87F589PG+2XM-12-15-13-13",
+    "first_addr": "3200 N CHARLES ST",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21218",
+    "espm_prope": "Other - Other",
+    "mde_sf": "109928",
+    "shape_starea": "3635.9150915700002"
+   }
+  },
+  {
+   "campus": "Peabody",
+   "lat": 39.297985,
+   "lon": -76.61689,
+   "properties": {
+    "objectid": "79710",
+    "ubid_combi": "87F579XM+56X-8-2-9-2",
+    "first_addr": "701 Cathedral St",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21201",
+    "espm_prope": "Multifamily Housing",
+    "mde_sf": "49600",
+    "shape_starea": "785.00751310999999"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.336435,
+   "lon": -76.618759,
+   "properties": {
+    "objectid": "80130",
+    "ubid_combi": "87F589PJ+HF9-20-10-19-17",
+    "first_addr": "3900 North Charles St",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21218",
+    "espm_prope": "Multifamily Housing",
+    "mde_sf": "367920",
+    "shape_starea": "4372.2890343449999"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.331487,
+   "lon": -76.616788,
+   "properties": {
+    "objectid": "81603",
+    "ubid_combi": "87F589JM+H74-10-11-6-7",
+    "first_addr": "1 East University Pkwy",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21218",
+    "espm_prope": "Multifamily Housing",
+    "mde_sf": "358620",
+    "shape_starea": "2617.3338168750001"
+   }
+  },
+  {
+   "campus": "East Baltimore",
+   "lat": 39.297295,
+   "lon": -76.597081,
+   "properties": {
+    "objectid": "80830",
+    "ubid_combi": "87F57CW3+W57-5-6-6-6",
+    "first_addr": "550 N Broadway",
+    "first_city": "Baltimore",
+    "jurscode": "UNKN",
+    "first_zipc": "21205",
+    "espm_prope": "Office",
+    "mde_sf": "59824",
+    "shape_starea": "1213.8909209349999"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.328465,
+   "lon": -76.615646,
+   "properties": {
+    "objectid": "85294",
+    "ubid_combi": "87F589HM+9PH-5-5-4-6",
+    "first_addr": "3301 SAINT PAUL ST",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21218",
+    "espm_prope": "Unknown",
+    "mde_sf": "52773",
+    "shape_starea": "1022.2239747"
+   }
+  },
+  {
+   "campus": "East Baltimore",
+   "lat": 39.301058,
+   "lon": -76.590772,
+   "properties": {
+    "objectid": "79769",
+    "ubid_combi": "87F58C25+CMV-15-5-16-5",
+    "first_addr": "929 N Wolf St",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21205",
+    "espm_prope": "Residence Hall/Dormitory",
+    "mde_sf": "200000",
+    "shape_starea": "3207.3292363800001"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.326605,
+   "lon": -76.616416,
+   "properties": {
+    "objectid": "85285",
+    "ubid_combi": "87F589GM+JCM-9-10-9-9",
+    "first_addr": "3120 SAINT PAUL ST",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21218",
+    "espm_prope": "Unknown",
+    "mde_sf": "80250",
+    "shape_starea": "2291.1679712350001"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.32896,
+   "lon": -76.614267,
+   "properties": {
+    "objectid": "85300",
+    "ubid_combi": "87F589HP+M74-32-21-30-19",
+    "first_addr": "201 E UNIVERSITY PKWY",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21218",
+    "espm_prope": "Hospital (General Medical & Surgical)",
+    "mde_sf": "914507",
+    "shape_starea": "23864.760811385"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.325827,
+   "lon": -76.619601,
+   "properties": {
+    "objectid": "82965",
+    "ubid_combi": "87F589GJ+847-27-25-23-27",
+    "first_addr": "10 Art Museum Drive",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21218",
+    "espm_prope": "Museum",
+    "mde_sf": "210000",
+    "shape_starea": "14191.38057786"
+   }
+  },
+  {
+   "campus": "East Baltimore",
+   "lat": 39.293988,
+   "lon": -76.587932,
+   "properties": {
+    "objectid": "79641",
+    "ubid_combi": "87F57CV6+HRF-5-9-4-9",
+    "first_addr": "2041 E FAYETTE ST",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21231",
+    "espm_prope": "Multifamily Housing",
+    "mde_sf": "38331",
+    "shape_starea": "1840.267833615"
+   }
+  },
+  {
+   "campus": "Peabody",
+   "lat": 39.297023,
+   "lon": -76.613665,
+   "properties": {
+    "objectid": "79702",
+    "ubid_combi": "87F579WP+RG4-20-8-20-7",
+    "first_addr": "690 N Calvert St",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21202",
+    "espm_prope": "Residence Hall/Dormitory",
+    "mde_sf": "198646",
+    "shape_starea": "5199.8019573849997"
+   }
+  },
+  {
+   "campus": "East Baltimore",
+   "lat": 39.296003,
+   "lon": -76.589138,
+   "properties": {
+    "objectid": "72145",
+    "ubid_combi": "87F57CW6+C85-3-4-3-3",
+    "first_addr": "415 North Washington St.",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21231",
+    "espm_prope": "Office",
+    "mde_sf": "48360",
+    "shape_starea": "235.61800715999999"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.335415,
+   "lon": -76.621533,
+   "properties": {
+    "objectid": "80111",
+    "ubid_combi": "87F589PH+597-9-8-8-8",
+    "first_addr": "106 WEST UNIVERSITY PARKWAY",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21210",
+    "espm_prope": "Multifamily Housing",
+    "mde_sf": "75000",
+    "shape_starea": "1387.6678268850001"
+   }
+  },
+  {
+   "campus": "Peabody",
+   "lat": 39.296791,
+   "lon": -76.61511,
+   "properties": {
+    "objectid": "85179",
+    "ubid_combi": "87F579WM+QXF-13-12-20-9",
+    "first_addr": "600 SAINT PAUL ST",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21202",
+    "espm_prope": "Unknown",
+    "mde_sf": "152793",
+    "shape_starea": "5524.9892030649999"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.330468,
+   "lon": -76.621936,
+   "properties": {
+    "objectid": "73267",
+    "ubid_combi": "87F589JH+664-6-8-7-7",
+    "first_addr": "3200 N CHARLES ST",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21218",
+    "espm_prope": "Other - Other",
+    "mde_sf": "50928",
+    "shape_starea": "1684.2386691849999"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.324433,
+   "lon": -76.614192,
+   "properties": {
+    "objectid": "85281",
+    "ubid_combi": "87F589FP+Q8C-3-8-3-8",
+    "first_addr": "201 E 30TH ST",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21218",
+    "espm_prope": "Unknown",
+    "mde_sf": "46823",
+    "shape_starea": "958.68267004500001"
+   }
+  },
+  {
+   "campus": "Peabody",
+   "lat": 39.298877,
+   "lon": -76.61606,
+   "properties": {
+    "objectid": "79734",
+    "ubid_combi": "87F579XM+GHX-8-5-8-6",
+    "first_addr": "800 N Charles St",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21201",
+    "espm_prope": "Office",
+    "mde_sf": "57166",
+    "shape_starea": "1793.27837479"
+   }
+  },
+  {
+   "campus": "Peabody",
+   "lat": 39.296061,
+   "lon": -76.613495,
+   "properties": {
+    "objectid": "79686",
+    "ubid_combi": "87F579WP+CHH-11-6-12-6",
+    "first_addr": "521 SAINT PAUL ST",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21202",
+    "espm_prope": "Multifamily Housing",
+    "mde_sf": "83800",
+    "shape_starea": "2923.68068528"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.336144,
+   "lon": -76.622077,
+   "properties": {
+    "objectid": "80121",
+    "ubid_combi": "87F589PH+C58-13-23-12-23",
+    "first_addr": "116 W UNIVERSITY PKWY",
+    "first_city": "ROLAND PARK",
+    "jurscode": "BACI",
+    "first_zipc": "21210",
+    "espm_prope": "Multifamily Housing",
+    "mde_sf": "372934",
+    "shape_starea": "6306.9253553850003"
+   }
+  },
+  {
+   "campus": "East Baltimore",
+   "lat": 39.295552,
+   "lon": -76.598773,
+   "properties": {
+    "objectid": "82774",
+    "ubid_combi": "87F57CW2+6F9-16-38-15-30",
+    "first_addr": "1400 ORLEANS ST",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21231",
+    "espm_prope": "K-12 School",
+    "mde_sf": "305232",
+    "shape_starea": "17114.220135719999"
+   }
+  },
+  {
+   "campus": "Peabody",
+   "lat": 39.296131,
+   "lon": -76.615922,
+   "properties": {
+    "objectid": "85176",
+    "ubid_combi": "87F579WM+FJ2-4-9-4-8",
+    "first_addr": "524 N Charles Street",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACO",
+    "first_zipc": "21201",
+    "espm_prope": "Multifamily Housing",
+    "mde_sf": "150000",
+    "shape_starea": "1477.327943755"
+   }
+  },
+  {
+   "campus": "East Baltimore",
+   "lat": 39.299645,
+   "lon": -76.593395,
+   "properties": {
+    "objectid": "80828",
+    "ubid_combi": "87F57CX4+VJ5-5-6-6-6",
+    "first_addr": "801 North Broadway",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21205",
+    "espm_prope": "Hospital (General Medical & Surgical)",
+    "mde_sf": "120000",
+    "shape_starea": "1213.9709188750001"
+   }
+  },
+  {
+   "campus": "East Baltimore",
+   "lat": 39.299947,
+   "lon": -76.591246,
+   "properties": {
+    "objectid": "72147",
+    "ubid_combi": "87F58C25+2GC-15-4-17-5",
+    "first_addr": "800 N WOLFE ST",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21205",
+    "espm_prope": "Hotel",
+    "mde_sf": "275450",
+    "shape_starea": "2713.6081046600002"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.328179,
+   "lon": -76.619733,
+   "properties": {
+    "objectid": "86847",
+    "ubid_combi": "87F589HH+MMX-221-170-206-161",
+    "first_addr": "3400 N. Charles Street",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21218",
+    "espm_prope": "College/University",
+    "mde_sf": "4099439",
+    "shape_starea": "1070468.3038324451"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.334511,
+   "lon": -76.619621,
+   "properties": {
+    "objectid": "81607",
+    "ubid_combi": "87F589MJ+P4W-24-11-21-19",
+    "first_addr": "3801 Canterbury Road",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21218",
+    "espm_prope": "Multifamily Housing",
+    "mde_sf": "359424",
+    "shape_starea": "7593.9237548999999"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.334568,
+   "lon": -76.618619,
+   "properties": {
+    "objectid": "81606",
+    "ubid_combi": "87F589MJ+RGF-8-12-10-10",
+    "first_addr": "3704 N Charles Street",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21218",
+    "espm_prope": "Multifamily Housing",
+    "mde_sf": "202388",
+    "shape_starea": "3455.7952418149998"
+   }
+  },
+  {
+   "campus": "East Baltimore",
+   "lat": 39.297924,
+   "lon": -76.587519,
+   "properties": {
+    "objectid": "79709",
+    "ubid_combi": "87F57CX6+6XQ-19-7-19-7",
+    "first_addr": "2101 E MONUMENT ST",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21205",
+    "espm_prope": "Supermarket/Grocery Store",
+    "mde_sf": "39100",
+    "shape_starea": "6017.1999912949996"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.327371,
+   "lon": -76.617097,
+   "properties": {
+    "objectid": "85289",
+    "ubid_combi": "87F589GM+W5V-4-6-4-7",
+    "first_addr": "3209 N CHARLES ST",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21218",
+    "espm_prope": "Unknown",
+    "mde_sf": "41067",
+    "shape_starea": "949.37480334999998"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.327613,
+   "lon": -76.616565,
+   "properties": {
+    "objectid": "80820",
+    "ubid_combi": "87F589HM+29W-5-5-6-6",
+    "first_addr": "3200 SAINT PAUL ST",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21218",
+    "espm_prope": "Multifamily Housing",
+    "mde_sf": "327484",
+    "shape_starea": "1214.9265481"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.333964,
+   "lon": -76.61883,
+   "properties": {
+    "objectid": "87300",
+    "ubid_combi": "87F589MJ+HCQ-10-17-12-11",
+    "first_addr": "3700 N Charles Street",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21218",
+    "espm_prope": "Multifamily Housing",
+    "mde_sf": "159926",
+    "shape_starea": "3708.8233696900002"
+   }
+  },
+  {
+   "campus": "Peabody",
+   "lat": 39.296536,
+   "lon": -76.616524,
+   "properties": {
+    "objectid": "79696",
+    "ubid_combi": "87F579WM+J9C-7-7-7-8",
+    "first_addr": "10 W CENTRE ST",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21222",
+    "espm_prope": "Office",
+    "mde_sf": "90000",
+    "shape_starea": "2215.081057285"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.330051,
+   "lon": -76.616575,
+   "properties": {
+    "objectid": "81602",
+    "ubid_combi": "87F589JM+296-7-8-6-10",
+    "first_addr": "3405 GREENWAY",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21218",
+    "espm_prope": "Multifamily Housing",
+    "mde_sf": "0",
+    "shape_starea": "1823.5081404299999"
+   }
+  },
+  {
+   "campus": "East Baltimore",
+   "lat": 39.29738,
+   "lon": -76.598752,
+   "properties": {
+    "objectid": "82781",
+    "ubid_combi": "87F57CW2+WGV-4-6-5-6",
+    "first_addr": "1400 ORLEANS ST",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21231",
+    "espm_prope": "K-12 School",
+    "mde_sf": "36732",
+    "shape_starea": "1168.0528452200001"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.323721,
+   "lon": -76.611741,
+   "properties": {
+    "objectid": "82841",
+    "ubid_combi": "87F589FQ+G88-19-12-10-21",
+    "first_addr": "2900 BARCLAY ST",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21218",
+    "espm_prope": "K-12 School",
+    "mde_sf": "67434",
+    "shape_starea": "4954.8130731499996"
+   }
+  },
+  {
+   "campus": "East Baltimore",
+   "lat": 39.296835,
+   "lon": -76.593669,
+   "properties": {
+    "objectid": "86852",
+    "ubid_combi": "87F57CW4+QWJ-109-104-118-133",
+    "first_addr": "1800 Orleans Street",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21287",
+    "espm_prope": "Hospital (General Medical & Surgical)",
+    "mde_sf": "9318167",
+    "shape_starea": "465000.60072623001"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.328614,
+   "lon": -76.617135,
+   "properties": {
+    "objectid": "85295",
+    "ubid_combi": "87F589HM+F44-4-8-4-7",
+    "first_addr": "3333 N CHARLES ST",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21218",
+    "espm_prope": "Unknown",
+    "mde_sf": "55619",
+    "shape_starea": "1326.3376266749999"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.337382,
+   "lon": -76.618731,
+   "properties": {
+    "objectid": "81609",
+    "ubid_combi": "87F589PJ+WGR-9-7-9-10",
+    "first_addr": "3908 N. Charles Street",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21218",
+    "espm_prope": "Multifamily Housing",
+    "mde_sf": "128022",
+    "shape_starea": "2120.8764769099998"
+   }
+  },
+  {
+   "campus": "East Baltimore",
+   "lat": 39.294032,
+   "lon": -76.596856,
+   "properties": {
+    "objectid": "86608",
+    "ubid_combi": "87F57CV3+P8V-28-74-31-69",
+    "first_addr": "1500 E Lexington Street",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21231",
+    "espm_prope": "Multifamily Housing",
+    "mde_sf": "362450",
+    "shape_starea": "91947.779230985005"
+   }
+  },
+  {
+   "campus": "East Baltimore",
+   "lat": 39.296861,
+   "lon": -76.598092,
+   "properties": {
+    "objectid": "82778",
+    "ubid_combi": "87F57CW2+PQP-7-13-11-19",
+    "first_addr": "540 N CAROLINE ST",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21205",
+    "espm_prope": "K-12 School",
+    "mde_sf": "80672",
+    "shape_starea": "4434.6604206849997"
+   }
+  },
+  {
+   "campus": "East Baltimore",
+   "lat": 39.301238,
+   "lon": -76.596911,
+   "properties": {
+    "objectid": "79773",
+    "ubid_combi": "87F58C23+F6P-11-14-13-20",
+    "first_addr": "901 N CAROLINE ST",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21205",
+    "espm_prope": "Retail Store",
+    "mde_sf": "36874",
+    "shape_starea": "5584.5796762399996"
+   }
+  },
+  {
+   "campus": "Homewood",
+   "lat": 39.329094,
+   "lon": -76.615212,
+   "properties": {
+    "objectid": "85946",
+    "ubid_combi": "87F589HM+GWC-13-7-12-7",
+    "first_addr": "110 E 34TH ST",
+    "first_city": "BALTIMORE",
+    "jurscode": "BACI",
+    "first_zipc": "21218",
+    "espm_prope": "Unknown",
+    "mde_sf": "98496",
+    "shape_starea": "9479.4425833999994"
+   }
+  },
+  {
+   "campus": "East Baltimore",
+   "lat": 39.293081,
+   "lon": -76.594679,
+   "properties": {
+    "objectid": "79621",
+    "ubid_combi": "87F57CV4+644-7-15-12-9",
+    "first_addr": "100 N Broadway",
+    "first_city": "Baltimore",
+    "jurscode": "BACI",
+    "first_zipc": "21231",
+    "espm_prope": "Multifamily Housing",
+    "mde_sf": "55084",
+    "shape_starea": "2761.8105651149999"
+   }
+  }
+ ]
 }
