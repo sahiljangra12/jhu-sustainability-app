@@ -14,12 +14,9 @@ function confetti(){if(reduce)return;const c=$('#fx'),x=c.getContext('2d');c.wid
  const P=Array.from({length:120},()=>({x:innerWidth/2,y:innerHeight*.55,vx:(Math.random()-.5)*14,vy:-Math.random()*15-5,r:Math.random()*6+3,c:cols[Math.random()*4|0],a:Math.random()*6}));let f=0;
  (function step(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.45;p.a+=.15;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++f<110)requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height)})()}
 
-/* ---------- campus photos (Wikimedia Commons, chris.rycroft) ---------- */
-const FP=f=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width=1920';
-const PHOTOS=['Gilman_Hall_on_Keyser_Quad.jpg','Panorama_of_the_Keyser_Quad_from_the_steps_of_Gilman_Hall.jpg','Clark_Hall_on_the_Decker_Quad.jpg','Gilman_Hall_and_the_Keyser_Quad.jpg','Panorama_of_buildings_on_the_Decker_Quad.jpg'];
-const stage=$('#stage'),imgs=[];
-PHOTOS.forEach((f,i)=>{const im=new Image();im.alt='';im.decoding='async';im.referrerPolicy='no-referrer';im.onerror=()=>im.remove();im.onload=()=>{im.dataset.ok=1;if(+stage.dataset.cur===i)im.classList.add('show')};im.src=FP(f);stage.appendChild(im);imgs[i]=im});
-function showPhoto(i){stage.dataset.cur=i;imgs.forEach((im,j)=>im&&im.classList.toggle('show',j===i&&im.dataset.ok==='1'))}
+/* ---------- banner photo (Wikimedia Commons, chris.rycroft) ---------- */
+function showPhoto(){}
+{const bi=$('#bannerImg');if(bi){const ok=()=>bi.classList.add('ok');if(bi.complete&&bi.naturalWidth)ok();else{bi.addEventListener('load',ok);bi.addEventListener('error',()=>bi.remove())}}}
 
 /* ---------- reveal ---------- */
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -4% 0px'}):null;
@@ -45,23 +42,34 @@ const qOf=d=>{const x=new Date(d);return x.getFullYear()+'-Q'+(Math.floor(x.getM
 const bById=id=>D.buildings.find(b=>b.id===id),bByName=n=>D.buildings.find(b=>b.name===n);
 
 /* ---------- router ---------- */
-const VIEWS=['home','live','buildings','tracker','reports','footprint','guide','involved'];
+const VIEWS=['home','live','buildings','tracker','reports','footprint','waste','guide','involved'];
+const PAGES={home:['Dashboard','Overview','Campus progress, live conditions and community tracking for Johns Hopkins.'],
+ live:['Dashboard','Live campus','Weather and air quality right now, every JHU building on the map, and the latest sustainability news.'],
+ buildings:['Track','Buildings','Leaderboards from anonymous student logs, with a profile for every building and a slot for metered energy data.'],
+ tracker:['Track','My tracker','Log trips, meals and habits. Your actions count for your building. No name, no login.'],
+ reports:['Track','Quarterly reports','Published each quarter as a web page, a typeset PDF and open CSV data.'],
+ footprint:['Campus data','Emissions','JHU Scope 1 and 2 greenhouse gas emissions, goals and year-over-year change.'],
+ waste:['Campus data','Waste, food & transport','Diversion, dining, transportation and green labs, from JHU\'s 2025 Progress Report.'],
+ guide:['Take action','Green guide','Which bin, how to get around without a car, and low-waste living on campus.'],
+ involved:['Take action','Get involved','Green student groups, yearly events, internships, grants and the newsletter.']};
 let current='';
 function route(){
  let h=location.hash.slice(1)||'home',anchor=null;
  if(!VIEWS.includes(h)){const el=document.getElementById(h);const v=el&&el.closest('.view');if(v){anchor=el;h=v.id.slice(2)}else h='home'}
  const view=$('#v-'+h);
  $$('.view').forEach(v=>v.classList.toggle('on',v===view));
- $$('.tabs a,.tabbar a,.sheet a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- $('#moreBtn').classList.toggle('cur',['reports','footprint','guide','involved'].includes(h));
+ $$('.snav a,.tabbar a,.sheet a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ $('#moreBtn').classList.toggle('cur',['reports','footprint','waste','guide','involved'].includes(h));
+ const pg=PAGES[h];$('#pbCrumb').textContent=pg[0];$('#pbTitle').textContent=pg[1];$('#pbSub').textContent=pg[2];document.title=pg[1]+' · Green Jay — JHU Sustainability';
  closeSheet();
  showPhoto(+view.dataset.photo);
  reveal(view);reveal($('footer'));
  if(anchor)setTimeout(()=>anchor.scrollIntoView({behavior:'smooth',block:'start'}),80);else if(current!==h)window.scrollTo(0,0);
  current=h;
- if(h==='footprint')setTimeout(animateData,250);
+ if(h==='footprint'||h==='waste')setTimeout(animateData,250);
+ setTimeout(drawCharts,60);
  if(h==='live')setTimeout(initMap,60);
- if(h==='buildings'||h==='home')drawBoard();
+ if(h==='buildings'||h==='home'){drawBoard();drawOverview()}
 }
 addEventListener('hashchange',route);
 function closeSheet(){$('#moreSheet').hidden=true;$('#moreBtn').setAttribute('aria-expanded','false')}
@@ -168,7 +176,7 @@ function fillBuildingSelect(){
  $('#myBuilding').innerHTML='<option value="">Choose where you live or study…</option>'+Object.keys(groups).filter(k=>by[k]).map(k=>`<optgroup label="${groups[k]}">${by[k].sort((a,b)=>a.name.localeCompare(b.name)).map(b=>`<option${b.name===S.building?' selected':''}>${esc(b.name)}</option>`).join('')}</optgroup>`).join('');
 }
 function localTotals(){const now=Date.now(),qs=qOf(now),m={};S.entries.forEach(e=>{if(!e.building)return;const r=m[e.building]=m[e.building]||{building:e.building,actions_7d:0,kg_7d:0,people_7d:1,actions_q:0,kg_q:0,people_q:1,actions_all:0,kg_all:0};const k=e.kg||0;r.actions_all++;r.kg_all+=k;if(now-e.t<7*864e5){r.actions_7d++;r.kg_7d+=k}if(qOf(e.t)===qs){r.actions_q++;r.kg_q+=k}});return Object.values(m)}
-async function refreshTotals(){if(!GJ.live)return;try{D.totals=await GJ.buildingTotals();D.campus=await GJ.campusTotals()}catch(e){D.totals=null}drawBoard();drawReportsNow();styleMap()}
+async function refreshTotals(){if(!GJ.live)return;try{D.totals=await GJ.buildingTotals();D.campus=await GJ.campusTotals();D.daily=await GJ.daily()}catch(e){D.totals=null}drawBoard();drawReportsNow();styleMap();drawOverview()}
 function rowsFor(period){const src=GJ.live&&D.totals?D.totals:localTotals();const p=period;return src.map(r=>{const people=+r['people_'+p]||0,kg=+r['kg_'+p]||0,n=+r['actions_'+p]||0;return{name:r.building,people,kg,n,pp:people?kg/people:0}}).filter(r=>r.n>0)}
 function drawBoard(){
  const rows=rowsFor(D.period).map(r=>({...r,b:bByName(r.name)})).filter(r=>D.type==='all'||(r.b&&r.b.type===D.type));
@@ -184,7 +192,7 @@ function drawBoard(){
  $$('#lb .lbr').forEach(b=>b.addEventListener('click',()=>selectBuilding(b.dataset.n)));
  $('#lbNote').textContent=(GJ.live?'Anonymous totals from all Green Jay users.':'Showing logs from this device only.')+(hidden?` ${hidden} more building${hidden>1?'s have':' has'} fewer than ${MIN} participants and ${hidden>1?'are':'is'} hidden for privacy.`:'')+' kg = kg CO₂e avoided.';
  // home battle
- const top=rowsFor('7d').filter(r=>!GJ.live||r.people>=MIN).sort((a,b)=>b.kg-a.kg).slice(0,3),tm=Math.max(1e-9,...top.map(r=>r.kg));
+ const top=rowsFor('7d').filter(r=>!GJ.live||r.people>=MIN).sort((a,b)=>b.kg-a.kg).slice(0,5),tm=Math.max(1e-9,...top.map(r=>r.kg));
  $('#hbBattle').innerHTML=top.length?top.map((r,i)=>`<div class="brow"><span class="n">${i+1}</span><span>${esc(r.name)}</span><b>${fmt(r.kg,1)} kg</b><span class="tr"><i style="width:${(r.kg/tm*100).toFixed(0)}%"></i></span></div>`).join(''):`<p class="mute">${S.building?`Your logs count for ${esc(S.building)}.`:'Pick your building in My impact.'} ${GJ.live?'The first building to reach 3 people takes the top spot.':'Campus totals switch on once the database is connected.'}</p>`;
 }
 function wireToggle(id,keyName){$$('#'+id+' button').forEach(b=>b.addEventListener('click',()=>{D[keyName]=b.dataset.v;$$('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawBoard()}))}
@@ -281,7 +289,7 @@ function drawShapes(){if(!map||!window.L)return;const withGeo=D.buildings.filter
  if(!D.covered.length)$('#lyrBeps').parentElement.title='The Maryland list loads after the first daily data refresh';
 }
 function focusB(name){const s=shapes[name];if(!s||!map)return;map.setView(s.getBounds?s.getBounds().getCenter():s.getLatLng(),18);s.openPopup()}
-function styleMap(){Object.entries(shapes).forEach(([n,s])=>{const [col]=scoreColor(n);s.setStyle({color:col,fillColor:col})})}
+function styleMap(){if(!map)return;Object.entries(shapes).forEach(([n,s])=>{const [col]=scoreColor(n);s.setStyle({color:col,fillColor:col})})}
 
 /* ---------- news ---------- */
 function drawNews(){$('#news').innerHTML=D.news.length?D.news.slice(0,8).map(n=>`<a href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(n.title)}</b><small>${esc(n.date?new Date(n.date+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'')} · ${esc(n.source)}</small></a>`).join(''):'<p class="mute">No news loaded.</p>'}
@@ -313,6 +321,62 @@ async function showQuarter(q){const body=$('#qBody');body.innerHTML='<p class="m
    <p class="src s12">Published ${esc(s.published)}. Buildings with fewer than ${s.min_participants} participants are merged into "Other" in the CSV.</p></div>`}
  catch(e){body.innerHTML='<p class="mute">This report could not be loaded.</p>'}}
 
+
+/* ---------- charts (hand-drawn SVG, sized to their box) ---------- */
+const EMH={2024:{s1:48738.583,stat:42421.149,mob:3799.737,fug:2517.697,s2m:70960.767,s2l:148905.499},2025:{s1:51331.247,stat:45390.552,mob:3626.649,fug:2314.046,s2m:63544.896,s2l:150602.41}};
+const PATH=[[2008,100],[2022,43],[2024,40]],GOALP=[[2024,40],[2040,0]];
+const WASTE=[[2008,21],[2020,30],[2022,33],[2024,37]],WGOAL=[[2024,37],[2030,50]];
+function lineChart(svg,o){if(!svg||!svg.isConnected||!svg.closest('.view.on'))return;const W=svg.clientWidth||600,H=svg.clientHeight||230,pl=o.pl??40,pr=o.pr??18,pt=o.pt??18,pb=o.pb??28;
+ const X=x=>pl+(x-o.x0)/(o.x1-o.x0)*(W-pl-pr),Y=y=>pt+(o.y1-y)/(o.y1-o.y0)*(H-pt-pb);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ let g='';(o.yt||[]).forEach(v=>{g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,.07)"/><text x="${pl-8}" y="${Y(v)+4}" fill="rgba(255,255,255,.45)" font-size="11" text-anchor="end">${o.yf?o.yf(v):v}</text>`});
+ (o.xt||[]).forEach(v=>{g+=`<text x="${X(v)}" y="${H-8}" fill="rgba(255,255,255,.45)" font-size="11" text-anchor="middle">${v}</text>`});
+ (o.series||[]).forEach(se=>{const pts=se.pts.map(p=>X(p[0])+','+Y(p[1])).join(' ');
+  if(se.area)g+=`<polygon points="${X(se.pts[0][0])},${Y(o.y0)} ${pts} ${X(se.pts[se.pts.length-1][0])},${Y(o.y0)}" fill="${se.color}" opacity=".14"/>`;
+  g+=`<polyline points="${pts}" fill="none" stroke="${se.color}" stroke-width="${se.w||2.5}" ${se.dash?'stroke-dasharray="6 7"':''} stroke-linecap="round" stroke-linejoin="round" class="${se.dash?'':'draw'}"/>`;
+  if(se.dots!==false)se.pts.forEach(p=>{g+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4.5" fill="#060e1a" stroke="${se.color}" stroke-width="2.5"/>`});
+  let lastX=-1e9;(se.lab||[]).forEach(p=>{if(Math.abs(X(p[0])-lastX)<38&&p!==se.lab[se.lab.length-1])return;lastX=X(p[0]);const right=X(p[0])>W-70;g+=`<text x="${X(p[0])+(right?-8:8)}" y="${Y(p[1])-9}" fill="#fff" font-size="12" font-weight="600" text-anchor="${right?'end':'start'}">${p[2]}</text>`})});
+ svg.innerHTML=g;
+ svg.querySelectorAll('.draw').forEach(pl=>{if(reduce)return;const L=pl.getTotalLength();pl.style.strokeDasharray=L;pl.style.strokeDashoffset=L;pl.getBoundingClientRect();pl.style.transition='stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1)';pl.style.strokeDashoffset=0})}
+function spark(svg,vals,color){if(!svg||!svg.closest('.view.on'))return;const W=svg.clientWidth||160,H=38,mn=Math.min(...vals),mx=Math.max(...vals),r=mx-mn||1;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const pts=vals.map((v,i)=>[4+i*(W-8)/Math.max(1,vals.length-1),H-5-(v-mn)/r*(H-10)]);
+ svg.innerHTML=`<polygon points="4,${H} ${pts.map(p=>p.join(',')).join(' ')} ${W-4},${H}" fill="${color}" opacity=".15"/><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round"/><circle cx="${pts[pts.length-1][0]}" cy="${pts[pts.length-1][1]}" r="3" fill="${color}"/>`}
+function scopeChart(svg){if(!svg||!svg.closest('.view.on'))return;const W=svg.clientWidth||600,H=svg.clientHeight||230,yrs=[2024,2025],mx=130000,pl=52,pb=28,pt=14;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const Y=v=>pt+(1-v/mx)*(H-pt-pb),bw=Math.min(90,(W-pl)/5);let g='';
+ [0,40000,80000,120000].forEach(v=>{g+=`<line x1="${pl}" x2="${W-10}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,.07)"/><text x="${pl-8}" y="${Y(v)+4}" fill="rgba(255,255,255,.45)" font-size="11" text-anchor="end">${v/1000}k</text>`});
+ yrs.forEach((yr,i)=>{const d=EMH[yr],cx=pl+(W-pl)*(i+.5)/2,x=cx-bw/2,y1=Y(d.s1),y2=Y(d.s1+d.s2m);
+  g+=`<rect x="${x}" y="${y1}" width="${bw}" height="${Y(0)-y1}" rx="4" fill="#8cc4f2"/><rect x="${x}" y="${y2}" width="${bw}" height="${y1-y2-2}" rx="4" fill="#5fe09a"/>`+
+  `<text x="${cx}" y="${y2-8}" fill="#fff" font-size="13" font-weight="600" text-anchor="middle">${fmt((d.s1+d.s2m)/1000,1)}k t</text><text x="${cx}" y="${H-8}" fill="rgba(255,255,255,.6)" font-size="12" text-anchor="middle">${yr}</text>`+
+  `<text x="${x+bw+8}" y="${(y1+Y(0))/2+4}" fill="rgba(255,255,255,.6)" font-size="11">${fmt(d.s1/1000,1)}k</text><text x="${x+bw+8}" y="${(y1+y2)/2+4}" fill="rgba(255,255,255,.6)" font-size="11">${fmt(d.s2m/1000,1)}k</text>`});
+ svg.innerHTML=g}
+function drawYoY(){const tb=$('#yoy tbody');if(!tb||tb.dataset.done)return;tb.dataset.done=1;
+ const R=[['Stationary combustion (boilers, power plant)','stat'],['Vehicles (mobile combustion)','mob'],['Refrigerant and other leaks (fugitive)','fug'],['Scope 1 total','s1',1],['Scope 2, market-based','s2m',1],['Scope 2, location-based (grid average)','s2l',1]];
+ const mx=Math.max(...R.map(r=>EMH[2025][r[1]]));
+ tb.innerHTML=R.map(r=>{const a=EMH[2024][r[1]],b=EMH[2025][r[1]],c=(b-a)/a*100;return `<tr class="${r[2]?'tot':''}"><td>${r[0]}</td><td>${fmt(a)}</td><td>${fmt(b)}</td><td class="ch ${c<0?'up':'down'}">${c<0?'▼':'▲'} ${Math.abs(c).toFixed(1)}%</td><td class="vb"><i style="width:${(b/mx*100).toFixed(1)}%"></i></td></tr>`}).join('')}
+function drawCharts(){
+ lineChart($('#chPath'),{x0:2008,x1:2040,y0:0,y1:100,yt:[0,25,50,75,100],yf:v=>v+'%',xt:[2008,2016,2022,2030,2040],series:[{pts:PATH,color:'#5fe09a',area:true,lab:[[2008,100,'100%'],[2022,43,'43%'],[2024,40,'40%']]},{pts:GOALP,color:'#f5cf3a',dash:true,dots:false,lab:[[2040,0,'Net zero']]}]});
+ scopeChart($('#chScope'));
+ const wopt={x0:2008,x1:2030,y0:0,y1:60,yt:[0,20,40,60],yf:v=>v+'%',xt:[2008,2012,2016,2020,2024,2030],series:[{pts:WASTE,color:'#8cc4f2',area:true,lab:WASTE.map(p=>[p[0],p[1],p[1]+'%'])},{pts:WGOAL,color:'#f5cf3a',dash:true,dots:false,lab:[[2030,50,'Goal 50%']]}]};
+ lineChart($('#chWaste'),wopt);lineChart($('#chWaste2'),wopt);
+ spark($('#spEm'),[100,43,40],'#5fe09a');spark($('#spS'),[119.7,114.9],'#5fe09a');spark($('#spW'),[21,30,33,37],'#8cc4f2');
+ drawYoY()}
+let rT;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{drawCharts();drawOverview()},150)});
+
+/* ---------- overview widgets ---------- */
+function drawOverview(){
+ const d0=new Date();d0.setHours(0,0,0,0);d0.setDate(d0.getDate()-6);const wk=S.entries.filter(e=>e.t>=d0.getTime()),mine=wk.reduce((a,e)=>a+(e.kg||0),0);
+ const ov=$('#ovMine');if(!ov)return;ov.textContent=fmt(mine,1);$('#ovStreak').textContent=streak();
+ const com=GJ.live&&D.campus?+D.campus.kg_7d:mine;$('#kCom').innerHTML=`${fmt(com,1)}<small> kg</small>`;
+ $('#kComD').textContent=GJ.live&&D.campus?`${fmt(D.campus.people_7d)} people · ${fmt(D.campus.actions_7d)} actions`:'This device (campus totals once connected)';
+ const per=[];for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const k=dayKey(x);per.push(S.entries.filter(e=>dayKey(e.t)===k).reduce((a,e)=>a+(e.kg||0),0))}
+ spark($('#spC'),D.daily&&D.daily.length>1?D.daily.slice(-14).map(r=>+r.kg):per,'#f5cf3a');
+ const yl=Math.max(0,2040-new Date().getFullYear());$('#yrsBar').style.width=Math.min(100,(2040-2008-yl)/(2040-2008)*100).toFixed(0)+'%';
+ const nx=nextQuarterStart(),days=Math.ceil((nx-Date.now())/864e5);$('#ovDays').innerHTML=`${days}<small> days</small>`;$('#ovNext').textContent=`Until the ${qOf(Date.now()).replace('-',' ')} report publishes on ${nx.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}.`;
+ $('#ovNews').innerHTML=D.news.slice(0,3).map(n=>`<a href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(n.title)}</b><small>${esc(n.date?new Date(n.date+'T12:00').toLocaleDateString('en-US',{month:'short',year:'numeric'}):'')}</small></a>`).join('')||'<p class="mute">Loading…</p>'}
+$('#ovQuick').innerHTML=QUICK.slice(0,4).map((q,i)=>`<button type="button" data-i="${i}">+ ${q[0]}</button>`).join('');
+$$('#ovQuick button').forEach(b=>b.addEventListener('click',()=>{const q=QUICK[+b.dataset.i];if(!S.building){location.hash='#tracker';setTimeout(()=>{toast('Pick your building first');$('#myBuilding').focus()},300);return}log({...q[1]},q[0])}));
+$('#copyLink').addEventListener('click',async()=>{const u=location.href.split('?')[0];try{await navigator.clipboard.writeText(u);toast('Link copied: '+u.replace(/^https?:\/\//,''))}catch(e){toast(u)}});
+GJ.on('change',drawOverview);
+
 /* ---------- involved ---------- */
 let oc='all';const FILT=[['all','All'],['hw','Homewood'],['sph','Public Health'],['med','Medicine'],['eas','Eastern'],['any','All campuses']];
 $('#filt').innerHTML=FILT.map(f=>`<button type="button" data-c="${f[0]}" aria-pressed="${f[0]===oc}">${f[1]}</button>`).join('');
@@ -323,13 +387,13 @@ addEventListener('claude:export',e=>e.detail.setRows('#orgs',ORGS.map(o=>({Group
 
 /* ---------- boot ---------- */
 $('#yrsLeft').textContent=Math.max(0,2040-new Date().getFullYear());
-preview();renderTracker();drawBoard();drawReportsNow();
+preview();renderTracker();drawBoard();drawReportsNow();drawOverview();
 route();
 (async()=>{
  const [bj,cj,nj,rj]=await Promise.all([jget('data/buildings.json').catch(()=>null),jget('data/covered_buildings.json').catch(()=>null),jget('data/news.json').catch(()=>null),jget('reports/index.json').catch(()=>null)]);
  D.buildings=(bj&&bj.buildings)||[];D.loaded=true;D.covered=(cj&&cj.buildings)||[];D.news=(nj&&nj.items)||[];D.reports=rj||{quarters:[]};
  $('#newsSrc').textContent=nj&&nj.updated?'Updated '+new Date(nj.updated).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'Selected JHU Hub stories.';
- fillBuildingSelect();drawNews();drawReports();drawBoard();
+ fillBuildingSelect();drawNews();drawReports();drawBoard();drawOverview();
  if(map)drawShapes();else if(current==='live')initMap();
  refreshTotals();
 })();

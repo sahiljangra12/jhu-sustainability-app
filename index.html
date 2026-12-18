@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#04101f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="robots" content="index,follow">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -33,6 +34,7 @@ p{margin:0}a{color:inherit}button,input,select{font:inherit;color:inherit}
 .js .rv.in{opacity:1;transform:none;filter:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none;filter:none}}
 </style>
+
 </head>
 <body>
 
@@ -73,16 +75,34 @@ p{margin:0}a{color:inherit}button,input,select{font:inherit;color:inherit}
  body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 }
 </style>
-<header class="top">
- <div class="wrap">
-  <a class="brand g" href="#home" aria-label="Green Jay home">
-   <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8cc4f2"/><stop offset="1" stop-color="#5fe09a"/></linearGradient></defs><circle cx="16" cy="16" r="15" fill="url(#lg)"/><path d="M9 22c0-7.5 5.5-12.5 14-13-1 8.2-6.3 13.3-13.3 13.3" fill="#04101f" opacity=".85"/><path d="M10.5 21.5c2.8-3.8 5.6-6.4 9-8.4" stroke="#f5cf3a" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
-   <span><b>Green Jay</b></span>
-  </a>
-  <nav class="tabs pill g" aria-label="Sections">
-   <a href="#home">Home</a><a href="#live">Live</a><a href="#buildings">Buildings</a><a href="#tracker">My impact</a><a href="#reports">Reports</a><a href="#footprint">Campus data</a><a href="#guide">Guide</a><a href="#involved">Involved</a>
-  </nav>
+<aside class="side" aria-label="Green Jay navigation">
+ <a class="sbrand" href="#home" aria-label="Green Jay overview">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8cc4f2"/><stop offset="1" stop-color="#5fe09a"/></linearGradient></defs><circle cx="16" cy="16" r="15" fill="url(#lg)"/><path d="M9 22c0-7.5 5.5-12.5 14-13-1 8.2-6.3 13.3-13.3 13.3" fill="#04101f" opacity=".85"/><path d="M10.5 21.5c2.8-3.8 5.6-6.4 9-8.4" stroke="#f5cf3a" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+  <span><b>Green Jay</b><small>JHU sustainability tracker</small></span>
+ </a>
+ <nav class="snav">
+  <span class="sgrp">Dashboard</span>
+  <a href="#home"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>Overview</a>
+  <a href="#live"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7"/></svg>Live campus<i class="dotlive"></i></a>
+  <span class="sgrp">Track</span>
+  <a href="#buildings"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 12h.01M15 12h.01M9 16h.01M15 16h.01"/></svg>Buildings</a>
+  <a href="#tracker"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 6-14 15-14-1 9-7 15-15 14zM5 19l7-7"/></svg>My tracker</a>
+  <a href="#reports"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg>Quarterly reports</a>
+  <span class="sgrp">Campus data</span>
+  <a href="#footprint"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Emissions</a>
+  <a href="#waste"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Waste, food &amp; transport</a>
+  <span class="sgrp">Take action</span>
+  <a href="#guide"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Green guide</a>
+  <a href="#involved"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 2 6 5.5"/></svg>Get involved</a>
+ </nav>
+ <div class="sfoot">
+  <a href="https://github.com/sahiljangra12/jhu-sustainability-app" target="_blank" rel="noopener">Source code on GitHub ↗</a>
+  <a href="https://github.com/sahiljangra12/jhu-sustainability-app/tree/main/reports" target="_blank" rel="noopener">Open data files ↗</a>
+  <a href="#sources">Data sources</a>
  </div>
+</aside>
+<header class="mtop">
+ <a class="sbrand" href="#home" aria-label="Green Jay overview"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8cc4f2"/><stop offset="1" stop-color="#5fe09a"/></linearGradient></defs><circle cx="16" cy="16" r="15" fill="url(#lg2)"/><path d="M9 22c0-7.5 5.5-12.5 14-13-1 8.2-6.3 13.3-13.3 13.3" fill="#04101f" opacity=".85"/><path d="M10.5 21.5c2.8-3.8 5.6-6.4 9-8.4" stroke="#f5cf3a" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg><span><b>Green Jay</b></span></a>
 </header>
 <nav class="tabbar g" aria-label="Sections">
  <a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
@@ -92,7 +112,7 @@ p{margin:0}a{color:inherit}button,input,select{font:inherit;color:inherit}
  <button type="button" id="moreBtn" aria-expanded="false" aria-controls="moreSheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>More</button>
 </nav>
 <div class="sheet g" id="moreSheet" hidden>
- <a href="#reports">Quarterly reports</a><a href="#footprint">Campus data</a><a href="#guide">Green guide</a><a href="#involved">Get involved</a>
+ <a href="#reports">Quarterly reports</a><a href="#footprint">Emissions</a><a href="#waste">Waste, food &amp; transport</a><a href="#guide">Green guide</a><a href="#involved">Get involved</a>
 </div>
 
 <!-- bento system -->
@@ -127,7 +147,8 @@ p{margin:0}a{color:inherit}button,input,select{font:inherit;color:inherit}
 .arrow{margin-top:auto;font-size:14px;font-weight:600;color:var(--gold)}
 </style>
 
-<main>
+<main class="main">
+<div class="pagebar wrap"><div><p class="crumb" id="pbCrumb">Dashboard</p><h1 id="pbTitle">Overview</h1><p class="mute" id="pbSub"></p></div><div class="pbact"><span class="chip on" id="pbLive"><i></i><span>Live data</span></span><button type="button" class="btn glass sm" id="copyLink">Copy link</button></div></div>
 
 <!-- ============ HOME ============ -->
 <style>
@@ -150,59 +171,39 @@ p{margin:0}a{color:inherit}button,input,select{font:inherit;color:inherit}
 .credit a{color:var(--faint)}
 </style>
 <section class="view" id="v-home" data-photo="0">
- <div class="wrap sec" style="padding-top:clamp(20px,3vw,36px)">
+ <div class="wrap sec">
   <div class="b">
-   <div class="g hero s8 rv">
-    <h1>Hopkins has cut its emissions <em class="s">60%</em> since 2008.</h1>
-    <p>Next stop: net zero by 2040. Green Jay shows how campus is doing, sorts your waste right the first time, tracks your own impact and connects you with people doing the work.</p>
-    <div class="cta"><a class="btn" href="#guide">Which bin?</a><a class="btn glass" href="#tracker">Start tracking</a></div>
+   <div class="g banner s8 rv">
+    <img id="bannerImg" alt="" decoding="async" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/Gilman_Hall_on_Keyser_Quad.jpg?width=1600">
+    <div class="bin2">
+     <span class="lbl">Johns Hopkins sustainability tracker</span>
+     <h1>Emissions down <em class="s">60%</em> since 2008. Net zero by 2040.</h1>
+     <p>Campus data, live conditions, building leaderboards and your own impact, all in one dashboard.</p>
+     <div class="cta"><a class="btn" href="#tracker">Log an action</a><a class="btn glass" href="#buildings">Building leaderboard</a></div>
+    </div>
    </div>
-   <div class="g t s4 netzero rv" style="--d:1">
-    <span class="lbl">Path to net zero · Scope 1 &amp; 2 vs 2008</span>
-    <svg viewBox="0 0 300 230" role="img" aria-label="Emissions fell from 100 percent in 2008 to 40 percent in 2024; the goal line runs to net zero in 2040">
-     <defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fe09a" stop-opacity=".45"/><stop offset="1" stop-color="#5fe09a" stop-opacity="0"/></linearGradient></defs>
-     <g stroke="rgba(255,255,255,.12)"><line x1="14" y1="40" x2="290" y2="40"/><line x1="14" y1="110" x2="290" y2="110"/><line x1="14" y1="180" x2="290" y2="180"/></g>
-     <path d="M14 40 L152 138 L152 180 L14 180Z" fill="url(#ar)"/>
-     <path id="pathDone" d="M14 40 L152 138" fill="none" stroke="#5fe09a" stroke-width="4" stroke-linecap="round"/>
-     <path d="M152 138 L290 180" fill="none" stroke="#f5cf3a" stroke-width="3" stroke-dasharray="7 8" stroke-linecap="round"/>
-     <circle cx="14" cy="40" r="6" fill="#fff"/><circle cx="152" cy="138" r="8" fill="#5fe09a" stroke="#04101f" stroke-width="3"/><circle cx="290" cy="180" r="7" fill="#f5cf3a"/>
-     <text x="22" y="30" fill="#fff" font-size="13" font-family="Inter Tight,sans-serif">2008 · 100%</text>
-     <text x="160" y="128" fill="#fff" font-size="13" font-family="Inter Tight,sans-serif">2024 · 40%</text>
-     <text x="290" y="205" fill="#f5cf3a" font-size="13" text-anchor="end" font-family="Inter Tight,sans-serif">2040 · net zero</text>
-    </svg>
-    <p class="src">The dashed line is the university's goal, not a forecast.</p>
-    <div class="figs" style="margin-top:auto"><div class="fig"><b>−60%</b><span>Scope 1 &amp; 2 since 2008</span></div><div class="fig"><b id="yrsLeft">14</b><span>years left to reach 2040</span></div></div>
-   </div>
+   <a class="g t s4 tile-link rv" href="#live" id="homeLive" style="--d:1"><span class="lbl">Live · Homewood</span><div class="hl"><div class="big" id="hlTemp">—</div><div><b id="hlCond">Loading…</b><p class="mute" id="hlAir"></p></div></div><p id="hlTip" class="mute" style="font-size:15px"></p><span class="arrow">Live campus →</span></a>
 
-   <a class="g t s6 tile-link rv" href="#live" id="homeLive" style="--d:1"><span class="lbl">Right now on campus</span><div class="hl"><div class="big" id="hlTemp">—</div><div><b id="hlCond">Loading live conditions…</b><p class="mute" id="hlAir"></p></div></div><p id="hlTip" class="mute"></p><span class="arrow">Live conditions and map →</span></a>
-   <a class="g t s6 tile-link rv" href="#buildings" style="--d:2"><span class="lbl">Building battle · this week</span><div id="hbBattle" class="battle"></div><span class="arrow">Full leaderboard →</span></a>
+   <div class="g t s2 kpi rv"><span class="lbl">Emissions vs 2008</span><b class="kv">−60%</b><span class="kd up">Goal: net zero by 2040</span><svg class="spark" id="spEm"></svg></div>
+   <div class="g t s2 kpi rv" style="--d:1"><span class="lbl">Scope 1 + 2, 2025</span><b class="kv">114.9k<small> t</small></b><span class="kd up">▼ 4.0% vs 2024</span><svg class="spark" id="spS"></svg></div>
+   <div class="g t s2 kpi rv" style="--d:2"><span class="lbl">Clean electricity</span><b class="kv">77%</b><span class="kd">Goal 100% by 2030</span><div class="mini"><i style="width:77%"></i></div></div>
+   <div class="g t s2 kpi rv" style="--d:3"><span class="lbl">Waste diverted</span><b class="kv">37%</b><span class="kd up">▲ from 21% in 2008</span><svg class="spark" id="spW"></svg></div>
+   <div class="g t s2 kpi rv" style="--d:4"><span class="lbl">Community · this week</span><b class="kv" id="kCom">0<small> kg</small></b><span class="kd" id="kComD">CO₂e avoided by app users</span><svg class="spark" id="spC"></svg></div>
+   <div class="g t s2 kpi rv" style="--d:5"><span class="lbl">Years to net zero</span><b class="kv" id="yrsLeft">14</b><span class="kd">Target year 2040</span><div class="mini"><i id="yrsBar" style="width:56%"></i></div></div>
 
-   <div class="g t s3 pair rv" style="--d:2"><span class="lbl">Clean electricity</span><div class="big">77<small>%</small></div><p class="mute">of purchased power from renewable and carbon-free sources</p></div>
-   <div class="g t s3 pair rv" style="--d:3"><span class="lbl">Waste diverted</span><div class="big">37<small>% → 50</small></div><p class="mute">kept out of landfill and incineration; goal by 2030</p></div>
-   <div class="g t s3 pair rv" style="--d:4"><span class="lbl">Since 2022 baseline</span><div class="big">−21<small>%</small></div><p class="mute">Scope 1 and 2 emissions, verified inventory</p></div>
-   <div class="g t s3 pair rv" style="--d:5"><span class="lbl">Electric buses</span><div class="big">5</div><p class="mute">on the Homewood–Peabody–JHMI route</p></div>
+   <div class="g t s8 rv"><div class="ph"><span class="lbl">Path to net zero · Scope 1 &amp; 2 emissions, % of 2008</span><span class="legend"><span><i style="background:#5fe09a"></i>Measured</span><span><i style="background:#f5cf3a"></i>Goal path</span></span></div><svg class="chart" id="chPath" role="img" aria-label="Emissions as a share of 2008: 100% in 2008, 43% in 2022, 40% in 2024, goal 0% in 2040"></svg><p class="src">2008 baseline = 100. 2022: 57% reduction (2023 annual report). 2024: 60% reduction (2025 Progress Report). The dashed line is the university's goal, not a forecast.</p></div>
+   <div class="g t s4 rv" style="--d:1"><div class="ph"><span class="lbl">Building leaderboard · this week</span><a class="more" href="#buildings">All →</a></div><div id="hbBattle" class="battle"></div></div>
 
-   <a class="g t s3 tile-link rv" href="#guide" style="--d:2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span><h3>Sort an item</h3><p class="mute">Type what's in your hand, get the right bin for your campus.</p><span class="arrow">Open guide →</span></a>
-   <a class="g t s3 tile-link rv" href="#guide-move" style="--d:3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="4" width="16" height="12" rx="3"/><path d="M4 11h16M7 19l1-3M17 19l-1-3"/></svg></span><h3>Go car-free</h3><p class="mute">Free shuttles, the Collegetown bus and transit passes.</p><span class="arrow">See options →</span></a>
-   <a class="g t s3 tile-link rv" href="#tracker" style="--d:4"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 6-14 15-14-1 9-7 15-15 14zM5 19l7-7"/></svg></span><h3>Log an action</h3><p class="mute">Trips, meals and habits, turned into your weekly impact.</p><span class="arrow">Track →</span></a>
-   <a class="g t s3 tile-link rv" href="#involved" style="--d:5"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 2 6 5.5"/></svg></span><h3>Join a group</h3><p class="mute">Eighteen green student groups across the campuses.</p><span class="arrow">Explore →</span></a>
+   <div class="g t s6 rv"><div class="ph"><span class="lbl">Where emissions come from · t CO₂e</span><a class="more" href="#footprint">Emissions →</a></div><svg class="chart" id="chScope" role="img" aria-label="Scope 1 and market-based Scope 2 emissions, 2024 and 2025"></svg><div class="legend"><span><i style="background:#8cc4f2"></i>Scope 1 (fuel burned on campus)</span><span><i style="background:#5fe09a"></i>Scope 2 (bought energy, market-based)</span></div></div>
+   <div class="g t s6 rv" style="--d:1"><div class="ph"><span class="lbl">Waste diverted from landfill &amp; incineration</span><a class="more" href="#waste">Waste →</a></div><svg class="chart" id="chWaste" role="img" aria-label="Waste diversion: 21% in 2008, 30% in 2020, 33% in 2022, 37% in 2024, goal 50% by 2030"></svg><p class="src">Annual reports and 2025 Progress Report. Fiscal years before 2024, calendar year from 2024.</p></div>
 
-   <div class="g t s5 rv" style="--d:2">
-    <span class="lbl">The plan</span>
-    <h2 style="font-size:clamp(30px,3.4vw,42px)">A promise made by <em class="s">nearly 2,000</em> voices</h2>
-    <p class="mute">The Climate Action and Sustainability Plan, adopted in fall 2024, was shaped by students, faculty, staff, alumni and Baltimore residents. Its first big goal, a 51% cut by 2025, was met three years early.</p>
-    <a class="btn glass" href="#footprint" style="justify-self:start">See campus numbers</a>
-   </div>
-   <div class="g t s7 rv" style="--d:3">
-    <div class="tl done"><b>2022</b><span>51% emissions cut reached, three years ahead of the 2025 goal</span></div>
-    <div class="tl done"><b>2025</b><span>First electric buses join the Homewood–Peabody–JHMI shuttle</span></div>
-    <div class="tl"><b>2030</b><span>All electricity renewable · 50% of waste diverted · all new light-duty university vehicles electric · dining food emissions 25% below 2024</span></div>
-    <div class="tl"><b>2040</b><span>Net zero Scope 1 and 2 greenhouse gas emissions</span></div>
-   </div>
+   <div class="g t s4 rv"><div class="ph"><span class="lbl">Your week</span><a class="more" href="#tracker">Tracker →</a></div><div class="figs"><div class="fig"><b id="ovMine">0</b><span>kg CO₂e you avoided</span></div><div class="fig"><b id="ovStreak">0</b><span>day streak</span></div></div><div class="quick" id="ovQuick"></div></div>
+   <div class="g t s4 rv" style="--d:1"><div class="ph"><span class="lbl">Next quarterly report</span><a class="more" href="#reports">Reports →</a></div><div class="big" id="ovDays">—</div><p class="mute" id="ovNext"></p></div>
+   <div class="g t s4 rv" style="--d:2"><div class="ph"><span class="lbl">Latest news</span><a class="more" href="#live">More →</a></div><div class="news" id="ovNews"></div></div>
   </div>
-  <p class="src" style="margin-top:14px">Figures: JHU Office of Climate &amp; Sustainability 2025 Progress Report (calendar 2024 data). <a href="#sources">Sources</a></p>
  </div>
 </section>
+
 
 <!-- ============ FOOTPRINT ============ -->
 <style>
@@ -219,31 +220,59 @@ p{margin:0}a{color:inherit}button,input,select{font:inherit;color:inherit}
 </style>
 <section class="view" id="v-footprint" data-photo="1">
  <div class="wrap sec">
-  <div class="head rv"><h2>Emissions are falling. <em class="s">Waste and clean power</em> still have ground to cover.</h2><p>How Johns Hopkins is tracking against its own goals, from its verified emissions inventory and 2025 progress report.</p></div>
   <div class="b">
    <div class="c" id="goals"></div>
-   <div class="g t s7 rv" style="--d:1">
-    <span class="lbl">Where JHU's 2025 emissions come from · metric tons CO₂e</span>
-    <div class="toggle" role="group" aria-label="Electricity accounting method"><button type="button" data-m="market" aria-pressed="true">Market-based</button><button type="button" data-m="location" aria-pressed="false">Location-based</button></div>
+   <div class="g t s2 kpi rv"><span class="lbl">Scope 1 · 2025</span><b class="kv">51.3k<small> t</small></b><span class="kd down">▲ 5.3% vs 2024</span></div>
+   <div class="g t s2 kpi rv" style="--d:1"><span class="lbl">Scope 2 market · 2025</span><b class="kv">63.5k<small> t</small></b><span class="kd up">▼ 10.4% vs 2024</span></div>
+   <div class="g t s2 kpi rv" style="--d:2"><span class="lbl">Scope 2 grid avg · 2025</span><b class="kv">150.6k<small> t</small></b><span class="kd down">▲ 1.1% vs 2024</span></div>
+   <div class="g t s2 kpi rv" style="--d:3"><span class="lbl">Clean-power effect</span><b class="kv">−87k<small> t</small></b><span class="kd">market vs grid-average, 2025</span></div>
+   <div class="g t s2 kpi rv" style="--d:4"><span class="lbl">Since 2022 baseline</span><b class="kv">−21%</b><span class="kd up">Scope 1 &amp; 2, verified</span></div>
+   <div class="g t s2 kpi rv" style="--d:5"><span class="lbl">Climate Registry</span><b class="kv" style="font-size:28px">Champion</b><span class="kd">3rd verified inventory</span></div>
+
+   <div class="g t s7 rv">
+    <div class="ph"><span class="lbl">Where JHU's 2025 emissions come from · t CO₂e</span><div class="toggle" role="group" aria-label="Electricity accounting method"><button type="button" data-m="market" aria-pressed="true">Market-based</button><button type="button" data-m="location" aria-pressed="false">Location-based</button></div></div>
     <div class="bars" id="emBars"></div>
     <p class="note" id="emNote"></p>
    </div>
-   <div class="g t s5 rv" style="--d:2">
+   <div class="g t s5 rv" style="--d:1">
     <span class="lbl">Scope 1, 2, 3 in one minute</span>
     <p><b>Scope 1</b> <span class="mute">is what Hopkins burns itself: gas in boilers and the Homewood plant, vehicle fuel and refrigerant leaks.</span></p>
     <p><b>Scope 2</b> <span class="mute">is bought electricity, steam and chilled water. Location-based uses the regional grid's average mix; market-based credits clean power JHU contracts for, like its Constellation solar deal.</span></p>
     <p><b>Scope 3</b> <span class="mute">(commuting, travel, food, purchases) sits outside the 2040 target, though JHU now measures commuting and travel and has a dining-food target.</span></p>
-    <div class="figs"><div class="fig"><b>3rd</b><span>independently verified inventory</span></div><div class="fig"><b>Champion</b><span>recognition from The Climate Registry</span></div></div>
    </div>
-   <div class="g t s4 rv" style="--d:1"><span class="lbl">Moving people</span>
-    <div class="figs"><div class="fig"><b>1.5M+</b><span>rides on JHU buses, shuttles and vans in a year</span></div><div class="fig"><b>110 t</b><span>CO₂e each e-bus can avoid yearly, at most</span></div><div class="fig"><b>½</b><span>of the busiest shuttle fleet now electric</span></div><div class="fig"><b>25%</b><span>of employees skip driving alone (2024)</span></div></div></div>
-   <div class="g t s4 rv" style="--d:2"><span class="lbl">Food on campus</span><div class="bars" id="foodBars"></div><p class="note">Dining food purchases: about 5,690 t CO₂e in 2024. Goal: 25% less by 2030.</p></div>
-   <div class="g t s4 rv" style="--d:3"><span class="lbl">Labs and waste</span>
-    <div class="figs"><div class="fig"><b>1,550</b><span>kWh/day saved in the Freezer Challenge</span></div><div class="fig"><b>15</b><span>labs newly My Green Lab certified</span></div><div class="fig"><b>153 t</b><span>more diverted once compost reached every campus</span></div><div class="fig"><b>143</b><span>Free Food Alert events, up 180%</span></div></div></div>
+
+   <div class="g t s12 rv">
+    <div class="ph"><span class="lbl">Year over year · entity totals reported to The Climate Registry</span></div>
+    <div class="scroll"><table class="dt" id="yoy"><thead><tr><th>Source</th><th>2024 (t CO₂e)</th><th>2025 (t CO₂e)</th><th>Change</th><th></th></tr></thead><tbody></tbody></table></div>
+    <p class="src">Operational control boundary. Scope 2 location-based uses the regional grid average; market-based reflects JHU's contracted clean power. <a href="https://theclimateregistry.org/wp-content/uploads/2026/06/Johns-Hopkins-University-2025-Emissions-Report.pdf" target="_blank" rel="noopener">2025 report</a> · <a href="https://theclimateregistry.org/wp-content/uploads/2025/10/The-Johns-Hopkins-University-CY-2024-Emissions-Report.pdf" target="_blank" rel="noopener">2024 report</a></p>
+   </div>
   </div>
-  <p class="src" style="margin-top:14px">Progress Report figures cover calendar 2024. The emissions breakdown is JHU's 2025 Climate Registry report (operational control, base year 2024). <a href="#sources">Sources</a></p>
  </div>
 </section>
+
+<section class="view" id="v-waste" data-photo="4">
+ <div class="wrap sec">
+  <div class="b">
+   <div class="g t s2 kpi rv"><span class="lbl">Waste diverted</span><b class="kv">37%</b><span class="kd">Goal 50% by 2030</span><div class="mini"><i style="width:74%"></i></div></div>
+   <div class="g t s2 kpi rv" style="--d:1"><span class="lbl">Waste per person</span><b class="kv">−8.1%</b><span class="kd up">since 2022, ≈23 lb less</span></div>
+   <div class="g t s2 kpi rv" style="--d:2"><span class="lbl">Local food</span><b class="kv">30%</b><span class="kd">of Hopkins Dining, within 250 mi</span></div>
+   <div class="g t s2 kpi rv" style="--d:3"><span class="lbl">Rides in a year</span><b class="kv">1.5M+</b><span class="kd">JHU buses, shuttles, vans</span></div>
+   <div class="g t s2 kpi rv" style="--d:4"><span class="lbl">Electric buses</span><b class="kv">5</b><span class="kd">½ of the busiest route's fleet</span></div>
+   <div class="g t s2 kpi rv" style="--d:5"><span class="lbl">Lab energy saved</span><b class="kv">1,550</b><span class="kd">kWh a day, Freezer Challenge</span></div>
+
+   <div class="g t s7 rv"><div class="ph"><span class="lbl">Waste diversion over time · % of all waste</span></div><svg class="chart tall" id="chWaste2" role="img" aria-label="Waste diversion: 21% in 2008, 30% in 2020, 33% in 2022, 37% in 2024, goal 50% by 2030"></svg><p class="src">2008 and 2020: 2021 annual report. 2022: 2023 annual report. 2024: 2025 Progress Report. Methods changed in 2024 (calendar-year reporting).</p></div>
+   <div class="g t s5 rv" style="--d:1"><span class="lbl">Food on campus</span><div class="bars" id="foodBars"></div><p class="note">Dining food purchases: about 5,690 t CO₂e in 2024. Goal: 25% less by 2030.</p></div>
+   <div class="g t s4 rv"><span class="lbl">Moving people</span>
+    <div class="figs"><div class="fig"><b>110 t</b><span>CO₂e each e-bus can avoid yearly, at most</span></div><div class="fig"><b>25%</b><span>of employees skip driving alone (2024)</span></div><div class="fig"><b>3,000+</b><span>2024 transportation survey responses</span></div><div class="fig"><b>2030</b><span>all new light-duty JHU vehicles electric</span></div></div></div>
+   <div class="g t s4 rv" style="--d:1"><span class="lbl">Composting and reuse</span>
+    <div class="figs"><div class="fig"><b>153 t</b><span>more diverted once compost reached every campus</span></div><div class="fig"><b>3,200 lb</b><span>food scraps at community drop-offs</span></div><div class="fig"><b>61%</b><span>of dining locations compost in the kitchen</span></div><div class="fig"><b>143</b><span>Free Food Alert events, up 180%</span></div></div></div>
+   <div class="g t s4 rv" style="--d:2"><span class="lbl">Green labs</span>
+    <div class="figs"><div class="fig"><b>#1</b><span>academic institution in the Freezer Challenge</span></div><div class="fig"><b>15</b><span>labs newly My Green Lab certified</span></div><div class="fig"><b>200+</b><span>at the Green Labs Vendor Fair</span></div><div class="fig"><b>36%</b><span>more labs in the Freezer Challenge</span></div></div></div>
+  </div>
+  <p class="src" style="margin-top:14px">Figures: JHU Office of Climate &amp; Sustainability 2025 Progress Report (calendar 2024 data). <a href="#sources">All sources</a></p>
+ </div>
+</section>
+
 
 <!-- ============ GUIDE ============ -->
 <style>
@@ -602,11 +631,97 @@ footer a{color:var(--sky)}
  </div>
 </footer>
 
+<style id="dash">
+/* ===== dashboard layout ===== */
+:root{--panel:#0d1a2c;--panel2:#11223a;--line:rgba(255,255,255,.08);--r:18px;--max:1440px}
+html,body{background:#060e1a}
+.stage img{display:none}
+.stage{background:radial-gradient(50% 40% at 20% 0%,rgba(13,79,158,.35) 0%,transparent 70%),radial-gradient(40% 35% at 90% 10%,rgba(21,107,69,.25) 0%,transparent 70%),#060e1a}
+.stage::after{display:none}
+body{display:grid;grid-template-columns:264px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:100vh}
+.side{grid-column:1;grid-row:1/span 2;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:18px;padding:22px 16px;border-right:1px solid var(--line);background:rgba(8,17,31,.92)}
+.main{grid-column:2;grid-row:1;min-width:0}
+footer{grid-column:2;grid-row:2}
+.mtop{display:none}
+.sbrand{display:flex;align-items:center;gap:12px;text-decoration:none;padding:4px 8px}
+.sbrand svg{width:36px;height:36px;flex:none}
+.sbrand b{display:block;font-size:18px;font-weight:600}.sbrand small{display:block;font-size:12px;color:var(--faint)}
+.snav{display:grid;gap:2px}
+.sgrp{font-size:11.5px;font-weight:600;letter-spacing:.02em;color:var(--faint);padding:14px 12px 6px}
+.snav a{display:flex;align-items:center;gap:12px;min-height:42px;padding:0 12px;border-radius:12px;text-decoration:none;color:var(--mute);font-weight:500;font-size:15px;transition:background .2s,color .2s}
+.snav a svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.snav a:hover{background:rgba(255,255,255,.05);color:#fff}
+.snav a[aria-current]{background:linear-gradient(90deg,rgba(95,224,154,.16),rgba(95,224,154,.04));color:#fff;box-shadow:inset 2px 0 0 #5fe09a}
+.dotlive{width:7px;height:7px;border-radius:50%;background:#5fe09a;margin-inline-start:auto;box-shadow:0 0 0 0 rgba(95,224,154,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(95,224,154,0)}100%{box-shadow:0 0 0 0 rgba(95,224,154,0)}}
+.sfoot{margin-top:auto;display:grid;gap:4px;padding:12px;border-top:1px solid var(--line)}
+.sfoot a{font-size:13px;color:var(--faint);text-decoration:none;padding:4px 0}.sfoot a:hover{color:#fff}
+.wrap{max-width:var(--max);padding:0 clamp(16px,2.4vw,32px)}
+.sec{padding-block:4px 40px}
+.pagebar{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding-top:26px;padding-bottom:18px}
+.pagebar h1{font-size:clamp(28px,2.8vw,38px);font-weight:400;letter-spacing:-.02em}
+.pagebar .mute{font-size:15px;margin-top:6px;max-width:70ch}
+.crumb{font-size:13px;color:var(--faint);margin-bottom:6px}
+.pbact{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn.sm{min-height:40px;padding:0 16px;font-size:14px}
+.view .head{display:none}
+.g{background:linear-gradient(180deg,rgba(17,34,58,.9),rgba(12,24,42,.9));-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 10px 30px rgba(0,0,0,.25)}
+.t{padding:20px;gap:12px}
+.b{gap:14px}
+.s2{grid-column:span 2}
+.js .rv{transform:translateY(14px);filter:none;transition-duration:.6s}
+.big{font-size:clamp(36px,3.4vw,48px)}
+.lbl{font-size:12.5px;font-weight:600;color:var(--faint);letter-spacing:.01em}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.ph .toggle{margin:0}
+.more{font-size:13px;font-weight:600;color:var(--sky);text-decoration:none}.more:hover{text-decoration:underline}
+.kpi{gap:6px;align-content:start}
+.kv{font-size:clamp(28px,2.4vw,34px);font-weight:400;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kv small{font-size:.5em;color:var(--faint)}
+.kd{font-size:13px;color:var(--mute)}.kd.up{color:#5fe09a}.kd.down{color:#f5cf3a}
+.spark{width:100%;height:38px;display:block;margin-top:4px}
+.mini{height:6px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:8px}
+.mini i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#2fb571,#5fe09a)}
+.chart{width:100%;height:230px;display:block}.chart.tall{height:290px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px;vertical-align:0}
+.banner{position:relative;overflow:hidden;min-height:300px;display:grid;align-content:end;padding:0}
+.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.banner img.ok{opacity:1}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(95deg,rgba(6,14,26,.95) 0%,rgba(6,14,26,.75) 45%,rgba(6,14,26,.2) 100%)}
+.banner{background:linear-gradient(120deg,#0d4f9e,#0b2a4d 55%,#156b45)}
+.bin2{position:relative;z-index:1;padding:28px;display:grid;gap:12px;max-width:640px}
+.bin2 h1{font-size:clamp(30px,3.4vw,46px);font-weight:300;letter-spacing:-.03em;line-height:1.05}
+.bin2 p{color:var(--mute)}
+.bin2 .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.dt{width:100%;border-collapse:collapse;font-size:14.5px}
+.dt th{font-size:12.5px;color:var(--faint);font-weight:600;text-align:end;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.dt th:first-child,.dt td:first-child{text-align:start}
+.dt td{padding:12px;border-bottom:1px solid var(--line);text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dt tr:last-child td{border-bottom:0}
+.dt tr.tot td{font-weight:600;background:rgba(255,255,255,.03)}
+.dt .ch.up{color:#5fe09a}.dt .ch.down{color:#f5cf3a}
+.dt .vb{width:22%;min-width:90px}.dt .vb i{display:block;height:6px;border-radius:9px;background:#8cc4f2}
+.news a{padding:11px 0}
+#ovNews b{font-size:14.5px}
+footer{padding-block:10px 40px}
+footer .wrap{max-width:var(--max)}
+@media(max-width:1380px){.s2{grid-column:span 4}}
+@media(max-width:1080px){
+ body{display:block}
+ .side{display:none}
+ .mtop{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:30;padding:max(10px,env(safe-area-inset-top)) 16px 10px;background:rgba(6,14,26,.86);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+ .mtop .sbrand svg{width:30px;height:30px}
+ .s2{grid-column:span 4}
+}
+@media(max-width:980px){.s2{grid-column:span 6}}
+@media(max-width:620px){.b>.s2,.b>.c>.s2{grid-column:span 1}.pagebar{padding-top:16px}.pbact .chip{display:none}.kv{font-size:26px}.bin2{padding:20px}.banner{min-height:340px}}
+</style>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="js/config.js?v=6"></script>
-<script src="js/data.js?v=6"></script>
-<script src="js/app.js?v=6"></script>
+<script src="js/config.js?v=8"></script>
+<script src="js/data.js?v=8"></script>
+<script src="js/app.js?v=8"></script>
 </body>
 </html>
