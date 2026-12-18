@@ -94,7 +94,7 @@ def fetch_buildings():
         lat = sum(p["lat"] for p in g) / len(g)
         lon = sum(p["lon"] for p in g) / len(g)
         tags = el.get("tags", {})
-        if tags.get("tourism") == "hotel" or tags.get("building") in ("parking", "garage", "garages") or tags.get("amenity") == "parking":
+        if tags.get("tourism") == "hotel" or tags.get("building") in ("parking", "garage", "garages") or tags.get("amenity") == "parking" or re.search(r"garage|parking|auto shop", tags.get("name", ""), re.I):
             continue
         osm.append({
             "osm": el["id"], "name": tags.get("name"), "tags": tags, "lat": round(lat, 6), "lon": round(lon, 6),
