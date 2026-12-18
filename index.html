@@ -441,6 +441,7 @@ th{color:var(--faint);font-size:13px}
 .hourly{width:100%;height:120px;display:block}
 .mapbox{height:min(68vh,560px);border-radius:20px;overflow:hidden;background:rgba(0,0,0,.25);position:relative}
 .mapbox .leaflet-container{background:#0a1626;font-family:var(--sans)}
+.mapbox .leaflet-tile-pane{filter:invert(1) hue-rotate(185deg) brightness(.82) contrast(.92) saturate(.55)}
 .maptools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .maptools label{display:inline-flex;align-items:center;gap:8px;font-size:14px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);min-height:40px;cursor:pointer}
 .maptools input{accent-color:#5fe09a;width:16px;height:16px}
@@ -471,7 +472,7 @@ th{color:var(--faint);font-size:13px}
     </div>
     <div class="mapbox" id="map"><div class="mapnote" id="mapNote">Loading the map…</div></div>
     <div class="legend"><span><i style="background:#5fe09a"></i>High</span><span><i style="background:#8cc4f2"></i>Some activity</span><span><i style="background:rgba(255,255,255,.35)"></i>No logs yet</span><span><i style="background:#f5cf3a;border-radius:50%"></i>Covered by Maryland BEPS</span></div>
-    <p class="src" id="mapSrc">Map data © OpenStreetMap contributors · Basemap © CARTO · Building outlines from OpenStreetMap · Covered buildings: Maryland Department of the Environment.</p>
+    <p class="src" id="mapSrc">Map data and building outlines © OpenStreetMap contributors · Covered buildings: Maryland Department of the Environment.</p>
    </div>
    <div class="g t s7 rv"><span class="lbl">Sustainability news</span><div class="news" id="news"></div><p class="src" id="newsSrc"></p></div>
    <div class="g t s5 rv" style="--d:1">

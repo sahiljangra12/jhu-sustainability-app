@@ -260,7 +260,7 @@ function initMap(){
  if(map){map.invalidateSize();if(D.focus){focusB(D.focus);D.focus=null}return}
  const withGeo=D.buildings.filter(b=>b.lat);
  map=L.map('map',{scrollWheelZoom:false,zoomControl:true}).setView([39.3299,-76.6205],16);
- L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · © <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
  bLayer=L.layerGroup().addTo(map);cLayer=L.layerGroup();
  const note=$('#mapNote');if(note)note.remove();
  if(!withGeo.length){const d=document.createElement('div');d.className='mapnote';d.style.pointerEvents='none';d.innerHTML='<span>Building outlines are being prepared from OpenStreetMap and will appear after the first daily data refresh.</span>';$('#map').appendChild(d)}
