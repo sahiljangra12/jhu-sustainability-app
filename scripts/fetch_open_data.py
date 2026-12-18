@@ -51,7 +51,11 @@ def kind_of(tags):
         return "residence"
     if tags.get("amenity") == "library" or b == "library":
         return "student life"
-    if b in ("university", "college", "school", "commercial", "office", "yes") or tags.get("amenity") == "university":
+    if b in ("university", "college", "school") or tags.get("amenity") == "university":
+        return "academic"
+    if tags.get("leisure") in ("sports_centre", "fitness_centre") or b in ("sports_centre", "sports_hall"):
+        return "student life"
+    if re.search(r"\b(hall|building|lab|laboratory|center|centre|institute|pavilion)\b", tags.get("name", ""), re.I):
         return "academic"
     return "other"
 
@@ -90,6 +94,8 @@ def fetch_buildings():
         lat = sum(p["lat"] for p in g) / len(g)
         lon = sum(p["lon"] for p in g) / len(g)
         tags = el.get("tags", {})
+        if tags.get("tourism") == "hotel" or tags.get("building") in ("parking", "garage", "garages") or tags.get("amenity") == "parking":
+            continue
         osm.append({
             "osm": el["id"], "name": tags.get("name"), "tags": tags, "lat": round(lat, 6), "lon": round(lon, 6),
             "poly": [[round(p["lat"], 6), round(p["lon"], 6)] for p in g][:: max(1, len(g) // 60)],
