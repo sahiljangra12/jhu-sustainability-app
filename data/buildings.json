@@ -1,0 +1,267 @@
+{
+ "updated": null,
+ "source": "seed list; coordinates and outlines are added from OpenStreetMap by the daily data workflow",
+ "buildings": [
+  {
+   "id": "amr-i",
+   "name": "AMR I",
+   "campus": "Homewood",
+   "type": "residence",
+   "lat": null,
+   "lon": null,
+   "poly": null
+  },
+  {
+   "id": "amr-ii",
+   "name": "AMR II",
+   "campus": "Homewood",
+   "type": "residence",
+   "lat": null,
+   "lon": null,
+   "poly": null
+  },
+  {
+   "id": "wolman-hall",
+   "name": "Wolman Hall",
+   "campus": "Homewood",
+   "type": "residence",
+   "lat": null,
+   "lon": null,
+   "poly": null
+  },
+  {
+   "id": "mccoy-hall",
+   "name": "McCoy Hall",
+   "campus": "Homewood",
+   "type": "residence",
+   "lat": null,
+   "lon": null,
+   "poly": null
+  },
+  {
+   "id": "charles-commons",
+   "name": "Charles Commons",
+   "campus": "Homewood",
+   "type": "residence",
+   "lat": null,
+   "lon": null,
+   "poly": null
+  },
+  {
+   "id": "homewood-apartments",
+   "name": "Homewood Apartments",
+   "campus": "Homewood",
+   "type": "residence",
+   "lat": null,
+   "lon": null,
+   "poly": null
+  },
+  {
+   "id": "bradford-apartments",
+   "name": "Bradford Apartments",
+   "campus": "Homewood",
+   "type": "residence",
+   "lat": null,
+   "lon": null,
+   "poly": null
+  },
+  {
+   "id": "charles-apartments",
+   "name": "Charles Apartments",
+   "campus": "Homewood",
+   "type": "residence",
+   "lat": null,
+   "lon": null,
+   "poly": null
+  },
+  {
+   "id": "gilman-hall",
+   "name": "Gilman Hall",
+   "campus": "Homewood",
+   "type": "academic",
+   "lat": null,
+   "lon": null,
+   "poly": null
+  },
+  {
+   "id": "mason-hall",
+   "name": "Mason Hall",
+   "campus": "Homewood",
+   "type": "academic",
+   "lat": null,
+   "lon": null,
+   "poly": null
+  },
+  {
+   "id": "hackerman-hall",
+   "name": "Hackerman Hall",
+   "campus": "Homewood",
+   "type": "academic",
+   "lat": null,
+   "lon": null,
+   "poly": null
+  },
+  {
+   "id": "krieger-hall",
+   "name": "Krieger Hall",
+   "campus": "Homewood",
+   "type": "academic",
+   "lat": null,
+   "lon": null,
+   "poly": null
+  },
+  {
+   "id": "remsen-hall",
+   "name": "Remsen Hall",
+   "campus": "Homewood",
+   "type": "academic",
+   "lat": null,
+   "lon": null,
+   "poly": null
+  },
+  {
+   "id": "dunning-hall",
+   "name": "Dunning Hall",
+   "campus": "Homewood",
+   "type": "academic",
+   "lat": null,
+   "lon": null,
+   "poly": null
+  },
+  {
+   "id": "ames-hall",
+   "name": "Ames Hall",
+   "campus": "Homewood",
+   "type": "academic",
+   "lat": null,
+   "lon": null,
+   "poly": null
+  },
+  {
+   "id": "latrobe-hall",
+   "name": "Latrobe Hall",
+   "campus": "Homewood",
+   "type": "academic",
+   "lat": null,
+   "lon": null,
+   "poly": null
+  },
+  {
+   "id": "barton-hall",
+   "name": "Barton Hall",
+   "campus": "Homewood",
+   "type": "academic",
+   "lat": null,
+   "lon": null,
+   "poly": null
+  },
+  {
+   "id": "hodson-hall",
+   "name": "Hodson Hall",
+   "campus": "Homewood",
+   "type": "academic",
+   "lat": null,
+   "lon": null,
+   "poly": null
+  },
+  {
+   "id": "clark-hall",
+   "name": "Clark Hall",
+   "campus": "Homewood",
+   "type": "academic",
+   "lat": null,
+   "lon": null,
+   "poly": null
+  },
+  {
+   "id": "mudd-hall",
+   "name": "Mudd Hall",
+   "campus": "Homewood",
+   "type": "academic",
+   "lat": null,
+   "lon": null,
+   "poly": null
+  },
+  {
+   "id": "bascom-undergraduate-teaching-labs",
+   "name": "Bascom Undergraduate Teaching Labs",
+   "campus": "Homewood",
+   "type": "academic",
+   "lat": null,
+   "lon": null,
+   "poly": null
+  },
+  {
+   "id": "shriver-hall",
+   "name": "Shriver Hall",
+   "campus": "Homewood",
+   "type": "academic",
+   "lat": null,
+   "lon": null,
+   "poly": null
+  },
+  {
+   "id": "levering-hall",
+   "name": "Levering Hall",
+   "campus": "Homewood",
+   "type": "student life",
+   "lat": null,
+   "lon": null,
+   "poly": null
+  },
+  {
+   "id": "bloomberg-student-center",
+   "name": "Bloomberg Student Center",
+   "campus": "Homewood",
+   "type": "student life",
+   "lat": null,
+   "lon": null,
+   "poly": null
+  },
+  {
+   "id": "brody-learning-commons",
+   "name": "Brody Learning Commons",
+   "campus": "Homewood",
+   "type": "student life",
+   "lat": null,
+   "lon": null,
+   "poly": null
+  },
+  {
+   "id": "milton-s-eisenhower-library",
+   "name": "Milton S. Eisenhower Library",
+   "campus": "Homewood",
+   "type": "student life",
+   "lat": null,
+   "lon": null,
+   "poly": null
+  },
+  {
+   "id": "peabody-campus",
+   "name": "Peabody campus",
+   "campus": "Peabody",
+   "type": "campus",
+   "lat": null,
+   "lon": null,
+   "poly": null
+  },
+  {
+   "id": "east-baltimore-campus",
+   "name": "East Baltimore campus",
+   "campus": "East Baltimore",
+   "type": "campus",
+   "lat": null,
+   "lon": null,
+   "poly": null
+  },
+  {
+   "id": "off-campus-housing",
+   "name": "Off-campus housing",
+   "campus": "Off campus",
+   "type": "campus",
+   "lat": null,
+   "lon": null,
+   "poly": null
+  }
+ ]
+}

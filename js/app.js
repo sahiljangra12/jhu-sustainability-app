@@ -1,0 +1,334 @@
+/* Green Jay app */
+{
+document.documentElement.classList.add('js');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(n,d=0)=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+const C=window.GREENJAY_CONFIG||{},GJ=window.GJ,MIN=C.MIN_PARTICIPANTS||3;
+const jget=async(u,ms=12000)=>{const ac=new AbortController();const t=setTimeout(()=>ac.abort(),ms);try{const r=await fetch(u,{signal:ac.signal,cache:'no-cache'});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- toast + confetti ---------- */
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
+function confetti(){if(reduce)return;const c=$('#fx'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#5fe09a','#f5cf3a','#8cc4f2','#ffffff'];
+ const P=Array.from({length:120},()=>({x:innerWidth/2,y:innerHeight*.55,vx:(Math.random()-.5)*14,vy:-Math.random()*15-5,r:Math.random()*6+3,c:cols[Math.random()*4|0],a:Math.random()*6}));let f=0;
+ (function step(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.45;p.a+=.15;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++f<110)requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height)})()}
+
+/* ---------- campus photos (Wikimedia Commons, chris.rycroft) ---------- */
+const FP=f=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width=1920';
+const PHOTOS=['Gilman_Hall_on_Keyser_Quad.jpg','Panorama_of_the_Keyser_Quad_from_the_steps_of_Gilman_Hall.jpg','Clark_Hall_on_the_Decker_Quad.jpg','Gilman_Hall_and_the_Keyser_Quad.jpg','Panorama_of_buildings_on_the_Decker_Quad.jpg'];
+const stage=$('#stage'),imgs=[];
+PHOTOS.forEach((f,i)=>{const im=new Image();im.alt='';im.decoding='async';im.referrerPolicy='no-referrer';im.onerror=()=>im.remove();im.onload=()=>{im.dataset.ok=1;if(+stage.dataset.cur===i)im.classList.add('show')};im.src=FP(f);stage.appendChild(im);imgs[i]=im});
+function showPhoto(i){stage.dataset.cur=i;imgs.forEach((im,j)=>im&&im.classList.toggle('show',j===i&&im.dataset.ok==='1'))}
+
+/* ---------- reveal ---------- */
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -4% 0px'}):null;
+function reveal(scope){scope.querySelectorAll('.rv:not(.in)').forEach(el=>io?io.observe(el):el.classList.add('in'))}
+
+/* ---------- static data ---------- */
+const GOALS=[{v:77,c:'#8cc4f2',h:'Clean electricity',p:'Goal: 100% renewable electricity by 2030.'},{v:37,c:'#f5cf3a',h:'Waste diverted',p:'Goal: 50% kept out of landfill and incineration by 2030.'},{v:60,c:'#5fe09a',h:'Emissions cut since 2008',p:'21% since the 2022 baseline. Goal: net zero by 2040.'}];
+const EM={market:{s2:63544.896,label:'market-based'},location:{s2:150602.41,label:'location-based'},s1:[['Stationary combustion (boilers, power plant)',45390.552],['Vehicles',3626.649],['Refrigerant and other leaks',2314.046]]};
+const FOOD=[['Locally sourced (within 250 miles)',30,'g'],['Hyperlocal (within 25 miles)',8,'g'],['Spend meeting sustainability standards',20,'y'],['Locations composting in the kitchen',61,'']];
+const ITEMS=[['banana peel','compost','Food scraps go in green.'],['apple core','compost','Food scraps go in green.'],['coffee grounds','compost','Food scraps go in green.'],['coffee cup (paper)','compost','Paper cups are food paper: compost, not recycling. Plastic lids: compost only if marked #7/PLA, otherwise trash.'],['paper napkin','compost','Food-soiled paper goes in compost.'],['paper plate','compost','Food paper goes in compost.'],['pizza box','compost',"Greasy food paper isn't accepted in recycling. JHU lists fiber food containers as compost."],['meat and bones','compost','Meat and dairy are accepted in JHU compost.'],['cheese and dairy','compost','Meat and dairy are accepted in JHU compost.'],['bread and rice','compost','Grains go in compost.'],['compostable cutlery (PLA)','compost','Compostable plastic marked #7 or PLA goes in compost.'],['Hopkins Dining to-go box','compost','Hopkins Dining to-go packaging is compostable.'],['fruit with sticker','compost','Peel the sticker off and trash it first; the fruit goes in compost.'],['office paper','recycle','Clean, empty paper.','paper'],['envelope','recycle','Envelopes are accepted.','paper'],['newspaper','recycle','Accepted.','paper'],['magazine','recycle','Accepted.','paper'],['book','recycle','Books are accepted.','paper'],['cardboard box','recycle','Flatten it. Clean and dry only.','paper'],['cereal box (paperboard)','recycle','Paperboard is accepted.','paper'],['aluminum can','recycle','Empty and rinse.','cont'],['steel food can','recycle','Empty and rinse.','cont'],['plastic water bottle (#1)','recycle','Empty it first.','cont'],['milk jug (#2)','recycle','Rinse it first.','cont'],['glass bottle','glass','','cont'],['chip bag','trash','','tc'],['candy wrapper','trash','','tc'],['plastic bag','trash','Plastic bags jam recycling machines. Trash.'],['plastic wrap','trash','Film plastic goes in trash.'],['produce sticker','trash','Stickers contaminate compost. Trash.'],['styrofoam cup','special','Not accepted in recycling or compost. At Homewood, Styrofoam #6 is collected separately by work order; elsewhere, trash.'],['pen or marker','special','TerraCycle at Homewood (work order); otherwise trash.'],['laptop','special','Electronics are recycled on all campuses. Contact your divisional Facilities office.'],['phone charger or cable','special','Cords are recycled as electronics. Contact your divisional Facilities office.'],['old monitor or printer','special','Recycled as electronics. Contact your divisional Facilities office.']];
+const DUAL=['hw','kes','med','mtw'];
+const CNAME={hw:'Homewood',med:'School of Medicine',sph:'Bloomberg School of Public Health',nur:'School of Nursing',pea:'Peabody',kes:'Keswick',mtw:'Mt. Washington',dc:'Washington, D.C.',apl:'APL',eas:'Eastern'};
+const MEALS=[['beef','Beef',25],['lamb','Lamb',20],['cheese','Cheese',8.4],['pork','Pork',6.5],['chicken','Chicken',4.3],['eggs','Eggs',3.8],['fish','Farmed fish',3.5],['tofu','Tofu',1.6],['nuts','Nuts',0.8],['beans','Beans',0.65],['peas','Peas or lentils',0.4]];
+const HABITS=[['cup','Reusable cup or bottle'],['compost','Composted food scraps'],['sort','Sorted my waste right'],['ffa','Free Food Alert pickup'],['lights','Lights and chargers off'],['used','Bought secondhand'],['bag','Brought my own bag'],['event','Went to a green event']];
+const ORGS=[['Alternative Protein Project','hw','Builds technology frameworks for nutritious, sustainable, equitable and ethical food systems.'],['Engineers Without Borders','hw','Partners with communities on environmentally and economically sustainable engineering projects.'],['Experiential Education','hw','Outdoor trips that get you into nature and teach environmental stewardship.'],['GreenHacks','hw','Competitive ideation events that spark sustainable design solutions.'],['Hopkins Student Wind Energy Team','hw','Hands-on wind turbine design, testing and wind farm siting.'],['Undergraduates for Sustainability in Hospitals','hw','Works with Baltimore hospitals to reduce their environmental impact.'],['Real Food at Hopkins','hw','Real Food Challenge chapter for local, sustainable, humane and fair food.'],['Refuel Our Future','hw','Advocates divesting from fossil fuel companies to protect public health.'],['Sustainable Hopkins Innovative Projects','hw','SHIP: students who identify, promote and carry out campus sustainability projects.'],['SGA Health, Safety & Sustainability','hw','Brings student interests to campus facilities and development decisions.'],['Students for Environmental Action','hw','Environmental advocacy, outreach and awareness on Homewood.'],['Environmental Health & Engineering Student Org','sph','Connects students, staff and faculty of the EHE department (members only).'],['Hopkins Eco-Collective','sph','Graduate students advocating sustainable practices at the School of Public Health.'],['Planetary Health Alliance','med','An inclusive, cross-discipline movement to protect planetary health.'],['Net Impact','any','Socially sound, economically just and environmentally sustainable business.'],['JHU Cycling Club','any','Riding and racing for all levels; open to all students, faculty and staff.'],['JHU PLAN chapter','any','Part of the Post-Landfill Action Network student zero-waste movement.'],["Blue Jay's Perch Community Garden",'eas','Teaches and practices safe, sustainable food production with the community.']];
+const OCAMP={hw:'Homewood',sph:'Public Health',med:'Medicine',eas:'Eastern',any:'All campuses'};
+const CAR=0.40;
+
+/* ---------- shared state ---------- */
+const D={buildings:[],covered:[],news:[],reports:{quarters:[]},totals:null,campus:null,period:'7d',metric:'kg',type:'all',sel:null};
+const dayKey=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const qOf=d=>{const x=new Date(d);return x.getFullYear()+'-Q'+(Math.floor(x.getMonth()/3)+1)};
+const bById=id=>D.buildings.find(b=>b.id===id),bByName=n=>D.buildings.find(b=>b.name===n);
+
+/* ---------- router ---------- */
+const VIEWS=['home','live','buildings','tracker','reports','footprint','guide','involved'];
+let current='';
+function route(){
+ let h=location.hash.slice(1)||'home',anchor=null;
+ if(!VIEWS.includes(h)){const el=document.getElementById(h);const v=el&&el.closest('.view');if(v){anchor=el;h=v.id.slice(2)}else h='home'}
+ const view=$('#v-'+h);
+ $$('.view').forEach(v=>v.classList.toggle('on',v===view));
+ $$('.tabs a,.tabbar a,.sheet a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ $('#moreBtn').classList.toggle('cur',['reports','footprint','guide','involved'].includes(h));
+ closeSheet();
+ showPhoto(+view.dataset.photo);
+ reveal(view);reveal($('footer'));
+ if(anchor)setTimeout(()=>anchor.scrollIntoView({behavior:'smooth',block:'start'}),80);else if(current!==h)window.scrollTo(0,0);
+ current=h;
+ if(h==='footprint')setTimeout(animateData,250);
+ if(h==='live')setTimeout(initMap,60);
+ if(h==='buildings'||h==='home')drawBoard();
+}
+addEventListener('hashchange',route);
+function closeSheet(){$('#moreSheet').hidden=true;$('#moreBtn').setAttribute('aria-expanded','false')}
+$('#moreBtn').addEventListener('click',e=>{e.stopPropagation();const s=$('#moreSheet');s.hidden=!s.hidden;$('#moreBtn').setAttribute('aria-expanded',String(!s.hidden))});
+document.addEventListener('click',e=>{if(!e.target.closest('#moreSheet,#moreBtn'))closeSheet()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+
+/* ---------- footprint ---------- */
+$('#goals').innerHTML=GOALS.map((g,i)=>{const r=42,Cc=2*Math.PI*r;return `<div class="g t s4 rv" style="--d:${i}"><div class="goal"><svg class="ring" viewBox="0 0 104 104" role="img" aria-label="${g.v} percent"><circle cx="52" cy="52" r="${r}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="9"/><circle cx="52" cy="52" r="${r}" fill="none" stroke="${g.c}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${Cc}" stroke-dashoffset="${Cc}" data-off="${Cc*(1-g.v/100)}" transform="rotate(-90 52 52)" style="transition:stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1)"/><text x="52" y="60" text-anchor="middle">${g.v}%</text></svg><div style="display:grid;gap:6px"><h3>${g.h}</h3><p class="mute" style="font-size:15px">${g.p}</p></div></div></div>`}).join('');
+let emMode='market';
+function drawEm(){const s1=EM.s1.reduce((a,b)=>a+b[1],0),s2=EM[emMode].s2,max=Math.max(s2,EM.s1[0][1]);const rows=[...EM.s1.map(r=>[r[0],r[1],'']),['Bought electricity, steam and chilled water',s2,'g']];
+ $('#emBars').innerHTML=rows.map(r=>`<div class="bar"><div class="lab"><span>${r[0]}</span><b>${fmt(r[1])} t</b></div><div class="tr"><div class="fill ${r[2]}" data-w="${(r[1]/max*100).toFixed(1)}"></div></div></div>`).join('');
+ $('#emNote').textContent=`Total (${EM[emMode].label}): ${fmt(s1+s2)} t CO₂e, of which Scope 1 is ${fmt(s1)} t. ${emMode==='market'?'Clean-power contracts shrink bought energy far below the grid average.':'On the grid-average method, bought energy is the largest source.'}`;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#emBars .fill').forEach(f=>f.style.width=f.dataset.w+'%')))}
+$$('#v-footprint .toggle button').forEach(b=>b.addEventListener('click',()=>{emMode=b.dataset.m;$$('#v-footprint .toggle button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawEm()}));
+$('#foodBars').innerHTML=FOOD.map(f=>`<div class="bar"><div class="lab"><span>${f[0]}</span><b>${f[1]}%</b></div><div class="tr"><div class="fill ${f[2]}" data-w="${f[1]}"></div></div></div>`).join('');
+function animateData(){drawEm();$$('#foodBars .fill').forEach(f=>f.style.width=f.dataset.w+'%');$$('.ring circle[data-off]').forEach(c=>c.style.strokeDashoffset=c.dataset.off)}
+
+/* ---------- sorter ---------- */
+const ICON={compost:'<svg viewBox="0 0 56 56" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 44c0-18 12-30 32-30-2 20-14 32-32 30zM12 44l16-16"/></svg>',recycle:'<svg viewBox="0 0 56 56" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 14l6-6 6 6M28 8v14M12 34l-2 8 8 2M10 42l12-7M46 34l2 8-8 2M48 42l-12-7"/></svg>',trash:'<svg viewBox="0 0 56 56" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16h36M22 16v-6h12v6M14 16l3 32h22l3-32"/></svg>',special:'<svg viewBox="0 0 56 56" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="28" cy="28" r="18"/><path d="M28 18v12M28 37v1"/></svg>'};
+const LABEL={compost:'Compost · green bin',recycle:'Recycling · blue bin',trash:'Trash · gray bin',special:'Special handling'};
+$('#items').innerHTML=ITEMS.map(i=>`<option value="${esc(i[0])}">`).join('');
+const POP=['coffee cup (paper)','pizza box','plastic water bottle (#1)','chip bag','glass bottle','styrofoam cup','banana peel','laptop'];
+$('#chips').innerHTML=POP.map(p=>`<button type="button">${esc(p)}</button>`).join('');
+$$('#chips button').forEach(b=>b.addEventListener('click',()=>{$('#q').value=b.textContent;sortItem()}));
+function streamNote(){const c=$('#campus').value;$('#stream').textContent=(DUAL.includes(c)?`${CNAME[c]} uses dual-stream recycling: paper and cardboard go in a separate bin from cans, bottles and containers.`:`${CNAME[c]} uses single-stream recycling: all recyclables share one bin.`)+(c==='pea'?' Compost at Peabody is only in the dining hall.':'')}
+function sortItem(){const q=$('#q').value.trim().toLowerCase(),c=$('#campus').value;streamNote();if(!q)return;
+ const it=ITEMS.find(i=>i[0]===q)||ITEMS.find(i=>i[0].includes(q))||ITEMS.find(i=>q.split(/\s+/).some(w=>w.length>2&&i[0].includes(w)));const box=$('#answer');
+ if(!it){box.className='g t s5 answer rv in';box.innerHTML=`<div class="top2">${ICON.special}<h3>Not on our list yet</h3></div><p>Check the bin sign. JHU's rule when unsure: gray trash, so it doesn't spoil a bin of recycling or compost.</p>`;return}
+ let bin=it[1],msg=it[2];
+ if(bin==='glass'){bin='recycle';msg=c==='hw'?'At Homewood, glass is accepted only in recycling bins in academic buildings. In residence halls and dining areas, use trash.':'Clean, empty glass goes in recycling with cans and bottles. Check the bin sign, as glass rules vary.'}
+ if(it[3]==='tc'){if(c==='hw'){bin='special';msg='At Homewood, chip bags and wrappers can go to TerraCycle (request by work order). Otherwise, gray trash.'}else msg='Gray trash. TerraCycle collection is Homewood-only.'}
+ if(bin==='compost'&&c==='pea')msg+=' At Peabody, compost bins are only in the dining hall; elsewhere use trash.';
+ let extra='';if(bin==='recycle'&&it[3])extra=DUAL.includes(c)?(it[3]==='paper'?' On this campus: the paper and cardboard bin.':' On this campus: the cans, bottles and containers bin, not the paper bin.'):' On this campus all recyclables share one bin.';
+ box.className='g t s5 answer rv in '+bin;box.innerHTML=`<div class="top2">${ICON[bin]}<div><p class="src" style="color:rgba(255,255,255,.8)">${esc(it[0])} · ${esc(CNAME[c])}</p><h3>${LABEL[bin]}</h3></div></div><p>${esc(msg+extra)}</p>`}
+$('#q').addEventListener('input',()=>{if(ITEMS.some(i=>i[0]===$('#q').value.trim().toLowerCase()))sortItem()});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sortItem()}});
+$('#q').addEventListener('change',sortItem);
+$('#campus').addEventListener('change',()=>{streamNote();sortItem()});
+streamNote();
+
+/* ---------- tracker ---------- */
+const S=GJ.state;
+let meal='chicken',habit='cup',kind='trip';
+$('#mealOpts').innerHTML=MEALS.map(m=>`<button type="button" data-v="${m[0]}" aria-pressed="${m[0]===meal}">${m[1]}</button>`).join('');
+$('#habitOpts').innerHTML=HABITS.map(h=>`<button type="button" data-v="${h[0]}" aria-pressed="${h[0]===habit}">${h[1]}</button>`).join('');
+$$('#mealOpts button').forEach(b=>b.addEventListener('click',()=>{meal=b.dataset.v;$$('#mealOpts button').forEach(x=>x.setAttribute('aria-pressed',x===b));preview()}));
+$$('#habitOpts button').forEach(b=>b.addEventListener('click',()=>{habit=b.dataset.v;$$('#habitOpts button').forEach(x=>x.setAttribute('aria-pressed',x===b));preview()}));
+$$('.seg button').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.k;$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));['trip','meal','habit'].forEach(k=>$('#f-'+k).hidden=k!==kind);preview()}));
+const tripAvoid=(m,mi)=>m==='car'?0:m==='carpool'?mi*CAR/2:mi*CAR;
+const mealKg=p=>MEALS.find(m=>m[0]===p)[2]/4;
+const mealAvoid=p=>Math.max(0,mealKg('beef')-mealKg(p));
+const MODE={walk:'Walked',bike:'Biked',shuttle:'JHU shuttle',transit:'MTA transit',circ:'Free city/college bus',carpool:'Carpool',car:'Drove alone'};
+function preview(){$('#preview').textContent=kind==='trip'?`This trip avoids about ${tripAvoid($('#tmode').value,+$('#tmiles').value||0).toFixed(2)} kg CO₂e vs driving alone.`:kind==='meal'?`A ${MEALS.find(m=>m[0]===meal)[1].toLowerCase()} meal is about ${mealKg(meal).toFixed(2)} kg CO₂e, ${mealAvoid(meal).toFixed(2)} kg less than beef.`:'Habits count toward your streak, badges and challenges.'}
+$('#tmode').addEventListener('change',preview);$('#tmiles').addEventListener('input',preview);
+function needBuilding(){if(S.building)return false;toast('Pick your building first, so this counts for it');$('#myBuilding').focus();return true}
+function log(e,msg){if(needBuilding())return;const before=earned();GJ.add({...e,t:Date.now()});toast(msg||'Logged');const after=earned();const nb=after.filter(b=>!before.includes(b));if(nb.length){setTimeout(()=>{toast('New badge: '+BADGES.find(b=>b.id===nb[0]).h);confetti()},700)}}
+$('#f-trip').addEventListener('submit',e=>{e.preventDefault();const mi=Math.min(100,Math.max(0,+$('#tmiles').value||0));if(!mi)return;const m=$('#tmode').value;log({k:'trip',mode:m,mi,kg:tripAvoid(m,mi)},`${MODE[m]} ${mi} mi · ${tripAvoid(m,mi).toFixed(2)} kg avoided`)});
+$('#f-meal').addEventListener('submit',e=>{e.preventDefault();log({k:'meal',p:meal,kg:mealAvoid(meal)},`${MEALS.find(m=>m[0]===meal)[1]} meal · ${mealAvoid(meal).toFixed(2)} kg avoided`)});
+$('#f-habit').addEventListener('submit',e=>{e.preventDefault();log({k:'habit',h:habit,kg:0},(HABITS.find(h=>h[0]===habit)||['',''])[1]+' · logged')});
+const QUICK=[['Walked to class · 0.5 mi',{k:'trip',mode:'walk',mi:.5,kg:.2}],['Took the shuttle · 3 mi',{k:'trip',mode:'shuttle',mi:3,kg:1.2}],['Plant-based meal',{k:'meal',p:'beans',kg:mealAvoid('beans')}],['Reusable cup',{k:'habit',h:'cup',kg:0}],['Composted',{k:'habit',h:'compost',kg:0}]];
+$('#quick').innerHTML=QUICK.map((q,i)=>`<button type="button" data-i="${i}">+ ${q[0]}</button>`).join('');
+$$('#quick button').forEach(b=>b.addEventListener('click',()=>{const q=QUICK[+b.dataset.i];log({...q[1]},q[0])}));
+
+const BADGES=[
+ {id:'first',h:'First step',p:'Log anything',f:E=>E.length>=1,ic:'<path d="M12 21V8M6 14l6-6 6 6"/>'},
+ {id:'streak3',h:'Three in a row',p:'3-day streak',f:()=>streak()>=3,ic:'<path d="M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/>'},
+ {id:'car10',h:'Car-free 10',p:'10 car-free trips',f:E=>E.filter(e=>e.k==='trip'&&e.mode!=='car'&&e.mode!=='carpool').length>=10,ic:'<circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l4-9h5l3 9M10 8h-2"/>'},
+ {id:'plant5',h:'Plant power',p:'5 plant-based meals',f:E=>E.filter(e=>e.k==='meal'&&['tofu','beans','peas','nuts'].includes(e.p)).length>=5,ic:'<path d="M5 19c0-8 6-14 15-14-1 9-7 15-15 14zM5 19l7-7"/>'},
+ {id:'habit20',h:'Habit builder',p:'20 green habits',f:E=>E.filter(e=>e.k==='habit').length>=20,ic:'<path d="M4 12l5 5L20 6"/>'},
+ {id:'kg25',h:'25 kg saved',p:'25 kg CO₂e avoided',f:E=>E.reduce((a,e)=>a+(e.kg||0),0)>=25,ic:'<circle cx="12" cy="12" r="8"/><path d="M9 12h6M12 9v6"/>'},
+ {id:'kg100',h:'Century',p:'100 kg CO₂e avoided',f:E=>E.reduce((a,e)=>a+(e.kg||0),0)>=100,ic:'<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>'},
+ {id:'all3',h:'All-rounder',p:'A trip, meal and habit in one day',f:E=>{const by={};E.forEach(e=>{const k=dayKey(e.t);(by[k]=by[k]||new Set).add(e.k)});return Object.values(by).some(s=>s.size===3)},ic:'<circle cx="7" cy="12" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="17" cy="17" r="3"/>'}
+];
+function streak(){const days=new Set(S.entries.map(e=>dayKey(e.t)));let st=0;const d=new Date();if(!days.has(dayKey(d)))d.setDate(d.getDate()-1);while(days.has(dayKey(d))){st++;d.setDate(d.getDate()-1)}return st}
+const earned=()=>BADGES.filter(b=>b.f(S.entries)).map(b=>b.id);
+const CHAL=[{h:'Car-free week',p:'7 trips by foot, bike, shuttle or transit.',goal:7,f:e=>e.k==='trip'&&e.mode!=='car'&&e.mode!=='carpool'},{h:'Five plant-based meals',p:'Tofu, beans, peas, lentils or nuts.',goal:5,f:e=>e.k==='meal'&&['tofu','beans','peas','nuts'].includes(e.p)},{h:'Zero-waste habits',p:'10 habits: cups, compost, sorting and more.',goal:10,f:e=>e.k==='habit'}];
+function renderTracker(){
+ const d0=new Date();d0.setHours(0,0,0,0);d0.setDate(d0.getDate()-6);const wk=S.entries.filter(e=>e.t>=d0.getTime());
+ const kg=wk.reduce((a,e)=>a+(e.kg||0),0);
+ $('#kAvoid').textContent=kg<10?kg.toFixed(1):fmt(kg);$('#kHab').textContent=wk.filter(e=>e.k==='habit').length;$('#kStreak').textContent=streak();
+ const per=[];for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const k=dayKey(x);per.push([x,S.entries.filter(e=>dayKey(e.t)===k).reduce((a,e)=>a+(e.kg||0),0),i===0])}
+ const mx=Math.max(1,...per.map(p=>p[1]));
+ $('#week').innerHTML=per.map(p=>`<div class="day${p[2]?' today':''}"><em>${p[1]?p[1].toFixed(1):''}</em><i style="height:${Math.max(4,p[1]/mx*110)}px"></i><small>${p[0].toLocaleDateString('en-US',{weekday:'short'})}</small></div>`).join('');
+ $('#log').innerHTML=S.entries.length?S.entries.slice(0,30).map(e=>{const when=new Date(e.t).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'});const name=e.k==='trip'?`${MODE[e.mode]||'Trip'}, ${e.mi} mi`:e.k==='meal'?`${(MEALS.find(m=>m[0]===e.p)||['','Meal'])[1]} meal`:(HABITS.find(h=>h[0]===e.h)||['','Habit'])[1];return `<div class="ent"><div>${esc(name)}<small>${esc(when)}${e.building?' · '+esc(e.building):''}</small></div><b>${e.k==='habit'?'habit':'−'+(e.kg||0).toFixed(2)+' kg'}</b><button type="button" data-l="${esc(e.lid)}" aria-label="Delete entry">✕</button></div>`}).join(''):'<p class="mute">Nothing logged yet. Pick your building, then tap a quick log above.</p>';
+ $$('#log button').forEach(b=>b.addEventListener('click',()=>GJ.remove(b.dataset.l)));
+ $('#equiv').textContent=kg>0?`≈ ${fmt(kg/CAR)} fewer miles driven in a typical car.`:'';
+ $('#chal').innerHTML=CHAL.map(c=>{const n=wk.filter(c.f).length,pct=Math.min(100,n/c.goal*100);return `<div class="g t s4 ch rv in"><span class="lbl">Challenge</span><h3>${c.h}</h3><p class="mute" style="font-size:15px">${c.p}</p><div class="trk"><i style="width:${pct}%"></i></div><b style="font-weight:500">${Math.min(n,c.goal)} / ${c.goal}${n>=c.goal?' · done':''}</b></div>`}).join('');
+ const got=earned();
+ $('#badges').innerHTML=BADGES.map(b=>`<div class="badge${got.includes(b.id)?' got':''}"><svg viewBox="0 0 24 24" fill="none" stroke="${got.includes(b.id)?'#f5cf3a':'currentColor'}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${b.ic}</svg><b>${b.h}</b><span>${b.p}</span></div>`).join('');
+ const chip=$('#syncChip'),pend=GJ.pending();
+ chip.className='chip'+(GJ.live?' on':'');
+ chip.innerHTML=GJ.live?`<i></i>${pend?`${pend} waiting to sync to the campus totals`:'Synced to campus totals'} · device code ${esc(S.device.slice(0,8))}`:'<i></i>Saved on this device. Campus totals switch on once the app\'s database is connected.';
+}
+$('#mtable tbody').innerHTML=MEALS.map(m=>`<tr><td>${m[1]}</td><td>${m[2]}</td><td>${(m[2]/4).toFixed(2)}</td><td>${mealAvoid(m[0]).toFixed(2)}</td></tr>`).join('');
+$('#myBuilding').addEventListener('change',e=>{GJ.setBuilding(e.target.value);toast(e.target.value?'Your logs now count for '+e.target.value:'Building cleared')});
+GJ.on('change',()=>{renderTracker();drawBoard()});
+GJ.on('sync',()=>{renderTracker();refreshTotals()});
+
+/* ---------- buildings ---------- */
+function fillBuildingSelect(){
+ const groups={residence:'Residences',academic:'Academic',['student life']:'Student life',other:'Other buildings',campus:'Other campuses'};
+ const by={};D.buildings.forEach(b=>{(by[b.type]=by[b.type]||[]).push(b)});
+ $('#myBuilding').innerHTML='<option value="">Choose where you live or study…</option>'+Object.keys(groups).filter(k=>by[k]).map(k=>`<optgroup label="${groups[k]}">${by[k].sort((a,b)=>a.name.localeCompare(b.name)).map(b=>`<option${b.name===S.building?' selected':''}>${esc(b.name)}</option>`).join('')}</optgroup>`).join('');
+}
+function localTotals(){const now=Date.now(),qs=qOf(now),m={};S.entries.forEach(e=>{if(!e.building)return;const r=m[e.building]=m[e.building]||{building:e.building,actions_7d:0,kg_7d:0,people_7d:1,actions_q:0,kg_q:0,people_q:1,actions_all:0,kg_all:0};const k=e.kg||0;r.actions_all++;r.kg_all+=k;if(now-e.t<7*864e5){r.actions_7d++;r.kg_7d+=k}if(qOf(e.t)===qs){r.actions_q++;r.kg_q+=k}});return Object.values(m)}
+async function refreshTotals(){if(!GJ.live)return;try{D.totals=await GJ.buildingTotals();D.campus=await GJ.campusTotals()}catch(e){D.totals=null}drawBoard();drawReportsNow();styleMap()}
+function rowsFor(period){const src=GJ.live&&D.totals?D.totals:localTotals();const p=period;return src.map(r=>{const people=+r['people_'+p]||0,kg=+r['kg_'+p]||0,n=+r['actions_'+p]||0;return{name:r.building,people,kg,n,pp:people?kg/people:0}}).filter(r=>r.n>0)}
+function drawBoard(){
+ const rows=rowsFor(D.period).map(r=>({...r,b:bByName(r.name)})).filter(r=>D.type==='all'||(r.b&&r.b.type===D.type));
+ const shown=GJ.live?rows.filter(r=>r.people>=MIN):rows,hidden=GJ.live?rows.length-shown.length:0;
+ const key=D.metric==='kg'?'kg':D.metric==='pp'?'pp':'n';shown.sort((a,b)=>b[key]-a[key]);
+ const mx=Math.max(1e-9,...shown.map(r=>r[key]));
+ const val=r=>D.metric==='n'?fmt(r.n):fmt(r[key],1)+' kg';
+ const sub=r=>D.metric==='n'?`${fmt(r.kg,1)} kg avoided`:`${fmt(r.n)} actions`+(GJ.live?` · ${r.people} people`:'');
+ const lb=$('#lb');
+ if(!shown.length){lb.innerHTML=`<div class="empty"><b>${GJ.live?'No building has reached the privacy threshold yet':'No building totals yet'}</b><span>${GJ.live?`A building appears once ${MIN} people have logged there in this period.`:'Campus-wide leaderboards switch on once the database is connected. Until then, only your own logs show here.'}</span><a class="btn glass" href="#tracker" style="justify-self:start">Log your first action</a></div>`}
+ else lb.innerHTML=shown.slice(0,25).map((r,i)=>`<button type="button" class="lbr${r.name===S.building?' mine':''}${D.sel===r.name?' sel':''}" data-n="${esc(r.name)}"><span class="n">${i+1}</span><span class="nm">${esc(r.name)}<small>${esc(r.b?r.b.type+' · '+r.b.campus:'')}</small></span><span class="v">${val(r)}<small>${sub(r)}</small></span><span class="tr"><i data-w="${(r[key]/mx*100).toFixed(1)}"></i></span></button>`).join('');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#lb .tr i').forEach(i=>i.style.width=i.dataset.w+'%')));
+ $$('#lb .lbr').forEach(b=>b.addEventListener('click',()=>selectBuilding(b.dataset.n)));
+ $('#lbNote').textContent=(GJ.live?'Anonymous totals from all Green Jay users.':'Showing logs from this device only.')+(hidden?` ${hidden} more building${hidden>1?'s have':' has'} fewer than ${MIN} participants and ${hidden>1?'are':'is'} hidden for privacy.`:'')+' kg = kg CO₂e avoided.';
+ // home battle
+ const top=rowsFor('7d').filter(r=>!GJ.live||r.people>=MIN).sort((a,b)=>b.kg-a.kg).slice(0,3),tm=Math.max(1e-9,...top.map(r=>r.kg));
+ $('#hbBattle').innerHTML=top.length?top.map((r,i)=>`<div class="brow"><span class="n">${i+1}</span><span>${esc(r.name)}</span><b>${fmt(r.kg,1)} kg</b><span class="tr"><i style="width:${(r.kg/tm*100).toFixed(0)}%"></i></span></div>`).join(''):`<p class="mute">${S.building?`Your logs count for ${esc(S.building)}.`:'Pick your building in My impact.'} ${GJ.live?'The first building to reach 3 people takes the top spot.':'Campus totals switch on once the database is connected.'}</p>`;
+}
+function wireToggle(id,keyName){$$('#'+id+' button').forEach(b=>b.addEventListener('click',()=>{D[keyName]=b.dataset.v;$$('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawBoard()}))}
+wireToggle('lbPeriod','period');wireToggle('lbMetric','metric');wireToggle('lbType','type');
+
+function nearestCovered(b){if(!b||!b.lat||!D.covered.length)return null;let best=null,bd=1e9;D.covered.forEach(c=>{const dy=(c.lat-b.lat)*111000,dx=(c.lon-b.lon)*86000,d=Math.hypot(dx,dy);if(d<bd){bd=d;best=c}});return bd<70?best:null}
+function pick(props,re){const k=Object.keys(props||{}).find(k=>re.test(k));return k?props[k]:null}
+async function selectBuilding(name){
+ D.sel=name;const b=bByName(name);$$('#lb .lbr').forEach(r=>r.classList.toggle('sel',r.dataset.n===name));
+ $('#pName').textContent=name;$('#pBtns').style.display='flex';
+ $('#pSub').textContent=b?[b.type,b.campus].filter(Boolean).join(' · '):'';
+ const r=rowsFor(D.period).find(x=>x.name===name);
+ const cov=nearestCovered(b);
+ const facts=[];
+ if(r&&(!GJ.live||r.people>=MIN))facts.push(['Avoided ('+({'7d':'this week',q:'this quarter',all:'all time'})[D.period]+')',fmt(r.kg,1)+' kg CO₂e'],['Actions logged',fmt(r.n)]);
+ else facts.push(['Student activity',GJ.live?`Hidden until ${MIN} people log here`:'No logs from this device']);
+ if(b&&b.address)facts.push(['Address',b.address]);
+ if(b&&b.levels)facts.push(['Floors',b.levels]);
+ if(b&&b.start)facts.push(['Built',b.start]);
+ if(cov){const ub=pick(cov.properties,/ubid/i),sq=pick(cov.properties,/sq|area|gfa/i);facts.push(['Maryland BEPS','Covered building'+(ub?' · '+ub:'')]);if(sq)facts.push(['State-estimated size',fmt(+sq)+' sq ft'])}
+ $('#pFacts').innerHTML=facts.map(f=>`<div><span>${esc(f[0])}</span><b>${esc(f[1])}</b></div>`).join('');
+ $('#pMine').textContent=S.building===name?'This is your building':'Make this my building';
+ $('#pMap').style.display=b&&b.lat?'':'none';
+ const m=$('#pMeter');m.innerHTML='';
+ if(b){try{const md=await jget('data/meters/'+b.id+'.json',6000);drawMeter(md)}catch(e){m.innerHTML=`<div class="slot"><b>Energy meter data: not yet published</b><span>Monthly electricity, gas, steam and chilled water will chart here when JHU shares metered data for ${esc(name)}.</span></div>`}}
+}
+function drawMeter(md){const rows=md.monthly||[];const w=$('#pMeter').clientWidth||400,h=180,mx=Math.max(1,...rows.map(r=>r.electricity_kwh||0)),bw=(w-20)/Math.max(1,rows.length);
+ $('#pMeter').innerHTML=`<div class="meter"><span class="lbl">Electricity, kWh per month · ${esc(md.source||'')}</span><svg viewBox="0 0 ${w} ${h}">${rows.map((r,i)=>{const bh=(r.electricity_kwh||0)/mx*(h-30);return `<rect x="${10+i*bw+2}" y="${h-20-bh}" width="${Math.max(2,bw-4)}" height="${bh}" rx="3" fill="#8cc4f2"/><text x="${10+i*bw+bw/2}" y="${h-5}" fill="rgba(255,255,255,.5)" font-size="10" text-anchor="middle">${esc((r.month||'').slice(5))}</text>`}).join('')}</svg></div>`}
+$('#pMine').addEventListener('click',()=>{if(!D.sel)return;GJ.setBuilding(D.sel);$('#myBuilding').value=D.sel;$('#pMine').textContent='This is your building';toast('Your logs now count for '+D.sel)});
+$('#pMap').addEventListener('click',()=>{D.focus=D.sel});
+
+/* ---------- live conditions (Open-Meteo) ---------- */
+const WMO={0:['Clear','sun'],1:['Mostly clear','sun'],2:['Partly cloudy','cloud'],3:['Overcast','cloud'],45:['Fog','fog'],48:['Fog','fog'],51:['Light drizzle','rain'],53:['Drizzle','rain'],55:['Heavy drizzle','rain'],56:['Freezing drizzle','rain'],57:['Freezing drizzle','rain'],61:['Light rain','rain'],63:['Rain','rain'],65:['Heavy rain','rain'],66:['Freezing rain','rain'],67:['Freezing rain','rain'],71:['Light snow','snow'],73:['Snow','snow'],75:['Heavy snow','snow'],77:['Snow grains','snow'],80:['Showers','rain'],81:['Showers','rain'],82:['Heavy showers','rain'],85:['Snow showers','snow'],86:['Snow showers','snow'],95:['Thunderstorm','storm'],96:['Thunderstorm, hail','storm'],99:['Thunderstorm, hail','storm']};
+const WIC={sun:'<circle cx="32" cy="32" r="11" fill="#f5cf3a"/><g stroke="#f5cf3a" stroke-width="3" stroke-linecap="round"><path d="M32 8v6M32 50v6M8 32h6M50 32h6M15 15l4 4M45 45l4 4M15 49l4-4M45 19l4-4"/></g>',cloud:'<path d="M20 46h26a10 10 0 0 0 0-20 14 14 0 0 0-27 3 9 9 0 0 0 1 17z" fill="rgba(255,255,255,.85)"/>',fog:'<g stroke="rgba(255,255,255,.8)" stroke-width="3" stroke-linecap="round"><path d="M12 26h40M8 34h44M14 42h36"/></g>',rain:'<path d="M20 38h26a10 10 0 0 0 0-20 14 14 0 0 0-27 3 9 9 0 0 0 1 17z" fill="rgba(255,255,255,.85)"/><g stroke="#8cc4f2" stroke-width="3" stroke-linecap="round"><path d="M24 44l-3 8M34 44l-3 8M44 44l-3 8"/></g>',snow:'<path d="M20 38h26a10 10 0 0 0 0-20 14 14 0 0 0-27 3 9 9 0 0 0 1 17z" fill="rgba(255,255,255,.85)"/><g fill="#fff"><circle cx="24" cy="48" r="2.5"/><circle cx="34" cy="52" r="2.5"/><circle cx="44" cy="48" r="2.5"/></g>',storm:'<path d="M20 36h26a10 10 0 0 0 0-20 14 14 0 0 0-27 3 9 9 0 0 0 1 17z" fill="rgba(255,255,255,.85)"/><path d="M34 38l-6 10h6l-4 10 10-14h-6l4-6z" fill="#f5cf3a"/>'};
+const AQ=[[50,'Good','#5fe09a'],[100,'Moderate','#f5cf3a'],[150,'Unhealthy for sensitive groups','#ff9f43'],[200,'Unhealthy','#ff5c5c'],[300,'Very unhealthy','#b06bff'],[1e9,'Hazardous','#a0233a']];
+const aqOf=v=>AQ.find(a=>v<=a[0]);
+function tipFor(w,a){const t=w.current.apparent_temperature,code=w.current.weather_code,rain=Math.max(...(w.hourly.precipitation_probability||[0]).slice(0,4)),aqi=a?a.current.us_aqi:null,uv=w.current.uv_index;
+ if(aqi!=null&&aqi>100)return['warn',`Air quality is ${aqOf(aqi)[1].toLowerCase()}. Take the shuttle instead of biking hard, and keep windows closed.`];
+ if([95,96,99].includes(code))return['warn','Thunderstorms around. Take the shuttle or wait it out indoors.'];
+ if(rain>=60)return['warn',`Rain likely in the next few hours (${rain}%). The shuttle is your friend.`];
+ if(t<32)return['warn',`Feels like ${Math.round(t)}°F. Bundle up if you walk, and close doors and windows to save heat.`];
+ if(t>90)return['warn',`Feels like ${Math.round(t)}°F. Walk in the shade, carry water, and keep blinds down to cut cooling.`];
+ if(uv>=7)return['ok',`Good day to walk or bike. UV is high (${Math.round(uv)}), so wear sunscreen.`];
+ return['ok','Good conditions to walk or bike instead of driving. Log it in My impact.']}
+async function loadWeather(){
+ const P=C.PLACES||[];const res=await Promise.all(P.map(async p=>{try{const [w,a]=await Promise.all([
+  jget(`https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,uv_index,is_day&hourly=temperature_2m,precipitation_probability&forecast_hours=12&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FNew_York`),
+  jget(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${p.lat}&longitude=${p.lon}&current=us_aqi,pm2_5,ozone&timezone=America%2FNew_York`).catch(()=>null)]);return{p,w,a}}catch(e){return{p,err:true}}}));
+ $('#wxCards').innerHTML=res.map((r,i)=>{if(r.err)return `<div class="g t s6 rv in"><span class="lbl">${esc(r.p.name)}</span><p class="mute">Live conditions are unavailable right now.</p></div>`;
+  const c=r.w.current,wm=WMO[c.weather_code]||['—','cloud'],aqi=r.a&&r.a.current?r.a.current.us_aqi:null,aq=aqi!=null?aqOf(aqi):null,tip=tipFor(r.w,r.a);
+  return `<div class="g t s6 wx rv in"><div class="wxtop"><div><span class="lbl">${esc(r.p.name)} · ${new Date(c.time).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}</span><div class="wxtemp">${Math.round(c.temperature_2m)}<small>°F</small></div><p class="mute">${wm[0]} · feels like ${Math.round(c.apparent_temperature)}°F · wind ${Math.round(c.wind_speed_10m)} mph · UV ${Math.round(c.uv_index||0)}</p></div><svg class="wxicon" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">${WIC[wm[1]]}</svg></div>
+  ${aq?`<div><span class="aqi"><i style="background:${aq[2]}"></i>Air quality ${aqi} · ${aq[1]}</span> <span class="src">PM2.5 ${fmt(r.a.current.pm2_5,1)} µg/m³ · ozone ${fmt(r.a.current.ozone)} µg/m³</span></div>`:''}
+  <div class="tip ${tip[0]==='warn'?'warn':''}">${esc(tip[1])}</div>
+  <svg class="hourly" data-i="${i}" aria-label="Next 12 hours: temperature and chance of rain"></svg></div>`}).join('');
+ res.forEach((r,i)=>{if(!r.err)drawHourly($(`.hourly[data-i="${i}"]`),r.w)});
+ const h=res[0];if(h&&!h.err){const c=h.w.current,wm=WMO[c.weather_code]||['—'],aqi=h.a&&h.a.current?h.a.current.us_aqi:null;$('#hlTemp').innerHTML=`${Math.round(c.temperature_2m)}<small>°F</small>`;$('#hlCond').textContent=`${wm[0]} at Homewood`;$('#hlAir').textContent=aqi!=null?`Air quality ${aqi}, ${aqOf(aqi)[1].toLowerCase()}`:'';$('#hlTip').textContent=tipFor(h.w,h.a)[1]}
+ else{$('#hlCond').textContent='Live conditions unavailable';}
+ window.__wx=res;
+}
+function drawHourly(svg,w){if(!svg)return;const W=svg.clientWidth||500,H=120,t=w.hourly.temperature_2m||[],pr=w.hourly.precipitation_probability||[],tm=w.hourly.time||[],n=t.length;if(!n)return;
+ const lo=Math.min(...t)-2,hi=Math.max(...t)+2,x=i=>14+i*(W-28)/(n-1),y=v=>18+(hi-v)/(hi-lo)*(H-50);
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ svg.innerHTML=pr.map((p,i)=>`<rect x="${x(i)-5}" y="${H-22-p*.3}" width="10" height="${p*.3}" rx="3" fill="rgba(140,196,242,.55)"/>`).join('')+
+ `<polyline points="${t.map((v,i)=>x(i)+','+y(v)).join(' ')}" fill="none" stroke="#f5cf3a" stroke-width="2.5" stroke-linejoin="round"/>`+
+ t.map((v,i)=>i%3===0?`<text x="${x(i)}" y="${y(v)-7}" fill="#fff" font-size="11" text-anchor="middle">${Math.round(v)}°</text><text x="${x(i)}" y="${H-6}" fill="rgba(255,255,255,.5)" font-size="10" text-anchor="middle">${new Date(tm[i]).toLocaleTimeString('en-US',{hour:'numeric'})}</text>`:'').join('')}
+addEventListener('resize',()=>{(window.__wx||[]).forEach((r,i)=>{if(!r.err)drawHourly($(`.hourly[data-i="${i}"]`),r.w)})});
+
+/* ---------- map (Leaflet) ---------- */
+let map,bLayer,cLayer,shapes={};
+function scoreColor(name){const r=rowsFor('7d').find(x=>x.name===name);if(!r||(GJ.live&&r.people<MIN))return['rgba(255,255,255,.35)',0];const all=rowsFor('7d').map(x=>x.kg),mx=Math.max(...all,1e-9);return r.kg/mx>.5?['#5fe09a',r]:['#8cc4f2',r]}
+function initMap(){
+ if(!window.L){$('#mapNote').textContent='The map library could not load here. Open the live site to see the map.';return}
+ if(map){map.invalidateSize();if(D.focus){focusB(D.focus);D.focus=null}return}
+ const withGeo=D.buildings.filter(b=>b.lat);
+ map=L.map('map',{scrollWheelZoom:false,zoomControl:true}).setView([39.3299,-76.6205],16);
+ L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · © <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+ bLayer=L.layerGroup().addTo(map);cLayer=L.layerGroup();
+ const note=$('#mapNote');if(note)note.remove();
+ if(!withGeo.length){const d=document.createElement('div');d.className='mapnote';d.style.pointerEvents='none';d.innerHTML='<span>Building outlines are being prepared from OpenStreetMap and will appear after the first daily data refresh.</span>';$('#map').appendChild(d)}
+ withGeo.forEach(b=>{const [col]=scoreColor(b.name);const opt={color:col,weight:1.5,fillColor:col,fillOpacity:.45};
+  const shp=b.poly&&b.poly.length>2?L.polygon(b.poly,opt):L.circleMarker([b.lat,b.lon],{...opt,radius:8});
+  shp.bindPopup(()=>{const [,r]=scoreColor(b.name);return `<b>${esc(b.name)}</b><br><span style="color:rgba(255,255,255,.7)">${esc(b.type)} · ${esc(b.campus)}</span><br>${r?`${fmt(r.kg,1)} kg avoided this week`:'No logs this week'}<br><button type="button" data-open="${esc(b.name)}">Open profile</button>`});
+  shp.addTo(bLayer);shapes[b.name]=shp});
+ D.covered.forEach(c=>{const ub=pick(c.properties,/ubid/i),ad=pick(c.properties,/addr|street|location/i),sq=pick(c.properties,/sq|area|gfa/i);
+  L.circleMarker([c.lat,c.lon],{radius:6,color:'#f5cf3a',weight:2,fillColor:'#f5cf3a',fillOpacity:.6}).bindPopup(`<b>Maryland BEPS covered building</b><br>${ad?esc(ad)+'<br>':''}${sq?fmt(+sq)+' sq ft (state estimate)<br>':''}${ub?'<span style="color:rgba(255,255,255,.6)">ID '+esc(ub)+'</span>':''}`).addTo(cLayer)});
+ if(!D.covered.length)$('#lyrBeps').parentElement.title='The Maryland list loads after the first daily data refresh';
+ map.on('popupopen',e=>{const btn=e.popup.getElement().querySelector('[data-open]');if(btn)btn.addEventListener('click',()=>{location.hash='#buildings';setTimeout(()=>selectBuilding(btn.dataset.open),120)})});
+ $('#lyrBld').addEventListener('change',e=>e.target.checked?bLayer.addTo(map):map.removeLayer(bLayer));
+ $('#lyrBeps').addEventListener('change',e=>e.target.checked?cLayer.addTo(map):map.removeLayer(cLayer));
+ map.on('click',()=>map.scrollWheelZoom.enable());
+ if(D.focus){focusB(D.focus);D.focus=null}
+}
+function focusB(name){const s=shapes[name];if(!s||!map)return;map.setView(s.getBounds?s.getBounds().getCenter():s.getLatLng(),18);s.openPopup()}
+function styleMap(){Object.entries(shapes).forEach(([n,s])=>{const [col]=scoreColor(n);s.setStyle({color:col,fillColor:col})})}
+
+/* ---------- news ---------- */
+function drawNews(){$('#news').innerHTML=D.news.length?D.news.slice(0,8).map(n=>`<a href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(n.title)}</b><small>${esc(n.date?new Date(n.date+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'')} · ${esc(n.source)}</small></a>`).join(''):'<p class="mute">No news loaded.</p>'}
+
+/* ---------- reports ---------- */
+function nextQuarterStart(){const d=new Date(),q=Math.floor(d.getMonth()/3);return new Date(d.getFullYear()+(q===3?1:0),(q+1)%4*3,1)}
+function drawReportsNow(){const q=qOf(Date.now()),nx=nextQuarterStart();
+ $('#qNowLbl').textContent=`${q.replace('-',' ')} so far`;
+ const c=D.campus;let figs;
+ if(GJ.live&&c)figs=[[fmt(c.kg_q,1),'kg CO₂e avoided'],[fmt(c.actions_q),'actions logged'],[fmt(c.people_q),'participants'],[fmt(c.buildings),'buildings']];
+ else{const lt=localTotals(),kg=lt.reduce((a,r)=>a+r.kg_q,0),n=lt.reduce((a,r)=>a+r.actions_q,0);figs=[[fmt(kg,1),'kg avoided (this device)'],[fmt(n),'actions (this device)']]}
+ $('#qNowFigs').innerHTML=figs.map(f=>`<div class="fig"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+ const days=Math.ceil((nx-Date.now())/864e5);
+ $('#qNext').innerHTML=`The ${esc(q.replace('-',' '))} report publishes automatically on <b>${nx.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}</b>, in <span class="count">${days} day${days===1?'':'s'}</span>.`+(GJ.live?'':' Campus totals switch on once the database is connected.')}
+const DLI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+async function drawReports(){const Q=D.reports.quarters||[];
+ if(!Q.length){$('#qList').innerHTML='';$('#qBody').innerHTML=`<div class="empty"><b>No reports published yet</b><span>The first report, for ${esc(qOf(Date.now()).replace('-',' '))}, publishes on ${nextQuarterStart().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}. It will appear here with a PDF and open CSV files.</span></div>`;return}
+ $('#qList').innerHTML=Q.map((q,i)=>`<button type="button" data-q="${esc(q.quarter)}" aria-pressed="${i===0}">${esc(q.quarter.replace('-',' '))}</button>`).join('');
+ $$('#qList button').forEach(b=>b.addEventListener('click',()=>{$$('#qList button').forEach(x=>x.setAttribute('aria-pressed',x===b));showQuarter(b.dataset.q)}));
+ showQuarter(Q[0].quarter)}
+async function showQuarter(q){const body=$('#qBody');body.innerHTML='<p class="mute">Loading…</p>';
+ try{const s=await jget(`reports/${q}/summary.json`);const c=s.campus,base=`reports/${q}/`;const mx=Math.max(1e-9,...s.buildings.map(b=>b.kg_avoided));
+  const ch=s.previous&&s.previous.kg_avoided?((c.kg_avoided-s.previous.kg_avoided)/s.previous.kg_avoided*100):null;
+  body.innerHTML=`<div class="b" style="gap:12px;margin-top:8px">
+   <div class="s12 figs" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><div class="fig"><b>${fmt(c.kg_avoided,1)}</b><span>kg CO₂e avoided${ch!=null?` · ${ch>=0?'+':''}${ch.toFixed(0)}% vs previous`:''}</span></div><div class="fig"><b>${fmt(c.actions)}</b><span>actions</span></div><div class="fig"><b>${fmt(c.participants)}</b><span>participants</span></div><div class="fig"><b>${fmt(c.buildings)}</b><span>buildings</span></div></div>
+   <div class="s7"><span class="lbl">Building leaderboard</span><div class="lb" style="margin-top:8px">${s.buildings.slice(0,10).map((b,i)=>`<div class="lbr" style="cursor:default"><span class="n">${i+1}</span><span class="nm">${esc(b.building)}<small>${b.participants} people · ${fmt(b.actions)} actions</small></span><span class="v">${fmt(b.kg_avoided,1)} kg</span><span class="tr"><i style="width:${(b.kg_avoided/mx*100).toFixed(1)}%"></i></span></div>`).join('')||'<p class="mute">No building reached the privacy threshold.</p>'}</div></div>
+   <div class="s5"><span class="lbl">Top actions</span><div class="bars" style="margin-top:8px">${s.actions.slice(0,6).map(a=>`<div class="bar"><div class="lab"><span>${esc(a.label)}</span><b>${fmt(a.actions)}</b></div><div class="tr"><div class="fill g" style="width:${(a.actions/s.actions[0].actions*100).toFixed(1)}%"></div></div></div>`).join('')}</div></div>
+   <div class="s12 dl"><a href="${base}report.pdf">${DLI}Report PDF</a><a href="${base}${s.files.buildings_csv}">${DLI}Buildings CSV</a><a href="${base}${s.files.actions_csv}">${DLI}Actions CSV</a><a href="${base}summary.json">${DLI}Summary JSON</a></div>
+   <p class="src s12">Published ${esc(s.published)}. Buildings with fewer than ${s.min_participants} participants are merged into "Other" in the CSV.</p></div>`}
+ catch(e){body.innerHTML='<p class="mute">This report could not be loaded.</p>'}}
+
+/* ---------- involved ---------- */
+let oc='all';const FILT=[['all','All'],['hw','Homewood'],['sph','Public Health'],['med','Medicine'],['eas','Eastern'],['any','All campuses']];
+$('#filt').innerHTML=FILT.map(f=>`<button type="button" data-c="${f[0]}" aria-pressed="${f[0]===oc}">${f[1]}</button>`).join('');
+function drawOrgs(){$('#orgs').innerHTML=ORGS.filter(o=>oc==='all'||o[1]===oc).map((o,i)=>`<div class="g t s4 rv" style="--d:${i%6}"><span class="tag">${OCAMP[o[1]]}</span><h3>${esc(o[0])}</h3><p class="mute" style="font-size:15px">${esc(o[2])}</p></div>`).join('');reveal($('#orgs'))}
+$$('#filt button').forEach(b=>b.addEventListener('click',()=>{oc=b.dataset.c;$$('#filt button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawOrgs()}));
+drawOrgs();
+addEventListener('claude:export',e=>e.detail.setRows('#orgs',ORGS.map(o=>({Group:o[0],Campus:OCAMP[o[1]],About:o[2]}))));
+
+/* ---------- boot ---------- */
+$('#yrsLeft').textContent=Math.max(0,2040-new Date().getFullYear());
+preview();renderTracker();drawBoard();drawReportsNow();
+route();
+(async()=>{
+ const [bj,cj,nj,rj]=await Promise.all([jget('data/buildings.json').catch(()=>null),jget('data/covered_buildings.json').catch(()=>null),jget('data/news.json').catch(()=>null),jget('reports/index.json').catch(()=>null)]);
+ D.buildings=(bj&&bj.buildings)||[];D.covered=(cj&&cj.buildings)||[];D.news=(nj&&nj.items)||[];D.reports=rj||{quarters:[]};
+ if(nj&&nj.updated)$('#newsSrc').textContent='Updated '+new Date(nj.updated).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+ fillBuildingSelect();drawNews();drawReports();drawBoard();
+ if(current==='live')initMap();
+ refreshTotals();
+})();
+loadWeather();setInterval(loadWeather,15*60000);
+}

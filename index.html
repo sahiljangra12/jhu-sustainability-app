@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Green Jay — JHU Sustainability App</title>
-<meta name="claude:search" content="A sustainability app for the Johns Hopkins University community: campus emissions and goal progress, a campus-aware guide to which bin an item goes in and how to get around without a car, a personal impact tracker for trips, meals and habits, and a directory of green student groups. Frosted-glass bento cards float over full-screen photos of the Homewood campus, with a floating pill navigation and phone tab bar.">
+<meta name="claude:search" content="A sustainability app for the Johns Hopkins community: live campus weather and air quality, an interactive building map, building leaderboards fed by anonymous student logs, a personal impact tracker with badges and challenges, quarterly reports with open CSV data, campus emissions goals, a which-bin guide and green student groups. Frosted-glass bento cards over full-screen Homewood campus photos, with a floating pill navigation and a phone tab bar.">
 <meta name="description" content="Green Jay: campus sustainability data, a which-bin guide, a personal impact tracker and green groups for the Johns Hopkins community.">
 <meta name="theme-color" content="#04101f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--ink:#f4f7fb;--mute:rgba(236,242,250,.72);--faint:rgba(236,242,250,.5);--line:rgba(255,255,255,.16);
@@ -53,16 +54,22 @@ p{margin:0}a{color:inherit}button,input,select{font:inherit;color:inherit}
 .brand svg{width:30px;height:30px;flex:none}
 .brand b{font-weight:600}
 .tabs{margin-inline-start:auto}
-.tabs a{text-decoration:none;padding:10px 16px;border-radius:999px;font-weight:500;font-size:15px;color:var(--mute);white-space:nowrap;transition:background .25s,color .25s}
+.tabs a{text-decoration:none;padding:10px 13px;border-radius:999px;font-weight:500;font-size:15px;color:var(--mute);white-space:nowrap;transition:background .25s,color .25s}
 .tabs a:hover{color:#fff;background:rgba(255,255,255,.08)}
 .tabs a[aria-current]{background:rgba(255,255,255,.92);color:#04101f}
-.tabbar{display:none}
-@media(max-width:900px){
+.tabbar{display:none}.sheet{display:none}
+@media(max-width:1080px){
  .tabs{display:none}
  .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;padding:6px;border-radius:26px}
  .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;text-decoration:none;font-size:11px;font-weight:500;color:var(--mute);border-radius:20px;transition:background .25s,color .25s}
  .tabbar a svg{width:23px;height:23px}
- .tabbar a[aria-current]{background:rgba(255,255,255,.92);color:#04101f}
+ .tabbar a[aria-current],.tabbar button.cur{background:rgba(255,255,255,.92);color:#04101f}
+ .tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;border:0;background:none;font-size:11px;font-weight:500;color:var(--mute);border-radius:20px;cursor:pointer}
+ .tabbar button svg{width:23px;height:23px}
+ .sheet{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:41;padding:8px;display:grid;gap:4px}
+ .sheet[hidden]{display:none}
+ .sheet a{display:flex;align-items:center;min-height:52px;padding:0 18px;border-radius:16px;text-decoration:none;font-weight:500}
+ .sheet a:hover,.sheet a[aria-current]{background:rgba(255,255,255,.12)}
  body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 }
 </style>
@@ -73,17 +80,20 @@ p{margin:0}a{color:inherit}button,input,select{font:inherit;color:inherit}
    <span><b>Green Jay</b></span>
   </a>
   <nav class="tabs pill g" aria-label="Sections">
-   <a href="#home">Home</a><a href="#footprint">Campus data</a><a href="#guide">Green guide</a><a href="#tracker">My impact</a><a href="#involved">Get involved</a>
+   <a href="#home">Home</a><a href="#live">Live</a><a href="#buildings">Buildings</a><a href="#tracker">My impact</a><a href="#reports">Reports</a><a href="#footprint">Campus data</a><a href="#guide">Guide</a><a href="#involved">Involved</a>
   </nav>
  </div>
 </header>
 <nav class="tabbar g" aria-label="Sections">
  <a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
- <a href="#footprint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Data</a>
- <a href="#guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>Guide</a>
+ <a href="#live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7"/></svg>Live</a>
+ <a href="#buildings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 12h.01M15 12h.01M9 16h.01M15 16h.01"/></svg>Buildings</a>
  <a href="#tracker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 6-14 15-14-1 9-7 15-15 14zM5 19l7-7"/></svg>Impact</a>
- <a href="#involved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 2 6 5.5"/></svg>Involved</a>
+ <button type="button" id="moreBtn" aria-expanded="false" aria-controls="moreSheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>More</button>
 </nav>
+<div class="sheet g" id="moreSheet" hidden>
+ <a href="#reports">Quarterly reports</a><a href="#footprint">Campus data</a><a href="#guide">Green guide</a><a href="#involved">Get involved</a>
+</div>
 
 <!-- bento system -->
 <style>
@@ -125,6 +135,12 @@ p{margin:0}a{color:inherit}button,input,select{font:inherit;color:inherit}
 .hero h1{font-size:clamp(42px,6.4vw,84px);max-width:13ch;letter-spacing:-.035em}
 .hero p{font-size:clamp(17px,1.5vw,19px);color:var(--mute);max-width:46ch;margin-top:16px}
 .hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hl{display:flex;gap:20px;align-items:center}.hl .big{flex:none}
+.battle{display:grid;gap:10px}
+.brow{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;font-size:15px}
+.brow .n{font-family:var(--serif);font-style:italic;font-size:24px;color:var(--gold);line-height:1}
+.brow .tr{grid-column:2/4;height:6px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:-4px}
+.brow .tr i{display:block;height:100%;background:linear-gradient(90deg,#2fb571,#5fe09a);border-radius:9px;transition:width 1s}
 .netzero{display:flex;flex-direction:column}.netzero svg{width:100%;height:auto;display:block}
 .tl{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
 .tl:last-child{border:0}
@@ -157,6 +173,9 @@ p{margin:0}a{color:inherit}button,input,select{font:inherit;color:inherit}
     <p class="src">The dashed line is the university's goal, not a forecast.</p>
     <div class="figs" style="margin-top:auto"><div class="fig"><b>−60%</b><span>Scope 1 &amp; 2 since 2008</span></div><div class="fig"><b id="yrsLeft">14</b><span>years left to reach 2040</span></div></div>
    </div>
+
+   <a class="g t s6 tile-link rv" href="#live" id="homeLive" style="--d:1"><span class="lbl">Right now on campus</span><div class="hl"><div class="big" id="hlTemp">—</div><div><b id="hlCond">Loading live conditions…</b><p class="mute" id="hlAir"></p></div></div><p id="hlTip" class="mute"></p><span class="arrow">Live conditions and map →</span></a>
+   <a class="g t s6 tile-link rv" href="#buildings" style="--d:2"><span class="lbl">Building battle · this week</span><div id="hbBattle" class="battle"></div><span class="arrow">Full leaderboard →</span></a>
 
    <div class="g t s3 pair rv" style="--d:2"><span class="lbl">Clean electricity</span><div class="big">77<small>%</small></div><p class="mute">of purchased power from renewable and carbon-free sources</p></div>
    <div class="g t s3 pair rv" style="--d:3"><span class="lbl">Waste diverted</span><div class="big">37<small>% → 50</small></div><p class="mute">kept out of landfill and incineration; goal by 2030</p></div>
@@ -314,6 +333,21 @@ option{color:#04101f;background:#fff}
 .opts button{text-align:start;border:1px solid var(--line);background:rgba(0,0,0,.2);border-radius:14px;padding:12px 14px;min-height:50px;cursor:pointer;font-size:15px;transition:background .2s,border-color .2s}
 .opts button[aria-pressed=true]{background:rgba(95,224,154,.22);border-color:var(--leaf);font-weight:600}
 .btn.full{width:100%;background:linear-gradient(135deg,#5fe09a,#2fb571);color:#04101f}
+.quick{display:flex;flex-wrap:wrap;gap:8px}
+.quick button{border:1px solid rgba(95,224,154,.35);background:rgba(95,224,154,.12);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:14px;transition:transform .15s,background .2s}
+.quick button:hover{background:rgba(95,224,154,.24)}.quick button:active{transform:scale(.96)}
+.chip{font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none}.chip.on i{background:var(--leaf);box-shadow:0 0 0 4px rgba(95,224,154,.2)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
+.badge{display:grid;gap:6px;justify-items:center;text-align:center;padding:16px 10px;border-radius:18px;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.08);font-size:13px;color:var(--faint);transition:transform .3s}
+.badge svg{width:44px;height:44px;opacity:.35}
+.badge b{font-size:14px;font-weight:500;color:var(--mute)}
+.badge.got{color:var(--mute);border-color:rgba(245,207,58,.4);background:linear-gradient(160deg,rgba(245,207,58,.16),rgba(0,0,0,.15))}
+.badge.got svg{opacity:1}.badge.got b{color:#fff}
+.toast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;z-index:60;padding:12px 20px;border-radius:999px;background:rgba(255,255,255,.95);color:#04101f;font-weight:600;font-size:15px;transition:opacity .3s,transform .3s;pointer-events:none;white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:1081px){.toast{bottom:32px}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:59}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:160px}
 .day{display:grid;gap:6px;justify-items:center;align-content:end;height:100%}
 .day i{display:block;width:100%;max-width:30px;border-radius:10px 10px 5px 5px;background:linear-gradient(180deg,#5fe09a,#2fb571);min-height:4px;transition:height .7s cubic-bezier(.2,.7,.2,1)}
@@ -334,9 +368,11 @@ th{color:var(--faint);font-size:13px}
 </style>
 <section class="view" id="v-tracker" data-photo="3">
  <div class="wrap sec">
-  <div class="head rv"><h2>Your week, in <em class="s">carbon you didn't emit.</em></h2><p>Log a trip, a meal or a habit. Green Jay estimates what you avoided against driving alone or eating beef. Everything stays on this device.</p></div>
+  <div class="head rv"><h2>Your week, in <em class="s">carbon you didn't emit.</em></h2><p>Log a trip, a meal or a habit and it counts for your building. Green Jay estimates what you avoided against driving alone or eating beef. No name, no login: your phone gets a random code.</p></div>
   <div class="b">
    <div class="g t s5 rv" style="--d:1;align-self:start">
+    <div class="field"><label for="myBuilding">Your building</label><select id="myBuilding"><option value="">Choose where you live or study…</option></select></div>
+    <div class="quick" id="quick" aria-label="One-tap logs"></div>
     <div class="seg" role="group" aria-label="What to log"><button type="button" data-k="trip" aria-pressed="true">Trip</button><button type="button" data-k="meal" aria-pressed="false">Meal</button><button type="button" data-k="habit" aria-pressed="false">Habit</button></div>
     <form class="form" id="f-trip">
      <div class="field"><label for="tmode">How did you travel?</label><select id="tmode"><option value="walk">Walked</option><option value="bike">Biked or scooted</option><option value="shuttle">JHU shuttle</option><option value="transit">MTA bus, Light Rail or Metro</option><option value="circ">Circulator or Collegetown</option><option value="carpool">Carpool (2+ people)</option><option value="car">Drove alone</option></select></div>
@@ -346,6 +382,7 @@ th{color:var(--faint);font-size:13px}
     <form class="form" id="f-meal" hidden><div class="field"><label>Main protein</label><div class="opts" id="mealOpts"></div></div><button class="btn full" type="submit">Log meal</button></form>
     <form class="form" id="f-habit" hidden><div class="field"><label>What did you do?</label><div class="opts" id="habitOpts"></div></div><button class="btn full" type="submit">Log habit</button></form>
     <p class="src" id="preview"></p>
+    <p class="chip" id="syncChip"></p>
    </div>
    <div class="s7 stack">
     <div class="g t rv" style="--d:2"><div class="kp"><div><span class="lbl">Avoided this week</span><div class="big"><span id="kAvoid">0</span><small> kg CO₂e</small></div><p class="src" id="equiv"></p></div><div class="figs"><div class="fig"><b id="kStreak">0</b><span>day streak</span></div><div class="fig"><b id="kHab">0</b><span>habits this week</span></div></div></div></div>
@@ -353,6 +390,7 @@ th{color:var(--faint);font-size:13px}
     <div class="g t rv" style="--d:4"><span class="lbl">Recent entries</span><div class="log" id="log"></div></div>
    </div>
    <div class="c" id="chal"></div>
+   <div class="g t s12 rv"><span class="lbl">Badges</span><div class="badges" id="badges"></div></div>
    <details class="g t s12 rv">
     <summary>How the numbers are worked out</summary>
     <p class="mute">Trips: a typical U.S. passenger car emits about 400 g of CO₂ per mile (EPA). Walking, biking, shuttle or transit counts as car miles not driven, 0.40 kg per mile; this is an upper estimate, since buses also emit unless electric. A carpool of two counts half. Driving alone avoids nothing.</p>
@@ -388,7 +426,151 @@ th{color:var(--faint);font-size:13px}
   </div>
  </div>
 </section>
+
+<!-- ============ LIVE ============ -->
+<style>
+.wx{display:grid;gap:16px}
+.wxtop{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.wxtemp{font-size:clamp(56px,6vw,76px);font-weight:300;line-height:.9;letter-spacing:-.04em}
+.wxtemp small{font-size:.35em;color:var(--faint);letter-spacing:0;vertical-align:top;margin-inline-start:4px}
+.wxicon svg{width:64px;height:64px}
+.aqi{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:14px;font-weight:600;background:rgba(255,255,255,.12)}
+.aqi i{width:10px;height:10px;border-radius:50%}
+.tip{padding:14px 16px;border-radius:16px;background:rgba(95,224,154,.13);border:1px solid rgba(95,224,154,.28);font-size:15px}
+.tip.warn{background:rgba(245,207,58,.13);border-color:rgba(245,207,58,.35)}
+.hourly{width:100%;height:120px;display:block}
+.mapbox{height:min(68vh,560px);border-radius:20px;overflow:hidden;background:rgba(0,0,0,.25);position:relative}
+.mapbox .leaflet-container{background:#0a1626;font-family:var(--sans)}
+.maptools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.maptools label{display:inline-flex;align-items:center;gap:8px;font-size:14px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);min-height:40px;cursor:pointer}
+.maptools input{accent-color:#5fe09a;width:16px;height:16px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-inline-end:6px;vertical-align:-1px}
+.mapnote{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--mute)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:rgba(8,20,38,.95);color:#fff;border:1px solid var(--line)}
+.leaflet-popup-content{font:14px/1.45 var(--sans);margin:12px 14px}
+.leaflet-popup-content b{font-size:15px}
+.leaflet-popup-content button{margin-top:8px;border:0;border-radius:999px;padding:7px 12px;background:#fff;color:#04101f;font-weight:600;cursor:pointer}
+.leaflet-control-attribution{background:rgba(4,16,31,.7)!important;color:var(--faint)!important}.leaflet-control-attribution a{color:var(--sky)!important}
+.leaflet-bar a{background:rgba(8,20,38,.9);color:#fff;border-color:var(--line)}
+.news{display:grid;gap:0}
+.news a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.news a:last-child{border:0}
+.news a:hover b{text-decoration:underline}
+.news b{font-weight:500}.news small{color:var(--faint);font-size:13px;white-space:nowrap}
+</style>
+<section class="view" id="v-live" data-photo="2">
+ <div class="wrap sec">
+  <div class="head rv"><h2>Campus, <em class="s">right now.</em></h2><p>Live weather and air quality for Homewood and East Baltimore, every JHU building on one map, and the latest sustainability news.</p></div>
+  <div class="b">
+   <div class="c" id="wxCards"></div>
+   <div class="g t s12 rv" id="mapCard">
+    <div class="maptools"><span class="lbl" style="margin-inline-end:auto">Campus map · buildings colored by this week's avoided emissions</span>
+     <label><input type="checkbox" id="lyrBld" checked> JHU buildings</label>
+     <label><input type="checkbox" id="lyrBeps"> Maryland energy-standard buildings</label>
+    </div>
+    <div class="mapbox" id="map"><div class="mapnote" id="mapNote">Loading the map…</div></div>
+    <div class="legend"><span><i style="background:#5fe09a"></i>High</span><span><i style="background:#8cc4f2"></i>Some activity</span><span><i style="background:rgba(255,255,255,.35)"></i>No logs yet</span><span><i style="background:#f5cf3a;border-radius:50%"></i>Covered by Maryland BEPS</span></div>
+    <p class="src" id="mapSrc">Map data © OpenStreetMap contributors · Basemap © CARTO · Building outlines from OpenStreetMap · Covered buildings: Maryland Department of the Environment.</p>
+   </div>
+   <div class="g t s7 rv"><span class="lbl">Sustainability news</span><div class="news" id="news"></div><p class="src" id="newsSrc"></p></div>
+   <div class="g t s5 rv" style="--d:1">
+    <span class="lbl">Where this comes from</span>
+    <p class="mute">Weather and air quality: Open-Meteo, refreshed every 15 minutes, no tracking. Air quality is modeled, not a sensor reading.</p>
+    <p class="mute">Buildings: OpenStreetMap, refreshed daily. Maryland energy-standard buildings: the state's list of buildings 35,000 sq ft and larger covered by its Building Energy Performance Standards. The list doesn't say who owns each building.</p>
+    <p class="mute">News: JHU Sustainability and Hub feeds, refreshed daily.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ BUILDINGS ============ -->
+<style>
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctrl .toggle{margin:0}
+.lb{display:grid;gap:6px}
+.lbr{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 14px;border-radius:16px;cursor:pointer;border:1px solid transparent;background:none;text-align:start;width:100%;transition:background .2s,border-color .2s}
+.lbr:hover{background:rgba(255,255,255,.06)}
+.lbr.sel{background:rgba(255,255,255,.1);border-color:var(--line)}
+.lbr .n{font-family:var(--serif);font-style:italic;font-size:26px;line-height:1;color:var(--gold)}
+.lbr .nm{font-weight:500}.lbr .nm small{display:block;color:var(--faint);font-size:13px;font-weight:400}
+.lbr .v{font-variant-numeric:tabular-nums;font-weight:600;text-align:end}.lbr .v small{display:block;font-weight:400;color:var(--faint);font-size:12px}
+.lbr .tr{grid-column:2/4;height:6px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}
+.lbr .tr i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#2fb571,#5fe09a);width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.lbr.mine .nm::after{content:"Your building";margin-inline-start:8px;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--gold);color:#04101f;vertical-align:2px}
+.empty{padding:22px;border-radius:18px;border:1px dashed rgba(255,255,255,.25);color:var(--mute);display:grid;gap:8px}
+.slot{border:1.5px dashed rgba(255,255,255,.28);border-radius:18px;padding:18px;display:grid;gap:10px;color:var(--mute);min-height:170px;align-content:center;background:repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 10px,transparent 10px 20px)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.facts div{padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.2)}
+.facts span{display:block;font-size:12px;color:var(--faint)}.facts b{font-weight:500}
+.meter svg{width:100%;height:180px;display:block}
+</style>
+<section class="view" id="v-buildings" data-photo="1">
+ <div class="wrap sec">
+  <div class="head rv"><h2>Which building is <em class="s">greenest?</em></h2><p>Every action logged in Green Jay counts for the student's building. Pick a period and a measure, then open any building for its profile.</p></div>
+  <div class="b">
+   <div class="g t s7 rv">
+    <div class="ctrl">
+     <div class="toggle" role="group" aria-label="Period" id="lbPeriod"><button type="button" data-v="7d" aria-pressed="true">This week</button><button type="button" data-v="q" aria-pressed="false">This quarter</button><button type="button" data-v="all" aria-pressed="false">All time</button></div>
+     <div class="toggle" role="group" aria-label="Measure" id="lbMetric"><button type="button" data-v="kg" aria-pressed="true">kg avoided</button><button type="button" data-v="pp" aria-pressed="false">Per person</button><button type="button" data-v="n" aria-pressed="false">Actions</button></div>
+    </div>
+    <div class="ctrl"><div class="toggle" role="group" aria-label="Building type" id="lbType"><button type="button" data-v="all" aria-pressed="true">All</button><button type="button" data-v="residence" aria-pressed="false">Residences</button><button type="button" data-v="academic" aria-pressed="false">Academic</button><button type="button" data-v="student life" aria-pressed="false">Student life</button></div></div>
+    <div class="lb" id="lb"></div>
+    <p class="src" id="lbNote"></p>
+   </div>
+   <div class="g t s5 rv" style="--d:1;align-self:start" id="prof">
+    <span class="lbl">Building profile</span>
+    <h3 id="pName" style="font-size:28px;font-weight:300">Choose a building</h3>
+    <p class="mute" id="pSub">Select a row in the leaderboard or a building on the map.</p>
+    <div class="facts" id="pFacts"></div>
+    <div id="pMeter"></div>
+    <div class="cta" id="pBtns" style="display:none;gap:10px;flex-wrap:wrap"><button class="btn" type="button" id="pMine">Make this my building</button><a class="btn glass" href="#live" id="pMap">Show on map</a></div>
+   </div>
+   <div class="g t s12 rv"><span class="lbl">Building energy meters</span>
+    <div class="b" style="gap:12px">
+     <div class="s8"><p class="mute">JHU doesn't publish meter-by-meter energy data yet. Each building profile has a ready slot for monthly electricity, gas, steam and chilled water. When the Office of Climate &amp; Sustainability or Facilities shares data, it is dropped into <code>data/meters/</code> and the charts appear automatically, next to the student leaderboard.</p></div>
+     <div class="s4"><div class="slot"><b>Meter data slot</b><span>Monthly kWh, therms, steam and chilled water per building</span></div></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ REPORTS ============ -->
+<style>
+.qsel{display:flex;flex-wrap:wrap;gap:8px}
+.qsel button{border:1px solid var(--line);background:rgba(255,255,255,.08);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer;font-weight:500}
+.qsel button[aria-pressed=true]{background:#fff;color:#04101f}
+.dl{display:flex;flex-wrap:wrap;gap:10px}
+.dl a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.08);text-decoration:none;font-weight:500}
+.dl a:hover{background:rgba(255,255,255,.16)}
+.dl svg{width:18px;height:18px}
+.count{font-family:var(--serif);font-style:italic;color:var(--gold)}
+</style>
+<section class="view" id="v-reports" data-photo="3">
+ <div class="wrap sec">
+  <div class="head rv"><h2>Published <em class="s">every quarter.</em></h2><p>Each quarter, Green Jay publishes what the community logged: a report page, a typeset PDF and anonymized open data. Small groups are merged so no one can be singled out.</p></div>
+  <div class="b">
+   <div class="g t s7 rv" id="qNow">
+    <span class="lbl" id="qNowLbl">This quarter so far</span>
+    <div class="figs" id="qNowFigs"></div>
+    <p class="mute" id="qNext"></p>
+   </div>
+   <div class="g t s5 rv" style="--d:1">
+    <span class="lbl">How publishing works</span>
+    <p class="mute">On the first day of each quarter, an automated job reads the anonymous totals, writes the report, typesets the PDF and adds open CSV files to this site's public repository.</p>
+    <p class="mute">Open data is free to reuse with credit to Green Jay. Buildings with fewer than 3 participants are merged into "Other".</p>
+   </div>
+   <div class="g t s12 rv" id="qPub">
+    <span class="lbl">Published reports</span>
+    <div class="qsel" id="qList"></div>
+    <div id="qBody"></div>
+   </div>
+  </div>
+ </div>
+</section>
 </main>
+
 
 <style>
 footer{padding-block:8px 48px}
@@ -419,195 +601,11 @@ footer a{color:var(--sky)}
  </div>
 </footer>
 
-<script>
-{
-document.documentElement.classList.add('js');
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:0});
-
-/* ---------- campus photos (Wikimedia Commons, chris.rycroft) ---------- */
-const FP=f=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width=1920';
-const PHOTOS=['Gilman_Hall_on_Keyser_Quad.jpg','Panorama_of_the_Keyser_Quad_from_the_steps_of_Gilman_Hall.jpg','Clark_Hall_on_the_Decker_Quad.jpg','Gilman_Hall_and_the_Keyser_Quad.jpg','Panorama_of_buildings_on_the_Decker_Quad.jpg'];
-const stage=$('#stage'),imgs=[];
-PHOTOS.forEach((f,i)=>{const im=new Image();im.alt='';im.decoding='async';im.referrerPolicy='no-referrer';im.dataset.i=i;im.onerror=()=>im.remove();im.onload=()=>{im.dataset.ok=1;if(+stage.dataset.cur===i)im.classList.add('show')};if(i===0)im.fetchPriority='high';im.src=FP(f);stage.appendChild(im);imgs[i]=im});
-function showPhoto(i){stage.dataset.cur=i;imgs.forEach((im,j)=>im&&im.classList.toggle('show',j===i&&im.dataset.ok==='1'))}
-
-/* ---------- reveal ---------- */
-const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'}):null;
-function reveal(scope){scope.querySelectorAll('.rv:not(.in)').forEach(el=>io?io.observe(el):el.classList.add('in'))}
-
-/* ---------- data ---------- */
-const GOALS=[
- {v:77,c:'#8cc4f2',h:'Clean electricity',p:'Goal: 100% renewable electricity by 2030.'},
- {v:37,c:'#f5cf3a',h:'Waste diverted',p:'Goal: 50% kept out of landfill and incineration by 2030.'},
- {v:60,c:'#5fe09a',h:'Emissions cut since 2008',p:'21% since the 2022 baseline. Goal: net zero by 2040.'}];
-const EM={market:{s2:63544.896,label:'market-based'},location:{s2:150602.41,label:'location-based'},
- s1:[['Stationary combustion (boilers, power plant)',45390.552],['Vehicles',3626.649],['Refrigerant and other leaks',2314.046]]};
-const FOOD=[['Locally sourced (within 250 miles)',30,'g'],['Hyperlocal (within 25 miles)',8,'g'],['Spend meeting sustainability standards',20,'y'],['Locations composting in the kitchen',61,'']];
-const ITEMS=[
- ['banana peel','compost','Food scraps go in green.'],['apple core','compost','Food scraps go in green.'],['coffee grounds','compost','Food scraps go in green.'],
- ['coffee cup (paper)','compost','Paper cups are food paper: compost, not recycling. Plastic lids: compost only if marked #7/PLA, otherwise trash.'],
- ['paper napkin','compost','Food-soiled paper goes in compost.'],['paper plate','compost','Food paper goes in compost.'],
- ['pizza box','compost','Greasy food paper isn\'t accepted in recycling. JHU lists fiber food containers as compost.'],
- ['meat and bones','compost','Meat and dairy are accepted in JHU compost.'],['cheese and dairy','compost','Meat and dairy are accepted in JHU compost.'],['bread and rice','compost','Grains go in compost.'],
- ['compostable cutlery (PLA)','compost','Compostable plastic marked #7 or PLA goes in compost.'],['Hopkins Dining to-go box','compost','Hopkins Dining to-go packaging is compostable.'],
- ['fruit with sticker','compost','Peel the sticker off and trash it first; the fruit goes in compost.'],
- ['office paper','recycle','Clean, empty paper.','paper'],['envelope','recycle','Envelopes are accepted.','paper'],['newspaper','recycle','Accepted.','paper'],['magazine','recycle','Accepted.','paper'],['book','recycle','Books are accepted.','paper'],
- ['cardboard box','recycle','Flatten it. Clean and dry only.','paper'],['cereal box (paperboard)','recycle','Paperboard is accepted.','paper'],
- ['aluminum can','recycle','Empty and rinse.','cont'],['steel food can','recycle','Empty and rinse.','cont'],['plastic water bottle (#1)','recycle','Empty it first.','cont'],['milk jug (#2)','recycle','Rinse it first.','cont'],
- ['glass bottle','glass','','cont'],
- ['chip bag','trash','','tc'],['candy wrapper','trash','','tc'],
- ['plastic bag','trash','Plastic bags jam recycling machines. Trash.'],['plastic wrap','trash','Film plastic goes in trash.'],['produce sticker','trash','Stickers contaminate compost. Trash.'],
- ['styrofoam cup','special','Not accepted in recycling or compost. At Homewood, Styrofoam #6 is collected separately by work order; elsewhere, trash.'],
- ['pen or marker','special','TerraCycle at Homewood (work order); otherwise trash.'],
- ['laptop','special','Electronics are recycled on all campuses. Contact your divisional Facilities office.'],['phone charger or cable','special','Cords are recycled as electronics. Contact your divisional Facilities office.'],['old monitor or printer','special','Recycled as electronics. Contact your divisional Facilities office.']];
-const DUAL=['hw','kes','med','mtw'];
-const CNAME={hw:'Homewood',med:'School of Medicine',sph:'Bloomberg School of Public Health',nur:'School of Nursing',pea:'Peabody',kes:'Keswick',mtw:'Mt. Washington',dc:'Washington, D.C.',apl:'APL',eas:'Eastern'};
-const MEALS=[['beef','Beef',25],['lamb','Lamb',20],['cheese','Cheese',8.4],['pork','Pork',6.5],['chicken','Chicken',4.3],['eggs','Eggs',3.8],['fish','Farmed fish',3.5],['tofu','Tofu',1.6],['nuts','Nuts',0.8],['beans','Beans',0.65],['peas','Peas or lentils',0.4]];
-const HABITS=[['cup','Reusable cup or bottle'],['compost','Composted food scraps'],['sort','Sorted my waste right'],['ffa','Free Food Alert pickup'],['lights','Lights and chargers off'],['used','Bought secondhand'],['bag','Brought my own bag'],['event','Went to a green event']];
-const ORGS=[
- ['Alternative Protein Project','hw','Builds technology frameworks for nutritious, sustainable, equitable and ethical food systems.'],
- ['Engineers Without Borders','hw','Partners with communities on environmentally and economically sustainable engineering projects.'],
- ['Experiential Education','hw','Outdoor trips that get you into nature and teach environmental stewardship.'],
- ['GreenHacks','hw','Competitive ideation events that spark sustainable design solutions.'],
- ['Hopkins Student Wind Energy Team','hw','Hands-on wind turbine design, testing and wind farm siting.'],
- ['Undergraduates for Sustainability in Hospitals','hw','Works with Baltimore hospitals to reduce their environmental impact.'],
- ['Real Food at Hopkins','hw','Real Food Challenge chapter for local, sustainable, humane and fair food.'],
- ['Refuel Our Future','hw','Advocates divesting from fossil fuel companies to protect public health.'],
- ['Sustainable Hopkins Innovative Projects','hw','SHIP: students who identify, promote and carry out campus sustainability projects.'],
- ['SGA Health, Safety & Sustainability','hw','Brings student interests to campus facilities and development decisions.'],
- ['Students for Environmental Action','hw','Environmental advocacy, outreach and awareness on Homewood.'],
- ['Environmental Health & Engineering Student Org','sph','Connects students, staff and faculty of the EHE department (members only).'],
- ['Hopkins Eco-Collective','sph','Graduate students advocating sustainable practices at the School of Public Health.'],
- ['Planetary Health Alliance','med','An inclusive, cross-discipline movement to protect planetary health.'],
- ['Net Impact','any','Socially sound, economically just and environmentally sustainable business.'],
- ['JHU Cycling Club','any','Riding and racing for all levels; open to all students, faculty and staff.'],
- ['JHU PLAN chapter','any','Part of the Post-Landfill Action Network student zero-waste movement.'],
- ['Blue Jay\'s Perch Community Garden','eas','Teaches and practices safe, sustainable food production with the community.']];
-const OCAMP={hw:'Homewood',sph:'Public Health',med:'Medicine',eas:'Eastern',any:'All campuses'};
-const CHAL=[
- {h:'Car-free week',p:'7 trips by foot, bike, shuttle or transit.',goal:7,f:e=>e.k==='trip'&&e.mode!=='car'&&e.mode!=='carpool'},
- {h:'Five plant-based meals',p:'Tofu, beans, peas, lentils or nuts.',goal:5,f:e=>e.k==='meal'&&['tofu','beans','peas','nuts'].includes(e.p)},
- {h:'Zero-waste habits',p:'10 habits: cups, compost, sorting and more.',goal:10,f:e=>e.k==='habit'}];
-const CAR=0.40;
-
-/* ---------- router ---------- */
-const VIEWS=['home','footprint','guide','tracker','involved'];
-function route(){
- let h=location.hash.slice(1)||'home',anchor=null;
- if(!VIEWS.includes(h)){const el=document.getElementById(h);const v=el&&el.closest('.view');if(v){anchor=el;h=v.id.slice(2)}else h='home'}
- const view=$('#v-'+h);
- $$('.view').forEach(v=>v.classList.toggle('on',v===view));
- $$('.tabs a,.tabbar a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- showPhoto(+view.dataset.photo);
- reveal(view);reveal($('footer'));
- if(anchor)setTimeout(()=>anchor.scrollIntoView({behavior:'smooth',block:'start'}),80);else window.scrollTo(0,0);
- if(h==='footprint')setTimeout(animateData,250);
-}
-addEventListener('hashchange',route);
-
-/* ---------- footprint ---------- */
-$('#goals').innerHTML=GOALS.map((g,i)=>{const r=42,C=2*Math.PI*r;return `<div class="g t s4 rv" style="--d:${i}"><div class="goal"><svg class="ring" viewBox="0 0 104 104" role="img" aria-label="${g.v} percent"><circle cx="52" cy="52" r="${r}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="9"/><circle cx="52" cy="52" r="${r}" fill="none" stroke="${g.c}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${C*(1-g.v/100)}" transform="rotate(-90 52 52)" style="transition:stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1)"/><text x="52" y="60" text-anchor="middle">${g.v}%</text></svg><div style="display:grid;gap:6px"><h3>${g.h}</h3><p class="mute" style="font-size:15px">${g.p}</p></div></div></div>`}).join('');
-let mode='market';
-function drawEm(){
- const s1=EM.s1.reduce((a,b)=>a+b[1],0),s2=EM[mode].s2,max=Math.max(s2,EM.s1[0][1]);
- const rows=[...EM.s1.map(r=>[r[0],r[1],'']),['Bought electricity, steam and chilled water',s2,'g']];
- $('#emBars').innerHTML=rows.map(r=>`<div class="bar"><div class="lab"><span>${r[0]}</span><b>${fmt(r[1])} t</b></div><div class="tr"><div class="fill ${r[2]}" data-w="${(r[1]/max*100).toFixed(1)}"></div></div></div>`).join('');
- $('#emNote').textContent=`Total (${EM[mode].label}): ${fmt(s1+s2)} t CO₂e, of which Scope 1 is ${fmt(s1)} t. ${mode==='market'?'Clean-power contracts shrink bought energy far below the grid average.':'On the grid-average method, bought energy is the largest source.'}`;
- requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#emBars .fill').forEach(f=>f.style.width=f.dataset.w+'%')));
-}
-$$('.toggle button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;$$('.toggle button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawEm()}));
-$('#foodBars').innerHTML=FOOD.map(f=>`<div class="bar"><div class="lab"><span>${f[0]}</span><b>${f[1]}%</b></div><div class="tr"><div class="fill ${f[2]}" data-w="${f[1]}"></div></div></div>`).join('');
-function animateData(){drawEm();$$('#foodBars .fill').forEach(f=>f.style.width=f.dataset.w+'%');$$('.ring circle[data-off]').forEach(c=>c.style.strokeDashoffset=c.dataset.off)}
-
-/* ---------- sorter ---------- */
-const ICON={
- compost:'<svg viewBox="0 0 56 56" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 44c0-18 12-30 32-30-2 20-14 32-32 30zM12 44l16-16"/></svg>',
- recycle:'<svg viewBox="0 0 56 56" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 14l6-6 6 6M28 8v14M12 34l-2 8 8 2M10 42l12-7M46 34l2 8-8 2M48 42l-12-7"/></svg>',
- trash:'<svg viewBox="0 0 56 56" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16h36M22 16v-6h12v6M14 16l3 32h22l3-32"/></svg>',
- special:'<svg viewBox="0 0 56 56" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="28" cy="28" r="18"/><path d="M28 18v12M28 37v1"/></svg>'};
-const LABEL={compost:'Compost · green bin',recycle:'Recycling · blue bin',trash:'Trash · gray bin',special:'Special handling'};
-$('#items').innerHTML=ITEMS.map(i=>`<option value="${esc(i[0])}">`).join('');
-const POP=['coffee cup (paper)','pizza box','plastic water bottle (#1)','chip bag','glass bottle','styrofoam cup','banana peel','laptop'];
-$('#chips').innerHTML=POP.map(p=>`<button type="button">${esc(p)}</button>`).join('');
-$$('#chips button').forEach(b=>b.addEventListener('click',()=>{$('#q').value=b.textContent;sort()}));
-function streamNote(){const c=$('#campus').value;$('#stream').textContent=(DUAL.includes(c)?`${CNAME[c]} uses dual-stream recycling: paper and cardboard go in a separate bin from cans, bottles and containers.`:`${CNAME[c]} uses single-stream recycling: all recyclables share one bin.`)+(c==='pea'?' Compost at Peabody is only in the dining hall.':'')}
-function sort(){
- const q=$('#q').value.trim().toLowerCase(),c=$('#campus').value;streamNote();if(!q)return;
- const it=ITEMS.find(i=>i[0]===q)||ITEMS.find(i=>i[0].includes(q))||ITEMS.find(i=>q.split(/\s+/).some(w=>w.length>2&&i[0].includes(w)));
- const box=$('#answer');
- if(!it){box.className='g t s5 answer rv in';box.innerHTML=`<div class="top2">${ICON.special}<h3>Not on our list yet</h3></div><p>Check the bin sign. JHU's rule when unsure: gray trash, so it doesn't spoil a bin of recycling or compost.</p>`;return}
- let bin=it[1],msg=it[2];
- if(bin==='glass'){bin='recycle';msg=c==='hw'?'At Homewood, glass is accepted only in recycling bins in academic buildings. In residence halls and dining areas, use trash.':'Clean, empty glass goes in recycling with cans and bottles. Check the bin sign, as glass rules vary.'}
- if(it[3]==='tc'){if(c==='hw'){bin='special';msg='At Homewood, chip bags and wrappers can go to TerraCycle (request by work order). Otherwise, gray trash.'}else msg='Gray trash. TerraCycle collection is Homewood-only.'}
- if(bin==='compost'&&c==='pea')msg+=' At Peabody, compost bins are only in the dining hall; elsewhere use trash.';
- let extra='';
- if(bin==='recycle'&&it[3])extra=DUAL.includes(c)?(it[3]==='paper'?' On this campus: the paper and cardboard bin.':' On this campus: the cans, bottles and containers bin, not the paper bin.'):' On this campus all recyclables share one bin.';
- box.className='g t s5 answer rv in '+bin;
- box.innerHTML=`<div class="top2">${ICON[bin]}<div><p class="src" style="color:rgba(255,255,255,.8)">${esc(it[0])} · ${esc(CNAME[c])}</p><h3>${LABEL[bin]}</h3></div></div><p>${esc(msg+extra)}</p>`;
-}
-$('#q').addEventListener('input',()=>{if(ITEMS.some(i=>i[0]===$('#q').value.trim().toLowerCase()))sort()});
-$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sort()}});
-$('#q').addEventListener('change',sort);
-$('#campus').addEventListener('change',()=>{streamNote();sort()});
-streamNote();
-
-/* ---------- tracker ---------- */
-const KEY='greenjay.v1';
-let S={entries:[]};
-try{const raw=localStorage.getItem(KEY);if(raw)S=JSON.parse(raw)}catch(e){}
-if(!S||!Array.isArray(S.entries))S={entries:[]};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const dayKey=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
-let meal='chicken',habit='cup',kind='trip';
-$('#mealOpts').innerHTML=MEALS.map(m=>`<button type="button" data-v="${m[0]}" aria-pressed="${m[0]===meal}">${m[1]}</button>`).join('');
-$('#habitOpts').innerHTML=HABITS.map(h=>`<button type="button" data-v="${h[0]}" aria-pressed="${h[0]===habit}">${h[1]}</button>`).join('');
-$$('#mealOpts button').forEach(b=>b.addEventListener('click',()=>{meal=b.dataset.v;$$('#mealOpts button').forEach(x=>x.setAttribute('aria-pressed',x===b));preview()}));
-$$('#habitOpts button').forEach(b=>b.addEventListener('click',()=>{habit=b.dataset.v;$$('#habitOpts button').forEach(x=>x.setAttribute('aria-pressed',x===b));preview()}));
-$$('.seg button').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.k;$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));['trip','meal','habit'].forEach(k=>$('#f-'+k).hidden=k!==kind);preview()}));
-const tripAvoid=(m,mi)=>m==='car'?0:m==='carpool'?mi*CAR/2:mi*CAR;
-const mealKg=p=>MEALS.find(m=>m[0]===p)[2]/4;
-const mealAvoid=p=>Math.max(0,mealKg('beef')-mealKg(p));
-const MODE={walk:'Walked',bike:'Biked',shuttle:'JHU shuttle',transit:'MTA transit',circ:'Free city/college bus',carpool:'Carpool',car:'Drove alone'};
-function preview(){
- $('#preview').textContent=kind==='trip'?`This trip avoids about ${tripAvoid($('#tmode').value,+$('#tmiles').value||0).toFixed(2)} kg CO₂e vs driving alone.`:kind==='meal'?`A ${MEALS.find(m=>m[0]===meal)[1].toLowerCase()} meal is about ${mealKg(meal).toFixed(2)} kg CO₂e, ${mealAvoid(meal).toFixed(2)} kg less than beef.`:'Habits count toward your streak and challenges.';
-}
-$('#tmode').addEventListener('change',preview);$('#tmiles').addEventListener('input',preview);
-function add(e){S.entries.unshift(e);S.entries=S.entries.slice(0,500);save();render()}
-$('#f-trip').addEventListener('submit',e=>{e.preventDefault();const mi=Math.min(500,Math.max(0,+$('#tmiles').value||0));if(!mi)return;const m=$('#tmode').value;add({k:'trip',mode:m,mi,kg:tripAvoid(m,mi),t:Date.now()})});
-$('#f-meal').addEventListener('submit',e=>{e.preventDefault();add({k:'meal',p:meal,kg:mealAvoid(meal),t:Date.now()})});
-$('#f-habit').addEventListener('submit',e=>{e.preventDefault();add({k:'habit',h:habit,kg:0,t:Date.now()})});
-function render(){
- const d0=new Date();d0.setHours(0,0,0,0);d0.setDate(d0.getDate()-6);const wk=S.entries.filter(e=>e.t>=d0.getTime());
- const kg=wk.reduce((a,e)=>a+(e.kg||0),0);
- $('#kAvoid').textContent=kg<10?kg.toFixed(1):fmt(kg);
- $('#kHab').textContent=wk.filter(e=>e.k==='habit').length;
- const days=new Set(S.entries.map(e=>dayKey(e.t)));let st=0;const d=new Date();if(!days.has(dayKey(d)))d.setDate(d.getDate()-1);while(days.has(dayKey(d))){st++;d.setDate(d.getDate()-1)}
- $('#kStreak').textContent=st;
- const per=[];for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const k=dayKey(x);per.push([x,S.entries.filter(e=>dayKey(e.t)===k).reduce((a,e)=>a+(e.kg||0),0),i===0])}
- const mx=Math.max(1,...per.map(p=>p[1]));
- $('#week').innerHTML=per.map(p=>`<div class="day${p[2]?' today':''}"><em>${p[1]?p[1].toFixed(1):''}</em><i style="height:${Math.max(4,p[1]/mx*110)}px"></i><small>${p[0].toLocaleDateString('en-US',{weekday:'short'})}</small></div>`).join('');
- $('#log').innerHTML=S.entries.length?S.entries.slice(0,30).map((e,i)=>{const when=new Date(e.t).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'});const name=e.k==='trip'?`${MODE[e.mode]||'Trip'}, ${e.mi} mi`:e.k==='meal'?`${(MEALS.find(m=>m[0]===e.p)||['','Meal'])[1]} meal`:(HABITS.find(h=>h[0]===e.h)||['','Habit'])[1];return `<div class="ent"><div>${esc(name)}<small>${esc(when)}</small></div><b>${e.k==='habit'?'habit':'−'+(e.kg||0).toFixed(2)+' kg'}</b><button type="button" data-i="${i}" aria-label="Delete entry">✕</button></div>`}).join(''):'<p class="mute">Nothing logged yet. Your first entry starts your streak.</p>';
- $$('#log button').forEach(b=>b.addEventListener('click',()=>{S.entries.splice(+b.dataset.i,1);save();render()}));
- $('#equiv').textContent=kg>0?`≈ ${fmt(kg/CAR)} fewer miles driven in a typical car.`:'';
- $('#chal').innerHTML=CHAL.map((c,i)=>{const n=wk.filter(c.f).length,pct=Math.min(100,n/c.goal*100);return `<div class="g t s4 ch rv in"><span class="lbl">Challenge</span><h3>${c.h}</h3><p class="mute" style="font-size:15px">${c.p}</p><div class="trk"><i style="width:${pct}%"></i></div><b style="font-weight:500">${Math.min(n,c.goal)} / ${c.goal}${n>=c.goal?' · done':''}</b></div>`}).join('');
-}
-$('#mtable tbody').innerHTML=MEALS.map(m=>`<tr><td>${m[1]}</td><td>${m[2]}</td><td>${(m[2]/4).toFixed(2)}</td><td>${mealAvoid(m[0]).toFixed(2)}</td></tr>`).join('');
-preview();render();
-
-/* ---------- involved ---------- */
-let oc='all';
-const FILT=[['all','All'],['hw','Homewood'],['sph','Public Health'],['med','Medicine'],['eas','Eastern'],['any','All campuses']];
-$('#filt').innerHTML=FILT.map(f=>`<button type="button" data-c="${f[0]}" aria-pressed="${f[0]===oc}">${f[1]}</button>`).join('');
-function drawOrgs(){$('#orgs').innerHTML=ORGS.filter(o=>oc==='all'||o[1]===oc).map((o,i)=>`<div class="g t s4 rv" style="--d:${i%6}"><span class="tag">${OCAMP[o[1]]}</span><h3>${esc(o[0])}</h3><p class="mute" style="font-size:15px">${esc(o[2])}</p></div>`).join('');reveal($('#orgs'))}
-$$('#filt button').forEach(b=>b.addEventListener('click',()=>{oc=b.dataset.c;$$('#filt button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawOrgs()}));
-drawOrgs();
-
-addEventListener('claude:export',e=>e.detail.setRows('#orgs',ORGS.map(o=>({Group:o[0],Campus:OCAMP[o[1]],About:o[2]}))));
-$('#yrsLeft').textContent=Math.max(0,2040-new Date().getFullYear());
-route();
-}
-</script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>

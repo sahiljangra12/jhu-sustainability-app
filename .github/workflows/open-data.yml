@@ -1,0 +1,59 @@
+name: Open data and quarterly report
+
+on:
+  schedule:
+    - cron: "17 9 * * *"   # every day, 4:17 a.m. Baltimore time (EST)
+  workflow_dispatch:
+    inputs:
+      quarter:
+        description: "Force a report for this quarter, e.g. 2026-Q4 (leave empty for normal run)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: open-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Refresh open data (buildings, Maryland covered buildings, news)
+        run: python scripts/fetch_open_data.py
+
+      - name: Build quarterly report data
+        id: q
+        env:
+          QUARTER: ${{ github.event.inputs.quarter }}
+        run: python scripts/quarterly.py
+
+      - name: Typeset quarterly report PDF
+        if: steps.q.outputs.tex_dir != ''
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: report.tex
+          working_directory: ${{ steps.q.outputs.tex_dir }}
+
+      - name: Tidy LaTeX build files
+        if: steps.q.outputs.tex_dir != ''
+        run: |
+          cd "${{ steps.q.outputs.tex_dir }}"
+          rm -f *.aux *.log *.out *.fls *.fdb_latexmk
+
+      - name: Commit changes
+        run: |
+          git config user.name "sahiljangra12"
+          git config user.email "sfnu1@jh.edu"
+          git add data reports
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Refresh open data$( [ -n "${{ steps.q.outputs.tex_dir }}" ] && echo ' and publish quarterly report' )"
+          git push
