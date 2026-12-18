@@ -258,12 +258,20 @@ function scoreColor(name){const r=rowsFor('7d').find(x=>x.name===name);if(!r||(G
 function initMap(){
  if(!window.L){$('#mapNote').textContent='The map library could not load here. Open the live site to see the map.';return}
  if(map){map.invalidateSize();if(D.focus){focusB(D.focus);D.focus=null}return}
- const withGeo=D.buildings.filter(b=>b.lat);
  map=L.map('map',{scrollWheelZoom:false,zoomControl:true}).setView([39.3299,-76.6205],16);
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
  bLayer=L.layerGroup().addTo(map);cLayer=L.layerGroup();
+ drawShapes();
+ map.on('popupopen',e=>{const btn=e.popup.getElement().querySelector('[data-open]');if(btn)btn.addEventListener('click',()=>{location.hash='#buildings';setTimeout(()=>selectBuilding(btn.dataset.open),120)})});
+ $('#lyrBld').addEventListener('change',e=>e.target.checked?bLayer.addTo(map):map.removeLayer(bLayer));
+ $('#lyrBeps').addEventListener('change',e=>e.target.checked?cLayer.addTo(map):map.removeLayer(cLayer));
+ map.on('click',()=>map.scrollWheelZoom.enable());
+ if(D.focus){focusB(D.focus);D.focus=null}
+}
+function drawShapes(){if(!map||!window.L)return;const withGeo=D.buildings.filter(b=>b.lat);bLayer.clearLayers();cLayer.clearLayers();shapes={};
  const note=$('#mapNote');if(note)note.remove();
- if(!withGeo.length){const d=document.createElement('div');d.className='mapnote';d.style.pointerEvents='none';d.innerHTML='<span>Building outlines are being prepared from OpenStreetMap and will appear after the first daily data refresh.</span>';$('#map').appendChild(d)}
+  const old=$('#map .mapnote.wait');if(old)old.remove();
+ if(D.loaded&&!withGeo.length){const d=document.createElement('div');d.className='mapnote wait';d.style.pointerEvents='none';d.innerHTML='<span>Building outlines are being prepared from OpenStreetMap and will appear after the first daily data refresh.</span>';$('#map').appendChild(d)}
  withGeo.forEach(b=>{const [col]=scoreColor(b.name);const opt={color:col,weight:1.5,fillColor:col,fillOpacity:.45};
   const shp=b.poly&&b.poly.length>2?L.polygon(b.poly,opt):L.circleMarker([b.lat,b.lon],{...opt,radius:8});
   shp.bindPopup(()=>{const [,r]=scoreColor(b.name);return `<b>${esc(b.name)}</b><br><span style="color:rgba(255,255,255,.7)">${esc(b.type)} · ${esc(b.campus)}</span><br>${r?`${fmt(r.kg,1)} kg avoided this week`:'No logs this week'}<br><button type="button" data-open="${esc(b.name)}">Open profile</button>`});
@@ -271,11 +279,6 @@ function initMap(){
  D.covered.forEach(c=>{const P=c.properties||{},ub=P.ubid_combi,ad=P.first_addr,sq=P.mde_sf,ty=P.espm_prope;
   L.circleMarker([c.lat,c.lon],{radius:6,color:'#f5cf3a',weight:2,fillColor:'#f5cf3a',fillOpacity:.6}).bindPopup(`<b>Maryland BEPS covered building</b><br>${ad?esc(ad)+'<br>':''}${ty?esc(ty)+'<br>':''}${sq?fmt(+sq)+' sq ft (state estimate)<br>':''}${ub?'<span style="color:rgba(255,255,255,.6)">ID '+esc(ub)+'</span>':''}`).addTo(cLayer)});
  if(!D.covered.length)$('#lyrBeps').parentElement.title='The Maryland list loads after the first daily data refresh';
- map.on('popupopen',e=>{const btn=e.popup.getElement().querySelector('[data-open]');if(btn)btn.addEventListener('click',()=>{location.hash='#buildings';setTimeout(()=>selectBuilding(btn.dataset.open),120)})});
- $('#lyrBld').addEventListener('change',e=>e.target.checked?bLayer.addTo(map):map.removeLayer(bLayer));
- $('#lyrBeps').addEventListener('change',e=>e.target.checked?cLayer.addTo(map):map.removeLayer(cLayer));
- map.on('click',()=>map.scrollWheelZoom.enable());
- if(D.focus){focusB(D.focus);D.focus=null}
 }
 function focusB(name){const s=shapes[name];if(!s||!map)return;map.setView(s.getBounds?s.getBounds().getCenter():s.getLatLng(),18);s.openPopup()}
 function styleMap(){Object.entries(shapes).forEach(([n,s])=>{const [col]=scoreColor(n);s.setStyle({color:col,fillColor:col})})}
@@ -324,10 +327,10 @@ preview();renderTracker();drawBoard();drawReportsNow();
 route();
 (async()=>{
  const [bj,cj,nj,rj]=await Promise.all([jget('data/buildings.json').catch(()=>null),jget('data/covered_buildings.json').catch(()=>null),jget('data/news.json').catch(()=>null),jget('reports/index.json').catch(()=>null)]);
- D.buildings=(bj&&bj.buildings)||[];D.covered=(cj&&cj.buildings)||[];D.news=(nj&&nj.items)||[];D.reports=rj||{quarters:[]};
+ D.buildings=(bj&&bj.buildings)||[];D.loaded=true;D.covered=(cj&&cj.buildings)||[];D.news=(nj&&nj.items)||[];D.reports=rj||{quarters:[]};
  $('#newsSrc').textContent=nj&&nj.updated?'Updated '+new Date(nj.updated).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'Selected JHU Hub stories.';
  fillBuildingSelect();drawNews();drawReports();drawBoard();
- if(current==='live')initMap();
+ if(map)drawShapes();else if(current==='live')initMap();
  refreshTotals();
 })();
 loadWeather();setInterval(loadWeather,15*60000);
