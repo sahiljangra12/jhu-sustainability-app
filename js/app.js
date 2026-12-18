@@ -204,7 +204,7 @@ async function selectBuilding(name){
  if(b&&b.address)facts.push(['Address',b.address]);
  if(b&&b.levels)facts.push(['Floors',b.levels]);
  if(b&&b.start)facts.push(['Built',b.start]);
- if(cov){const ub=pick(cov.properties,/ubid/i),sq=pick(cov.properties,/sq|area|gfa/i);facts.push(['Maryland BEPS','Covered building'+(ub?' · '+ub:'')]);if(sq)facts.push(['State-estimated size',fmt(+sq)+' sq ft'])}
+ if(cov){const P=cov.properties||{};facts.push(['Maryland BEPS','Covered building'+(P.ubid_combi?' · '+P.ubid_combi:'')]);if(P.mde_sf)facts.push(['State-estimated size',fmt(+P.mde_sf)+' sq ft']);if(P.espm_prope)facts.push(['State property type',P.espm_prope])}
  $('#pFacts').innerHTML=facts.map(f=>`<div><span>${esc(f[0])}</span><b>${esc(f[1])}</b></div>`).join('');
  $('#pMine').textContent=S.building===name?'This is your building':'Make this my building';
  $('#pMap').style.display=b&&b.lat?'':'none';
@@ -268,8 +268,8 @@ function initMap(){
   const shp=b.poly&&b.poly.length>2?L.polygon(b.poly,opt):L.circleMarker([b.lat,b.lon],{...opt,radius:8});
   shp.bindPopup(()=>{const [,r]=scoreColor(b.name);return `<b>${esc(b.name)}</b><br><span style="color:rgba(255,255,255,.7)">${esc(b.type)} · ${esc(b.campus)}</span><br>${r?`${fmt(r.kg,1)} kg avoided this week`:'No logs this week'}<br><button type="button" data-open="${esc(b.name)}">Open profile</button>`});
   shp.addTo(bLayer);shapes[b.name]=shp});
- D.covered.forEach(c=>{const ub=pick(c.properties,/ubid/i),ad=pick(c.properties,/addr|street|location/i),sq=pick(c.properties,/sq|area|gfa/i);
-  L.circleMarker([c.lat,c.lon],{radius:6,color:'#f5cf3a',weight:2,fillColor:'#f5cf3a',fillOpacity:.6}).bindPopup(`<b>Maryland BEPS covered building</b><br>${ad?esc(ad)+'<br>':''}${sq?fmt(+sq)+' sq ft (state estimate)<br>':''}${ub?'<span style="color:rgba(255,255,255,.6)">ID '+esc(ub)+'</span>':''}`).addTo(cLayer)});
+ D.covered.forEach(c=>{const P=c.properties||{},ub=P.ubid_combi,ad=P.first_addr,sq=P.mde_sf,ty=P.espm_prope;
+  L.circleMarker([c.lat,c.lon],{radius:6,color:'#f5cf3a',weight:2,fillColor:'#f5cf3a',fillOpacity:.6}).bindPopup(`<b>Maryland BEPS covered building</b><br>${ad?esc(ad)+'<br>':''}${ty?esc(ty)+'<br>':''}${sq?fmt(+sq)+' sq ft (state estimate)<br>':''}${ub?'<span style="color:rgba(255,255,255,.6)">ID '+esc(ub)+'</span>':''}`).addTo(cLayer)});
  if(!D.covered.length)$('#lyrBeps').parentElement.title='The Maryland list loads after the first daily data refresh';
  map.on('popupopen',e=>{const btn=e.popup.getElement().querySelector('[data-open]');if(btn)btn.addEventListener('click',()=>{location.hash='#buildings';setTimeout(()=>selectBuilding(btn.dataset.open),120)})});
  $('#lyrBld').addEventListener('change',e=>e.target.checked?bLayer.addTo(map):map.removeLayer(bLayer));
@@ -325,7 +325,7 @@ route();
 (async()=>{
  const [bj,cj,nj,rj]=await Promise.all([jget('data/buildings.json').catch(()=>null),jget('data/covered_buildings.json').catch(()=>null),jget('data/news.json').catch(()=>null),jget('reports/index.json').catch(()=>null)]);
  D.buildings=(bj&&bj.buildings)||[];D.covered=(cj&&cj.buildings)||[];D.news=(nj&&nj.items)||[];D.reports=rj||{quarters:[]};
- if(nj&&nj.updated)$('#newsSrc').textContent='Updated '+new Date(nj.updated).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+ $('#newsSrc').textContent=nj&&nj.updated?'Updated '+new Date(nj.updated).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'Selected JHU Hub stories.';
  fillBuildingSelect();drawNews();drawReports();drawBoard();
  if(current==='live')initMap();
  refreshTotals();

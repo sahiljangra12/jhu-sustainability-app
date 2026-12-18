@@ -64,28 +64,23 @@ def fetch_buildings():
     boxes = "".join(
         f'way["building"]["name"]({s},{w},{n},{e});' for (s, w, n, e) in CAMPUS_BOXES.values()
     )
-    q = f"""[out:json][timeout:90];
-area["amenity"="university"]["name"~"Johns Hopkins",i]->.c;
-(way(area.c)["building"]["name"]; {boxes});
-out tags geom;"""
+    q = f"[out:json][timeout:90];({boxes});out tags geom;"
     raw = None
-    for ep in ("https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"):
-        try:
-            raw = json.loads(http(ep, urllib.parse.urlencode({"data": q}).encode()))
+    mirrors = ("https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter",
+               "https://maps.mail.ru/osm/tools/overpass/api/interpreter", "https://overpass.kumi.systems/api/interpreter")
+    for attempt in range(3):
+        for ep in mirrors:
+            try:
+                raw = json.loads(http(ep, urllib.parse.urlencode({"data": q}).encode()))
+                print("overpass ok", ep)
+                break
+            except Exception as e:
+                print("overpass failed", ep, e)
+        if raw:
             break
-        except Exception as e:
-            print("overpass failed", ep, e)
+        time.sleep(20)
     if not raw:
         return False
-
-    # which OSM ways sit inside a JHU university area (second query, ids only)
-    inside = set()
-    try:
-        r2 = json.loads(http("https://overpass-api.de/api/interpreter", urllib.parse.urlencode({"data":
-            '[out:json][timeout:60];area["amenity"="university"]["name"~"Johns Hopkins",i]->.c;way(area.c)["building"]["name"];out ids;'}).encode()))
-        inside = {el["id"] for el in r2.get("elements", [])}
-    except Exception as e:
-        print("inside-area query failed", e)
 
     osm = []
     for el in raw.get("elements", []):
@@ -98,7 +93,8 @@ out tags geom;"""
         osm.append({
             "osm": el["id"], "name": tags.get("name"), "tags": tags, "lat": round(lat, 6), "lon": round(lon, 6),
             "poly": [[round(p["lat"], 6), round(p["lon"], 6)] for p in g][:: max(1, len(g) // 60)],
-            "jhu": el["id"] in inside or "hopkins" in (tags.get("operator", "") + tags.get("owner", "")).lower(),
+            "jhu": "hopkins" in (tags.get("operator", "") + tags.get("owner", "") + tags.get("name", "")).lower()
+                   or (campus_of(lat, lon) == "Homewood" and tags.get("building") in ("university", "college", "dormitory")),
         })
     by_name = {}
     for o in osm:
