@@ -159,7 +159,7 @@ p{margin:0}a{color:inherit}button,input,select{font:inherit;color:inherit}
 </style>
 <section class="view" id="v-home" data-photo="0">
  <div class="hero1" id="hero1">
-  <img alt="Gilman Hall on Keyser Quad, Homewood campus" decoding="async" fetchpriority="high" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/Gilman_Hall_on_Keyser_Quad.jpg?width=2400">
+  <img alt="Gilman Hall on Keyser Quad, Homewood campus" decoding="async" fetchpriority="high" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/Gilman_Hall_on_Keyser_Quad.jpg?width=1920">
   <div class="wrap h1in">
    <p class="kick">Johns Hopkins · Sustainability tracker</p>
    <h1>Mission:<br>net zero by 2040</h1>
@@ -200,7 +200,7 @@ p{margin:0}a{color:inherit}button,input,select{font:inherit;color:inherit}
   </div>
  </div>
 <div class="feat" id="feat">
-  <img alt="Buildings on the Decker Quad" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/Panorama_of_buildings_on_the_Decker_Quad.jpg?width=2400">
+  <img alt="Buildings on the Decker Quad" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/Panorama_of_buildings_on_the_Decker_Quad.jpg?width=1920">
   <div class="wrap fin"><p class="kick">Every building · every student</p><h2>Logged daily.<br>Published quarterly.</h2><p class="hsub">Anonymous logs roll up into building leaderboards and a quarterly report with open data.</p><div class="hcta"><a class="sbtn" href="#buildings">Building leaderboard</a><a class="sbtn ghost" href="#reports">Quarterly reports</a></div></div>
  </div>
 </section>
@@ -763,7 +763,7 @@ body{padding-bottom:0!important}
 .hero1{position:relative;height:100vh;min-height:620px;display:grid;align-items:end;overflow:hidden;background:#05080d}
 .hero1 img,.feat img,.phero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.4s ease,transform 9s cubic-bezier(.2,.6,.2,1)}
 .hero1 img.ok,.feat img.ok,.phero img.ok{opacity:1;transform:scale(1)}
-.hero1::after,.feat::after,.phero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.45) 45%,rgba(0,0,0,.25) 75%,rgba(0,0,0,.6) 100%)}
+.hero1::after,.feat::after,.phero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.94) 0%,rgba(0,0,0,.45) 45%,rgba(0,0,0,.2) 75%,rgba(0,0,0,.6) 100%),linear-gradient(90deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,0) 60%)}
 .wrap.h1in,.wrap.fin{position:relative;z-index:1;padding-bottom:clamp(96px,15vh,160px);display:grid;gap:18px;width:100%}
 .kick{font:600 14px/1 var(--disp);letter-spacing:.28em;text-transform:uppercase;color:var(--mute)}
 .hero1 h1,.feat h2{font:600 clamp(52px,8.4vw,120px)/.9 var(--disp);letter-spacing:.01em;text-transform:uppercase;max-width:12ch}
@@ -800,7 +800,6 @@ body.home .phero{display:none}
 .sec{padding-block:40px 60px}
 .view .head{display:none}
 .b{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1px;background:var(--line2);border:1px solid var(--line2)}
-.b>*,.b>.c>*{grid-column:span 12}
 .s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
 .g{background:#000;border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .t{padding:clamp(20px,2vw,30px);gap:14px}
@@ -866,8 +865,8 @@ footer h3{margin-bottom:6px}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="js/config.js?v=10"></script>
-<script src="js/data.js?v=10"></script>
-<script src="js/app.js?v=10"></script>
+<script src="js/config.js?v=11"></script>
+<script src="js/data.js?v=11"></script>
+<script src="js/app.js?v=11"></script>
 </body>
 </html>
