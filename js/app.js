@@ -14,9 +14,27 @@ function confetti(){if(reduce)return;const c=$('#fx'),x=c.getContext('2d');c.wid
  const P=Array.from({length:120},()=>({x:innerWidth/2,y:innerHeight*.55,vx:(Math.random()-.5)*14,vy:-Math.random()*15-5,r:Math.random()*6+3,c:cols[Math.random()*4|0],a:Math.random()*6}));let f=0;
  (function step(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.45;p.a+=.15;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++f<110)requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height)})()}
 
-/* ---------- banner photo (Wikimedia Commons, chris.rycroft) ---------- */
+/* ---------- photography (Wikimedia Commons, chris.rycroft) ---------- */
 function showPhoto(){}
-{const bi=$('#bannerImg');if(bi){const ok=()=>bi.classList.add('ok');if(bi.complete&&bi.naturalWidth)ok();else{bi.addEventListener('load',ok);bi.addEventListener('error',()=>bi.remove())}}}
+const FP=(f,w=2400)=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width='+w;
+const PPH={live:'Panorama_of_the_Keyser_Quad_from_the_steps_of_Gilman_Hall.jpg',buildings:'Panorama_of_buildings_on_the_Decker_Quad.jpg',tracker:'Gilman_Hall_and_the_Keyser_Quad.jpg',reports:'Clark_Hall_on_the_Decker_Quad.jpg',footprint:'Gilman_Hall_at_the_head_of_the_Upper_Quad,_Johns_Hopkins_University.jpg',waste:'Clark_Hall_on_the_Decker_Quad.jpg',guide:'Gilman_Hall_and_the_Keyser_Quad.jpg',involved:'Panorama_of_the_Keyser_Quad_from_the_steps_of_Gilman_Hall.jpg'};
+function wireImg(im){if(!im)return;const ok=()=>im.classList.add('ok');im.addEventListener('load',ok);im.addEventListener('error',()=>{im.style.display='none'});if(im.complete&&im.naturalWidth)ok()}
+$$('.hero1 img,.feat img').forEach(wireImg);
+const pImg=$('#pheroImg');wireImg(pImg);
+function setPageImg(h){const f=PPH[h];if(!f||!pImg)return;const u=FP(f);if(pImg.dataset.f===f)return;pImg.dataset.f=f;pImg.classList.remove('ok');pImg.style.display='';pImg.src=u}
+/* nav: solid on scroll, burger menu */
+const navEl=$('#nav');function navState(){navEl.classList.toggle('solid',scrollY>40||current!=='home'&&scrollY>10)}addEventListener('scroll',navState,{passive:true});
+const burger=$('#burger'),menu=$('#menu');
+function setMenu(open){menu.hidden=!open;burger.setAttribute('aria-expanded',String(open));burger.setAttribute('aria-label',open?'Close menu':'Open menu');document.body.style.overflow=open?'hidden':''}
+burger.addEventListener('click',()=>setMenu(menu.hidden));
+$$('#menu a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden)setMenu(false)});
+/* hero text + count-up */
+const goIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');goIO.unobserve(e.target)}}),{threshold:.25}):null;
+$$('.h1in,.fin').forEach(el=>goIO?goIO.observe(el):el.classList.add('go'));
+function countUp(el){const to=+el.dataset.to,dec=+(el.dataset.dec||0),suf=el.dataset.suf||'';if(reduce){el.textContent=to.toFixed(dec)+suf;return}const t0=performance.now(),D=1600;(function f(t){const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=(to*e).toFixed(dec)+suf;if(k<1)requestAnimationFrame(f)})(t0)}
+const cIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){countUp(e.target);cIO.unobserve(e.target)}}),{threshold:.5}):null;
+$$('.cnt').forEach(el=>cIO?cIO.observe(el):0);
 
 /* ---------- reveal ---------- */
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -4% 0px'}):null;
@@ -58,14 +76,14 @@ function route(){
  if(!VIEWS.includes(h)){const el=document.getElementById(h);const v=el&&el.closest('.view');if(v){anchor=el;h=v.id.slice(2)}else h='home'}
  const view=$('#v-'+h);
  $$('.view').forEach(v=>v.classList.toggle('on',v===view));
- $$('.snav a,.tabbar a,.sheet a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ $$('.nlinks a,.menu a,.tabbar a,.sheet a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  $('#moreBtn').classList.toggle('cur',['reports','footprint','waste','guide','involved'].includes(h));
  const pg=PAGES[h];$('#pbCrumb').textContent=pg[0];$('#pbTitle').textContent=pg[1];$('#pbSub').textContent=pg[2];document.title=pg[1]+' · Green Jay — JHU Sustainability';
  closeSheet();
- showPhoto(+view.dataset.photo);
+ document.body.classList.toggle('home',h==='home');setPageImg(h);
  reveal(view);reveal($('footer'));
  if(anchor)setTimeout(()=>anchor.scrollIntoView({behavior:'smooth',block:'start'}),80);else if(current!==h)window.scrollTo(0,0);
- current=h;
+ current=h;navState();
  if(h==='footprint'||h==='waste')setTimeout(animateData,250);
  setTimeout(drawCharts,60);
  if(h==='live')setTimeout(initMap,60);
@@ -394,6 +412,7 @@ route();
  D.buildings=(bj&&bj.buildings)||[];D.loaded=true;D.covered=(cj&&cj.buildings)||[];D.news=(nj&&nj.items)||[];D.reports=rj||{quarters:[]};
  $('#newsSrc').textContent=nj&&nj.updated?'Updated '+new Date(nj.updated).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'Selected JHU Hub stories.';
  fillBuildingSelect();drawNews();drawReports();drawBoard();drawOverview();
+ {const n=D.buildings.filter(b=>b.lat).length,el=$('.cnt[data-to="64"]');if(el&&n){el.dataset.to=n;el.textContent=n}}
  if(map)drawShapes();else if(current==='live')initMap();
  refreshTotals();
 })();

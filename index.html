@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <meta name="robots" content="index,follow">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--ink:#f4f7fb;--mute:rgba(236,242,250,.72);--faint:rgba(236,242,250,.5);--line:rgba(255,255,255,.16);
 --glass:linear-gradient(140deg,rgba(255,255,255,.15),rgba(255,255,255,.05));--blur:blur(22px) saturate(165%);
@@ -75,35 +75,22 @@ p{margin:0}a{color:inherit}button,input,select{font:inherit;color:inherit}
  body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 }
 </style>
-<aside class="side" aria-label="Green Jay navigation">
- <a class="sbrand" href="#home" aria-label="Green Jay overview">
-  <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8cc4f2"/><stop offset="1" stop-color="#5fe09a"/></linearGradient></defs><circle cx="16" cy="16" r="15" fill="url(#lg)"/><path d="M9 22c0-7.5 5.5-12.5 14-13-1 8.2-6.3 13.3-13.3 13.3" fill="#04101f" opacity=".85"/><path d="M10.5 21.5c2.8-3.8 5.6-6.4 9-8.4" stroke="#f5cf3a" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
-  <span><b>Green Jay</b><small>JHU sustainability tracker</small></span>
+<header class="nav" id="nav">
+ <a class="nlogo" href="#home" aria-label="Green Jay home">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M9.5 21.5c0-7 5-11.8 13-12.3-.9 7.7-5.9 12.5-12.4 12.5" fill="#fff"/><path d="M10.8 21c2.6-3.5 5.2-6 8.4-7.9" stroke="#000" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+  <span>GREEN JAY</span>
  </a>
- <nav class="snav">
-  <span class="sgrp">Dashboard</span>
-  <a href="#home"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>Overview</a>
-  <a href="#live"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7"/></svg>Live campus<i class="dotlive"></i></a>
-  <span class="sgrp">Track</span>
-  <a href="#buildings"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 12h.01M15 12h.01M9 16h.01M15 16h.01"/></svg>Buildings</a>
-  <a href="#tracker"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 6-14 15-14-1 9-7 15-15 14zM5 19l7-7"/></svg>My tracker</a>
-  <a href="#reports"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg>Quarterly reports</a>
-  <span class="sgrp">Campus data</span>
-  <a href="#footprint"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Emissions</a>
-  <a href="#waste"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Waste, food &amp; transport</a>
-  <span class="sgrp">Take action</span>
-  <a href="#guide"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Green guide</a>
-  <a href="#involved"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 2 6 5.5"/></svg>Get involved</a>
+ <nav class="nlinks" aria-label="Main">
+  <a href="#home">Overview</a><a href="#live">Live</a><a href="#buildings">Buildings</a><a href="#tracker">Tracker</a><a href="#footprint">Emissions</a><a href="#waste">Waste</a><a href="#reports">Reports</a>
  </nav>
- <div class="sfoot">
-  <a href="https://github.com/sahiljangra12/jhu-sustainability-app" target="_blank" rel="noopener">Source code on GitHub ↗</a>
-  <a href="https://github.com/sahiljangra12/jhu-sustainability-app/tree/main/reports" target="_blank" rel="noopener">Open data files ↗</a>
-  <a href="#sources">Data sources</a>
- </div>
-</aside>
-<header class="mtop">
- <a class="sbrand" href="#home" aria-label="Green Jay overview"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8cc4f2"/><stop offset="1" stop-color="#5fe09a"/></linearGradient></defs><circle cx="16" cy="16" r="15" fill="url(#lg2)"/><path d="M9 22c0-7.5 5.5-12.5 14-13-1 8.2-6.3 13.3-13.3 13.3" fill="#04101f" opacity=".85"/><path d="M10.5 21.5c2.8-3.8 5.6-6.4 9-8.4" stroke="#f5cf3a" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg><span><b>Green Jay</b></span></a>
+ <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i><i></i></button>
 </header>
+<div class="menu" id="menu" hidden>
+ <nav aria-label="All sections">
+  <a href="#home">Overview</a><a href="#live">Live campus</a><a href="#buildings">Buildings</a><a href="#tracker">My tracker</a><a href="#reports">Quarterly reports</a><a href="#footprint">Emissions</a><a href="#waste">Waste, food &amp; transport</a><a href="#guide">Green guide</a><a href="#involved">Get involved</a>
+ </nav>
+ <div class="mfoot"><a href="https://github.com/sahiljangra12/jhu-sustainability-app" target="_blank" rel="noopener">Source code ↗</a><a href="https://github.com/sahiljangra12/jhu-sustainability-app/tree/main/reports" target="_blank" rel="noopener">Open data ↗</a><a href="#sources">Sources</a></div>
+</div>
 <nav class="tabbar g" aria-label="Sections">
  <a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
  <a href="#live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7"/></svg>Live</a>
@@ -148,7 +135,7 @@ p{margin:0}a{color:inherit}button,input,select{font:inherit;color:inherit}
 </style>
 
 <main class="main">
-<div class="pagebar wrap"><div><p class="crumb" id="pbCrumb">Dashboard</p><h1 id="pbTitle">Overview</h1><p class="mute" id="pbSub"></p></div><div class="pbact"><span class="chip on" id="pbLive"><i></i><span>Live data</span></span><button type="button" class="btn glass sm" id="copyLink">Copy link</button></div></div>
+<div class="phero" id="phero"><img id="pheroImg" alt="" decoding="async" referrerpolicy="no-referrer"><div class="wrap pin"><p class="crumb" id="pbCrumb">Dashboard</p><h1 id="pbTitle">Overview</h1><p class="psub" id="pbSub"></p><div class="pbact"><span class="chip on" id="pbLive"><i></i><span>Live data</span></span><button type="button" class="sbtn sm" id="copyLink">Copy link</button></div></div></div>
 
 <!-- ============ HOME ============ -->
 <style>
@@ -171,18 +158,27 @@ p{margin:0}a{color:inherit}button,input,select{font:inherit;color:inherit}
 .credit a{color:var(--faint)}
 </style>
 <section class="view" id="v-home" data-photo="0">
+ <div class="hero1" id="hero1">
+  <img alt="Gilman Hall on Keyser Quad, Homewood campus" decoding="async" fetchpriority="high" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/Gilman_Hall_on_Keyser_Quad.jpg?width=2400">
+  <div class="wrap h1in">
+   <p class="kick">Johns Hopkins · Sustainability tracker</p>
+   <h1>Mission:<br>net zero by 2040</h1>
+   <p class="hsub">Scope 1 and 2 emissions are already down <b>60%</b> since 2008. Track the campus, every building and your own impact, live.</p>
+   <div class="hcta"><a class="sbtn" href="#footprint">Explore the data</a><a class="sbtn ghost" href="#tracker">Start tracking</a></div>
+  </div>
+  <a class="cue" href="#band" aria-label="Scroll to statistics"><span></span></a>
+ </div>
+ <div class="band" id="band">
+  <div class="wrap bandin">
+   <div><b class="cnt" data-to="60" data-suf="%">60%</b><span>Emissions cut since 2008</span></div>
+   <div><b class="cnt" data-to="77" data-suf="%">77%</b><span>Clean electricity</span></div>
+   <div><b class="cnt" data-to="1.5" data-dec="1" data-suf="M+">1.5M+</b><span>Rides on JHU buses a year</span></div>
+   <div><b class="cnt" data-to="64">64</b><span>Buildings on the live map</span></div>
+   <div><b class="cnt" data-to="18">18</b><span>Green student groups</span></div>
+  </div>
+ </div>
  <div class="wrap sec">
   <div class="b">
-   <div class="g banner s8 rv">
-    <img id="bannerImg" alt="" decoding="async" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/Gilman_Hall_on_Keyser_Quad.jpg?width=1600">
-    <div class="bin2">
-     <span class="lbl">Johns Hopkins sustainability tracker</span>
-     <h1>Emissions down <em class="s">60%</em> since 2008. Net zero by 2040.</h1>
-     <p>Campus data, live conditions, building leaderboards and your own impact, all in one dashboard.</p>
-     <div class="cta"><a class="btn" href="#tracker">Log an action</a><a class="btn glass" href="#buildings">Building leaderboard</a></div>
-    </div>
-   </div>
-   <a class="g t s4 tile-link rv" href="#live" id="homeLive" style="--d:1"><span class="lbl">Live · Homewood</span><div class="hl"><div class="big" id="hlTemp">—</div><div><b id="hlCond">Loading…</b><p class="mute" id="hlAir"></p></div></div><p id="hlTip" class="mute" style="font-size:15px"></p><span class="arrow">Live campus →</span></a>
 
    <div class="g t s2 kpi rv"><span class="lbl">Emissions vs 2008</span><b class="kv">−60%</b><span class="kd up">Goal: net zero by 2040</span><svg class="spark" id="spEm"></svg></div>
    <div class="g t s2 kpi rv" style="--d:1"><span class="lbl">Scope 1 + 2, 2025</span><b class="kv">114.9k<small> t</small></b><span class="kd up">▼ 4.0% vs 2024</span><svg class="spark" id="spS"></svg></div>
@@ -192,15 +188,20 @@ p{margin:0}a{color:inherit}button,input,select{font:inherit;color:inherit}
    <div class="g t s2 kpi rv" style="--d:5"><span class="lbl">Years to net zero</span><b class="kv" id="yrsLeft">14</b><span class="kd">Target year 2040</span><div class="mini"><i id="yrsBar" style="width:56%"></i></div></div>
 
    <div class="g t s8 rv"><div class="ph"><span class="lbl">Path to net zero · Scope 1 &amp; 2 emissions, % of 2008</span><span class="legend"><span><i style="background:#5fe09a"></i>Measured</span><span><i style="background:#f5cf3a"></i>Goal path</span></span></div><svg class="chart" id="chPath" role="img" aria-label="Emissions as a share of 2008: 100% in 2008, 43% in 2022, 40% in 2024, goal 0% in 2040"></svg><p class="src">2008 baseline = 100. 2022: 57% reduction (2023 annual report). 2024: 60% reduction (2025 Progress Report). The dashed line is the university's goal, not a forecast.</p></div>
-   <div class="g t s4 rv" style="--d:1"><div class="ph"><span class="lbl">Building leaderboard · this week</span><a class="more" href="#buildings">All →</a></div><div id="hbBattle" class="battle"></div></div>
+   <a class="g t s4 tile-link rv" href="#live" id="homeLive" style="--d:1"><span class="lbl">Live · Homewood</span><div class="hl"><div class="big" id="hlTemp">—</div><div><b id="hlCond">Loading…</b><p class="mute" id="hlAir"></p></div></div><p id="hlTip" class="mute" style="font-size:15px"></p><span class="arrow">Live campus →</span></a>
 
    <div class="g t s6 rv"><div class="ph"><span class="lbl">Where emissions come from · t CO₂e</span><a class="more" href="#footprint">Emissions →</a></div><svg class="chart" id="chScope" role="img" aria-label="Scope 1 and market-based Scope 2 emissions, 2024 and 2025"></svg><div class="legend"><span><i style="background:#8cc4f2"></i>Scope 1 (fuel burned on campus)</span><span><i style="background:#5fe09a"></i>Scope 2 (bought energy, market-based)</span></div></div>
    <div class="g t s6 rv" style="--d:1"><div class="ph"><span class="lbl">Waste diverted from landfill &amp; incineration</span><a class="more" href="#waste">Waste →</a></div><svg class="chart" id="chWaste" role="img" aria-label="Waste diversion: 21% in 2008, 30% in 2020, 33% in 2022, 37% in 2024, goal 50% by 2030"></svg><p class="src">Annual reports and 2025 Progress Report. Fiscal years before 2024, calendar year from 2024.</p></div>
 
+   <div class="g t s4 rv" style="--d:1"><div class="ph"><span class="lbl">Building leaderboard · this week</span><a class="more" href="#buildings">All →</a></div><div id="hbBattle" class="battle"></div></div>
    <div class="g t s4 rv"><div class="ph"><span class="lbl">Your week</span><a class="more" href="#tracker">Tracker →</a></div><div class="figs"><div class="fig"><b id="ovMine">0</b><span>kg CO₂e you avoided</span></div><div class="fig"><b id="ovStreak">0</b><span>day streak</span></div></div><div class="quick" id="ovQuick"></div></div>
    <div class="g t s4 rv" style="--d:1"><div class="ph"><span class="lbl">Next quarterly report</span><a class="more" href="#reports">Reports →</a></div><div class="big" id="ovDays">—</div><p class="mute" id="ovNext"></p></div>
-   <div class="g t s4 rv" style="--d:2"><div class="ph"><span class="lbl">Latest news</span><a class="more" href="#live">More →</a></div><div class="news" id="ovNews"></div></div>
+   <div class="g t s12 rv" style="--d:2"><div class="ph"><span class="lbl">Latest news</span><a class="more" href="#live">More →</a></div><div class="news cols" id="ovNews"></div></div>
   </div>
+ </div>
+<div class="feat" id="feat">
+  <img alt="Buildings on the Decker Quad" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/Panorama_of_buildings_on_the_Decker_Quad.jpg?width=2400">
+  <div class="wrap fin"><p class="kick">Every building · every student</p><h2>Logged daily.<br>Published quarterly.</h2><p class="hsub">Anonymous logs roll up into building leaderboards and a quarterly report with open data.</p><div class="hcta"><a class="sbtn" href="#buildings">Building leaderboard</a><a class="sbtn ghost" href="#reports">Quarterly reports</a></div></div>
  </div>
 </section>
 
@@ -631,7 +632,7 @@ footer a{color:var(--sky)}
  </div>
 </footer>
 
-<style id="dash">
+<style id="dash0">
 /* ===== dashboard layout ===== */
 :root{--panel:#0d1a2c;--panel2:#11223a;--line:rgba(255,255,255,.08);--r:18px;--max:1440px}
 html,body{background:#060e1a}
@@ -717,11 +718,156 @@ footer .wrap{max-width:var(--max)}
 @media(max-width:980px){.s2{grid-column:span 6}}
 @media(max-width:620px){.b>.s2,.b>.c>.s2{grid-column:span 1}.pagebar{padding-top:16px}.pbact .chip{display:none}.kv{font-size:26px}.bin2{padding:20px}.banner{min-height:340px}}
 </style>
+<style id="dash">
+/* ===== SpaceX / NASA style ===== */
+:root{--bk:#000;--panel:#0a0a0b;--line:rgba(255,255,255,.14);--line2:rgba(255,255,255,.07);--ink:#fff;--mute:rgba(255,255,255,.7);--faint:rgba(255,255,255,.48);
+ --disp:"Barlow Condensed","Arial Narrow",Inter,sans-serif;--sans:"Barlow","Inter Tight",Inter,system-ui,sans-serif;--r:2px;--max:1400px;--leaf:#5fe09a;--gold:#f5cf3a;--sky:#9ccff5}
+html,body{background:#000}
+body{display:block!important;font-family:var(--sans);letter-spacing:.005em}
+.main,footer{grid-column:auto;grid-row:auto}
+.stage,.side,.mtop,.tabbar,.sheet,.tabs,.top{display:none!important}
+body{padding-bottom:0!important}
+::selection{background:#fff;color:#000}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:28px;height:76px;padding:env(safe-area-inset-top) clamp(18px,3vw,44px) 0;transition:background .4s,backdrop-filter .4s;background:linear-gradient(180deg,rgba(0,0,0,.65),rgba(0,0,0,0))}
+.nav.solid{background:rgba(0,0,0,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line2)}
+.nlogo{display:flex;align-items:center;gap:12px;text-decoration:none;font:700 22px/1 var(--disp);letter-spacing:.22em;white-space:nowrap}
+.nlogo svg{width:30px;height:30px;flex:none}
+.nlinks{display:flex;gap:4px;margin-inline-start:auto}
+.nlinks a{position:relative;text-decoration:none;font:600 15px/1 var(--disp);letter-spacing:.14em;text-transform:uppercase;padding:12px 12px;color:#fff;opacity:.85}
+.nlinks a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.nlinks a:hover{opacity:1}.nlinks a:hover::after,.nlinks a[aria-current]::after{transform:scaleX(1)}
+.nlinks a[aria-current]{opacity:1}
+.burger{width:48px;height:48px;border:0;background:none;display:grid;place-content:center;gap:6px;cursor:pointer;margin-inline-start:8px}
+.burger i{display:block;width:26px;height:2px;background:#fff;transition:transform .3s,opacity .3s}
+.burger[aria-expanded=true] i:nth-child(1){transform:translateY(8px) rotate(45deg)}.burger[aria-expanded=true] i:nth-child(2){opacity:0}.burger[aria-expanded=true] i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:45;background:rgba(0,0,0,.96);display:grid;align-content:center;padding:100px clamp(24px,6vw,80px) 40px;animation:fade .3s}
+.menu[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.menu nav{display:grid;gap:2px;justify-items:end}
+.menu nav a{font:600 clamp(26px,4vw,40px)/1.15 var(--disp);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:6px 0;border-bottom:1px solid var(--line2);width:min(560px,100%);text-align:end;opacity:.85}
+.menu nav a:hover,.menu nav a[aria-current]{opacity:1;color:var(--leaf)}
+.mfoot{display:flex;gap:24px;justify-content:flex-end;margin-top:30px;flex-wrap:wrap}
+.mfoot a{font:600 13px var(--disp);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);text-decoration:none}
+@media(max-width:1180px){.nlinks{display:none}.burger{margin-inline-start:auto}}
+/* buttons */
+.sbtn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border:2px solid #fff;background:transparent;color:#fff;font:600 15px/1 var(--disp);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;cursor:pointer;position:relative;overflow:hidden;z-index:0;transition:color .35s}
+.sbtn::before{content:"";position:absolute;inset:0;background:#fff;transform:scaleY(0);transform-origin:bottom;transition:transform .35s cubic-bezier(.2,.7,.2,1);z-index:-1}
+.sbtn:hover{color:#000}.sbtn:hover::before{transform:scaleY(1)}
+.sbtn.ghost{border-color:rgba(255,255,255,.45)}
+.sbtn.sm{min-height:40px;padding:0 18px;font-size:13px}
+.btn{border-radius:0;font-family:var(--disp);letter-spacing:.14em;text-transform:uppercase;font-weight:600;font-size:14px}
+.btn.glass{background:transparent;border:2px solid rgba(255,255,255,.5);-webkit-backdrop-filter:none;backdrop-filter:none}
+.btn.full{border-radius:0}
+/* hero */
+.hero1{position:relative;height:100vh;min-height:620px;display:grid;align-items:end;overflow:hidden;background:#05080d}
+.hero1 img,.feat img,.phero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.4s ease,transform 9s cubic-bezier(.2,.6,.2,1)}
+.hero1 img.ok,.feat img.ok,.phero img.ok{opacity:1;transform:scale(1)}
+.hero1::after,.feat::after,.phero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.45) 45%,rgba(0,0,0,.25) 75%,rgba(0,0,0,.6) 100%)}
+.wrap.h1in,.wrap.fin{position:relative;z-index:1;padding-bottom:clamp(96px,15vh,160px);display:grid;gap:18px;width:100%}
+.kick{font:600 14px/1 var(--disp);letter-spacing:.28em;text-transform:uppercase;color:var(--mute)}
+.hero1 h1,.feat h2{font:600 clamp(52px,8.4vw,120px)/.9 var(--disp);letter-spacing:.01em;text-transform:uppercase;max-width:12ch}
+.feat h2{font-size:clamp(44px,6.4vw,92px)}
+.hsub{font-size:clamp(17px,1.4vw,20px);color:var(--mute);max-width:46ch;font-weight:300}
+.hsub b{color:#fff;font-weight:600}
+.hcta{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+.cue{position:absolute;z-index:1;left:50%;bottom:26px;width:26px;height:42px;border:2px solid rgba(255,255,255,.6);border-radius:14px;transform:translateX(-50%)}
+.cue span{position:absolute;left:50%;top:8px;width:3px;height:8px;border-radius:2px;background:#fff;transform:translateX(-50%);animation:cue 1.8s infinite}
+@keyframes cue{0%{opacity:0;top:6px}30%{opacity:1}80%{opacity:0;top:22px}100%{opacity:0}}
+.js .h1in>*,.js .fin>*{opacity:0;transform:translateY(30px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .go>*{opacity:1;transform:none}
+.js .go>*:nth-child(2){transition-delay:.12s}.js .go>*:nth-child(3){transition-delay:.24s}.js .go>*:nth-child(4){transition-delay:.36s}
+/* stats band */
+.band{border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);background:#000}
+.bandin{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-block:48px}
+.bandin>div{display:grid;gap:10px;padding:0 22px;border-inline-start:1px solid var(--line2)}
+.bandin>div:first-child{border:0;padding-inline-start:0}
+.bandin b{font:600 clamp(44px,5vw,72px)/1 var(--disp);letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.bandin span{font:600 13px/1.3 var(--disp);letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+@media(max-width:900px){.bandin{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 0}.bandin>div{border:0;padding:0}.bandin>div:last-child{grid-column:1/-1}}
+/* feature */
+.feat{position:relative;min-height:88vh;display:grid;align-items:end;overflow:hidden;margin-top:30px;background:#05080d}
+/* page hero */
+.phero{position:relative;min-height:min(56vh,520px);display:grid;align-items:end;overflow:hidden;background:#05080d}
+.wrap.pin{position:relative;z-index:1;padding-top:120px;padding-bottom:42px;display:grid;gap:12px;width:100%}
+.phero h1{font:600 clamp(46px,6.6vw,96px)/.92 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+.psub{font-size:clamp(16px,1.3vw,19px);color:var(--mute);max-width:60ch;font-weight:300}
+.crumb{font:600 13px/1 var(--disp);letter-spacing:.28em;text-transform:uppercase;color:var(--mute)}
+.pbact{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:6px}
+body.home .phero{display:none}
+/* layout */
+.wrap{max-width:var(--max);padding:0 clamp(18px,3vw,44px)}
+.sec{padding-block:40px 60px}
+.view .head{display:none}
+.b{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1px;background:var(--line2);border:1px solid var(--line2)}
+.b>*,.b>.c>*{grid-column:span 12}
+.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+.g{background:#000;border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.t{padding:clamp(20px,2vw,30px);gap:14px}
+.g.tile-link:hover{background:#0b0b0c;transform:none}
+.lbl{font:600 13px/1.2 var(--disp);letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+h2{font:600 clamp(32px,3.6vw,52px)/1 var(--disp);text-transform:uppercase}
+h3{font:600 22px/1.1 var(--disp);letter-spacing:.04em;text-transform:uppercase}
+.big{font:600 clamp(44px,4vw,64px)/1 var(--disp)}
+.kv{font:600 clamp(36px,3vw,48px)/1 var(--disp);letter-spacing:.01em}
+.kv small,.big small{font-family:var(--disp);font-size:.45em;color:var(--faint)}
+.kd{font-size:14px}
+.fig{border-radius:0;background:transparent;border:0;border-top:1px solid var(--line2);padding:14px 0 0}
+.fig b{font:600 34px/1 var(--disp)}
+.figs{gap:18px 22px}
+.ph{align-items:baseline}
+.more{font:600 13px var(--disp);letter-spacing:.16em;text-transform:uppercase;color:#fff;opacity:.8}
+.arrow{font:600 13px var(--disp);letter-spacing:.16em;text-transform:uppercase;color:#fff}
+.mute{color:var(--mute)}
+.toggle{border-radius:0;background:transparent;border:1px solid var(--line);padding:3px}
+.toggle button,.seg button,.qsel button,.filt button,.chips button,.quick button,.opts button{border-radius:0!important;font-family:var(--disp);letter-spacing:.12em;text-transform:uppercase;font-weight:600;font-size:13px}
+.toggle button[aria-pressed=true],.seg button[aria-pressed=true],.qsel button[aria-pressed=true],.filt button[aria-pressed=true]{background:#fff;color:#000}
+.seg{border-radius:0;background:transparent}
+.opts button{text-transform:none;letter-spacing:.02em;font-family:var(--sans);font-weight:500;font-size:15px;background:transparent}
+.quick button{background:transparent;border-color:rgba(255,255,255,.35)}
+.quick button:hover{background:#fff;color:#000}
+.field input,.field select,.search input,.search select{border-radius:0;background:#0b0b0c;border-color:var(--line)}
+.chip{font:600 12px var(--disp);letter-spacing:.16em;text-transform:uppercase}
+.btn.full{background:#fff;color:#000;min-height:54px}
+.bar .tr,.mini,.ch .trk,.lbr .tr,.brow .tr{border-radius:0;background:rgba(255,255,255,.1);height:4px}
+.bar .fill,.mini i,.ch .trk i,.lbr .tr i,.brow .tr i{border-radius:0}
+.bar .fill{background:#fff}.fill.g{background:var(--leaf)}.fill.y{background:var(--gold)}
+.lbr{border-radius:0}.lbr .n,.brow .n,.tl b,.mon,.count{font-family:var(--disp);font-style:normal;font-weight:600}
+.badge{border-radius:0;background:transparent;border:1px solid var(--line2)}
+.badge.got{background:rgba(245,207,58,.06)}
+.empty,.slot{border-radius:0}
+.ent{border-radius:0;background:#0b0b0c}
+.answer{border-radius:0}
+.tag{border-radius:0;font-family:var(--disp);letter-spacing:.14em;text-transform:uppercase}
+.row .ic,.ic{border-radius:0;background:transparent;border-color:var(--line)}
+.aqi{border-radius:0;font-family:var(--disp);letter-spacing:.08em}
+.tip{border-radius:0}
+.mapbox{border-radius:0}
+.dl a{border-radius:0;font-family:var(--disp);letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.legend i{border-radius:0}
+.wxtemp{font-family:var(--disp);font-weight:500}
+.chart{height:250px}.chart.tall{height:300px}
+.news.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
+.news.cols a{grid-template-columns:minmax(0,1fr);gap:6px;border-bottom:0;border-top:1px solid var(--line2)}
+.dt td,.dt th{border-color:var(--line2)}
+.dt th{font-family:var(--disp);letter-spacing:.16em;text-transform:uppercase}
+.js .rv{transform:translateY(24px);filter:none;transition-duration:.8s}
+.toast{border-radius:0;font-family:var(--disp);letter-spacing:.12em;text-transform:uppercase}
+footer .b{background:var(--line2);align-items:stretch}
+.b>*{align-self:stretch!important}
+.g .b{background:transparent;border:0;gap:16px}
+footer{padding-block:0 50px}
+footer h3{margin-bottom:6px}
+@media(max-width:1180px){.s2{grid-column:span 4}}
+@media(max-width:980px){.s2{grid-column:span 6}.s3,.s4,.s5,.s7,.s8,.s6{grid-column:span 12}.news.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.b{grid-template-columns:repeat(2,minmax(0,1fr))}.b>*,.b>.c>*{grid-column:1/-1}.b>.s2,.b>.c>.s2{grid-column:span 1}.kv{font-size:32px}.nav{height:64px}.wrap.pin{padding-top:96px}.hero1{min-height:560px}.wrap.h1in{padding-bottom:100px}.sbtn{padding:0 22px}}
+@media (prefers-reduced-motion:reduce){.js .h1in>*,.js .fin>*{opacity:1;transform:none}.hero1 img,.feat img,.phero img{transform:none}}
+</style>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="js/config.js?v=8"></script>
-<script src="js/data.js?v=8"></script>
-<script src="js/app.js?v=8"></script>
+<script src="js/config.js?v=10"></script>
+<script src="js/data.js?v=10"></script>
+<script src="js/app.js?v=10"></script>
 </body>
 </html>
