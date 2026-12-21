@@ -566,7 +566,7 @@ let hereMark=null,fromPicked=false;
 function myBld(){const b=S.building&&D.buildings.find(x=>x.name===S.building&&x.lat);return b?[b.lat,b.lon]:null}
 function origin(){if(here)return{pt:here,label:'you',kind:'gps'};const v=$('#findFrom').value;if(v==='bld'&&myBld())return{pt:myBld(),label:S.building,kind:'bld'};const k=FROM[v]?v:'hw';return{pt:FROM[k],label:{hw:'Homewood',eb:'East Baltimore',pea:'Peabody'}[k],kind:'campus'}}
 function fillFrom(){const sel=$('#findFrom');const cur=sel.value;const has=!!myBld();
- sel.innerHTML=(here?'<option value="gps">From where you are</option>':'')+(has?`<option value="bld">From ${esc(S.building)}</option>`:'')+'<option value="hw">From Homewood campus</option><option value="eb">From East Baltimore campus</option><option value="pea">From Peabody</option>';
+ sel.innerHTML=(here?'<option value="gps">From where you are</option>':'')+(has?`<option value="bld">From ${esc(S.building)}</option>`:'')+'<option value="hw">From Homewood</option><option value="eb">From East Baltimore</option><option value="pea">From Peabody</option>';
  sel.value=here?'gps':(fromPicked&&cur&&[...sel.options].some(o=>o.value===cur)&&cur!=='gps')?cur:(has?'bld':'hw')}
 function markHere(){if(!map||!here||!window.L)return;if(hereMark)hereMark.setLatLng(here);else hereMark=L.circleMarker(here,{radius:7,color:'#fff',weight:3,fillColor:'#4d9bf0',fillOpacity:1}).addTo(map).bindTooltip('You are here')}
 function locate(quiet){if(!navigator.geolocation){if(!quiet)toast('Location is not available on this device');return}if(!quiet)toast('Finding you…');
