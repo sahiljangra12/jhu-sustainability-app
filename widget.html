@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Green Jay widget</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--fg:#fff;--mute:rgba(255,255,255,.62);--faint:rgba(255,255,255,.4);--line:rgba(255,255,255,.16);--leaf:#5fe09a;--sky:#8cc4f2;--gold:#f5cf3a;
+ --disp:"Barlow Condensed","Arial Narrow",sans-serif;--sans:"Inter Tight",system-ui,sans-serif}
+.light{--bg:#fff;--fg:#0a0d12;--mute:rgba(10,13,18,.64);--faint:rgba(10,13,18,.45);--line:rgba(10,13,18,.14);--leaf:#138a4f;--sky:#1f6fb5;--gold:#a87900}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:transparent}
+body{font:14px/1.4 var(--sans);color:var(--fg);-webkit-font-smoothing:antialiased}
+.w{height:100%;background:var(--bg);border:1px solid var(--line);padding:16px 18px;display:grid;grid-template-rows:auto 1fr auto;gap:10px;overflow:hidden;position:relative}
+.w::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 100% 0,rgba(95,224,154,.14),transparent 55%);pointer-events:none}
+.light .w::before{background:radial-gradient(120% 80% at 100% 0,rgba(19,138,79,.10),transparent 55%)}
+.top{display:flex;align-items:center;gap:10px;min-width:0;position:relative}
+.top svg{width:24px;height:24px;flex:none}
+.top div{min-width:0;display:grid}
+.k{font:600 11px/1.2 var(--disp);letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.nm{font:600 17px/1.15 var(--disp);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.live{margin-left:auto;display:flex;align-items:center;gap:6px;font:600 10.5px var(--disp);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);flex:none}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--leaf);box-shadow:0 0 0 0 var(--leaf);animation:p 2.4s infinite}
+@keyframes p{70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.mid{display:grid;gap:10px;align-content:center;min-height:0;position:relative}
+.big{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.big b{font:600 54px/.9 var(--disp);letter-spacing:.01em}
+.big span{font:500 15px/1.2 var(--disp);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.stats div{padding:8px 8px 0 0;display:grid;gap:2px;min-width:0}
+.stats div+div{padding-left:10px;border-left:1px solid var(--line)}
+.stats b{font:600 22px/1 var(--disp)}
+.stats span{font-size:11.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spark{width:100%;height:46px;display:block}
+.bar{height:6px;background:var(--line);position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--leaf);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.bar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--fg)}
+.msg{font-size:13px;color:var(--mute)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--faint);position:relative}
+.foot a{color:var(--fg);text-decoration:none;font:600 12px var(--disp);letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--line);padding:7px 10px;white-space:nowrap}
+.foot a:hover{border-color:var(--fg)}
+.aq{display:block;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:330px){.live span{display:none}.big b{font-size:44px}.w{padding:14px}}
+.aq i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+/* sizes */
+.s .stats,.s .spark,.s .goals{display:none}.s .big b{font-size:44px}.s .w{padding:14px 16px}
+.m .goals{display:none}
+.l .mid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:center}
+.goals{display:grid;gap:12px}
+.goal{display:grid;gap:6px}
+.goal div{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--mute)}
+.goal b{color:var(--fg);font:600 15px var(--disp);letter-spacing:.04em}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="w" id="w" role="region" aria-label="Green Jay sustainability widget">
+ <div class="top">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fe09a"/><stop offset="1" stop-color="#8cc4f2"/></linearGradient></defs><circle cx="16" cy="16" r="14" fill="none" stroke="url(#gg)" stroke-width="2.5"/><path d="M10 21c0-6.5 4.5-11 12-11-.8 7-5.5 11.5-12 11zM10 21l6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div><span class="k" id="kick">Green Jay · JHU</span><span class="nm" id="nm">Whole campus</span></div>
+  <span class="live" id="liveTag"><i></i><span id="liveTxt">Live</span></span>
+ </div>
+ <div class="mid">
+  <div id="main">
+   <div class="big"><b id="big">–</b><span id="bigU">kg CO₂ avoided this quarter</span></div>
+   <svg class="spark" id="spark" viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true"></svg>
+   <div class="stats"><div><b id="s1">–</b><span id="s1l">people</span></div><div><b id="s2">–</b><span id="s2l">actions</span></div><div><b id="s3">–</b><span id="s3l">this week</span></div></div>
+  </div>
+  <div class="goals" id="goals" aria-label="JHU climate goals">
+   <div class="goal"><div><span>Emissions cut since 2008 · net zero by 2040</span><b>60%</b></div><div class="bar"><i style="width:0" data-w="60"></i><u style="left:calc(100% - 2px)"></u></div></div>
+   <div class="goal"><div><span>Clean electricity · goal 100% by 2030</span><b>77%</b></div><div class="bar"><i style="width:0;background:var(--sky)" data-w="77"></i><u style="left:calc(100% - 2px)"></u></div></div>
+   <div class="goal"><div><span>Waste diverted · goal 50% by 2030</span><b>37%</b></div><div class="bar"><i style="width:0;background:var(--gold)" data-w="37"></i><u style="left:50%"></u></div></div>
+  </div>
+ </div>
+ <div class="foot"><span class="aq" id="aq">Homewood air · loading</span><a id="cta" target="_blank" rel="noopener">Log yours</a></div>
+</div>
+<script src="js/config.js"></script>
+<script>
+(function(){
+const P=new URLSearchParams(location.search),C=window.GREENJAY_CONFIG||{};
+const scope=P.get('scope')||(P.get('b')?'building':P.get('dept')?'dept':'campus');
+const name=P.get('name')||P.get('b')||P.get('dept')||'';
+const size=['s','m','l'].includes(P.get('size'))?P.get('size'):'m';
+document.documentElement.className=(P.get('theme')==='light'?'light ':'')+size;
+const $=s=>document.getElementById(s);
+const live=!!(C.SUPABASE_URL&&C.SUPABASE_ANON_KEY),MIN=C.MIN_PARTICIPANTS||3;
+const H={apikey:C.SUPABASE_ANON_KEY,Authorization:'Bearer '+C.SUPABASE_ANON_KEY};
+const get=p=>fetch(C.SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/'+p,{headers:H}).then(r=>{if(!r.ok)throw r.status;return r.json()});
+const fmt=n=>n>=1e4?(n/1e3).toFixed(1)+'k':n>=100?Math.round(n).toLocaleString():(+n).toFixed(n<10?1:0);
+const site=location.href.split('widget.html')[0];
+$('cta').href=site+'#log';
+$('nm').textContent=scope==='campus'?'Johns Hopkins':name||'Johns Hopkins';
+$('kick').textContent=scope==='building'?'Green Jay · Building':scope==='dept'?'Green Jay · School':'Green Jay · Whole campus';
+setTimeout(()=>document.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%'),200);
+
+function spark(rows){const el=$('spark');const days=[];const m={};rows.forEach(r=>m[String(r.day).slice(0,10)]=+r.kg||0);
+ for(let i=29;i>=0;i--){const d=new Date(Date.now()-i*864e5);const k=d.toLocaleDateString('en-CA',{timeZone:'America/New_York'});days.push(m[k]||0)}
+ const mx=Math.max(...days,0.01),pts=days.map((v,i)=>[i*300/29,44-v/mx*40]);
+ const d='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
+ el.innerHTML=`<defs><linearGradient id="sf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--leaf)" stop-opacity=".35"/><stop offset="1" stop-color="var(--leaf)" stop-opacity="0"/></linearGradient></defs><path d="${d} L300 46 L0 46Z" fill="url(#sf)"/><path d="${d}" fill="none" stroke="var(--leaf)" stroke-width="1.8" vector-effect="non-scaling-stroke"/>`}
+
+function goalsOnly(msg){ // no live data yet: show campus goals instead
+ document.documentElement.classList.remove('s','m');document.documentElement.classList.add(size==='s'?'s':'gonly');
+ $('main').style.display=size==='s'?'':'none';$('goals').style.display=size==='s'?'none':'grid';
+ if(size==='s'){$('big').textContent='60%';$('bigU').textContent='less CO₂ than 2008 at JHU'}
+ $('liveTxt').textContent=msg;$('liveTag').querySelector('i').style.background='var(--gold)'}
+
+async function load(){
+ if(!live){goalsOnly('Goals');return}
+ try{
+  let row,daily;
+  if(scope==='campus'){row=(await get('campus_totals?select=*'))[0]||{};daily=await get('daily_totals?select=day,kg')}
+  else if(scope==='building'){row=(await get('building_totals?select=*&building=eq.'+encodeURIComponent(name)))[0];daily=await get('building_daily?select=day,kg&building=eq.'+encodeURIComponent(name))}
+  else{row=(await get('dept_totals?select=*&dept=eq.'+encodeURIComponent(name)))[0];daily=[]}
+  if(scope!=='campus'&&(!row||(+row.people_q||0)<MIN)){goalsOnly('Starting');$('liveTxt').textContent='Not enough people yet';return}
+  $('big').textContent=fmt(+row.kg_q||0);$('s1').textContent=fmt(+row.people_q||0);$('s1l').textContent='people this quarter';
+  $('s2').textContent=fmt(+row.actions_q||0);$('s2l').textContent='green actions';$('s3').textContent=fmt(+row.kg_7d||0);$('s3l').textContent='kg in 7 days';
+  if(daily&&daily.length)spark(daily);else $('spark').style.display='none';
+  $('liveTxt').textContent='Live';
+ }catch(e){goalsOnly('Offline')}
+}
+async function air(){try{const r=await fetch('https://air-quality-api.open-meteo.com/v1/air-quality?latitude=39.3299&longitude=-76.6205&current=us_aqi&timezone=America%2FNew_York').then(r=>r.json());const a=Math.round(r.current.us_aqi);
+ const [l,c]=a<=50?['Good','#5fe09a']:a<=100?['Moderate','#f5cf3a']:a<=150?['Unhealthy for some','#ff9a3c']:['Unhealthy','#ff5a5a'];
+ $('aq').innerHTML=`<i style="background:${c}"></i>Homewood air · AQI ${a} ${l}`}catch(e){$('aq').textContent='Johns Hopkins University'}}
+load();air();setInterval(()=>{load();air()},10*60*1000);
+})();
+</script>
+<style>.gonly .mid{grid-template-columns:minmax(0,1fr)!important}</style>
+</body>
+</html>

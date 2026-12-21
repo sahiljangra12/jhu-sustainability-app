@@ -6,7 +6,14 @@
 <title>Green Jay — JHU Sustainability App</title>
 <meta name="claude:search" content="A sustainability app for the Johns Hopkins community: live campus weather and air quality, an interactive building map, building leaderboards fed by anonymous student logs, a personal impact tracker with badges and challenges, quarterly reports with open CSV data, campus emissions goals, a which-bin guide and green student groups. Frosted-glass bento cards over full-screen Homewood campus photos, with a floating pill navigation and a phone tab bar.">
 <meta name="description" content="Green Jay: campus sustainability data, a which-bin guide, a personal impact tracker and green groups for the Johns Hopkins community.">
-<meta name="theme-color" content="#04101f">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Green Jay">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <meta name="robots" content="index,follow">
@@ -81,26 +88,66 @@ p{margin:0}a{color:inherit}button,input,select{font:inherit;color:inherit}
   <span>GREEN JAY</span>
  </a>
  <nav class="nlinks" aria-label="Main">
-  <a href="#home">Overview</a><a href="#live">Live</a><a href="#buildings">Buildings</a><a href="#tracker">Tracker</a><a href="#footprint">Emissions</a><a href="#waste">Waste</a><a href="#reports">Reports</a>
+  <a href="#home">Overview</a><a href="#live">Live</a><a href="#buildings">Buildings</a><a href="#tracker">Tracker</a><a href="#footprint">Emissions</a><a href="#waste">Waste</a><a href="#reports">Reports</a><a href="#office">For the Office</a>
  </nav>
  <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i><i></i></button>
 </header>
 <div class="menu" id="menu" hidden>
  <nav aria-label="All sections">
-  <a href="#home">Overview</a><a href="#live">Live campus</a><a href="#buildings">Buildings</a><a href="#tracker">My tracker</a><a href="#reports">Quarterly reports</a><a href="#footprint">Emissions</a><a href="#waste">Waste, food &amp; transport</a><a href="#guide">Green guide</a><a href="#involved">Get involved</a>
+  <a href="#home">Overview</a><a href="#live">Live campus</a><a href="#buildings">Buildings</a><a href="#tracker">My tracker</a><a href="#reports">Quarterly reports</a><a href="#footprint">Emissions</a><a href="#waste">Waste, food &amp; transport</a><a href="#guide">Green guide</a><a href="#involved">Get involved</a><a href="#office">For the Office &amp; widgets</a>
  </nav>
  <div class="mfoot"><a href="https://github.com/sahiljangra12/jhu-sustainability-app" target="_blank" rel="noopener">Source code ↗</a><a href="https://github.com/sahiljangra12/jhu-sustainability-app/tree/main/reports" target="_blank" rel="noopener">Open data ↗</a><a href="#sources">Sources</a></div>
 </div>
-<nav class="tabbar g" aria-label="Sections">
- <a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
- <a href="#live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7"/></svg>Live</a>
- <a href="#buildings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 12h.01M15 12h.01M9 16h.01M15 16h.01"/></svg>Buildings</a>
- <a href="#tracker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 6-14 15-14-1 9-7 15-15 14zM5 19l7-7"/></svg>Impact</a>
- <button type="button" id="moreBtn" aria-expanded="false" aria-controls="moreSheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>More</button>
+<nav class="appbar" id="appbar" aria-label="App">
+ <a href="#home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+ <a href="#live"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7"/></svg><span>Live</span></a>
+ <button type="button" class="fab" id="fab" aria-label="Log an action" aria-controls="logSheet"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+ <a href="#buildings"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 12h.01M15 12h.01M9 16h.01M15 16h.01"/></svg><span>Buildings</span></a>
+ <a href="#tracker"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>Me</span></a>
 </nav>
-<div class="sheet g" id="moreSheet" hidden>
- <a href="#reports">Quarterly reports</a><a href="#footprint">Emissions</a><a href="#waste">Waste, food &amp; transport</a><a href="#guide">Green guide</a><a href="#involved">Get involved</a>
+
+<div class="scrim" id="scrim" hidden></div>
+<section class="bsheet" id="logSheet" role="dialog" aria-modal="true" aria-labelledby="lsTitle" hidden>
+ <div class="grab" aria-hidden="true"></div>
+ <div class="bsh"><div><p class="kick">Log for <span id="lsBuilding">your building</span></p><h2 id="lsTitle">What did you do?</h2></div><button type="button" class="x" data-close aria-label="Close">✕</button></div>
+ <div class="lsgrid" id="lsGrid"></div>
+ <p class="lsnote" id="lsRoutine"></p>
+ <div class="bsfoot"><a class="sbtn ghost sm" href="#tracker" data-close>More options</a><button type="button" class="sbtn sm" id="lsSetup">Routines &amp; setup</button></div>
+</section>
+
+<section class="bsheet tall" id="setup" role="dialog" aria-modal="true" aria-labelledby="suTitle" hidden>
+ <div class="grab" aria-hidden="true"></div>
+ <div class="bsh"><div><p class="kick" id="suStep">Step 1 of 3 · asked once</p><h2 id="suTitle">Set up Green Jay</h2></div><button type="button" class="x" data-close aria-label="Close">✕</button></div>
+ <div class="steps">
+  <div class="step" data-s="1">
+   <p class="mute">Your logs count for the building where you live or spend most of your day. You can change it later in Me.</p>
+   <div class="field"><label for="suBuilding">Building</label><select id="suBuilding"></select></div>
+   <div class="field"><label for="suDept">School or division (optional)</label><select id="suDept"></select></div>
+  </div>
+  <div class="step" data-s="2" hidden>
+   <p class="mute">Tell us your usual week once. Green Jay logs it for you automatically every day. Undo any entry in one tap.</p>
+   <div class="field"><label for="suMode">How do you usually get to campus?</label><select id="suMode"><option value="">I'll log trips myself</option><option value="walk">Walk</option><option value="bike">Bike or scooter</option><option value="shuttle">JHU shuttle</option><option value="transit">MTA bus, Light Rail or Metro</option><option value="circ">Circulator or Collegetown</option><option value="carpool">Carpool</option></select></div>
+   <div class="field"><label for="suMiles">One-way distance (miles)</label><input id="suMiles" type="number" inputmode="decimal" min="0.1" max="50" step="0.1" value="0.8"></div>
+   <div class="field"><label>On these days</label><div class="days" id="suDays"></div></div>
+   <label class="sw"><input type="checkbox" id="suRound" checked><span>Count the trip home too</span></label>
+  </div>
+  <div class="step" data-s="3" hidden>
+   <p class="mute">Daily habits you already do. These log themselves too.</p>
+   <label class="sw"><input type="checkbox" id="suCup"><span>I carry a reusable cup or bottle every weekday</span></label>
+   <label class="sw"><input type="checkbox" id="suPlant"><span>Plant-based lunch on weekdays</span></label>
+   <label class="sw"><input type="checkbox" id="suCompost"><span>I compost or sort my food waste every day</span></label>
+  </div>
+ </div>
+ <div class="bsfoot"><button type="button" class="sbtn ghost sm" id="suBack">Back</button><button type="button" class="sbtn sm" id="suNext">Next</button></div>
+</section>
+
+<div class="install" id="install" hidden>
+ <img src="icons/icon-192.png" alt="" width="44" height="44">
+ <div><b>Get the Green Jay app</b><span id="insText">Install it on your home screen. It opens like an app and works offline.</span></div>
+ <button type="button" class="sbtn sm" id="insBtn">Install</button>
+ <button type="button" class="x" id="insX" aria-label="Dismiss">✕</button>
 </div>
+
 
 <!-- bento system -->
 <style>
@@ -402,6 +449,7 @@ th{color:var(--faint);font-size:13px}
   <div class="b">
    <div class="g t s5 rv" style="--d:1;align-self:start">
     <div class="field"><label for="myBuilding">Your building</label><select id="myBuilding"><option value="">Choose where you live or study…</option></select></div>
+    <div class="field"><label for="myDept">School or division</label><select id="myDept"></select></div>
     <div class="quick" id="quick" aria-label="One-tap logs"></div>
     <div class="seg" role="group" aria-label="What to log"><button type="button" data-k="trip" aria-pressed="true">Trip</button><button type="button" data-k="meal" aria-pressed="false">Meal</button><button type="button" data-k="habit" aria-pressed="false">Habit</button></div>
     <form class="form" id="f-trip">
@@ -420,6 +468,7 @@ th{color:var(--faint);font-size:13px}
     <div class="g t rv" style="--d:4"><span class="lbl">Recent entries</span><div class="log" id="log"></div></div>
    </div>
    <div class="c" id="chal"></div>
+   <div class="g t s12 rv" id="routinesCard"><div class="ph"><span class="lbl">Automatic routines · logged for you every day</span><button type="button" class="sbtn sm" id="editSetup">Edit setup</button></div><div id="routines" class="rlist"></div></div>
    <div class="g t s12 rv"><span class="lbl">Badges</span><div class="badges" id="badges"></div></div>
    <details class="g t s12 rv">
     <summary>How the numbers are worked out</summary>
@@ -545,7 +594,7 @@ th{color:var(--faint);font-size:13px}
      <div class="toggle" role="group" aria-label="Period" id="lbPeriod"><button type="button" data-v="7d" aria-pressed="true">This week</button><button type="button" data-v="q" aria-pressed="false">This quarter</button><button type="button" data-v="all" aria-pressed="false">All time</button></div>
      <div class="toggle" role="group" aria-label="Measure" id="lbMetric"><button type="button" data-v="kg" aria-pressed="true">kg avoided</button><button type="button" data-v="pp" aria-pressed="false">Per person</button><button type="button" data-v="n" aria-pressed="false">Actions</button></div>
     </div>
-    <div class="ctrl"><div class="toggle" role="group" aria-label="Building type" id="lbType"><button type="button" data-v="all" aria-pressed="true">All</button><button type="button" data-v="residence" aria-pressed="false">Residences</button><button type="button" data-v="academic" aria-pressed="false">Academic</button><button type="button" data-v="student life" aria-pressed="false">Student life</button></div></div>
+    <div class="ctrl"><div class="toggle" role="group" aria-label="Leaderboard of" id="lbWho"><button type="button" data-v="b" aria-pressed="true">Buildings</button><button type="button" data-v="d" aria-pressed="false">Schools</button></div><div class="toggle" role="group" aria-label="Building type" id="lbType"><button type="button" data-v="all" aria-pressed="true">All</button><button type="button" data-v="residence" aria-pressed="false">Residences</button><button type="button" data-v="academic" aria-pressed="false">Academic</button><button type="button" data-v="student life" aria-pressed="false">Student life</button></div></div>
     <div class="lb" id="lb"></div>
     <p class="src" id="lbNote"></p>
    </div>
@@ -600,6 +649,110 @@ th{color:var(--faint);font-size:13px}
   </div>
  </div>
 </section>
+<!-- ============ OFFICE ============ -->
+<style>
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line2)}
+.flow div{background:#000;padding:18px 16px;display:grid;gap:8px;align-content:start;position:relative}
+.flow b{font:600 34px/1 var(--disp);color:var(--leaf)}
+.flow h3{font-size:17px}
+.flow p{font-size:14px;color:var(--mute)}
+@media(max-width:980px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wb{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px}
+@media(max-width:900px){.wb{grid-template-columns:minmax(0,1fr)}}
+.wbf{display:grid;gap:14px;align-content:start}
+.field[hidden]{display:none}
+.prev{display:grid;place-items:center;min-height:360px;overflow:hidden;padding:20px;background:repeating-linear-gradient(45deg,#070707 0 12px,#0b0b0b 12px 24px);border:1px solid var(--line2)}
+.prev.light{background:repeating-linear-gradient(45deg,#e9edf2 0 12px,#f3f5f8 12px 24px)}
+.prev iframe{border:0;max-width:100%;background:transparent;display:block}
+@media(max-width:620px){.prev{padding:12px;min-height:0}}
+.code{width:100%;min-height:96px;font:13px/1.5 ui-monospace,Menlo,monospace;background:#0b0b0c;color:#d7e2ee;border:1px solid var(--line);padding:12px;resize:vertical}
+.steps2{display:grid;gap:0;counter-reset:s}
+.steps2 li{list-style:none;display:grid;grid-template-columns:46px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line2)}
+.steps2 li::before{counter-increment:s;content:counter(s,decimal-leading-zero);font:600 26px/1 var(--disp);color:var(--gold)}
+.steps2 b{display:block;margin-bottom:4px}
+.steps2 p{color:var(--mute);font-size:15px}
+.priv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px}
+.priv div{border-top:1px solid var(--line2);padding-top:12px}
+.priv b{display:block;font:600 16px var(--disp);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.priv p{font-size:14px;color:var(--mute)}
+@media(max-width:620px){.priv{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-office" data-photo="0">
+ <div class="wrap sec">
+  <div class="b">
+   <div class="g t s12 rv">
+    <span class="lbl">What Green Jay gives the Office of Climate &amp; Sustainability</span>
+    <div class="figs" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+     <div class="fig"><b>Buildings + schools</b><span>Live leaderboards for every residence hall, academic building and school, from anonymous student logs.</span></div>
+     <div class="fig"><b>Widgets + screens</b><span>Copy-paste widgets for department websites and a full-screen mode for lobby displays. They update themselves.</span></div>
+     <div class="fig"><b>Quarterly report</b><span>Published automatically each quarter: web page, typeset PDF and open CSV data.</span></div>
+     <div class="fig"><b>Zero upkeep</b><span>Students set up once; routines log daily. Open data refreshes every morning.</span></div>
+    </div>
+   </div>
+
+   <div class="g t s12 rv">
+    <span class="lbl">How it runs itself</span>
+    <div class="flow">
+     <div><b>1</b><h3>Set up once</h3><p>A student picks a building, school and usual week. Asked one time only.</p></div>
+     <div><b>2</b><h3>Logs itself</h3><p>Routines are logged every day automatically. One-tap button for anything extra.</p></div>
+     <div><b>3</b><h3>Totals instantly</h3><p>The database recalculates every entry and adds it to building and school totals.</p></div>
+     <div><b>4</b><h3>Screens update</h3><p>Widgets and lobby displays refresh every 10 minutes, untouched.</p></div>
+     <div><b>5</b><h3>Data refreshes</h3><p>Every morning a job updates building outlines, Maryland building data and news.</p></div>
+     <div><b>6</b><h3>Report publishes</h3><p>On the first day of each quarter the report, PDF and open data go out by themselves.</p></div>
+    </div>
+   </div>
+
+   <div class="g t s12 rv" id="widgets">
+    <div class="ph"><span class="lbl">Widget builder · for websites, newsletters and lobby screens</span></div>
+    <div class="wb">
+     <div class="wbf">
+      <div class="field"><label for="wScope">Show</label><select id="wScope"><option value="campus">Whole campus</option><option value="building">One building</option><option value="dept">One school or division</option></select></div>
+      <div class="field" id="wItemF" hidden><label for="wItem">Which one</label><select id="wItem"></select></div>
+      <div class="field"><label>Size</label><div class="toggle" role="group" aria-label="Widget size" id="wSize"><button type="button" data-v="s" aria-pressed="false">Small</button><button type="button" data-v="m" aria-pressed="true">Medium</button><button type="button" data-v="l" aria-pressed="false">Large</button></div></div>
+      <div class="field"><label>Theme</label><div class="toggle" role="group" aria-label="Widget theme" id="wTheme"><button type="button" data-v="dark" aria-pressed="true">Dark</button><button type="button" data-v="light" aria-pressed="false">Light</button></div></div>
+      <label for="wCode" class="lbl">Embed code</label>
+      <textarea class="code" id="wCode" readonly></textarea>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="sbtn sm" id="wCopy">Copy embed code</button><a class="sbtn ghost sm" id="wOpen" target="_blank" rel="noopener">Open widget</a></div>
+      <div style="border-top:1px solid var(--line2);padding-top:14px;display:grid;gap:10px">
+       <span class="lbl">Lobby screen mode</span>
+       <p class="mute" style="font-size:15px">Full-screen slides with goals, the leaderboard, live air quality and a QR code to join. Open it on any TV browser and leave it.</p>
+       <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="sbtn sm" id="dOpen" target="_blank" rel="noopener">Open lobby screen</a><button type="button" class="sbtn ghost sm" id="dCopy">Copy screen link</button></div>
+      </div>
+     </div>
+     <div class="prev" id="wPrev"><iframe id="wFrame" title="Widget preview" loading="lazy"></iframe></div>
+    </div>
+   </div>
+
+   <div class="g t s6 rv">
+    <span class="lbl">Privacy and data</span>
+    <div class="priv">
+     <div><b>Anonymous</b><p>No names, emails or locations. Each phone makes a random code.</p></div>
+     <div><b>Totals only</b><p>The public only ever sees aggregates. Raw entries are closed.</p></div>
+     <div><b>Small groups hidden</b><p>A building or school appears only once 3 or more people log there.</p></div>
+     <div><b>Checked by the server</b><p>Every number is recalculated server-side, with a daily cap per phone.</p></div>
+     <div><b>Office-owned</b><p>The database can live in a Supabase project the Office owns.</p></div>
+     <div><b>Open source</b><p>All code, methods and data files are public on GitHub.</p></div>
+    </div>
+   </div>
+   <div class="g t s6 rv" style="--d:1">
+    <span class="lbl">To launch on campus</span>
+    <ol class="steps2">
+     <li><div><b>Own the database</b><p>Create a free Supabase project, paste one setup file, add two keys. About five minutes.</p></div></li>
+     <li><div><b>Share meter data when ready</b><p>Monthly building energy files plug into slots that already exist on every building profile.</p></div></li>
+     <li><div><b>Put widgets where people look</b><p>Residence hall pages, department sites, the newsletter and lobby screens.</p></div></li>
+     <li><div><b>Run a challenge</b><p>A residence-hall challenge for Earth Week in April, or Campus Sustainability Month in October.</p></div></li>
+     <li><div><b>Review the first report</b><p>The quarterly report and open data publish automatically for the Office to share.</p></div></li>
+    </ol>
+   </div>
+   <div class="g t s12 rv">
+    <div class="ph"><span class="lbl">Built by a Johns Hopkins student</span></div>
+    <p class="mute" style="max-width:70ch">Green Jay is an independent student project by Sahil (MSE Data Science, Whiting School of Engineering). It is not an official JHU product. I'd love to build it out with the Office.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="sbtn sm" href="mailto:sfnu1@jh.edu?subject=Green%20Jay%20sustainability%20app">Email sfnu1@jh.edu</a><a class="sbtn ghost sm" href="https://github.com/sahiljangra12/jhu-sustainability-app" target="_blank" rel="noopener">Source code</a></div>
+   </div>
+  </div>
+ </div>
+</section>
+
 </main>
 
 
@@ -765,7 +918,7 @@ body{padding-bottom:0!important}
 .hero1 img.ok,.feat img.ok,.phero img.ok{opacity:1;transform:scale(1)}
 .hero1::after,.feat::after,.phero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.94) 0%,rgba(0,0,0,.45) 45%,rgba(0,0,0,.2) 75%,rgba(0,0,0,.6) 100%),linear-gradient(90deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,0) 60%)}
 .wrap.h1in,.wrap.fin{position:relative;z-index:1;padding-bottom:clamp(96px,15vh,160px);display:grid;gap:18px;width:100%}
-.kick{font:600 14px/1 var(--disp);letter-spacing:.28em;text-transform:uppercase;color:var(--mute)}
+.kick{font:600 14px/1.35 var(--disp);letter-spacing:.28em;text-transform:uppercase;color:var(--mute)}
 .hero1 h1,.feat h2{font:600 clamp(52px,8.4vw,120px)/.9 var(--disp);letter-spacing:.01em;text-transform:uppercase;max-width:12ch}
 .feat h2{font-size:clamp(44px,6.4vw,92px)}
 .hsub{font-size:clamp(17px,1.4vw,20px);color:var(--mute);max-width:46ch;font-weight:300}
@@ -851,7 +1004,8 @@ h3{font:600 22px/1.1 var(--disp);letter-spacing:.04em;text-transform:uppercase}
 .dt td,.dt th{border-color:var(--line2)}
 .dt th{font-family:var(--disp);letter-spacing:.16em;text-transform:uppercase}
 .js .rv{transform:translateY(24px);filter:none;transition-duration:.8s}
-.toast{border-radius:0;font-family:var(--disp);letter-spacing:.12em;text-transform:uppercase}
+.toast{border-radius:0;font-family:var(--disp);letter-spacing:.12em;text-transform:uppercase;white-space:normal;text-align:center;line-height:1.3;width:max-content;max-width:min(520px,calc(100vw - 32px))}
+@media(max-width:760px){.toast{bottom:calc(100px + env(safe-area-inset-bottom))}}
 footer .b{background:var(--line2);align-items:stretch}
 .b>*{align-self:stretch!important}
 .g .b{background:transparent;border:0;gap:16px}
@@ -861,12 +1015,77 @@ footer h3{margin-bottom:6px}
 @media(max-width:980px){.s2{grid-column:span 6}.s3,.s4,.s5,.s7,.s8,.s6{grid-column:span 12}.news.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:620px){.b{grid-template-columns:repeat(2,minmax(0,1fr))}.b>*,.b>.c>*{grid-column:1/-1}.b>.s2,.b>.c>.s2{grid-column:span 1}.kv{font-size:32px}.nav{height:64px}.wrap.pin{padding-top:96px}.hero1{min-height:560px}.wrap.h1in{padding-bottom:100px}.sbtn{padding:0 22px}}
 @media (prefers-reduced-motion:reduce){.js .h1in>*,.js .fin>*{opacity:1;transform:none}.hero1 img,.feat img,.phero img{transform:none}}
+
+/* ===== phone app ===== */
+.appbar{display:none}
+.scrim{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:fade .25s}
+.scrim[hidden]{display:none}
+.bsheet{position:fixed;z-index:61;left:50%;bottom:0;transform:translateX(-50%);width:min(560px,100%);max-height:86vh;overflow:auto;background:#0b0b0c;border:1px solid var(--line);border-bottom:0;padding:10px 22px calc(22px + env(safe-area-inset-bottom));display:grid;gap:16px;animation:up .35s cubic-bezier(.2,.8,.2,1)}
+.bsheet[hidden]{display:none}
+.bsheet.tall{min-height:min(640px,86vh);align-content:start}
+@keyframes up{from{transform:translate(-50%,40px);opacity:0}}
+.grab{width:44px;height:4px;background:rgba(255,255,255,.3);justify-self:center;margin-bottom:2px}
+.bsh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.bsh h2{font-size:30px}
+.x{width:44px;height:44px;border:1px solid var(--line);background:transparent;color:#fff;font-size:16px;cursor:pointer;flex:none}
+.lsgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line2);border:1px solid var(--line2)}
+.lsgrid button{background:#000;border:0;color:#fff;min-height:96px;display:grid;gap:8px;place-items:center;align-content:center;padding:12px 6px;cursor:pointer;text-align:center;transition:background .2s}
+.lsgrid button:hover,.lsgrid button:active{background:#121214}
+.lsgrid svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.lsgrid span{font:600 12.5px/1.2 var(--disp);letter-spacing:.1em;text-transform:uppercase}
+.lsgrid small{font-size:11.5px;color:var(--leaf);letter-spacing:0;text-transform:none;font-family:var(--sans)}
+.lsnote{font-size:14px;color:var(--mute)}
+.bsfoot{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.steps .step{display:grid;gap:14px}.steps .step[hidden]{display:none}
+.bsheet:focus{outline:none}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.days button{min-height:44px;border:1px solid var(--line);background:transparent;color:#fff;font:600 13px var(--disp);letter-spacing:.1em;cursor:pointer}
+.days button[aria-pressed=true]{background:#fff;color:#000}
+.sw{display:flex;gap:14px;align-items:center;min-height:48px;cursor:pointer;font-size:16px;border-top:1px solid var(--line2);padding-top:10px}
+.sw input{appearance:none;-webkit-appearance:none;width:48px;height:28px;border-radius:14px;background:rgba(255,255,255,.18);position:relative;flex:none;cursor:pointer;transition:background .25s;margin:0}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .25s}
+.sw input:checked{background:var(--leaf)}.sw input:checked::after{transform:translateX(20px)}
+.rlist{display:grid;gap:0}
+.rlist .sw{justify-content:space-between}
+.rlist .sw span small{display:block;color:var(--faint);font-size:13px}
+.install{position:fixed;z-index:55;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;padding:12px;background:#0b0b0c;border:1px solid var(--line);animation:up2 .4s}
+@keyframes up2{from{transform:translateY(20px);opacity:0}}
+.install[hidden]{display:none}
+.install img{flex:none}
+.install div{flex:1;display:grid;gap:2px;font-size:13px;color:var(--mute)}
+.install b{color:#fff;font:600 15px var(--disp);letter-spacing:.1em;text-transform:uppercase}
+.install .x{width:36px;height:36px}
+@media(min-width:761px){.install{left:auto;right:24px;bottom:24px;width:420px}}
+@media(max-width:760px),(display-mode:standalone){
+ .appbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:6px 6px calc(8px + env(safe-area-inset-bottom));background:rgba(0,0,0,.9);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border-top:1px solid var(--line2)}
+ .appbar a{display:grid;justify-items:center;gap:4px;min-height:52px;align-content:center;text-decoration:none;color:var(--faint);font:600 10.5px/1 var(--disp);letter-spacing:.14em;text-transform:uppercase}
+ .appbar a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+ .appbar a[aria-current]{color:#fff}
+ .fab{justify-self:center;width:58px;height:58px;border-radius:50%;border:0;background:#fff;color:#000;display:grid;place-items:center;margin-top:-26px;box-shadow:0 8px 30px rgba(95,224,154,.35),0 0 0 6px #000;cursor:pointer;transition:transform .15s}
+ .fab:active{transform:scale(.94)}
+ .fab svg{width:28px;height:28px;fill:none;stroke:#000;stroke-width:2.4;stroke-linecap:round}
+ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
+ footer{padding-bottom:30px}
+ .nav{height:58px}
+ .nlogo{font-size:19px}
+ .phero{min-height:34vh}
+ .wrap.pin{padding-top:84px;padding-bottom:24px;gap:8px}
+ .phero h1{font-size:46px}
+ .psub{font-size:15px}
+ .pbact .chip{display:none}
+ .hero1{height:86vh;min-height:520px}
+ .hero1 h1{font-size:54px}
+ .feat{min-height:70vh}
+ .sec{padding-block:20px 40px}
+ .bsheet{max-height:90vh}
+}
+@media(display-mode:standalone){.nlinks{display:none}.burger{margin-inline-start:auto}}
 </style>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="js/config.js?v=11"></script>
-<script src="js/data.js?v=11"></script>
-<script src="js/app.js?v=11"></script>
+<script src="js/config.js?v=14"></script>
+<script src="js/data.js?v=14"></script>
+<script src="js/app.js?v=14"></script>
 </body>
 </html>

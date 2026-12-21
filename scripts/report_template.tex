@@ -62,6 +62,17 @@ Buildings are ranked by avoided emissions. A building appears only when at least
 
 {\small\color{mute}<<OTHER>>}
 
+\section{Schools and divisions}
+Users can also choose the school or division they belong to. The same privacy threshold applies.
+
+\begin{tabularx}{\linewidth}{@{}r l r r r X@{}}
+\toprule
+\# & School or division & People & Actions & kg avoided & \\
+\midrule
+<<DROWS>>
+\bottomrule
+\end{tabularx}
+
 \section{Methods}
 \textbf{Trips.} Walking, biking, JHU shuttle, MTA transit and free city or college buses count as car miles not driven, at 0.40 kg CO\textsubscript{2} per mile, the U.S. EPA figure for a typical passenger vehicle. A two-person carpool counts half; driving alone counts zero. This is an upper estimate, because buses also emit unless electric.
 
@@ -69,10 +80,12 @@ Buildings are ranked by avoided emissions. A building appears only when at least
 
 \textbf{Habits} are counted but not converted to carbon.
 
+\textbf{Routines.} Users can save a usual week once (for example, walking to class on weekdays). The app then logs those entries automatically each day; they can be paused or deleted at any time and are flagged as automatic in the database.
+
 \textbf{Data and privacy.} Participation is voluntary and anonymous: each device creates a random ID, and no names, emails or locations are collected. Entries are self-reported. The server recalculates every value and limits each device to 40 entries a day. Totals for buildings with fewer than <<MIN>> participants are merged.
 
 \section{Open data}
-The building and action tables in this report are published as CSV files alongside it, and can be reused with attribution to Green Jay.
+The building, school and action tables in this report are published as CSV files alongside it, and can be reused with attribution to Green Jay.
 
 \vfill
 {\small\color{mute}Green Jay is an independent, student-built app for the Johns Hopkins community and is not an official Johns Hopkins University publication. University-wide figures come from the JHU Office of Climate \& Sustainability; this report covers only what app users logged.}

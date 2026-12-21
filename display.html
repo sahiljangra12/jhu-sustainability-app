@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Green Jay · Lobby screen</title>
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--fg:#fff;--mute:rgba(255,255,255,.66);--faint:rgba(255,255,255,.42);--line:rgba(255,255,255,.16);--leaf:#5fe09a;--sky:#8cc4f2;--gold:#f5cf3a;--disp:"Barlow Condensed","Arial Narrow",sans-serif;--sans:"Inter Tight",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#000;color:var(--fg);overflow:hidden}
+body{font:2vmin/1.4 var(--sans);-webkit-font-smoothing:antialiased;cursor:none}
+.bg{position:fixed;inset:0;background:#000 center/cover no-repeat;opacity:0;transition:opacity 1.6s,transform 14s linear;transform:scale(1.02)}
+.bg.on{opacity:.42;transform:scale(1.09)}
+.shade{position:fixed;inset:0;background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.78) 45%,rgba(0,0,0,.25) 100%),linear-gradient(0deg,#000 0%,transparent 40%)}
+header{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:1.6vmin;padding:4vmin 5vmin;z-index:3}
+header svg{width:4.6vmin;height:4.6vmin}
+.brand{font:600 3vmin/1 var(--disp);letter-spacing:.24em;text-transform:uppercase}
+.where{font:500 2vmin/1 var(--disp);letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-left:1vmin;padding-left:2vmin;border-left:1px solid var(--line)}
+.clock{margin-left:auto;text-align:right;font:600 3vmin/1 var(--disp);letter-spacing:.1em}
+.clock small{display:block;font:500 1.7vmin var(--disp);letter-spacing:.2em;color:var(--faint);text-transform:uppercase;margin-top:.6vmin}
+.slide{position:fixed;inset:0;padding:16vmin 5vmin 14vmin;display:grid;align-content:center;gap:3vmin;opacity:0;visibility:hidden;transition:opacity .9s,visibility 0s .9s;z-index:2}
+.slide.on{opacity:1;visibility:visible;transition:opacity .9s .3s}
+.slide.on .in>*{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.slide.on .in>*:nth-child(2){animation-delay:.12s}.slide.on .in>*:nth-child(3){animation-delay:.24s}.slide.on .in>*:nth-child(4){animation-delay:.36s}
+@keyframes rise{from{opacity:0;transform:translateY(3vmin)}}
+.in{display:grid;gap:2.6vmin;max-width:min(150vmin,92vw)}
+.k{font:600 2.2vmin/1 var(--disp);letter-spacing:.3em;text-transform:uppercase;color:var(--leaf)}
+h1{font:600 10vmin/.92 var(--disp);letter-spacing:.01em;text-transform:uppercase;max-width:20ch}
+h1 em{font-style:normal;color:var(--leaf)}
+p.lead{font-size:2.6vmin;color:var(--mute);max-width:60ch}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line);max-width:130vmin}
+.figs div{padding:2.4vmin 3vmin 0 0;display:grid;gap:.8vmin}
+.figs div+div{padding-left:3vmin;border-left:1px solid var(--line)}
+.figs b{font:600 9vmin/.9 var(--disp)}
+.figs span{font-size:2vmin;color:var(--mute)}
+.track{height:1.4vmin;background:var(--line);position:relative;max-width:120vmin}
+.track i{position:absolute;inset:0 auto 0 0;width:0;transition:width 2s cubic-bezier(.2,.8,.2,1) .5s}
+.track u{position:absolute;top:-1.2vmin;bottom:-1.2vmin;width:3px;background:#fff}
+.track s{position:absolute;top:2.6vmin;transform:translateX(-50%);font:600 1.7vmin var(--disp);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);text-decoration:none;white-space:nowrap}
+.board{display:grid;gap:0;max-width:120vmin;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:7vmin minmax(0,1fr) 16vmin;align-items:center;gap:2vmin;padding:1.5vmin 0;border-bottom:1px solid var(--line)}
+.row .n{font:600 3.4vmin var(--disp);color:var(--faint)}
+.row .nm{font:600 3.6vmin/1.1 var(--disp);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .v{font:600 3.6vmin var(--disp);text-align:right}
+.row .v small{display:block;font:500 1.5vmin var(--sans);color:var(--faint)}
+.row.me{background:linear-gradient(90deg,rgba(95,224,154,.16),transparent)}
+.row.me .n{color:var(--leaf)}
+.join{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6vmin;align-items:center}
+.qr{background:#fff;padding:2.4vmin;width:34vmin;height:34vmin;display:grid;place-items:center}
+.qr img,.qr canvas{width:100%!important;height:100%!important;image-rendering:pixelated}
+.steps{display:grid;gap:1.6vmin;margin-top:1vmin}
+.steps div{display:flex;gap:2vmin;align-items:baseline;font-size:2.6vmin;color:var(--mute)}
+.steps b{font:600 3vmin var(--disp);color:var(--gold);min-width:4vmin}
+.wx{display:flex;gap:4vmin;align-items:center}
+.wx .t{font:600 18vmin/.85 var(--disp)}
+.dot{display:inline-block;width:2vmin;height:2vmin;border-radius:50%;margin-right:1vmin;vertical-align:middle}
+footer{position:fixed;left:0;right:0;bottom:0;padding:3vmin 5vmin 4vmin;display:flex;align-items:center;gap:3vmin;z-index:3}
+.pips{display:flex;gap:1vmin;flex:1;max-width:60vmin}
+.pips i{flex:1;height:3px;background:var(--line);position:relative;overflow:hidden}
+.pips i.on::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:fill var(--dur) linear forwards}
+.pips i.done{background:rgba(255,255,255,.7)}
+@keyframes fill{from{transform:scaleX(0)}}
+.src{margin-left:auto;font-size:1.5vmin;color:var(--faint);text-align:right;max-width:70vmin}
+.url{font:600 2vmin var(--disp);letter-spacing:.18em;text-transform:uppercase}
+@media (orientation:portrait){h1{font-size:8.5vmin}.join{grid-template-columns:minmax(0,1fr)}.figs b{font-size:7vmin}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg" id="bgA"></div><div class="bg" id="bgB"></div><div class="shade"></div>
+<header>
+ <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fe09a"/><stop offset="1" stop-color="#8cc4f2"/></linearGradient></defs><circle cx="16" cy="16" r="14" fill="none" stroke="url(#gg)" stroke-width="2.5"/><path d="M10 21c0-6.5 4.5-11 12-11-.8 7-5.5 11.5-12 11zM10 21l6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ <span class="brand">Green Jay</span><span class="where" id="where">Johns Hopkins</span>
+ <div class="clock" id="clock"></div>
+</header>
+
+<section class="slide" data-img="Gilman_Hall_at_the_head_of_the_Upper_Quad,_Johns_Hopkins_University.jpg"><div class="in">
+ <span class="k">Johns Hopkins climate goals</span>
+ <h1>Emissions down <em>60%</em> since 2008</h1>
+ <div class="track"><i style="background:var(--leaf)" data-w="60"></i><u style="left:calc(100% - 3px)"></u><s style="left:calc(100% - 3vmin)">Net zero 2040</s></div>
+ <p class="lead" style="margin-top:3vmin">Next goal: 100% renewable electricity by 2030 and half of all waste kept out of landfill.</p>
+</div></section>
+
+<section class="slide" data-img="Clark_Hall_on_the_Decker_Quad.jpg" id="slBoard"><div class="in">
+ <span class="k" id="bdK">Building leaderboard · this quarter</span>
+ <h1 id="bdH">Which hall saves the most?</h1>
+ <div class="board" id="board"></div>
+</div></section>
+
+<section class="slide" data-img="Gilman_Hall_and_the_Keyser_Quad.jpg" id="slTotals"><div class="in">
+ <span class="k">Students logging green actions</span>
+ <h1 id="ttH">Every action counts for your building</h1>
+ <div class="figs"><div><b id="t1">–</b><span id="t1l">kg CO₂ avoided this quarter</span></div><div><b id="t2">–</b><span>people taking part</span></div><div><b id="t3">–</b><span>green actions logged</span></div></div>
+</div></section>
+
+<section class="slide" data-img="Panorama_of_buildings_on_the_Decker_Quad.jpg" id="slWx"><div class="in">
+ <span class="k">Right now at Homewood</span>
+ <div class="wx"><span class="t" id="wxT">–</span><div><h1 id="wxH" style="font-size:7vmin">Loading</h1><p class="lead" id="wxP"></p></div></div>
+</div></section>
+
+<section class="slide" data-img="Gilman_Hall_at_the_head_of_the_Upper_Quad,_Johns_Hopkins_University.jpg"><div class="in">
+ <span class="k">Waste · goal 50% diverted by 2030</span>
+ <h1><em>37%</em> of campus waste is recycled or composted</h1>
+ <div class="track"><i style="background:var(--gold)" data-w="37"></i><u style="left:50%"></u><s style="left:50%">2030 goal</s></div>
+ <p class="lead" style="margin-top:3vmin">Food scraps, paper cups and greasy pizza boxes go in compost. Plastic bags and chip bags go in trash.</p>
+</div></section>
+
+<section class="slide" data-img="Clark_Hall_on_the_Decker_Quad.jpg"><div class="in join">
+ <div class="qr" id="qr" aria-label="QR code to open Green Jay"></div>
+ <div style="display:grid;gap:2.4vmin">
+  <span class="k">Join in 30 seconds · no login</span>
+  <h1 id="joinH">Make your building count</h1>
+  <div class="steps"><div><b>01</b>Scan and pick your building</div><div><b>02</b>Set your usual week once</div><div><b>03</b>It logs itself every day</div></div>
+  <span class="url" id="url"></span>
+ </div>
+</div></section>
+
+<footer><div class="pips" id="pips"></div><div class="src">Sources: JHU Office of Climate &amp; Sustainability; The Climate Registry; Open-Meteo. Student logs are anonymous.</div></footer>
+
+<script src="js/config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function(){
+const P=new URLSearchParams(location.search),C=window.GREENJAY_CONFIG||{};
+const B=P.get('building')||P.get('b')||'',DEP=P.get('dept')||'';
+const DUR=(+P.get('sec')||12)*1000;
+const $=s=>document.getElementById(s),$$=s=>[...document.querySelectorAll(s)];
+const live=!!(C.SUPABASE_URL&&C.SUPABASE_ANON_KEY),MIN=C.MIN_PARTICIPANTS||3;
+const H={apikey:C.SUPABASE_ANON_KEY,Authorization:'Bearer '+C.SUPABASE_ANON_KEY};
+const get=p=>fetch(C.SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/'+p,{headers:H}).then(r=>{if(!r.ok)throw r.status;return r.json()});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>n>=1e4?(n/1e3).toFixed(1)+'k':Math.round(n).toLocaleString();
+const site=location.href.split('display.html')[0];
+$('where').textContent=B||DEP||'Johns Hopkins';
+if(B||DEP){$('joinH').textContent=`Make ${B||DEP} count`}
+$('url').textContent=site.replace(/^https?:\/\//,'').replace(/\/$/,'');
+try{new QRCode($('qr'),{text:site+'?source=lobby#log',width:512,height:512,colorDark:'#000',colorLight:'#fff',correctLevel:QRCode.CorrectLevel.M})}catch(e){$('qr').innerHTML='<b style="color:#000;font:600 3vmin var(--disp);text-align:center">'+esc($('url').textContent)+'</b>'}
+
+function tick(){const d=new Date();$('clock').innerHTML=d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})+'<small>'+d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',timeZone:'America/New_York'})+'</small>'}
+tick();setInterval(tick,15000);
+
+/* data */
+let haveBoard=false,haveTotals=false,haveWx=false;
+async function data(){
+ if(!live)return;
+ try{
+  const key=DEP?'dept':'building';
+  const rows=(await get((DEP?'dept_totals':'building_totals')+'?select=*')).filter(r=>(+r.people_q||0)>=MIN&&+r.kg_q>0).sort((a,b)=>b.kg_q-a.kg_q);
+  if(rows.length>=2){haveBoard=true;$('bdK').textContent=(DEP?'School':'Building')+' leaderboard · this quarter';$('bdH').textContent=DEP?'Which school saves the most?':'Which building saves the most?';
+   $('board').innerHTML=rows.slice(0,6).map((r,i)=>`<div class="row${r[key]===(B||DEP)?' me':''}"><span class="n">${String(i+1).padStart(2,'0')}</span><span class="nm">${esc(r[key])}</span><span class="v">${fmt(+r.kg_q)}<small>kg CO₂ avoided</small></span></div>`).join('')}
+  let t;if(B||DEP){t=rows.find(r=>r[key]===(B||DEP))}else{t=(await get('campus_totals?select=*'))[0]}
+  if(t&&(+t.people_q||0)>=MIN){haveTotals=true;$('t1').textContent=fmt(+t.kg_q);$('t2').textContent=fmt(+t.people_q);$('t3').textContent=fmt(+t.actions_q);$('ttH').textContent=(B||DEP)?`${B||DEP} this quarter`:'Johns Hopkins this quarter'}
+ }catch(e){}
+}
+async function weather(){try{
+ const [w,a]=await Promise.all([fetch('https://api.open-meteo.com/v1/forecast?latitude=39.3299&longitude=-76.6205&current=temperature_2m,weather_code&temperature_unit=fahrenheit&timezone=America%2FNew_York').then(r=>r.json()),fetch('https://air-quality-api.open-meteo.com/v1/air-quality?latitude=39.3299&longitude=-76.6205&current=us_aqi&timezone=America%2FNew_York').then(r=>r.json())]);
+ const t=Math.round(w.current.temperature_2m),c=w.current.weather_code,q=Math.round(a.current.us_aqi);
+ const sky=c===0?'Clear':c<=3?'Partly cloudy':c<=48?'Foggy':c<=67?'Rain':c<=77?'Snow':c<=82?'Showers':'Storms';
+ const [l,col]=q<=50?['Good','#5fe09a']:q<=100?['Moderate','#f5cf3a']:q<=150?['Unhealthy for sensitive groups','#ff9a3c']:['Unhealthy','#ff5a5a'];
+ haveWx=true;$('wxT').textContent=t+'°';$('wxH').textContent=sky;
+ $('wxP').innerHTML=`<span class="dot" style="background:${col}"></span>Air quality ${q} · ${l}. `+(t>=86?'Heat today: refill a bottle and use shade.':q>100?'Limit hard exercise outdoors.':c>=51&&c<=82?'Take the shuttle or JHU Circulator today.':'A good day to walk or bike to class.')}catch(e){haveWx=false}}
+
+/* slideshow */
+const FP=f=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width=1920';
+const bgs=[$('bgA'),$('bgB')];let bi=0,i=-1;
+function order(){return $$('.slide').filter(s=>!(s.id==='slBoard'&&!haveBoard)&&!(s.id==='slTotals'&&!haveTotals)&&!(s.id==='slWx'&&!haveWx))}
+function show(){const S=order();i=(i+1)%S.length;const s=S[i];
+ $$('.slide').forEach(x=>x.classList.toggle('on',x===s));
+ s.querySelectorAll('.track i').forEach(t=>{t.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>t.style.width=t.dataset.w+'%'))});
+ const nb=bgs[bi^1],ob=bgs[bi];const img=new Image();img.onload=()=>{nb.style.backgroundImage=`url("${img.src}")`;nb.classList.add('on');ob.classList.remove('on');bi^=1};img.src=FP(s.dataset.img);
+ $('pips').style.setProperty('--dur',DUR+'ms');$('pips').innerHTML=S.map((_,k)=>`<i class="${k<i?'done':k===i?'on':''}"></i>`).join('')}
+show();setInterval(show,DUR);data();weather();
+setInterval(()=>{data();weather()},10*60*1000);
+setTimeout(()=>location.reload(),6*3600*1000); // pick up site updates
+})();
+</script>
+</body>
+</html>

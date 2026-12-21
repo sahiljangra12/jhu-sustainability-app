@@ -3,6 +3,7 @@
 Outputs, in reports/<YYYY-Qn>/:
   greenjay-<Q>-buildings.csv   building totals (small groups merged for privacy)
   greenjay-<Q>-actions.csv     actions by type and detail, campus-wide
+  greenjay-<Q>-schools.csv     school / division totals (small groups merged for privacy)
   summary.json                 numbers the website's Reports page reads
   report.tex                   LaTeX source; the workflow compiles it to report.pdf
 
@@ -69,6 +70,12 @@ def main():
     c = campus[0]
     bl = get(f"quarterly_buildings?select=*&quarter=eq.{quarter}")
     bd = get(f"quarterly_breakdown?select=*&quarter=eq.{quarter}")
+    try:
+        dl = get(f"quarterly_depts?select=*&quarter=eq.{quarter}")
+    except Exception:
+        dl = []  # older database without the dept columns
+    dshown = sorted([d for d in dl if d["participants"] >= MIN], key=lambda d: float(d["kg_avoided"]), reverse=True)
+    dother = [d for d in dl if d["participants"] < MIN]
     prev_q = prev_quarter(dt.date(int(quarter[:4]), (int(quarter[-1]) - 1) * 3 + 1, 15))
     pc = get(f"quarterly_campus?select=*&quarter=eq.{prev_q}")
     pc = pc[0] if pc else None
@@ -100,6 +107,14 @@ def main():
         if other["count"]:
             w.writerow([quarter, f"Other buildings ({other['count']}, fewer than {MIN} participants each)", other["actions"],
                         round(other["kg_avoided"], 2), round(other["miles"], 2), "suppressed"])
+    with open(folder / f"greenjay-{quarter}-schools.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["quarter", "school_or_division", "actions", "kg_co2e_avoided", "miles_logged", "participants"])
+        for d in dshown:
+            w.writerow([quarter, d["dept"], d["actions"], d["kg_avoided"], d["miles"], d["participants"]])
+        if dother:
+            w.writerow([quarter, f"Other ({len(dother)}, fewer than {MIN} participants each)", sum(d["actions"] for d in dother),
+                        round(sum(float(d["kg_avoided"]) for d in dother), 2), round(sum(float(d["miles"]) for d in dother), 2), "suppressed"])
     with open(folder / f"greenjay-{quarter}-actions.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["quarter", "kind", "detail", "label", "actions", "miles_logged", "kg_co2e_avoided"])
@@ -113,8 +128,11 @@ def main():
         "buildings": [{"building": b["building"], "actions": b["actions"], "kg_avoided": float(b["kg_avoided"]),
                        "miles": float(b["miles"]), "participants": b["participants"]} for b in shown],
         "other": other if other["count"] else None,
+        "schools": [{"school": d["dept"], "actions": d["actions"], "kg_avoided": float(d["kg_avoided"]),
+                     "miles": float(d["miles"]), "participants": d["participants"]} for d in dshown],
         "actions": [{**a, "label": LABELS.get(a["detail"], a["detail"])} for a in acts],
-        "files": {"buildings_csv": f"greenjay-{quarter}-buildings.csv", "actions_csv": f"greenjay-{quarter}-actions.csv", "pdf": "report.pdf"},
+        "files": {"buildings_csv": f"greenjay-{quarter}-buildings.csv", "actions_csv": f"greenjay-{quarter}-actions.csv",
+                  "schools_csv": f"greenjay-{quarter}-schools.csv", "pdf": "report.pdf"},
         "min_participants": MIN,
     }
     (folder / "summary.json").write_text(json.dumps(summary, indent=1))
@@ -126,6 +144,10 @@ def main():
     rows = "\n".join(
         f"{i+1} & {tex(b['building'])} & {b['participants']} & {b['actions']} & {float(b['kg_avoided']):,.1f} & \\gjbar{{{float(b['kg_avoided'])/mx:.3f}}} \\\\"
         for i, b in enumerate(top)) or r"\multicolumn{6}{l}{No building reached the privacy threshold this quarter.} \\"
+    dmx = max([float(d["kg_avoided"]) for d in dshown] + [1])
+    drows = "\n".join(
+        f"{i+1} & {tex(d['dept'])} & {d['participants']} & {d['actions']} & {float(d['kg_avoided']):,.1f} & \\gjbar{{{float(d['kg_avoided'])/dmx:.3f}}} \\\\"
+        for i, d in enumerate(dshown)) or r"\multicolumn{6}{l}{No school or division reached the privacy threshold this quarter.} \\"
     arows = "\n".join(f"{tex(a['kind'].title())} & {tex(LABELS.get(a['detail'], a['detail']))} & {a['actions']} & {a['miles']:,.1f} & {a['kg_avoided']:,.1f} \\\\" for a in acts[:18])
     delta = ""
     if pc and float(pc["kg_avoided"]) > 0:
@@ -137,7 +159,7 @@ def main():
         "KG": f"{kg:,.0f}", "MILES": f"{float(c['miles']):,.0f}", "CARMI": f"{kg/0.4:,.0f}",
         "ACTIONS": f"{c['actions']:,}", "PEOPLE": f"{c['participants']:,}", "BUILDINGS": f"{c['buildings']:,}",
         "TRIPS": f"{c['trips']:,}", "MEALS": f"{c['meals']:,}", "HABITS": f"{c['habits']:,}", "DELTA": delta or "first quarter on record",
-        "BROWS": rows, "AROWS": arows, "MIN": str(MIN),
+        "BROWS": rows, "DROWS": drows, "AROWS": arows, "MIN": str(MIN),
         "OTHER": ((f"{other['count']} more buildings each had" if other["count"] > 1 else "1 more building had") + f" fewer than {MIN} participants; together they logged {other['actions']} actions and {other['kg_avoided']:,.1f} kg avoided." if other["count"] else ""),
     }.items():
         tpl = tpl.replace("<<" + k + ">>", v)

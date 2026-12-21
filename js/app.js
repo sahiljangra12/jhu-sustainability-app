@@ -17,7 +17,7 @@ function confetti(){if(reduce)return;const c=$('#fx'),x=c.getContext('2d');c.wid
 /* ---------- photography (Wikimedia Commons, chris.rycroft) ---------- */
 function showPhoto(){}
 const FP=(f,w=1920)=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width='+w;
-const PPH={live:'Panorama_of_the_Keyser_Quad_from_the_steps_of_Gilman_Hall.jpg',buildings:'Panorama_of_buildings_on_the_Decker_Quad.jpg',tracker:'Gilman_Hall_and_the_Keyser_Quad.jpg',reports:'Clark_Hall_on_the_Decker_Quad.jpg',footprint:'Gilman_Hall_at_the_head_of_the_Upper_Quad,_Johns_Hopkins_University.jpg',waste:'Clark_Hall_on_the_Decker_Quad.jpg',guide:'Gilman_Hall_and_the_Keyser_Quad.jpg',involved:'Panorama_of_the_Keyser_Quad_from_the_steps_of_Gilman_Hall.jpg'};
+const PPH={live:'Panorama_of_the_Keyser_Quad_from_the_steps_of_Gilman_Hall.jpg',buildings:'Panorama_of_buildings_on_the_Decker_Quad.jpg',tracker:'Gilman_Hall_and_the_Keyser_Quad.jpg',reports:'Clark_Hall_on_the_Decker_Quad.jpg',footprint:'Gilman_Hall_at_the_head_of_the_Upper_Quad,_Johns_Hopkins_University.jpg',waste:'Clark_Hall_on_the_Decker_Quad.jpg',guide:'Gilman_Hall_and_the_Keyser_Quad.jpg',office:'Gilman_Hall_at_the_head_of_the_Upper_Quad,_Johns_Hopkins_University.jpg',involved:'Panorama_of_the_Keyser_Quad_from_the_steps_of_Gilman_Hall.jpg'};
 function wireImg(im){if(!im)return;const ok=()=>im.classList.add('ok');im.addEventListener('load',ok);im.addEventListener('error',()=>{im.style.display='none'});if(im.complete&&im.naturalWidth)ok()}
 $$('.hero1 img,.feat img').forEach(wireImg);
 const pImg=$('#pheroImg');wireImg(pImg);
@@ -54,13 +54,13 @@ const OCAMP={hw:'Homewood',sph:'Public Health',med:'Medicine',eas:'Eastern',any:
 const CAR=0.40;
 
 /* ---------- shared state ---------- */
-const D={buildings:[],covered:[],news:[],reports:{quarters:[]},totals:null,campus:null,period:'7d',metric:'kg',type:'all',sel:null};
+const D={buildings:[],covered:[],news:[],reports:{quarters:[]},totals:null,campus:null,period:'7d',metric:'kg',type:'all',who:'b',sel:null,dtotals:null};
 const dayKey=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 const qOf=d=>{const x=new Date(d);return x.getFullYear()+'-Q'+(Math.floor(x.getMonth()/3)+1)};
 const bById=id=>D.buildings.find(b=>b.id===id),bByName=n=>D.buildings.find(b=>b.name===n);
 
 /* ---------- router ---------- */
-const VIEWS=['home','live','buildings','tracker','reports','footprint','waste','guide','involved'];
+const VIEWS=['home','live','buildings','tracker','reports','footprint','waste','guide','involved','office'];
 const PAGES={home:['Dashboard','Overview','Campus progress, live conditions and community tracking for Johns Hopkins.'],
  live:['Dashboard','Live campus','Weather and air quality right now, every JHU building on the map, and the latest sustainability news.'],
  buildings:['Track','Buildings','Leaderboards from anonymous student logs, with a profile for every building and a slot for metered energy data.'],
@@ -69,17 +69,17 @@ const PAGES={home:['Dashboard','Overview','Campus progress, live conditions and 
  footprint:['Campus data','Emissions','JHU Scope 1 and 2 greenhouse gas emissions, goals and year-over-year change.'],
  waste:['Campus data','Waste, food & transport','Diversion, dining, transportation and green labs, from JHU\'s 2025 Progress Report.'],
  guide:['Take action','Green guide','Which bin, how to get around without a car, and low-waste living on campus.'],
- involved:['Take action','Get involved','Green student groups, yearly events, internships, grants and the newsletter.']};
+ involved:['Take action','Get involved','Green student groups, yearly events, internships, grants and the newsletter.'],
+ office:['For the Office','Office & widgets','What Green Jay offers the JHU Office of Climate & Sustainability: how it runs itself, widgets for every building and school, privacy, and how to launch.']};
 let current='';
 function route(){
  let h=location.hash.slice(1)||'home',anchor=null;
+ if(h==='log'){history.replaceState(null,'',location.pathname+location.search+'#'+(current||'home'));openLog();if(current)return;h='home'}
  if(!VIEWS.includes(h)){const el=document.getElementById(h);const v=el&&el.closest('.view');if(v){anchor=el;h=v.id.slice(2)}else h='home'}
  const view=$('#v-'+h);
  $$('.view').forEach(v=>v.classList.toggle('on',v===view));
- $$('.nlinks a,.menu a,.tabbar a,.sheet a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- $('#moreBtn').classList.toggle('cur',['reports','footprint','waste','guide','involved'].includes(h));
+ $$('.nlinks a,.menu a,.appbar a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  const pg=PAGES[h];$('#pbCrumb').textContent=pg[0];$('#pbTitle').textContent=pg[1];$('#pbSub').textContent=pg[2];document.title=pg[1]+' · Green Jay — JHU Sustainability';
- closeSheet();
  document.body.classList.toggle('home',h==='home');setPageImg(h);
  reveal(view);reveal($('footer'));
  if(anchor)setTimeout(()=>anchor.scrollIntoView({behavior:'smooth',block:'start'}),80);else if(current!==h)window.scrollTo(0,0);
@@ -90,10 +90,7 @@ function route(){
  if(h==='buildings'||h==='home'){drawBoard();drawOverview()}
 }
 addEventListener('hashchange',route);
-function closeSheet(){$('#moreSheet').hidden=true;$('#moreBtn').setAttribute('aria-expanded','false')}
-$('#moreBtn').addEventListener('click',e=>{e.stopPropagation();const s=$('#moreSheet');s.hidden=!s.hidden;$('#moreBtn').setAttribute('aria-expanded',String(!s.hidden))});
-document.addEventListener('click',e=>{if(!e.target.closest('#moreSheet,#moreBtn'))closeSheet()});
-addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+
 
 /* ---------- footprint ---------- */
 $('#goals').innerHTML=GOALS.map((g,i)=>{const r=42,Cc=2*Math.PI*r;return `<div class="g t s4 rv" style="--d:${i}"><div class="goal"><svg class="ring" viewBox="0 0 104 104" role="img" aria-label="${g.v} percent"><circle cx="52" cy="52" r="${r}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="9"/><circle cx="52" cy="52" r="${r}" fill="none" stroke="${g.c}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${Cc}" stroke-dashoffset="${Cc}" data-off="${Cc*(1-g.v/100)}" transform="rotate(-90 52 52)" style="transition:stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1)"/><text x="52" y="60" text-anchor="middle">${g.v}%</text></svg><div style="display:grid;gap:6px"><h3>${g.h}</h3><p class="mute" style="font-size:15px">${g.p}</p></div></div></div>`}).join('');
@@ -143,7 +140,7 @@ const mealAvoid=p=>Math.max(0,mealKg('beef')-mealKg(p));
 const MODE={walk:'Walked',bike:'Biked',shuttle:'JHU shuttle',transit:'MTA transit',circ:'Free city/college bus',carpool:'Carpool',car:'Drove alone'};
 function preview(){$('#preview').textContent=kind==='trip'?`This trip avoids about ${tripAvoid($('#tmode').value,+$('#tmiles').value||0).toFixed(2)} kg CO₂e vs driving alone.`:kind==='meal'?`A ${MEALS.find(m=>m[0]===meal)[1].toLowerCase()} meal is about ${mealKg(meal).toFixed(2)} kg CO₂e, ${mealAvoid(meal).toFixed(2)} kg less than beef.`:'Habits count toward your streak, badges and challenges.'}
 $('#tmode').addEventListener('change',preview);$('#tmiles').addEventListener('input',preview);
-function needBuilding(){if(S.building)return false;toast('Pick your building first, so this counts for it');$('#myBuilding').focus();return true}
+function needBuilding(){if(S.building)return false;openSetup(1);return true}
 function log(e,msg){if(needBuilding())return;const before=earned();GJ.add({...e,t:Date.now()});toast(msg||'Logged');const after=earned();const nb=after.filter(b=>!before.includes(b));if(nb.length){setTimeout(()=>{toast('New badge: '+BADGES.find(b=>b.id===nb[0]).h);confetti()},700)}}
 $('#f-trip').addEventListener('submit',e=>{e.preventDefault();const mi=Math.min(100,Math.max(0,+$('#tmiles').value||0));if(!mi)return;const m=$('#tmode').value;log({k:'trip',mode:m,mi,kg:tripAvoid(m,mi)},`${MODE[m]} ${mi} mi · ${tripAvoid(m,mi).toFixed(2)} kg avoided`)});
 $('#f-meal').addEventListener('submit',e=>{e.preventDefault();log({k:'meal',p:meal,kg:mealAvoid(meal)},`${MEALS.find(m=>m[0]===meal)[1]} meal · ${mealAvoid(meal).toFixed(2)} kg avoided`)});
@@ -192,12 +189,14 @@ function fillBuildingSelect(){
  const groups={residence:'Residences',academic:'Academic',['student life']:'Student life',other:'Other buildings',campus:'Other campuses'};
  const by={};D.buildings.forEach(b=>{(by[b.type]=by[b.type]||[]).push(b)});
  $('#myBuilding').innerHTML='<option value="">Choose where you live or study…</option>'+Object.keys(groups).filter(k=>by[k]).map(k=>`<optgroup label="${groups[k]}">${by[k].sort((a,b)=>a.name.localeCompare(b.name)).map(b=>`<option${b.name===S.building?' selected':''}>${esc(b.name)}</option>`).join('')}</optgroup>`).join('');
+ const su=$('#suBuilding');if(su){const v=su.value||S.building;su.innerHTML=$('#myBuilding').innerHTML;su.value=v}
 }
-function localTotals(){const now=Date.now(),qs=qOf(now),m={};S.entries.forEach(e=>{if(!e.building)return;const r=m[e.building]=m[e.building]||{building:e.building,actions_7d:0,kg_7d:0,people_7d:1,actions_q:0,kg_q:0,people_q:1,actions_all:0,kg_all:0};const k=e.kg||0;r.actions_all++;r.kg_all+=k;if(now-e.t<7*864e5){r.actions_7d++;r.kg_7d+=k}if(qOf(e.t)===qs){r.actions_q++;r.kg_q+=k}});return Object.values(m)}
-async function refreshTotals(){if(!GJ.live)return;try{D.totals=await GJ.buildingTotals();D.campus=await GJ.campusTotals();D.daily=await GJ.daily()}catch(e){D.totals=null}drawBoard();drawReportsNow();styleMap();drawOverview()}
-function rowsFor(period){const src=GJ.live&&D.totals?D.totals:localTotals();const p=period;return src.map(r=>{const people=+r['people_'+p]||0,kg=+r['kg_'+p]||0,n=+r['actions_'+p]||0;return{name:r.building,people,kg,n,pp:people?kg/people:0}}).filter(r=>r.n>0)}
+function localTotals(key='building'){const now=Date.now(),qs=qOf(now),m={};S.entries.forEach(e=>{if(!e[key])return;const r=m[e[key]]=m[e[key]]||{building:e[key],actions_7d:0,kg_7d:0,people_7d:1,actions_q:0,kg_q:0,people_q:1,actions_all:0,kg_all:0};const k=e.kg||0;r.actions_all++;r.kg_all+=k;if(now-e.t<7*864e5){r.actions_7d++;r.kg_7d+=k}if(qOf(e.t)===qs){r.actions_q++;r.kg_q+=k}});return Object.values(m)}
+async function refreshTotals(){if(!GJ.live)return;try{D.totals=await GJ.buildingTotals();D.campus=await GJ.campusTotals();D.daily=await GJ.daily();D.dtotals=(await GJ.deptTotals()||[]).map(r=>({...r,building:r.dept}))}catch(e){D.totals=null}drawBoard();drawReportsNow();styleMap();drawOverview()}
+function rowsFor(period,who='b'){const src=who==='d'?(GJ.live&&D.dtotals?D.dtotals:localTotals('dept')):(GJ.live&&D.totals?D.totals:localTotals());const p=period;return src.map(r=>{const people=+r['people_'+p]||0,kg=+r['kg_'+p]||0,n=+r['actions_'+p]||0;return{name:r.building,people,kg,n,pp:people?kg/people:0}}).filter(r=>r.n>0)}
 function drawBoard(){
- const rows=rowsFor(D.period).map(r=>({...r,b:bByName(r.name)})).filter(r=>D.type==='all'||(r.b&&r.b.type===D.type));
+ const W=D.who;$('#lbType').style.display=W==='d'?'none':'';
+ const rows=rowsFor(D.period,W).map(r=>({...r,b:W==='b'?bByName(r.name):null})).filter(r=>W==='d'||D.type==='all'||(r.b&&r.b.type===D.type));
  const shown=GJ.live?rows.filter(r=>r.people>=MIN):rows,hidden=GJ.live?rows.length-shown.length:0;
  const key=D.metric==='kg'?'kg':D.metric==='pp'?'pp':'n';shown.sort((a,b)=>b[key]-a[key]);
  const mx=Math.max(1e-9,...shown.map(r=>r[key]));
@@ -205,16 +204,16 @@ function drawBoard(){
  const sub=r=>D.metric==='n'?`${fmt(r.kg,1)} kg avoided`:`${fmt(r.n)} actions`+(GJ.live?` · ${r.people} people`:'');
  const lb=$('#lb');
  if(!shown.length){lb.innerHTML=`<div class="empty"><b>${GJ.live?'No building has reached the privacy threshold yet':'No building totals yet'}</b><span>${GJ.live?`A building appears once ${MIN} people have logged there in this period.`:'Campus-wide leaderboards switch on once the database is connected. Until then, only your own logs show here.'}</span><a class="btn glass" href="#tracker" style="justify-self:start">Log your first action</a></div>`}
- else lb.innerHTML=shown.slice(0,25).map((r,i)=>`<button type="button" class="lbr${r.name===S.building?' mine':''}${D.sel===r.name?' sel':''}" data-n="${esc(r.name)}"><span class="n">${i+1}</span><span class="nm">${esc(r.name)}<small>${esc(r.b?r.b.type+' · '+r.b.campus:'')}</small></span><span class="v">${val(r)}<small>${sub(r)}</small></span><span class="tr"><i data-w="${(r[key]/mx*100).toFixed(1)}"></i></span></button>`).join('');
+ else lb.innerHTML=shown.slice(0,25).map((r,i)=>`<button type="button" class="lbr${r.name===(D.who==='d'?S.dept:S.building)?' mine':''}${D.sel===r.name?' sel':''}" data-n="${esc(r.name)}"><span class="n">${i+1}</span><span class="nm">${esc(r.name)}<small>${esc(r.b?r.b.type+' · '+r.b.campus:'')}</small></span><span class="v">${val(r)}<small>${sub(r)}</small></span><span class="tr"><i data-w="${(r[key]/mx*100).toFixed(1)}"></i></span></button>`).join('');
  requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#lb .tr i').forEach(i=>i.style.width=i.dataset.w+'%')));
- $$('#lb .lbr').forEach(b=>b.addEventListener('click',()=>selectBuilding(b.dataset.n)));
+ if(D.who==='b')$$('#lb .lbr').forEach(b=>b.addEventListener('click',()=>selectBuilding(b.dataset.n)));
  $('#lbNote').textContent=(GJ.live?'Anonymous totals from all Green Jay users.':'Showing logs from this device only.')+(hidden?` ${hidden} more building${hidden>1?'s have':' has'} fewer than ${MIN} participants and ${hidden>1?'are':'is'} hidden for privacy.`:'')+' kg = kg CO₂e avoided.';
  // home battle
  const top=rowsFor('7d').filter(r=>!GJ.live||r.people>=MIN).sort((a,b)=>b.kg-a.kg).slice(0,5),tm=Math.max(1e-9,...top.map(r=>r.kg));
  $('#hbBattle').innerHTML=top.length?top.map((r,i)=>`<div class="brow"><span class="n">${i+1}</span><span>${esc(r.name)}</span><b>${fmt(r.kg,1)} kg</b><span class="tr"><i style="width:${(r.kg/tm*100).toFixed(0)}%"></i></span></div>`).join(''):`<p class="mute">${S.building?`Your logs count for ${esc(S.building)}.`:'Pick your building in My impact.'} ${GJ.live?'The first building to reach 3 people takes the top spot.':'Campus totals switch on once the database is connected.'}</p>`;
 }
 function wireToggle(id,keyName){$$('#'+id+' button').forEach(b=>b.addEventListener('click',()=>{D[keyName]=b.dataset.v;$$('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawBoard()}))}
-wireToggle('lbPeriod','period');wireToggle('lbMetric','metric');wireToggle('lbType','type');
+wireToggle('lbPeriod','period');wireToggle('lbWho','who');wireToggle('lbMetric','metric');wireToggle('lbType','type');
 
 function nearestCovered(b){if(!b||!b.lat||!D.covered.length)return null;let best=null,bd=1e9;D.covered.forEach(c=>{const dy=(c.lat-b.lat)*111000,dx=(c.lon-b.lon)*86000,d=Math.hypot(dx,dy);if(d<bd){bd=d;best=c}});return bd<70?best:null}
 function pick(props,re){const k=Object.keys(props||{}).find(k=>re.test(k));return k?props[k]:null}
@@ -335,7 +334,7 @@ async function showQuarter(q){const body=$('#qBody');body.innerHTML='<p class="m
    <div class="s12 figs" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><div class="fig"><b>${fmt(c.kg_avoided,1)}</b><span>kg CO₂e avoided${ch!=null?` · ${ch>=0?'+':''}${ch.toFixed(0)}% vs previous`:''}</span></div><div class="fig"><b>${fmt(c.actions)}</b><span>actions</span></div><div class="fig"><b>${fmt(c.participants)}</b><span>participants</span></div><div class="fig"><b>${fmt(c.buildings)}</b><span>buildings</span></div></div>
    <div class="s7"><span class="lbl">Building leaderboard</span><div class="lb" style="margin-top:8px">${s.buildings.slice(0,10).map((b,i)=>`<div class="lbr" style="cursor:default"><span class="n">${i+1}</span><span class="nm">${esc(b.building)}<small>${b.participants} people · ${fmt(b.actions)} actions</small></span><span class="v">${fmt(b.kg_avoided,1)} kg</span><span class="tr"><i style="width:${(b.kg_avoided/mx*100).toFixed(1)}%"></i></span></div>`).join('')||'<p class="mute">No building reached the privacy threshold.</p>'}</div></div>
    <div class="s5"><span class="lbl">Top actions</span><div class="bars" style="margin-top:8px">${s.actions.slice(0,6).map(a=>`<div class="bar"><div class="lab"><span>${esc(a.label)}</span><b>${fmt(a.actions)}</b></div><div class="tr"><div class="fill g" style="width:${(a.actions/s.actions[0].actions*100).toFixed(1)}%"></div></div></div>`).join('')}</div></div>
-   <div class="s12 dl"><a href="${base}report.pdf">${DLI}Report PDF</a><a href="${base}${s.files.buildings_csv}">${DLI}Buildings CSV</a><a href="${base}${s.files.actions_csv}">${DLI}Actions CSV</a><a href="${base}summary.json">${DLI}Summary JSON</a></div>
+   <div class="s12 dl"><a href="${base}report.pdf">${DLI}Report PDF</a><a href="${base}${s.files.buildings_csv}">${DLI}Buildings CSV</a><a href="${base}${s.files.actions_csv}">${DLI}Actions CSV</a>${s.files.schools_csv?`<a href="${base}${s.files.schools_csv}">${DLI}Schools CSV</a>`:''}<a href="${base}summary.json">${DLI}Summary JSON</a></div>
    <p class="src s12">Published ${esc(s.published)}. Buildings with fewer than ${s.min_participants} participants are merged into "Other" in the CSV.</p></div>`}
  catch(e){body.innerHTML='<p class="mute">This report could not be loaded.</p>'}}
 
@@ -403,6 +402,100 @@ $$('#filt button').forEach(b=>b.addEventListener('click',()=>{oc=b.dataset.c;$$(
 drawOrgs();
 addEventListener('claude:export',e=>e.detail.setRows('#orgs',ORGS.map(o=>({Group:o[0],Campus:OCAMP[o[1]],About:o[2]}))));
 
+
+/* ---------- departments ---------- */
+const DEPTS=['Krieger School of Arts and Sciences','Whiting School of Engineering','Carey Business School','School of Education','Bloomberg School of Public Health','School of Medicine','School of Nursing','Peabody Institute','School of Advanced International Studies','School of Government and Policy','Applied Physics Laboratory','Sheridan Libraries','University staff and administration','Other'];
+function fillDepts(){const o='<option value="">Not set</option>'+DEPTS.map(d=>`<option${d===S.dept?' selected':''}>${esc(d)}</option>`).join('');$('#myDept').innerHTML=o;$('#suDept').innerHTML=o}
+fillDepts();
+$('#myDept').addEventListener('change',e=>{GJ.setDept(e.target.value);toast(e.target.value?'Also counting for '+e.target.value:'School cleared')});
+
+/* ---------- sheets ---------- */
+const scrim=$('#scrim');let openSh=null;
+function openSheet(el){if(openSh)openSh.hidden=true;openSh=el;el.hidden=false;scrim.hidden=false;document.body.style.overflow='hidden';el.setAttribute('tabindex','-1');setTimeout(()=>el.focus({preventScroll:true}),50)}
+function closeSheets(){if(openSh)openSh.hidden=true;openSh=null;scrim.hidden=true;document.body.style.overflow=''}
+scrim.addEventListener('click',closeSheets);
+$$('[data-close]').forEach(b=>b.addEventListener('click',closeSheets));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&openSh)closeSheets()});
+/* swipe down to close */
+$$('.bsheet').forEach(sh=>{let y0=null;sh.addEventListener('touchstart',e=>{if(sh.scrollTop<=0)y0=e.touches[0].clientY},{passive:true});sh.addEventListener('touchmove',e=>{if(y0==null)return;const dy=e.touches[0].clientY-y0;if(dy>0)sh.style.transform=`translate(-50%,${dy}px)`},{passive:true});sh.addEventListener('touchend',e=>{if(y0==null)return;const dy=parseFloat((sh.style.transform.match(/,\s*([\d.]+)px/)||[0,0])[1]);sh.style.transform='';y0=null;if(dy>110)closeSheets()})});
+
+/* ---------- quick-log sheet ---------- */
+const IC={walk:'<path d="M13 4a1.5 1.5 0 1 0 0-.01M9 21l2-6 3 3v3M10 12l1-4 4 3 3 1M11 8l-3 2-1 3"/>',bike:'<circle cx="6" cy="17" r="3.5"/><circle cx="18" cy="17" r="3.5"/><path d="M6 17l4-8h5l3 8M10 9H8M13 9l-2 8"/>',bus:'<rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 11h16M7 20v-3M17 20v-3"/>',tram:'<rect x="6" y="3" width="12" height="14" rx="2"/><path d="M6 11h12M9 20l-2 1M15 20l2 1M10 7h4"/>',leaf:'<path d="M5 19c0-8 6-14 15-14-1 9-7 15-15 14zM5 19l7-7"/>',cup:'<path d="M7 4h10l-1 16H8zM6.5 8h11"/>',compost:'<path d="M12 3c4 4 6 7 6 10a6 6 0 0 1-12 0c0-3 2-6 6-10z"/>',sort:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',food:'<path d="M6 3v8a3 3 0 0 0 6 0V3M9 3v18M17 3c-2 2-2 6 0 8v10"/>',used:'<path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',bag:'<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/>'};
+function usualMi(){const r=S.routines.find(r=>r.entry&&r.entry.k==='trip');return r?+(r.entry.mi/(r.round?2:1)).toFixed(1):1}
+function lsItems(){const mi=usualMi();return [
+ ['Walked','walk',{k:'trip',mode:'walk',mi}],['Biked','bike',{k:'trip',mode:'bike',mi}],['Shuttle','bus',{k:'trip',mode:'shuttle',mi}],
+ ['MTA transit','tram',{k:'trip',mode:'transit',mi}],['Plant meal','leaf',{k:'meal',p:'beans'}],['Reusable cup','cup',{k:'habit',h:'cup'}],
+ ['Composted','compost',{k:'habit',h:'compost'}],['Sorted waste','sort',{k:'habit',h:'sort'}],['Free food','food',{k:'habit',h:'ffa'}],
+ ['Secondhand','used',{k:'habit',h:'used'}],['Lights off','bolt',{k:'habit',h:'lights'}],['Own bag','bag',{k:'habit',h:'bag'}]]}
+const kgOf=e=>e.k==='trip'?tripAvoid(e.mode,e.mi):e.k==='meal'?mealAvoid(e.p):0;
+function openLog(){if(!S.building){openSetup(1);return}
+ $('#lsBuilding').textContent=S.building;
+ $('#lsGrid').innerHTML=lsItems().map((it,i)=>{const kg=kgOf(it[2]);return `<button type="button" data-i="${i}"><svg viewBox="0 0 24 24">${IC[it[1]]}</svg><span>${it[0]}</span><small>${kg?'−'+kg.toFixed(2)+' kg':'habit'}</small></button>`}).join('');
+ $$('#lsGrid button').forEach(b=>b.addEventListener('click',()=>{const it=lsItems()[+b.dataset.i];const e={...it[2]};e.kg=kgOf(e);log(e,it[0]+(e.kg?' · '+e.kg.toFixed(2)+' kg avoided':' · logged'));if(navigator.vibrate)navigator.vibrate(12);closeSheets()}));
+ const on=S.routines.filter(r=>r.on).length;$('#lsRoutine').textContent=on?`${on} routine${on>1?'s':''} log${on>1?'':'s'} automatically every day. Trips use your usual ${usualMi()} mi.`:'Tip: set up routines once and your usual week logs itself.';
+ openSheet($('#logSheet'))}
+$('#fab').addEventListener('click',openLog);
+$('#lsSetup').addEventListener('click',()=>openSetup(1));
+
+/* ---------- one-time setup ---------- */
+const DN=['Su','Mo','Tu','We','Th','Fr','Sa'];let suStep=1,suDays=[1,2,3,4,5];
+function openSetup(step){suStep=step||1;
+ $('#suBuilding').innerHTML=$('#myBuilding').innerHTML;$('#suBuilding').value=S.building;$('#suDept').value=S.dept;
+ const tr=S.routines.find(r=>r.id==='commute');if(tr){$('#suMode').value=tr.entry.mode;$('#suMiles').value=(tr.entry.mi/(tr.round?2:1)).toFixed(1);$('#suRound').checked=!!tr.round;suDays=[...tr.days]}
+ $('#suCup').checked=S.routines.some(r=>r.id==='cup'&&r.on);$('#suPlant').checked=S.routines.some(r=>r.id==='plant'&&r.on);$('#suCompost').checked=S.routines.some(r=>r.id==='compost'&&r.on);
+ drawDays();showStep();openSheet($('#setup'))}
+function drawDays(){$('#suDays').innerHTML=DN.map((d,i)=>`<button type="button" data-d="${i}" aria-pressed="${suDays.includes(i)}">${d}</button>`).join('');$$('#suDays button').forEach(b=>b.addEventListener('click',()=>{const d=+b.dataset.d;suDays=suDays.includes(d)?suDays.filter(x=>x!==d):[...suDays,d].sort();drawDays()}))}
+function showStep(){$$('#setup .step').forEach(st=>st.hidden=+st.dataset.s!==suStep);$('#suStep').textContent=`Step ${suStep} of 3 · asked once`;$('#suTitle').textContent=['Where do you count?','Your usual commute','Everyday habits'][suStep-1];$('#suBack').style.visibility=suStep>1?'visible':'hidden';$('#suNext').textContent=suStep<3?'Next':'Save and finish'}
+$('#suBack').addEventListener('click',()=>{if(suStep>1){suStep--;showStep()}});
+$('#suNext').addEventListener('click',()=>{
+ if(suStep===1&&!$('#suBuilding').value){toast('Pick a building to continue');$('#suBuilding').focus();return}
+ if(suStep<3){suStep++;showStep();return}
+ GJ.setBuilding($('#suBuilding').value);GJ.setDept($('#suDept').value);$('#myBuilding').value=S.building;$('#myDept').value=S.dept;
+ const R=[];const mode=$('#suMode').value,mi=Math.min(50,Math.max(.1,+$('#suMiles').value||.8)),round=$('#suRound').checked;
+ if(mode&&suDays.length)R.push({id:'commute',on:true,days:suDays,round,label:`${MODE[mode]} to campus${round?' and back':''}, ${(round?mi*2:mi).toFixed(1)} mi`,entry:{k:'trip',mode,mi:+(round?mi*2:mi).toFixed(1)}});
+ if($('#suCup').checked)R.push({id:'cup',on:true,days:[1,2,3,4,5],label:'Reusable cup or bottle',entry:{k:'habit',h:'cup'}});
+ if($('#suPlant').checked)R.push({id:'plant',on:true,days:[1,2,3,4,5],label:'Plant-based lunch',entry:{k:'meal',p:'beans'}});
+ if($('#suCompost').checked)R.push({id:'compost',on:true,days:[0,1,2,3,4,5,6],label:'Composted or sorted food waste',entry:{k:'habit',h:'compost'}});
+ R.forEach(r=>r.entry.kg=kgOf(r.entry));
+ if(!S.lastAuto){const y=new Date(Date.now()-864e5);S.lastAuto=y.toLocaleDateString('en-CA')}GJ.setRoutines(R);S.setupDone=true;GJ.save();closeSheets();
+ const n=GJ.runRoutines();toast(n?`All set. Today's routine${n>1?'s are':' is'} logged; from now on it happens by itself.`:'All set. Your routines start on your next active day.');if(n)confetti()});
+$('#editSetup').addEventListener('click',()=>openSetup(1));
+function renderRoutines(){const el=$('#routines');if(!el)return;
+ el.innerHTML=S.routines.length?S.routines.map((r,i)=>`<label class="sw"><span>${esc(r.label)}<small>${r.days.length===7?'Every day':r.days.length===5&&!r.days.includes(0)&&!r.days.includes(6)?'Weekdays':r.days.map(d=>DN[d]).join(' ')} · ${r.entry.kg?'−'+r.entry.kg.toFixed(2)+' kg each':'habit'}</small></span><input type="checkbox" data-i="${i}" ${r.on?'checked':''} aria-label="${esc(r.label)} on or off"></label>`).join(''):'<p class="mute">No routines yet. Set up your usual week once and it logs itself every day.</p>';
+ $$('#routines input').forEach(c=>c.addEventListener('change',()=>{S.routines[+c.dataset.i].on=c.checked;GJ.save();toast(c.checked?'Routine on':'Routine paused')}))}
+GJ.on('change',renderRoutines);renderRoutines();
+function autoRun(){const n=GJ.runRoutines();if(n)toast(`Routine logged automatically · ${n} entr${n>1?'ies':'y'}`)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')autoRun()});
+
+/* ---------- widget builder ---------- */
+const BASE=location.href.split('#')[0].split('?')[0].replace(/index\.html$/,'');
+const PUB='https://sahiljangra12.github.io/jhu-sustainability-app/';
+const ROOT=/^https?:/.test(BASE)&&!/claudeusercontent|claude\.ai/.test(BASE)?BASE:PUB;
+const WS={scope:'campus',item:'',size:'m',theme:'dark'};const WSZ={s:[320,180],m:[360,320],l:[680,380]};
+function wUrl(){const q=new URLSearchParams({scope:WS.scope,size:WS.size,theme:WS.theme});if(WS.scope!=='campus'&&WS.item)q.set('name',WS.item);return ROOT+'widget.html?'+q}
+function wDraw(){const f=$('#wItemF');f.hidden=WS.scope==='campus';
+ if(WS.scope!=='campus'){const list=WS.scope==='building'?D.buildings.filter(b=>b.type!=='campus').map(b=>b.name).sort():DEPTS;if(!list.includes(WS.item))WS.item=(WS.scope==='building'?S.building:S.dept)||list[0]||'';$('#wItem').innerHTML=list.map(n=>`<option${n===WS.item?' selected':''}>${esc(n)}</option>`).join('')}
+ const u=wUrl(),[w,h]=WSZ[WS.size];$('#wFrame').src=u;$('#wFrame').width=w;$('#wFrame').height=h;$('#wPrev').classList.toggle('light',WS.theme==='light');
+ $('#wCode').value=`<iframe src="${u}" width="${w}" height="${h}" style="border:0;max-width:100%" title="Green Jay sustainability widget" loading="lazy"></iframe>`;$('#wOpen').href=u;
+ const dq=new URLSearchParams();if(WS.scope==='building'&&WS.item)dq.set('building',WS.item);if(WS.scope==='dept'&&WS.item)dq.set('dept',WS.item);$('#dOpen').href=ROOT+'display.html'+(dq+''?'?'+dq:'')}
+$('#wScope').addEventListener('change',e=>{WS.scope=e.target.value;WS.item='';wDraw()});$('#wItem').addEventListener('change',e=>{WS.item=e.target.value;wDraw()});
+$$('#wSize button').forEach(b=>b.addEventListener('click',()=>{WS.size=b.dataset.v;$$('#wSize button').forEach(x=>x.setAttribute('aria-pressed',x===b));wDraw()}));
+$$('#wTheme button').forEach(b=>b.addEventListener('click',()=>{WS.theme=b.dataset.v;$$('#wTheme button').forEach(x=>x.setAttribute('aria-pressed',x===b));wDraw()}));
+async function copyText(t,msg){try{await navigator.clipboard.writeText(t);toast(msg)}catch(e){toast('Select and copy the text')}}
+$('#wCopy').addEventListener('click',()=>{$('#wCode').select();copyText($('#wCode').value,'Embed code copied')});
+$('#dCopy').addEventListener('click',()=>copyText($('#dOpen').href,'Lobby screen link copied'));
+
+/* ---------- install as an app ---------- */
+let deferredPrompt=null;const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function insDismissed(){try{return +localStorage.getItem('gj.insX')>Date.now()}catch(e){return false}}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;if(!insDismissed())setTimeout(()=>$('#install').hidden=false,4000)});
+if(!standalone&&isIOS&&!insDismissed()){setTimeout(()=>{$('#insText').textContent='Tap the Share button, then “Add to Home Screen”. It opens like an app.';$('#insBtn').hidden=true;$('#install').hidden=false},6000)}
+$('#insBtn').addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice.catch(()=>{});deferredPrompt=null;$('#install').hidden=true});
+$('#insX').addEventListener('click',()=>{$('#install').hidden=true;try{localStorage.setItem('gj.insX',Date.now()+14*864e5)}catch(e){}});
+addEventListener('appinstalled',()=>{$('#install').hidden=true;toast('Green Jay installed')});
+if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+
 /* ---------- boot ---------- */
 $('#yrsLeft').textContent=Math.max(0,2040-new Date().getFullYear());
 preview();renderTracker();drawBoard();drawReportsNow();drawOverview();
@@ -411,7 +504,8 @@ route();
  const [bj,cj,nj,rj]=await Promise.all([jget('data/buildings.json').catch(()=>null),jget('data/covered_buildings.json').catch(()=>null),jget('data/news.json').catch(()=>null),jget('reports/index.json').catch(()=>null)]);
  D.buildings=(bj&&bj.buildings)||[];D.loaded=true;D.covered=(cj&&cj.buildings)||[];D.news=(nj&&nj.items)||[];D.reports=rj||{quarters:[]};
  $('#newsSrc').textContent=nj&&nj.updated?'Updated '+new Date(nj.updated).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'Selected JHU Hub stories.';
- fillBuildingSelect();drawNews();drawReports();drawBoard();drawOverview();
+ fillBuildingSelect();drawNews();drawReports();drawBoard();drawOverview();wDraw();autoRun();
+ if(!S.setupDone&&!S.building&&(location.hash==='#tracker'||matchMedia('(max-width:760px)').matches)&&!S.setupAsked){S.setupAsked=true;GJ.save();setTimeout(()=>openSetup(1),1500)}
  {const n=D.buildings.filter(b=>b.lat).length,el=$('.cnt[data-to="64"]');if(el&&n){el.dataset.to=n;el.textContent=n}}
  if(map)drawShapes();else if(current==='live')initMap();
  refreshTotals();

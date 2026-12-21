@@ -1,6 +1,6 @@
 # Green Jay — JHU Sustainability App
 
-A no-login web app for the Johns Hopkins community, built as one static `index.html` (works on GitHub Pages). Frosted-glass bento design over Homewood campus photos.
+A no-login sustainability app for the Johns Hopkins community and the JHU Office of Climate & Sustainability. Static files on GitHub Pages; installs on phones like an app.
 
 ## Sections
 - **Home** — headline progress, quick actions, the Climate Action and Sustainability Plan timeline
@@ -8,6 +8,16 @@ A no-login web app for the Johns Hopkins community, built as one static `index.h
 - **Green guide** — campus-aware "which bin?" search, special items, car-free transport, low-waste food and moving tips
 - **My impact** — trip/meal/habit tracker with weekly chart, streak and challenges (stored in the browser's localStorage)
 - **Get involved** — 18 green student groups filterable by campus, yearly events, internships, grants, Green Labs, newsletter
+
+## Phone app, automation and widgets
+- **Install**: open the site on a phone → *Add to Home Screen* (iPhone: Share menu; Android/Chrome: Install). It opens full-screen with an app bar, works offline (`sw.js`) and has shortcuts to Log, Buildings and Live.
+- **Set up once**: building, school or division, usual commute and everyday habits. These become *routines* that log themselves each day they apply (missed days are filled in up to 7 days back). Routines can be paused from the tracker.
+- **One-tap log**: the round + button opens a sheet with 12 common actions.
+- **Departments**: leaderboards and quarterly tables for schools and divisions as well as buildings.
+- **Widgets**: `widget.html?scope=campus|building|dept&name=…&size=s|m|l&theme=dark|light` — embed with an iframe; refreshes every 10 minutes. Build one on the *For the Office* page.
+- **Lobby screen**: `display.html?building=…` (or `?dept=…`, `&sec=12`) — full-screen rotating slides with goals, leaderboard, live air quality and a QR code to join.
+
+Note: real iOS/Android home-screen widgets need a native app; the installable web app plus these web widgets cover the same need without app-store review.
 
 ## Data sources
 JHU 2025 Progress Report (calendar-2024 data), The Climate Registry JHU 2025 Emissions Report, JHU recycling and student-org pages, JHU Transportation Services, EPA (400 g CO2/mile), Our World in Data / Poore & Nemecek 2018 (median kg CO2e per 100 g protein). Full links are in the site footer.
