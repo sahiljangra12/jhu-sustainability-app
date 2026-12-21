@@ -85,7 +85,7 @@ function route(){
  document.body.classList.toggle('home',h==='home');setPageImg(h);
  reveal(view);reveal($('footer'));
  if(anchor)setTimeout(()=>anchor.scrollIntoView({behavior:'smooth',block:'start'}),80);else if(current!==h)window.scrollTo(0,0);
- current=h;navState();
+ current=h;navState();if(typeof appHead==='function')appHead(h);
  if(h==='footprint'||h==='waste')setTimeout(animateData,250);
  setTimeout(drawCharts,60);
  if(h==='live')setTimeout(initMap,60);
@@ -266,7 +266,7 @@ async function loadWeather(){
   <div class="tip ${tip[0]==='warn'?'warn':''}">${esc(tip[1])}</div>
   <svg class="hourly" data-i="${i}" aria-label="Next 12 hours: temperature and chance of rain"></svg></div>`}).join('');
  res.forEach((r,i)=>{if(!r.err)drawHourly($(`.hourly[data-i="${i}"]`),r.w)});
- const h=res[0];if(h&&!h.err){const c=h.w.current,wm=WMO[c.weather_code]||['—'],aqi=h.a&&h.a.current?h.a.current.us_aqi:null;$('#hlTemp').innerHTML=`${Math.round(c.temperature_2m)}<small>°F</small>`;$('#hlCond').textContent=`${wm[0]} at Homewood`;$('#hlAir').textContent=aqi!=null?`Air quality ${aqi}, ${aqOf(aqi)[1].toLowerCase()}`:'';$('#hlTip').textContent=tipFor(h.w,h.a)[1]}
+ const h=res[0];if(h&&!h.err){const c=h.w.current,wm=WMO[c.weather_code]||['—'],aqi=h.a&&h.a.current?h.a.current.us_aqi:null;$('#hlTemp').innerHTML=`${Math.round(c.temperature_2m)}<small>°F</small>`;$('#hlCond').textContent=`${wm[0]} at Homewood`;$('#hlAir').textContent=aqi!=null?`Air quality ${aqi}, ${aqOf(aqi)[1].toLowerCase()}`:'';$('#hlTip').textContent=tipFor(h.w,h.a)[1];$('#adWxT').textContent=Math.round(c.temperature_2m)+'°';$('#adWxC').textContent=wm[0]+' at Homewood';if(aqi!=null){const q=aqOf(aqi);const a=$('#adAq');a.textContent='AQI '+aqi;a.style.background=aqi<=50?'#5fe09a':aqi<=100?'#f5cf3a':aqi<=150?'#ff9a3c':'#ff5a5a'}}
  else{$('#hlCond').textContent='Live conditions unavailable';}
  window.__wx=res;
 }
@@ -392,6 +392,8 @@ function drawOverview(){
  spark($('#spC'),D.daily&&D.daily.length>1?D.daily.slice(-14).map(r=>+r.kg):per,'#f5cf3a');
  const yl=Math.max(0,2040-new Date().getFullYear());$('#yrsBar').style.width=Math.min(100,(2040-2008-yl)/(2040-2008)*100).toFixed(0)+'%';
  const nx=nextQuarterStart(),days=Math.ceil((nx-Date.now())/864e5);$('#ovDays').innerHTML=`${days}<small> days</small>`;$('#ovNext').textContent=`Until the ${qOf(Date.now()).replace('-',' ')} report publishes on ${nx.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}.`;
+ {const am=$('#adMine');if(am){am.textContent=fmt(mine,1);const pct=Math.min(100,mine/5*100);$('#adRing').setAttribute('stroke-dasharray',pct.toFixed(0)+' 100');const on=S.routines.filter(r=>r.on).length,st=streak();$('#adWeekD').textContent=S.entries.length?`${st} day streak${on?' · '+on+' routine'+(on>1?'s':'')+' on autopilot':''} · goal 5 kg a week`:'Tap + to log your first action'}
+ const an=$('#adNews');if(an)an.innerHTML=D.news.slice(0,3).map(n=>`<a href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(n.title)}</b><small>${esc((n.source||'')+(n.date?' · '+new Date(n.date+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}):''))}</small></a>`).join('')}
  $('#ovNews').innerHTML=D.news.slice(0,3).map(n=>`<a href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(n.title)}</b><small>${esc(n.date?new Date(n.date+'T12:00').toLocaleDateString('en-US',{month:'short',year:'numeric'}):'')}</small></a>`).join('')||'<p class="mute">Loading…</p>'}
 $('#ovQuick').innerHTML='<button type="button" class="sbtn sm logbtn" data-log>+ Log an action</button>';
 $('#copyLink').addEventListener('click',async()=>{const u=location.href.split('?')[0];try{await navigator.clipboard.writeText(u);toast('Link copied: '+u.replace(/^https?:\/\//,''))}catch(e){toast(u)}});
@@ -429,12 +431,13 @@ function evRow(e,compact){const d=evDate(e),ongoing=e.all_day&&e.start<new Date(
 function drawEvents(){const el=$('#events');if(!el)return;const L=upcoming().filter(e=>ef==='all'||(ef==='hop')===/hopkins/i.test(e.category));
  el.innerHTML=L.length?L.slice(0,evN).map(e=>evRow(e)).join('')+(L.length>evN?`<button type="button" class="sbtn sm ghost evmore" id="evMore">Show ${Math.min(6,L.length-evN)} more of ${L.length-evN}</button>`:''):'<p class="mute">No upcoming events right now. The Office calendar is checked every morning.</p>';
  const mb=$('#evMore');if(mb)mb.addEventListener('click',()=>{evN+=6;drawEvents()});
+ {const ae=$('#adEvents');if(ae){const U=upcoming().slice(0,6);ae.innerHTML=U.length?U.map(e=>evRow(e,true)).join(''):'<p class="mute">No events coming up.</p>'}}
  const ov=$('#ovEvents');if(ov){const U=upcoming().slice(0,3);ov.innerHTML=U.length?U.map(e=>evRow(e,true)).join(''):'<p class="mute">No events this week.</p>'}}
 $$('#evFilt button').forEach(b=>b.addEventListener('click',()=>{ef=b.dataset.v;evN=6;$$('#evFilt button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawEvents()}));
 fetch('data/events.json?v='+Date.now().toString().slice(0,-5)).then(r=>r.json()).then(j=>{EVS=(j.events||[]).sort((a,b)=>a.start<b.start?-1:1);{const n=upcoming().length,el=$('#bnEvents');if(el){el.dataset.to=n;el.textContent=n}}const u=$('#evUpd');if(u&&j.updated)u.textContent='Updated '+new Date(j.updated.length>10?j.updated.replace('Z',':00Z'):j.updated+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});drawEvents()}).catch(()=>{});
 
 
-document.addEventListener('click',e=>{const sa=e.target.closest('a[href="#sources"]');if(sa){e.preventDefault();closeMenuIfOpen();const d=$('.fsrc');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}return}const b=e.target.closest('[data-log],[data-setup]');if(!b)return;e.preventDefault();if(b.hasAttribute('data-log'))openLog();else openSetup(1)});
+document.addEventListener('click',e=>{const sa=e.target.closest('a[href="#sources"]');if(sa){e.preventDefault();closeMenuIfOpen();if(document.documentElement.classList.contains('app')){openSheet($('#explore'));const d2=$('#explore .fsrc');if(d2){d2.open=true;setTimeout(()=>d2.scrollIntoView({block:'start'}),300)}return}const d=$('footer .fsrc');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}return}const b=e.target.closest('[data-log],[data-setup]');if(!b)return;e.preventDefault();if(b.hasAttribute('data-log'))openLog();else openSetup(1)});
 function closeMenuIfOpen(){if(typeof setMenu==='function'&&!$('#menu').hidden)setMenu(false)}
 /* ---------- departments ---------- */
 const DEPTS=['Krieger School of Arts and Sciences','Whiting School of Engineering','Carey Business School','School of Education','Bloomberg School of Public Health','School of Medicine','School of Nursing','Peabody Institute','School of Advanced International Studies','School of Government and Policy','Applied Physics Laboratory','Sheridan Libraries','University staff and administration','Other'];
@@ -562,6 +565,25 @@ $('#nearMe').addEventListener('click',()=>{if(!navigator.geolocation){toast('Loc
  navigator.geolocation.getCurrentPosition(pos=>{here=[pos.coords.latitude,pos.coords.longitude];drawNear();if(map){map.setView(here,17);L.circleMarker(here,{radius:7,color:'#fff',weight:3,fillColor:'#4d9bf0',fillOpacity:1}).addTo(map)}toast('Showing what is closest to you')},()=>toast('Location permission was not given. Using the campus instead.'),{enableHighAccuracy:true,timeout:10000,maximumAge:60000})});
 fetch('data/places.json?v='+Date.now().toString().slice(0,-5)).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;PLACES=j.places||[];drawChips();drawNear();drawPlaces();
  const n=PLACES.filter(p=>p.cat!=='bus').length;{const el=$('#bnSpots');if(el){el.dataset.to=n;el.textContent=n}}const u=j.updated?new Date(j.updated.replace('Z',':00Z')).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'';$('#placesSrc').textContent=`${n} green spots from OpenStreetMap contributors and JHU's official food-scrap drop-offs${u?', updated '+u:''}. OpenStreetMap is volunteer-mapped, so some bins or fountains may be missing: tap a spot to fix it. Your location stays on this device.`}).catch(()=>{});
+
+/* ---------- app mode: header, explore sheet, home groups ---------- */
+const appMQ=matchMedia('(max-width:760px),(display-mode:standalone)');
+appMQ.addEventListener&&appMQ.addEventListener('change',e=>{document.documentElement.classList.toggle('app',e.matches);if(map)setTimeout(()=>map.invalidateSize(),200)});
+const TABS=['home','live','involved','tracker'];
+const KICK={live:'Weather · map · news',involved:'Groups and events',tracker:'Your week',footprint:'Campus data',waste:'Campus data',buildings:'Leaderboards',guide:'Which bin?',reports:'Open data',office:'For the Office'};
+function greet(){const h=new Date().getHours();return h<5?'Good night':h<12?'Good morning':h<17?'Good afternoon':'Good evening'}
+function appHead(h){const pg=PAGES[h]||['',''];const home=h==='home';
+ $('#ahKick').textContent=home?greet()+(S.building?' · '+S.building:''):(KICK[h]||pg[0]);
+ $('#ahTitle').textContent=home?'Today':h==='live'?'Map':pg[1];
+ $('#ahBack').hidden=TABS.includes(h)}
+$('#ahBack').addEventListener('click',()=>{if(history.length>1)history.back();else location.hash='#home'});
+$('#ahExplore').addEventListener('click',()=>openSheet($('#explore')));
+$$('#explore .extile').forEach(a=>a.addEventListener('click',()=>closeSheets()));
+$('#ahShare').addEventListener('click',async()=>{const u=location.href.split('?')[0];try{if(navigator.share){await navigator.share({title:document.title,url:u});return}await navigator.clipboard.writeText(u);toast('Link copied')}catch(e){}});
+addEventListener('scroll',()=>$('#apphead').classList.toggle('sc',scrollY>8),{passive:true});
+{const f=$('footer .fcard');if(f)$('#exAbout').appendChild(f.cloneNode(true))}
+{const g=$('#adGroups');if(g){g.innerHTML=GROUPS.filter(o=>o[3].includes('campusgroups')&&!o[3].includes('/sga/')).slice(0,8).map(o=>`<div class="adgrp"><small>${OCAMP[o[1]]}</small><b>${esc(o[0])}</b><a class="sbtn sm join" href="${esc(o[3])}" target="_blank" rel="noopener">Join${ARR}</a></div>`).join('');$('#adGroupsN').textContent=GROUPS.length}}
+GJ.on('change',()=>{if(current==='home')appHead('home')});
 /* ---------- boot ---------- */
 $('#yrsLeft').textContent=Math.max(0,2040-new Date().getFullYear());
 preview();renderTracker();drawBoard();drawReportsNow();drawOverview();

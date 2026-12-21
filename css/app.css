@@ -3705,3 +3705,108 @@ footer {
 .ppop p{margin:0 0 6px;font-size:13px}
 .ppop .pl{display:flex;gap:12px;flex-wrap:wrap}
 .ppop .pl a{color:#8cc4f2;font-weight:600;font-size:13px}
+
+/* =========================================================
+   App mode: phones and the installed app (html.app)
+   ========================================================= */
+.apphead,.apphome{display:none}
+html.app .nav,html.app .menu,html.app .phero,html.app .hero1,html.app .band,html.app .feat,html.app footer,html.app #v-home>.wrap.sec,html.app .install{display:none!important}
+html.app body{padding-top:calc(env(safe-area-inset-top) + 74px)!important;padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
+html.app .apphead{display:block;position:fixed;top:0;left:0;right:0;z-index:50;padding:calc(env(safe-area-inset-top) + 10px) 18px 10px;background:rgba(10,12,16,.55);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid transparent;transition:border-color .25s,background .25s}
+html.app .apphead.sc{border-bottom-color:var(--gline);background:rgba(10,12,16,.75)}
+.ahrow{display:flex;align-items:center;gap:8px;min-height:52px}
+.ahtxt{flex:1;min-width:0;display:grid}
+.ahtxt small{font:600 11.5px/1.2 var(--disp);letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.ahtxt h1{font:700 30px/1.05 var(--disp)!important;letter-spacing:.01em!important;text-transform:none!important;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:font-size .2s}
+.apphead.sc .ahtxt h1{font-size:22px!important}
+.ahbtn,.ahback{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--gline);background:rgba(255,255,255,.07);display:grid;place-items:center;color:#fff;cursor:pointer}
+.ahbtn svg,.ahback svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ahback[hidden]{display:none}
+html.app .view.on{animation:vin .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes vin{from{opacity:0;transform:translateY(10px)}}
+html.app .wrap.sec{padding:14px 14px 24px!important}
+html.app .b{gap:12px}
+html.app .g{border-radius:22px}
+/* Explore sheet */
+.exgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.extile{display:grid;gap:4px;padding:14px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);text-decoration:none;color:#fff;min-height:96px;align-content:start}
+.extile:active{background:rgba(255,255,255,.14)}
+.extile span{width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.1);display:grid;place-items:center;margin-bottom:4px}
+.extile svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.extile b{font-size:15px;font-weight:600;line-height:1.2}
+.extile small{font-size:12.5px;color:var(--faint)}
+.exabout{display:grid;gap:10px;border-top:1px solid var(--line2);padding-top:14px}
+.exabout .fcard{padding:0!important;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* App home */
+html.app .apphome{display:grid;gap:14px;padding:6px 14px 10px}
+.adwx{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--gline);text-decoration:none;color:#fff;justify-self:start;max-width:100%}
+.adwx #adWxT{font:600 20px var(--disp)}
+.adwx #adWxC{font-size:13.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adaq{font:600 11px var(--disp);letter-spacing:.1em;padding:3px 8px;border-radius:999px;color:#06080c;white-space:nowrap}
+.adaq:empty{display:none}
+.adq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.adq>*{display:grid;justify-items:center;gap:7px;padding:12px 4px 10px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#fff;text-decoration:none;font:600 12.5px/1.15 var(--sans);text-align:center;cursor:pointer}
+.adq>*:active{transform:scale(.96);background:rgba(255,255,255,.12)}
+.adq span{width:40px;height:40px;border-radius:14px;background:rgba(255,255,255,.1);display:grid;place-items:center}
+.adq span.hi{background:linear-gradient(145deg,#8af5ba,#2ec27a)}
+.adq span.hi svg{stroke:#06261a}
+.adq svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.adcard{display:flex;align-items:center;gap:14px;padding:16px;border-radius:22px;background:var(--glass);border:1px solid var(--gline);-webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur);color:#fff;text-decoration:none}
+.adweek>div{flex:1;display:grid;gap:4px;min-width:0}
+.adweek small{font:600 11.5px var(--disp);letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.adweek b{font:600 22px/1.1 var(--disp)}
+.adweek b span{color:var(--leaf)}
+.adweek>div>span{font-size:13.5px;color:var(--mute)}
+.ring{width:58px;height:58px;flex:none;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:5}
+.ring circle:first-child{stroke:rgba(255,255,255,.12)}
+.ring #adRing{stroke:var(--leaf);stroke-linecap:round;transition:stroke-dasharray .8s}
+.adsec{display:flex;align-items:baseline;justify-content:space-between;margin:6px 2px -4px}
+.adsec h3{font:700 19px var(--disp)!important;letter-spacing:.02em!important;text-transform:none!important;margin:0}
+.adsec a{font-size:14px;color:var(--sky);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.hscroll{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -14px;padding:2px 14px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.hscroll::-webkit-scrollbar{display:none}
+.hscroll>*{scroll-snap-align:start;flex:none}
+.hscroll .ev{width:min(300px,80vw)}
+.adstat{width:150px;display:grid;gap:6px;padding:14px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#fff;text-decoration:none}
+.adstat b{font:600 32px/1 var(--disp)}
+.adstat span{font-size:13px;color:var(--mute);line-height:1.25}
+.adstat i{display:block;height:5px;border-radius:5px;background:linear-gradient(90deg,var(--c) var(--w),rgba(255,255,255,.12) var(--w))}
+.adstat small{font-size:11.5px;color:var(--faint)}
+.adgrp{width:210px;display:grid;gap:8px;padding:14px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.adgrp b{font-size:15px;line-height:1.25;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
+.adgrp small{font:600 11px var(--disp);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.adgrp .sbtn{justify-self:start}
+.adnews{display:grid;gap:0;border-radius:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);overflow:hidden}
+.adnews a{display:grid;gap:3px;padding:13px 16px;border-bottom:1px solid rgba(255,255,255,.07);text-decoration:none;color:#fff}
+.adnews a:last-child{border-bottom:0}
+.adnews b{font-weight:600;font-size:15px;line-height:1.3}
+.adnews small{font-size:12px;color:var(--faint)}
+/* App: tidier inner pages */
+html.app .lbl{font-size:12px}
+html.app #v-live .b{display:flex;flex-direction:column}
+html.app #findCard{order:-2}
+html.app #mapCard{order:-1}
+html.app #wxCards{display:flex!important;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -14px;padding:0 14px;scrollbar-width:none}
+html.app #wxCards::-webkit-scrollbar{display:none}
+html.app #wxCards>*{flex:0 0 86%;scroll-snap-align:start}
+html.app .appbar a span{letter-spacing:.1em}
+@media(min-width:761px){html.app .apphome{max-width:720px;margin:0 auto}}
+
+html.app .pchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 2px}
+html.app .pchips::-webkit-scrollbar{display:none}
+html.app .nearlist{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
+html.app .nearlist::-webkit-scrollbar{display:none}
+html.app .nearlist .near{flex:0 0 82%;scroll-snap-align:start}
+html.app #findCard .findbar{flex-wrap:nowrap}
+html.app #findCard .findbar select{flex:1;min-width:0}
+.hscroll .ev .gact,.adgrp .gact{flex-wrap:nowrap}
+.hscroll .ev{align-content:start}
+html.app .mapbox{height:46vh}
+
+html.app #v-live .b>.s5{display:none}
+html.app .maptools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+html.app .maptools::-webkit-scrollbar{display:none}
+html.app .maptools .lbl{display:none}
+html.app .maptools label{flex:none;white-space:nowrap}
+html.app #placesSrc{font-size:12px}
