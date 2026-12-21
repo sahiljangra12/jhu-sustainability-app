@@ -71,8 +71,8 @@ body{font:14px/1.4 var(--sans);color:var(--fg);-webkit-font-smoothing:antialiase
    <div class="stats"><div><b id="s1">–</b><span id="s1l">people</span></div><div><b id="s2">–</b><span id="s2l">actions</span></div><div><b id="s3">–</b><span id="s3l">this week</span></div></div>
   </div>
   <div class="goals" id="goals" aria-label="JHU climate goals">
-   <div class="goal"><div><span>Emissions cut since 2008 · net zero by 2040</span><b>60%</b></div><div class="bar"><i style="width:0" data-w="60"></i><u style="left:calc(100% - 2px)"></u></div></div>
-   <div class="goal"><div><span>Clean electricity · goal 100% by 2030</span><b>77%</b></div><div class="bar"><i style="width:0;background:var(--sky)" data-w="77"></i><u style="left:calc(100% - 2px)"></u></div></div>
+   <div class="goal"><div><span>Emissions cut since 2008 · net zero by 2040</span><b>62%</b></div><div class="bar"><i style="width:0" data-w="62"></i><u style="left:calc(100% - 2px)"></u></div></div>
+   <div class="goal"><div><span>Clean electricity · goal 100% by 2030</span><b>74%</b></div><div class="bar"><i style="width:0;background:var(--sky)" data-w="74"></i><u style="left:calc(100% - 2px)"></u></div></div>
    <div class="goal"><div><span>Waste diverted · goal 50% by 2030</span><b>37%</b></div><div class="bar"><i style="width:0;background:var(--gold)" data-w="37"></i><u style="left:50%"></u></div></div>
   </div>
  </div>
@@ -106,7 +106,7 @@ function spark(rows){const el=$('spark');const days=[];const m={};rows.forEach(r
 function goalsOnly(msg){ // no live data yet: show campus goals instead
  document.documentElement.classList.remove('s','m');document.documentElement.classList.add(size==='s'?'s':'gonly');
  $('main').style.display=size==='s'?'':'none';$('goals').style.display=size==='s'?'none':'grid';
- if(size==='s'){$('big').textContent='60%';$('bigU').textContent='less CO₂ than 2008 at JHU'}
+ if(size==='s'){$('big').textContent='62%';$('bigU').textContent='less CO₂ than 2008 at JHU'}
  $('liveTxt').textContent=msg;$('liveTag').querySelector('i').style.background='var(--gold)'}
 
 async function load(){

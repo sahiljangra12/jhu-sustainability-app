@@ -212,6 +212,22 @@ def fetch_news():
     path = DATA / "news.json"
     current = json.loads(path.read_text())
     found = []
+    # 1) The Office of Climate & Sustainability news page (curated JHU sustainability stories)
+    try:
+        page = http("https://sustainability.jhu.edu/news/", timeout=60).decode("utf-8", "replace")
+        for block in page.split('class="news_list_item"')[1:]:
+            t = re.search(r'news_list_item_title_link_label">(.*?)</span>', block, re.S)
+            u = re.search(r'class="news_list_item_title_link_label"', block) and re.search(r'<a href="([^"]+)"[^>]*class="\s*news_list_item_title_link', block, re.S)
+            u = u or re.search(r'href="(https?://[^"]+)"', block)
+            d = re.search(r"Published:\s*([A-Z][a-z]+ \d{1,2}, \d{4})", re.sub(r"<[^>]+>", " ", block))
+            b = re.search(r"- by\s*(.*?)\s*Categories", re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", block)))
+            if t and u and d:
+                found.append({"title": unesc(re.sub(r"<[^>]+>", "", t.group(1))).replace("&#8217;", "'"),
+                              "date": dt.datetime.strptime(d.group(1), "%B %d, %Y").date().isoformat(),
+                              "url": u.group(1), "source": (b.group(1).strip() if b else "JHU")})
+        print("office news", len(found))
+    except Exception as e:
+        print("office news failed", e)
     feeds = [
         ("https://sustainability.jhu.edu/feed/", "JHU Sustainability", False),
         ("https://hub.jhu.edu/tags/sustainability/feed/", "JHU Hub", False),
@@ -230,12 +246,14 @@ def fetch_news():
         return False
     seen, merged = set(), []
     for i in sorted(found + current["items"], key=lambda x: x.get("date", ""), reverse=True):
-        k = i["url"] if "/tags/" not in i["url"] else i["title"]
+        if "/tags/" in i["url"]:
+            continue
+        k = i["url"]
         if k in seen:
             continue
         seen.add(k)
         merged.append(i)
-    path.write_text(json.dumps({"updated": NOW, "items": merged[:14]}, indent=1))
+    path.write_text(json.dumps({"updated": NOW, "items": merged[:14]}, indent=1, ensure_ascii=False))
     return True
 
 

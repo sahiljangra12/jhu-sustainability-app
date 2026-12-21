@@ -20,7 +20,7 @@ A no-login sustainability app for the Johns Hopkins community and the JHU Office
 Note: real iOS/Android home-screen widgets need a native app; the installable web app plus these web widgets cover the same need without app-store review.
 
 ## Data sources
-JHU 2025 Progress Report (calendar-2024 data), The Climate Registry JHU 2025 Emissions Report, JHU recycling and student-org pages, JHU Transportation Services, EPA (400 g CO2/mile), Our World in Data / Poore & Nemecek 2018 (median kg CO2e per 100 g protein). Full links are in the site footer.
+JHU 2026 Progress Report (calendar-2025 data) and earlier annual reports, The Climate Registry JHU 2025 Emissions Report, JHU recycling and student-org pages, JHU Transportation Services, EPA (400 g CO2/mile), Our World in Data / Poore & Nemecek 2018 (median kg CO2e per 100 g protein). Full links are in the site footer.
 
 Not an official Johns Hopkins University product.
 

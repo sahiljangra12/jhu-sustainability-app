@@ -1,41 +1,54 @@
 {
- "updated": null,
+ "updated": "2026-12-21T08:40Z",
+ "source": "JHU Office of Climate & Sustainability news",
  "items": [
   {
-   "title": "An electric debut for new eco-friendly Johns Hopkins buses",
-   "date": "2025-10-17",
-   "url": "https://hub.jhu.edu/2025/10/17/johns-hopkins-electric-bus-fleet-debut",
+   "title": "ROSEI's Abe Silverman featured in the New York Times",
+   "date": "2026-12-18",
+   "url": "https://energyinstitute.jhu.edu/roseis-abraham-silverman-featured-in-the-new-york-times-2/",
+   "source": "Ralph O'Connor Sustainable Energy Institute"
+  },
+  {
+   "title": "Hopkins Engineering 2026 Year in Review",
+   "date": "2026-12-18",
+   "url": "https://engineering.jhu.edu/news/2026-year-in-review/",
+   "source": "Whiting School of Engineering"
+  },
+  {
+   "title": "JHU's sustainability report tracks progress as the university grows",
+   "date": "2026-12-17",
+   "url": "https://hub.jhu.edu/2026/12/17/sustainability-annual-progress-report/",
    "source": "JHU Hub"
   },
   {
-   "title": "Hopkins earns top honors in Freezer Challenge",
-   "date": "2025-09-30",
-   "url": "https://hub.jhu.edu/tags/sustainability/articles/",
+   "title": "SGA hears updates from Hopkins dining and presentations from Office of Climate and Sustainability",
+   "date": "2026-12-15",
+   "url": "https://www.jhunewsletter.com/article/2026/12/sga-hears-updates-from-hopkins-dining-and-presentations-from-office-of-climate-and-sustainability",
+   "source": "The Johns Hopkins News-Letter"
+  },
+  {
+   "title": "Johns Hopkins civil and systems engineer Gonzalo Pita advises G20 government leaders on disaster resilience",
+   "date": "2026-12-14",
+   "url": "https://engineering.jhu.edu/case/news/johns-hopkins-systems-engineer-gonzalo-pita-advises-g20-government-leaders-on-disaster-resilience/",
+   "source": "Whiting School of Engineering"
+  },
+  {
+   "title": "Got an idea for a great sustainability-related project?",
+   "date": "2026-12-09",
+   "url": "https://hub.jhu.edu/at-work/2026/12/09/campus-as-a-living-lab/",
    "source": "JHU Hub"
   },
   {
-   "title": "Support for sustainable research at Johns Hopkins",
-   "date": "2025-07-10",
-   "url": "https://hub.jhu.edu/tags/sustainability/articles/",
-   "source": "JHU Hub"
+   "title": "5 ways forward for American health",
+   "date": "2026-12-09",
+   "url": "https://magazine.publichealth.jhu.edu/2026/5-ways-forward-american-health",
+   "source": "Hopkins Bloomberg Public Health"
   },
   {
-   "title": "Earth Fest, Sustainability Symposium highlight JHU's Earth Month activities",
-   "date": "2025-04-17",
-   "url": "https://hub.jhu.edu/tags/office-sustainability",
-   "source": "JHU Hub"
-  },
-  {
-   "title": "Johns Hopkins targets zero emissions in new Climate Action and Sustainability Plan",
-   "date": "2024-10-11",
-   "url": "https://hub.jhu.edu/2024/10/11/climate-action-and-sustainability-plan-release/",
-   "source": "JHU Hub"
-  },
-  {
-   "title": "Johns Hopkins' first electric buses will hit the road in 2025",
-   "date": "2024-10-11",
-   "url": "https://hub.jhu.edu/2024/10/11/climate-action-and-sustainability-plan-electric-buses",
-   "source": "JHU Hub"
+   "title": "Planetary Health challenges in Iraq call for interventions beyond classrooms",
+   "date": "2026-12-08",
+   "url": "https://planetaryhealthalliance.org/news/planetary-health-challenges-in-iraq-call-for-interventions-beyond-education/",
+   "source": "Planetary Health Alliance"
   }
  ]
 }

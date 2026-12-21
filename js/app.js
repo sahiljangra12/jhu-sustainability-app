@@ -43,9 +43,9 @@ const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEac
 function reveal(scope){scope.querySelectorAll('.rv:not(.in)').forEach(el=>io?io.observe(el):el.classList.add('in'))}
 
 /* ---------- static data ---------- */
-const GOALS=[{v:77,c:'#8cc4f2',h:'Clean electricity',p:'Goal: 100% renewable electricity by 2030.'},{v:37,c:'#f5cf3a',h:'Waste diverted',p:'Goal: 50% kept out of landfill and incineration by 2030.'},{v:60,c:'#5fe09a',h:'Emissions cut since 2008',p:'21% since the 2022 baseline. Goal: net zero by 2040.'}];
+const GOALS=[{v:74,c:'#8cc4f2',h:'Clean electricity',p:'Goal: 100% renewable electricity by 2030.'},{v:37,c:'#f5cf3a',h:'Waste diverted',p:'Goal: 50% kept out of landfill and incineration by 2030.'},{v:62,c:'#5fe09a',h:'Emissions cut since 2008',p:'24% since the 2022 baseline. Goal: net zero by 2040.'}];
 const EM={market:{s2:63544.896,label:'market-based'},location:{s2:150602.41,label:'location-based'},s1:[['Stationary combustion (boilers, power plant)',45390.552],['Vehicles',3626.649],['Refrigerant and other leaks',2314.046]]};
-const FOOD=[['Locally sourced (within 250 miles)',30,'g'],['Hyperlocal (within 25 miles)',8,'g'],['Spend meeting sustainability standards',20,'y'],['Locations composting in the kitchen',61,'']];
+const FOOD=[['Locally sourced (within 250 miles)',24,'g'],['Hyperlocal (within 25 miles)',7,'g'],['Spend meeting sustainability standards',16,'y'],['Locations composting in the kitchen',86,'']];
 const ITEMS=[['banana peel','compost','Food scraps go in green.'],['apple core','compost','Food scraps go in green.'],['coffee grounds','compost','Food scraps go in green.'],['coffee cup (paper)','compost','Paper cups are food paper: compost, not recycling. Plastic lids: compost only if marked #7/PLA, otherwise trash.'],['paper napkin','compost','Food-soiled paper goes in compost.'],['paper plate','compost','Food paper goes in compost.'],['pizza box','compost',"Greasy food paper isn't accepted in recycling. JHU lists fiber food containers as compost."],['meat and bones','compost','Meat and dairy are accepted in JHU compost.'],['cheese and dairy','compost','Meat and dairy are accepted in JHU compost.'],['bread and rice','compost','Grains go in compost.'],['compostable cutlery (PLA)','compost','Compostable plastic marked #7 or PLA goes in compost.'],['Hopkins Dining to-go box','compost','Hopkins Dining to-go packaging is compostable.'],['fruit with sticker','compost','Peel the sticker off and trash it first; the fruit goes in compost.'],['office paper','recycle','Clean, empty paper.','paper'],['envelope','recycle','Envelopes are accepted.','paper'],['newspaper','recycle','Accepted.','paper'],['magazine','recycle','Accepted.','paper'],['book','recycle','Books are accepted.','paper'],['cardboard box','recycle','Flatten it. Clean and dry only.','paper'],['cereal box (paperboard)','recycle','Paperboard is accepted.','paper'],['aluminum can','recycle','Empty and rinse.','cont'],['steel food can','recycle','Empty and rinse.','cont'],['plastic water bottle (#1)','recycle','Empty it first.','cont'],['milk jug (#2)','recycle','Rinse it first.','cont'],['glass bottle','glass','','cont'],['chip bag','trash','','tc'],['candy wrapper','trash','','tc'],['plastic bag','trash','Plastic bags jam recycling machines. Trash.'],['plastic wrap','trash','Film plastic goes in trash.'],['produce sticker','trash','Stickers contaminate compost. Trash.'],['styrofoam cup','special','Not accepted in recycling or compost. At Homewood, Styrofoam #6 is collected separately by work order; elsewhere, trash.'],['pen or marker','special','TerraCycle at Homewood (work order); otherwise trash.'],['laptop','special','Electronics are recycled on all campuses. Contact your divisional Facilities office.'],['phone charger or cable','special','Cords are recycled as electronics. Contact your divisional Facilities office.'],['old monitor or printer','special','Recycled as electronics. Contact your divisional Facilities office.']];
 const DUAL=['hw','kes','med','mtw'];
 const CNAME={hw:'Homewood',med:'School of Medicine',sph:'Bloomberg School of Public Health',nur:'School of Nursing',pea:'Peabody',kes:'Keswick',mtw:'Mt. Washington',dc:'Washington, D.C.',apl:'APL',eas:'Eastern'};
@@ -66,12 +66,12 @@ const VIEWS=['home','live','buildings','tracker','reports','footprint','waste','
 const PAGES={home:['Dashboard','Overview','Campus progress, live conditions and community tracking for Johns Hopkins.'],
  live:['Dashboard','Live campus','Weather and air quality right now, every JHU building on the map, and the latest sustainability news.'],
  buildings:['Track','Buildings','Leaderboards from anonymous student logs, with a profile for every building and a slot for metered energy data.'],
- tracker:['Track','My tracker','Log trips, meals and habits. Your actions count for your building. No name, no login.'],
+ tracker:['Track','My impact','Log trips, meals and habits. Your actions count for your building. No name, no login.'],
  reports:['Track','Quarterly reports','Published each quarter as a web page, a typeset PDF and open CSV data.'],
  footprint:['Campus data','Emissions','JHU Scope 1 and 2 greenhouse gas emissions, goals and year-over-year change.'],
- waste:['Campus data','Waste, food & transport','Diversion, dining, transportation and green labs, from JHU\'s 2025 Progress Report.'],
+ waste:['Campus data','Waste, food & transport','Diversion, dining, transportation and green labs, from JHU\'s 2026 Progress Report.'],
  guide:['Take action','Green guide','Which bin, how to get around without a car, and low-waste living on campus.'],
- involved:['Take action','Get involved','Green student groups, yearly events, internships, grants and the newsletter.'],
+ involved:['Take action','Get involved','Join a green group in one tap, find events coming up, and get internships, grants and the newsletter.'],
  office:['For the Office','Office & widgets','What Green Jays offers the JHU Office of Climate & Sustainability: how it runs itself, widgets for every building and school, privacy, and how to launch.']};
 let current='';
 function route(){
@@ -148,8 +148,7 @@ $('#f-trip').addEventListener('submit',e=>{e.preventDefault();const mi=Math.min(
 $('#f-meal').addEventListener('submit',e=>{e.preventDefault();log({k:'meal',p:meal,kg:mealAvoid(meal)},`${MEALS.find(m=>m[0]===meal)[1]} meal · ${mealAvoid(meal).toFixed(2)} kg avoided`)});
 $('#f-habit').addEventListener('submit',e=>{e.preventDefault();log({k:'habit',h:habit,kg:0},(HABITS.find(h=>h[0]===habit)||['',''])[1]+' · logged')});
 const QUICK=[['Walked to class · 0.5 mi',{k:'trip',mode:'walk',mi:.5,kg:.2}],['Took the shuttle · 3 mi',{k:'trip',mode:'shuttle',mi:3,kg:1.2}],['Plant-based meal',{k:'meal',p:'beans',kg:mealAvoid('beans')}],['Reusable cup',{k:'habit',h:'cup',kg:0}],['Composted',{k:'habit',h:'compost',kg:0}]];
-$('#quick').innerHTML=QUICK.map((q,i)=>`<button type="button" data-i="${i}">+ ${q[0]}</button>`).join('');
-$$('#quick button').forEach(b=>b.addEventListener('click',()=>{const q=QUICK[+b.dataset.i];log({...q[1]},q[0])}));
+$('#quick').innerHTML='<button type="button" class="sbtn logbtn" data-log>+ Log an action</button><button type="button" class="sbtn ghost" data-setup>Routines &amp; setup</button>';
 
 const BADGES=[
  {id:'first',h:'First step',p:'Log anything',f:E=>E.length>=1,ic:'<path d="M12 21V8M6 14l6-6 6 6"/>'},
@@ -170,7 +169,7 @@ function renderTracker(){
  $('#kAvoid').textContent=kg<10?kg.toFixed(1):fmt(kg);$('#kHab').textContent=wk.filter(e=>e.k==='habit').length;$('#kStreak').textContent=streak();
  const per=[];for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const k=dayKey(x);per.push([x,S.entries.filter(e=>dayKey(e.t)===k).reduce((a,e)=>a+(e.kg||0),0),i===0])}
  const mx=Math.max(1,...per.map(p=>p[1]));
- $('#week').innerHTML=per.map(p=>`<div class="day${p[2]?' today':''}"><em>${p[1]?p[1].toFixed(1):''}</em><i style="height:${Math.max(4,p[1]/mx*110)}px"></i><small>${p[0].toLocaleDateString('en-US',{weekday:'short'})}</small></div>`).join('');
+ $('#week').innerHTML=per.map(p=>`<div class="day${p[2]?' today':''}"><em>${p[1]?p[1].toFixed(1):''}</em><i class="${p[1]?'':'zero'}" style="height:${p[1]?Math.max(6,p[1]/mx*110):3}px"></i><small>${p[0].toLocaleDateString('en-US',{weekday:'short'})}</small></div>`).join('');
  $('#log').innerHTML=S.entries.length?S.entries.slice(0,30).map(e=>{const when=new Date(e.t).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'});const name=e.k==='trip'?`${MODE[e.mode]||'Trip'}, ${e.mi} mi`:e.k==='meal'?`${(MEALS.find(m=>m[0]===e.p)||['','Meal'])[1]} meal`:(HABITS.find(h=>h[0]===e.h)||['','Habit'])[1];return `<div class="ent"><div>${esc(name)}<small>${esc(when)}${e.building?' · '+esc(e.building):''}</small></div><b>${e.k==='habit'?'habit':'−'+(e.kg||0).toFixed(2)+' kg'}</b><button type="button" data-l="${esc(e.lid)}" aria-label="Delete entry">✕</button></div>`}).join(''):'<p class="mute">Nothing logged yet. Pick your building, then tap a quick log above.</p>';
  $$('#log button').forEach(b=>b.addEventListener('click',()=>GJ.remove(b.dataset.l)));
  $('#equiv').textContent=kg>0?`≈ ${fmt(kg/CAR)} fewer miles driven in a typical car.`:'';
@@ -285,7 +284,10 @@ function scoreColor(name){const r=rowsFor('7d').find(x=>x.name===name);if(!r||(G
 function initMap(){
  if(!window.L){$('#mapNote').textContent='The map library could not load here. Open the live site to see the map.';return}
  if(map){map.invalidateSize();if(D.focus){focusB(D.focus);D.focus=null}return}
- map=L.map('map',{scrollWheelZoom:false,zoomControl:true}).setView([39.3299,-76.6205],16);
+ const touch=matchMedia('(pointer:coarse)').matches;
+ map=L.map('map',{scrollWheelZoom:false,zoomControl:true,dragging:!touch,tap:false}).setView([39.3299,-76.6205],16);
+ if(touch){const b=document.createElement('button');b.type='button';b.className='maplock';b.textContent='Tap to move the map';$('#map').appendChild(b);L.DomEvent.disableClickPropagation(b);
+  b.addEventListener('click',()=>{const on=!map.dragging.enabled();on?map.dragging.enable():map.dragging.disable();b.textContent=on?'Done · scroll the page':'Tap to move the map';b.classList.toggle('on',on)})}
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
  bLayer=L.layerGroup().addTo(map);cLayer=L.layerGroup();
  drawShapes();
@@ -343,8 +345,8 @@ async function showQuarter(q){const body=$('#qBody');body.innerHTML='<p class="m
 
 /* ---------- charts (hand-drawn SVG, sized to their box) ---------- */
 const EMH={2024:{s1:48738.583,stat:42421.149,mob:3799.737,fug:2517.697,s2m:70960.767,s2l:148905.499},2025:{s1:51331.247,stat:45390.552,mob:3626.649,fug:2314.046,s2m:63544.896,s2l:150602.41}};
-const PATH=[[2008,100],[2022,43],[2024,40]],GOALP=[[2024,40],[2040,0]];
-const WASTE=[[2008,21],[2020,30],[2022,33],[2024,37]],WGOAL=[[2024,37],[2030,50]];
+const PATH=[[2008,100],[2022,43],[2024,40],[2025,38]],GOALP=[[2025,38],[2040,0]];
+const WASTE=[[2008,21],[2020,30],[2022,33],[2024,37],[2025,37]],WGOAL=[[2025,37],[2030,50]];
 function lineChart(svg,o){if(!svg||!svg.isConnected||!svg.closest('.view.on'))return;const W=svg.clientWidth||600,H=svg.clientHeight||230,pl=o.pl??40,pr=o.pr??18,pt=o.pt??18,pb=o.pb??28;
  const X=x=>pl+(x-o.x0)/(o.x1-o.x0)*(W-pl-pr),Y=y=>pt+(o.y1-y)/(o.y1-o.y0)*(H-pt-pb);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
  let g='';(o.yt||[]).forEach(v=>{g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,.07)"/><text x="${pl-8}" y="${Y(v)+4}" fill="rgba(255,255,255,.45)" font-size="11" text-anchor="end">${o.yf?o.yf(v):v}</text>`});
@@ -353,7 +355,7 @@ function lineChart(svg,o){if(!svg||!svg.isConnected||!svg.closest('.view.on'))re
   if(se.area)g+=`<polygon points="${X(se.pts[0][0])},${Y(o.y0)} ${pts} ${X(se.pts[se.pts.length-1][0])},${Y(o.y0)}" fill="${se.color}" opacity=".14"/>`;
   g+=`<polyline points="${pts}" fill="none" stroke="${se.color}" stroke-width="${se.w||2.5}" ${se.dash?'stroke-dasharray="6 7"':''} stroke-linecap="round" stroke-linejoin="round" class="${se.dash?'':'draw'}"/>`;
   if(se.dots!==false)se.pts.forEach(p=>{g+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4.5" fill="#060e1a" stroke="${se.color}" stroke-width="2.5"/>`});
-  let lastX=-1e9;(se.lab||[]).forEach(p=>{if(Math.abs(X(p[0])-lastX)<38&&p!==se.lab[se.lab.length-1])return;lastX=X(p[0]);const right=X(p[0])>W-70;g+=`<text x="${X(p[0])+(right?-8:8)}" y="${Y(p[1])-9}" fill="#fff" font-size="12" font-weight="600" text-anchor="${right?'end':'start'}">${p[2]}</text>`})});
+  (se.lab||[]).forEach(p=>{const pos=p[3]||'ar',below=pos[0]==='b',left=pos[1]==='l'||X(p[0])>W-70;g+=`<text x="${X(p[0])+(left?-9:9)}" y="${Y(p[1])+(below?20:-10)}" fill="#fff" font-size="12" font-weight="600" text-anchor="${left?'end':'start'}" paint-order="stroke" stroke="rgba(10,12,16,.85)" stroke-width="3">${p[2]}</text>`})});
  svg.innerHTML=g;
  svg.querySelectorAll('.draw').forEach(pl=>{if(reduce)return;const L=pl.getTotalLength();pl.style.strokeDasharray=L;pl.style.strokeDashoffset=L;pl.getBoundingClientRect();pl.style.transition='stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1)';pl.style.strokeDashoffset=0})}
 function spark(svg,vals,color){if(!svg||!svg.closest('.view.on'))return;const W=svg.clientWidth||160,H=38,mn=Math.min(...vals),mx=Math.max(...vals),r=mx-mn||1;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
@@ -370,13 +372,13 @@ function scopeChart(svg){if(!svg||!svg.closest('.view.on'))return;const W=svg.cl
 function drawYoY(){const tb=$('#yoy tbody');if(!tb||tb.dataset.done)return;tb.dataset.done=1;
  const R=[['Stationary combustion (boilers, power plant)','stat'],['Vehicles (mobile combustion)','mob'],['Refrigerant and other leaks (fugitive)','fug'],['Scope 1 total','s1',1],['Scope 2, market-based','s2m',1],['Scope 2, location-based (grid average)','s2l',1]];
  const mx=Math.max(...R.map(r=>EMH[2025][r[1]]));
- tb.innerHTML=R.map(r=>{const a=EMH[2024][r[1]],b=EMH[2025][r[1]],c=(b-a)/a*100;return `<tr class="${r[2]?'tot':''}"><td>${r[0]}</td><td>${fmt(a)}</td><td>${fmt(b)}</td><td class="ch ${c<0?'up':'down'}">${c<0?'▼':'▲'} ${Math.abs(c).toFixed(1)}%</td><td class="vb"><i style="width:${(b/mx*100).toFixed(1)}%"></i></td></tr>`}).join('')}
+ tb.innerHTML=R.map(r=>{const a=EMH[2024][r[1]],b=EMH[2025][r[1]],c=(b-a)/a*100;return `<tr class="${r[2]?'tot':''}"><td>${r[0]}</td><td data-l="2024">${fmt(a)}</td><td data-l="2025">${fmt(b)}</td><td data-l="Change" class="ch ${c<0?'up':'down'}">${c<0?'▼':'▲'} ${Math.abs(c).toFixed(1)}%</td><td class="vb"><i style="width:${(b/mx*100).toFixed(1)}%"></i></td></tr>`}).join('')}
 function drawCharts(){
- lineChart($('#chPath'),{x0:2008,x1:2040,y0:0,y1:100,yt:[0,25,50,75,100],yf:v=>v+'%',xt:[2008,2016,2022,2030,2040],series:[{pts:PATH,color:'#5fe09a',area:true,lab:[[2008,100,'100%'],[2022,43,'43%'],[2024,40,'40%']]},{pts:GOALP,color:'#f5cf3a',dash:true,dots:false,lab:[[2040,0,'Net zero']]}]});
+ lineChart($('#chPath'),{x0:2008,x1:2040,y0:0,y1:100,yt:[0,25,50,75,100],yf:v=>v+'%',xt:[2008,2016,2022,2030,2040],series:[{pts:PATH,color:'#5fe09a',area:true,lab:[[2008,100,'100%'],[2025,38,'38% in 2025','bl']]},{pts:GOALP,color:'#f5cf3a',dash:true,dots:false}]});
  scopeChart($('#chScope'));
- const wopt={x0:2008,x1:2030,y0:0,y1:60,yt:[0,20,40,60],yf:v=>v+'%',xt:[2008,2012,2016,2020,2024,2030],series:[{pts:WASTE,color:'#8cc4f2',area:true,lab:WASTE.map(p=>[p[0],p[1],p[1]+'%'])},{pts:WGOAL,color:'#f5cf3a',dash:true,dots:false,lab:[[2030,50,'Goal 50%']]}]};
+ const wopt={x0:2008,x1:2030,y0:0,y1:60,yt:[0,20,40,60],yf:v=>v+'%',xt:[2008,2012,2016,2020,2024,2030],series:[{pts:WASTE,color:'#8cc4f2',area:true,lab:[[2008,21,'21%','ar'],[2025,37,'37% in 2025','al']]},{pts:WGOAL,color:'#f5cf3a',dash:true,dots:false,lab:[[2030,50,'Goal 50%','al']]}]};
  lineChart($('#chWaste'),wopt);lineChart($('#chWaste2'),wopt);
- spark($('#spEm'),[100,43,40],'#5fe09a');spark($('#spS'),[119.7,114.9],'#5fe09a');spark($('#spW'),[21,30,33,37],'#8cc4f2');
+ spark($('#spEm'),[100,43,40,38],'#5fe09a');spark($('#spS'),[119.7,114.9],'#5fe09a');spark($('#spW'),[21,30,33,37,37],'#8cc4f2');
  drawYoY()}
 let rT;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{drawCharts();drawOverview()},150)});
 
@@ -391,8 +393,7 @@ function drawOverview(){
  const yl=Math.max(0,2040-new Date().getFullYear());$('#yrsBar').style.width=Math.min(100,(2040-2008-yl)/(2040-2008)*100).toFixed(0)+'%';
  const nx=nextQuarterStart(),days=Math.ceil((nx-Date.now())/864e5);$('#ovDays').innerHTML=`${days}<small> days</small>`;$('#ovNext').textContent=`Until the ${qOf(Date.now()).replace('-',' ')} report publishes on ${nx.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}.`;
  $('#ovNews').innerHTML=D.news.slice(0,3).map(n=>`<a href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(n.title)}</b><small>${esc(n.date?new Date(n.date+'T12:00').toLocaleDateString('en-US',{month:'short',year:'numeric'}):'')}</small></a>`).join('')||'<p class="mute">Loading…</p>'}
-$('#ovQuick').innerHTML=QUICK.slice(0,4).map((q,i)=>`<button type="button" data-i="${i}">+ ${q[0]}</button>`).join('');
-$$('#ovQuick button').forEach(b=>b.addEventListener('click',()=>{const q=QUICK[+b.dataset.i];if(!S.building){location.hash='#tracker';setTimeout(()=>{toast('Pick your building first');$('#myBuilding').focus()},300);return}log({...q[1]},q[0])}));
+$('#ovQuick').innerHTML='<button type="button" class="sbtn sm logbtn" data-log>+ Log an action</button>';
 $('#copyLink').addEventListener('click',async()=>{const u=location.href.split('?')[0];try{await navigator.clipboard.writeText(u);toast('Link copied: '+u.replace(/^https?:\/\//,''))}catch(e){toast(u)}});
 GJ.on('change',drawOverview);
 
@@ -401,12 +402,16 @@ let oc='all';const FILT=[['all','All'],['hw','Homewood'],['sph','Public Health']
 $('#filt').innerHTML=FILT.map(f=>`<button type="button" data-c="${f[0]}" aria-pressed="${f[0]===oc}">${f[1]}</button>`).join('');
 const ARR='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
 const host=u=>u.startsWith('mailto:')?'Email':u.includes('campusgroups')?'Hopkins Groups':u.replace(/^https?:\/\/(www\.)?/,'').split('/')[0];
-function drawOrgs(){$('#orgs').innerHTML=GROUPS.filter(o=>oc==='all'||o[1]===oc).map((o,i)=>{const hg=o[3].includes('campusgroups')&&!o[3].includes('/sga/');const jl=o[3].startsWith('mailto:')?'Email to join':o[3].includes('/sga/')?'How to join':hg?'Join':'Sign up';
- return `<div class="g t s4 rv grp" style="--d:${i%6}"><span class="tag">${OCAMP[o[1]]}</span><h3>${esc(o[0])}</h3><p class="mute">${esc(o[2])}</p>
- <div class="gact"><a class="sbtn sm join" href="${esc(o[3])}" target="_blank" rel="noopener">${jl}${ARR}</a>${o[4]&&o[4]!==o[3]?`<a class="sbtn sm ghost" href="${esc(o[4])}" target="_blank" rel="noopener">Page</a>`:''}${o[5]?`<a class="sbtn sm ghost" href="${esc(o[5])}" target="_blank" rel="noopener">Events</a>`:''}</div>
- <small class="via">${hg?'Opens Hopkins Groups · sign in with your JHED ID':'Opens '+host(o[3])}</small></div>`}).join('');reveal($('#orgs'))}
+let gq='';
+function drawOrgs(){const q=gq.trim().toLowerCase();const L=GROUPS.filter(o=>(oc==='all'||o[1]===oc)&&(!q||(o[0]+' '+o[2]).toLowerCase().includes(q)));
+ $('#orgs').innerHTML=L.length?L.map(o=>{const hg=o[3].includes('campusgroups')&&!o[3].includes('/sga/');const jl=o[3].startsWith('mailto:')?'Email':o[3].includes('/sga/')?'How to join':hg?'Join':'Sign up';
+ const links=[o[4]&&o[4]!==o[3]?`<a href="${esc(o[4])}" target="_blank" rel="noopener">Group page${ARR}</a>`:'',o[5]?`<a href="${esc(o[5])}" target="_blank" rel="noopener">Events${ARR}</a>`:''].join('');
+ return `<div class="grp"><h3>${esc(o[0])}</h3><span class="gmeta">${OCAMP[o[1]]}${hg?'':' · '+host(o[3])}</span><a class="sbtn sm join" href="${esc(o[3])}" target="_blank" rel="noopener">${jl}${ARR}</a>
+ <details><summary>About</summary><p>${esc(o[2])}</p>${links?`<div class="glinks">${links}</div>`:''}</details></div>`}).join(''):'<p class="none">No group matches. Try another word or campus.</p>';
+ const c=$('#grpCount');if(c)c.textContent=GROUPS.length}
+$('#grpQ').addEventListener('input',e=>{gq=e.target.value;drawOrgs()});
 $$('#filt button').forEach(b=>b.addEventListener('click',()=>{oc=b.dataset.c;$$('#filt button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawOrgs()}));
-drawOrgs();
+drawOrgs();{const g=$('#bnGroups');if(g){g.dataset.to=GROUPS.length;g.textContent=GROUPS.length}}
 addEventListener('claude:export',e=>e.detail.setRows('#orgs',GROUPS.map(o=>({Group:o[0],Campus:OCAMP[o[1]],About:o[2],Join:o[3],Page:o[4],Events:o[5]}))));
 
 /* ---------- events (auto-refreshed daily from the Office calendar) ---------- */
@@ -419,16 +424,18 @@ function evRow(e,compact){const d=evDate(e),ongoing=e.all_day&&e.start<new Date(
  const mon=d.toLocaleDateString('en-US',{month:'short'}),day=d.getDate();
  const when=e.all_day?(ongoing?'On now · until '+new Date(e.end+'T00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}):'All day'):d.toLocaleDateString('en-US',{weekday:'short'})+' · '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
  const hop=/hopkins/i.test(e.category);
- return `<div class="ev${compact?' cmp':''}"><div class="evd"><b class="${ongoing?'now':''}">${ongoing?'Now':day}</b><span>${ongoing?'':mon}</span></div><div class="evb"><span class="evk${hop?' hop':''}">${hop?'Hopkins':'Baltimore'} · ${esc(e.where)}</span><h4>${esc(e.title)}</h4><span class="evw">${esc(when)}</span>
+ return `<div class="ev${compact?' cmp':''}"><div class="evd"><b class="${ongoing?'now':''}">${ongoing?'Now':day}</b><span>${ongoing?'':mon}</span></div><div class="evb"><span class="evk${hop?' hop':''}">${hop?'Hopkins':'Community'} · ${esc(/^virtual$/i.test(e.where)?'Online':e.where)}</span><h4>${esc(e.title)}</h4><span class="evw">${esc(when)}</span>
  <div class="gact">${e.register?`<a class="sbtn sm join" href="${esc(e.register)}" target="_blank" rel="noopener">Register${ARR}</a>`:''}${compact?'':`<a class="sbtn sm ghost" href="${gcal(e)}" target="_blank" rel="noopener" aria-label="Add to Google Calendar" title="Add to calendar"><svg viewBox="0 0 24 24" aria-hidden="true" style="margin:0;width:16px;height:16px"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>`}<a class="sbtn sm ghost" href="${esc(e.url)}" target="_blank" rel="noopener">Details</a></div></div></div>`}
 function drawEvents(){const el=$('#events');if(!el)return;const L=upcoming().filter(e=>ef==='all'||(ef==='hop')===/hopkins/i.test(e.category));
  el.innerHTML=L.length?L.slice(0,evN).map(e=>evRow(e)).join('')+(L.length>evN?`<button type="button" class="sbtn sm ghost evmore" id="evMore">Show ${Math.min(6,L.length-evN)} more of ${L.length-evN}</button>`:''):'<p class="mute">No upcoming events right now. The Office calendar is checked every morning.</p>';
  const mb=$('#evMore');if(mb)mb.addEventListener('click',()=>{evN+=6;drawEvents()});
  const ov=$('#ovEvents');if(ov){const U=upcoming().slice(0,3);ov.innerHTML=U.length?U.map(e=>evRow(e,true)).join(''):'<p class="mute">No events this week.</p>'}}
 $$('#evFilt button').forEach(b=>b.addEventListener('click',()=>{ef=b.dataset.v;evN=6;$$('#evFilt button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawEvents()}));
-fetch('data/events.json?v='+Date.now().toString().slice(0,-5)).then(r=>r.json()).then(j=>{EVS=(j.events||[]).sort((a,b)=>a.start<b.start?-1:1);const u=$('#evUpd');if(u&&j.updated)u.textContent='Updated '+new Date(j.updated.length>10?j.updated.replace('Z',':00Z'):j.updated+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});drawEvents()}).catch(()=>{});
+fetch('data/events.json?v='+Date.now().toString().slice(0,-5)).then(r=>r.json()).then(j=>{EVS=(j.events||[]).sort((a,b)=>a.start<b.start?-1:1);{const n=upcoming().length,el=$('#bnEvents');if(el){el.dataset.to=n;el.textContent=n}}const u=$('#evUpd');if(u&&j.updated)u.textContent='Updated '+new Date(j.updated.length>10?j.updated.replace('Z',':00Z'):j.updated+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});drawEvents()}).catch(()=>{});
 
 
+document.addEventListener('click',e=>{const sa=e.target.closest('a[href="#sources"]');if(sa){e.preventDefault();closeMenuIfOpen();const d=$('.fsrc');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}return}const b=e.target.closest('[data-log],[data-setup]');if(!b)return;e.preventDefault();if(b.hasAttribute('data-log'))openLog();else openSetup(1)});
+function closeMenuIfOpen(){if(typeof setMenu==='function'&&!$('#menu').hidden)setMenu(false)}
 /* ---------- departments ---------- */
 const DEPTS=['Krieger School of Arts and Sciences','Whiting School of Engineering','Carey Business School','School of Education','Bloomberg School of Public Health','School of Medicine','School of Nursing','Peabody Institute','School of Advanced International Studies','School of Government and Policy','Applied Physics Laboratory','Sheridan Libraries','University staff and administration','Other'];
 function fillDepts(){const o='<option value="">Not set</option>'+DEPTS.map(d=>`<option${d===S.dept?' selected':''}>${esc(d)}</option>`).join('');$('#myDept').innerHTML=o;$('#suDept').innerHTML=o}
@@ -515,11 +522,14 @@ $('#dCopy').addEventListener('click',()=>copyText($('#dOpen').href,'Lobby screen
 let deferredPrompt=null;const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function insDismissed(){try{return +localStorage.getItem('gj.insX')>Date.now()}catch(e){return false}}
-function showInstall(){if(insDismissed())return;if(openSh){setTimeout(showInstall,8000);return}$('#install').hidden=false}
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;setTimeout(showInstall,4000)});
+let visits=0;try{visits=+localStorage.getItem('gj.visits')||0;if(!sessionStorage.getItem('gj.s')){sessionStorage.setItem('gj.s','1');visits++;localStorage.setItem('gj.visits',visits)}}catch(e){}
+let insReady=false;
+function showInstall(){insReady=true;if(insDismissed()||standalone)return;if(!(S.entries.length||visits>=2))return;if(openSh||!['home','tracker'].includes(current)){setTimeout(showInstall,8000);return}$('#install').hidden=false;try{localStorage.setItem('gj.insX',Date.now()+3*864e5)}catch(e){}}
+GJ.on('change',()=>{if(insReady&&S.entries.length===1)setTimeout(showInstall,2500)});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;setTimeout(showInstall,6000)});
 if(!standalone&&isIOS&&!insDismissed()){setTimeout(()=>{$('#insText').textContent='Tap the Share button, then “Add to Home Screen”. It opens like an app.';$('#insBtn').hidden=true;showInstall()},6000)}
 $('#insBtn').addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice.catch(()=>{});deferredPrompt=null;$('#install').hidden=true});
-$('#insX').addEventListener('click',()=>{$('#install').hidden=true;try{localStorage.setItem('gj.insX',Date.now()+14*864e5)}catch(e){}});
+$('#insX').addEventListener('click',()=>{$('#install').hidden=true;try{localStorage.setItem('gj.insX',Date.now()+30*864e5)}catch(e){}});
 addEventListener('appinstalled',()=>{$('#install').hidden=true;toast('Green Jays installed')});
 if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 
@@ -530,10 +540,10 @@ route();
 (async()=>{
  const [bj,cj,nj,rj]=await Promise.all([jget('data/buildings.json').catch(()=>null),jget('data/covered_buildings.json').catch(()=>null),jget('data/news.json').catch(()=>null),jget('reports/index.json').catch(()=>null)]);
  D.buildings=(bj&&bj.buildings)||[];D.loaded=true;D.covered=(cj&&cj.buildings)||[];D.news=(nj&&nj.items)||[];D.reports=rj||{quarters:[]};
- $('#newsSrc').textContent=nj&&nj.updated?'Updated '+new Date(nj.updated).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'Selected JHU Hub stories.';
+ $('#newsSrc').textContent=nj&&nj.updated?'From the Office of Climate & Sustainability news page · updated '+new Date(nj.updated.length>10?nj.updated.replace('Z',':00Z'):nj.updated).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'From the Office of Climate & Sustainability news page.';
  fillBuildingSelect();drawNews();drawReports();drawBoard();drawOverview();wDraw();autoRun();
- if(!S.setupDone&&!S.building&&(location.hash==='#tracker'||matchMedia('(max-width:760px)').matches)&&!S.setupAsked){S.setupAsked=true;GJ.save();setTimeout(()=>openSetup(1),1500)}
- {const n=D.buildings.filter(b=>b.lat).length,el=$('.cnt[data-to="64"]');if(el&&n){el.dataset.to=n;el.textContent=n}}
+
+ {const n=D.buildings.filter(b=>b.lat).length,el=$('#bnBld');if(el&&n){el.dataset.to=n;el.textContent=n}}
  if(map)drawShapes();else if(current==='live')initMap();
  refreshTotals();
 })();
