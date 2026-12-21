@@ -1,4 +1,4 @@
-# Green Jay — JHU Sustainability App
+# Green Jays — JHU Sustainability App
 
 A no-login sustainability app for the Johns Hopkins community and the JHU Office of Climate & Sustainability. Static files on GitHub Pages; installs on phones like an app.
 

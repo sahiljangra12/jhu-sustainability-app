@@ -1,4 +1,4 @@
-/* Green Jay settings.
+/* Green Jays settings.
    To switch on campus-wide totals, building leaderboards and quarterly reports:
    1. Create a free project at supabase.com
    2. Open SQL Editor, paste supabase/schema.sql, press Run

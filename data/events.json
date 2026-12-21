@@ -1,0 +1,217 @@
+{
+ "source": "JHU Office of Climate & Sustainability calendar",
+ "source_url": "https://sustainability.jhu.edu/events/",
+ "updated": "2026-12-21",
+ "events": [
+  {
+   "title": "Exhibit | Sewing is Revolutionary, Sewing is Community",
+   "start": "2026-11-18",
+   "end": "2027-01-07",
+   "all_day": true,
+   "where": "Chesapeake Arts Center, Brooklyn Park, MD",
+   "category": "Community Event",
+   "url": "https://sustainability.jhu.edu/event/exhibit-sewing-is-revolutionary-sewing-is-community/",
+   "register": "https://www.chesapeakearts.org/current-exhibits"
+  },
+  {
+   "title": "\"Evasive Invasive\" by Samantha Sethi",
+   "start": "2026-12-11",
+   "end": "2027-02-21",
+   "all_day": true,
+   "where": "Crow's Nest Baltimore, 116 W Mulberry St",
+   "category": "Community Event",
+   "url": "https://sustainability.jhu.edu/event/evasive-invasive-by-samantha-sethi/",
+   "register": "https://www.crowsnestbaltimore.com/current-programming"
+  },
+  {
+   "title": "DIY Body Care",
+   "start": "2026-12-22T18:00",
+   "end": "2026-12-22T21:00",
+   "all_day": false,
+   "where": "Station North Tool Library, 417 E Oliver St",
+   "category": "Community Event",
+   "url": "https://sustainability.jhu.edu/event/diy-body-care-3/",
+   "register": "https://toollibrary.org/classes"
+  },
+  {
+   "title": "First Day Hike with Naturalist Kerry Wixted",
+   "start": "2027-01-01T10:00",
+   "end": "2027-01-01T13:00",
+   "all_day": false,
+   "where": "Annapolis Waterworks Park",
+   "category": "Community Event",
+   "url": "https://sustainability.jhu.edu/event/first-day-hike-with-naturalist-kerry-wixted-2/",
+   "register": "https://www.marylandnature.org/get-involved/events/event/first-day-hike-with-kerry-wixted/"
+  },
+  {
+   "title": "Become a Beaver Believer",
+   "start": "2027-01-02T10:00",
+   "end": "2027-01-02T11:00",
+   "all_day": false,
+   "where": "BeeTree Preserve, Parkton, MD",
+   "category": "Community Event",
+   "url": "https://sustainability.jhu.edu/event/become-a-beaver-believer/",
+   "register": "https://www.marylandnature.org/get-involved/events/event/become-a-beaver-believer/"
+  },
+  {
+   "title": "A Brief History of Beavers in Maryland",
+   "start": "2027-01-07T19:00",
+   "end": "2027-01-07T20:00",
+   "all_day": false,
+   "where": "Virtual",
+   "category": "Community Event",
+   "url": "https://sustainability.jhu.edu/event/a-brief-history-of-beavers-in-maryland/",
+   "register": "https://www.marylandnature.org/get-involved/events/event/a-brief-history-of-beavers-in-maryland/"
+  },
+  {
+   "title": "An Editorial Perspective on Planetary Health",
+   "start": "2027-01-12T09:00",
+   "end": "2027-01-12T10:00",
+   "all_day": false,
+   "where": "Virtual",
+   "category": "Hopkins Event",
+   "url": "https://sustainability.jhu.edu/event/an-editorial-perspective-on-planetary-health/",
+   "register": "https://planetaryhealthalliance.org/events/lancet-planetary-health-webinar/"
+  },
+  {
+   "title": "Howard Park Pruning Party",
+   "start": "2027-01-13T11:00",
+   "end": "2027-01-13T14:00",
+   "all_day": false,
+   "where": "Ferndale Ave & Haddon Ave, Baltimore",
+   "category": "Community Event",
+   "url": "https://sustainability.jhu.edu/event/howard-park-pruning-party-4/",
+   "register": "https://bluewaterbaltimore.org/event/howard-park-pruning-party-4/"
+  },
+  {
+   "title": "Growing Pawpaws in Community Orchards",
+   "start": "2027-01-13T18:00",
+   "end": "2027-01-13T19:30",
+   "all_day": false,
+   "where": "Virtual",
+   "category": "Community Event",
+   "url": "https://sustainability.jhu.edu/event/growing-pawpaws-in-community-orchards/",
+   "register": "https://www.eventbrite.com/e/growing-pawpaws-in-community-orchards-tickets-2005896600730"
+  },
+  {
+   "title": "Dr. Martin Luther King Jr. Day of Service",
+   "start": "2027-01-18T08:30",
+   "end": "2027-01-18T12:00",
+   "all_day": false,
+   "where": "Ruth M. Kirk Recreation Center, 122 N Vincent St",
+   "category": "Community Event",
+   "url": "https://sustainability.jhu.edu/event/dr-martin-luther-king-jr-day-of-service/",
+   "register": "https://www.the6thbranch.org/mlk"
+  },
+  {
+   "title": "Research Roundtable | Climate Change and Intimate Partner Violence",
+   "start": "2027-01-20T13:00",
+   "end": "2027-01-20T14:00",
+   "all_day": false,
+   "where": "Virtual",
+   "category": "Hopkins Event",
+   "url": "https://sustainability.jhu.edu/event/research-roundtable-climate-change-and-intimate-partner-violence/",
+   "register": "https://publichealth.jhu.edu/center-for-global-womens-health-and-gender-equity/events/2027/research-roundtable-climate-change-and-intimate-partner-violence-exploring-emerging-connections-and-community-impacts"
+  },
+  {
+   "title": "The Behavioral Ecology of Song in Grasshopper Sparrows",
+   "start": "2027-01-21T19:00",
+   "end": "2027-01-21T20:00",
+   "all_day": false,
+   "where": "Virtual",
+   "category": "Community Event",
+   "url": "https://sustainability.jhu.edu/event/the-behavioral-ecology-of-song-in-grasshopper-sparrows/",
+   "register": "https://www.marylandnature.org/get-involved/events/event/the-behavioral-ecology-of-song-in-grasshopper-sparrows/"
+  },
+  {
+   "title": "Druid Hill Park Alliance Tree Care",
+   "start": "2027-01-23T10:00",
+   "end": "2027-01-23T12:00",
+   "all_day": false,
+   "where": "Druid Hill Park",
+   "category": "Community Event",
+   "url": "https://sustainability.jhu.edu/event/druid-hill-park-alliance-tree-care/",
+   "register": "https://www.treebaltimore.org/event-details/druid-hill-park-alliance-tree-care"
+  },
+  {
+   "title": "Odyssey Course | The Poetry of Science",
+   "start": "2027-01-28T10:00",
+   "end": "2027-01-28T12:00",
+   "all_day": false,
+   "where": "Virtual",
+   "category": "Hopkins Event",
+   "url": "https://sustainability.jhu.edu/event/odyssey-course-the-poetry-of-science/",
+   "register": "https://events.jhu.edu/form/OdysseyPoetryScience-S27"
+  },
+  {
+   "title": "Urban Exposome and Planetary Health",
+   "start": "2027-02-02T09:00",
+   "end": "2027-02-02T10:00",
+   "all_day": false,
+   "where": "Virtual",
+   "category": "Hopkins Event",
+   "url": "https://sustainability.jhu.edu/event/urban-exposome-and-planetary-health/",
+   "register": "https://planetaryhealthalliance.org/events/urban-exposome-planetary-health-webinar/"
+  },
+  {
+   "title": "MS in Environmental Sciences and Policy Information Session",
+   "start": "2027-02-02T20:00",
+   "end": "2027-02-02T21:00",
+   "all_day": false,
+   "where": "Virtual",
+   "category": "Hopkins Event",
+   "url": "https://sustainability.jhu.edu/event/ms-in-environmental-sciences-and-policy-information-session-4/",
+   "register": "https://advanced.jhu.edu/event/ms-environmental-sciences-policy-info-session-pm/"
+  },
+  {
+   "title": "MS in Energy Policy and Climate Information Session",
+   "start": "2027-02-22T20:00",
+   "end": "2027-02-22T21:00",
+   "all_day": false,
+   "where": "Virtual",
+   "category": "Hopkins Event",
+   "url": "https://sustainability.jhu.edu/event/ms-in-energy-policy-and-climate-information-session-4/",
+   "register": "https://advanced.jhu.edu/event/ms-in-energy-policy-and-climate-evening-information-session/"
+  },
+  {
+   "title": "MS in Geographic Information Systems Information Session",
+   "start": "2027-02-23T20:00",
+   "end": "2027-02-23T21:00",
+   "all_day": false,
+   "where": "Virtual",
+   "category": "Hopkins Event",
+   "url": "https://sustainability.jhu.edu/event/ms-in-geographic-information-systems-information-session-6/",
+   "register": "https://advanced.jhu.edu/event/ms-in-geographic-information-systems-information-session/"
+  },
+  {
+   "title": "Earth System Boundaries and Earth System Justice",
+   "start": "2027-03-02T09:00",
+   "end": "2027-03-02T10:00",
+   "all_day": false,
+   "where": "Virtual",
+   "category": "Hopkins Event",
+   "url": "https://sustainability.jhu.edu/event/earth-system-boundaries-and-earth-system-justice/",
+   "register": "https://planetaryhealthalliance.org/events/earth-system-boundaries-justice-webinar/"
+  },
+  {
+   "title": "Conserving Species with Genomics and Artificial Intelligence",
+   "start": "2027-04-29T19:00",
+   "end": "2027-04-29T20:00",
+   "all_day": false,
+   "where": "Virtual",
+   "category": "Community Event",
+   "url": "https://sustainability.jhu.edu/event/conserving-species-with-genomics-and-artificial-intelligence/",
+   "register": "https://www.marylandnature.org/get-involved/events/event/conserving-species-with-genomics-and-artificial-intelligence/"
+  },
+  {
+   "title": "Lancet Countdown on Health and Climate Change in Europe: 2027 Report",
+   "start": "2027-05-04T09:00",
+   "end": "2027-05-04T10:00",
+   "all_day": false,
+   "where": "Virtual",
+   "category": "Hopkins Event",
+   "url": "https://sustainability.jhu.edu/event/lancet-countdown-on-health-and-climate-change-in-europe-2027-report/",
+   "register": "https://planetaryhealthalliance.org/events/lancet-countdown-europe-2027-webinar/"
+  }
+ ]
+}

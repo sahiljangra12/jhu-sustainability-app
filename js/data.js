@@ -1,4 +1,4 @@
-/* Green Jay data layer: local storage first, synced to Supabase when configured. */
+/* Green Jays data layer: local storage first, synced to Supabase when configured. */
 (function () {
   const C = window.GREENJAY_CONFIG || {};
   const KEY = "greenjay.v1";

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 -2 112 116">
+ <defs>
+  <linearGradient id="hd" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#8af5ba"/><stop offset=".5" stop-color="#2ec27a"/><stop offset="1" stop-color="#0d6b42"/></linearGradient>
+  <linearGradient id="cr" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2ec27a"/><stop offset="1" stop-color="#c6fadb"/></linearGradient>
+ </defs>
+ <!-- crest: swept-back leaf feathers -->
+ <path d="M58 34 C46 28 34 16 30 4 C44 8 56 18 64 30Z" fill="url(#cr)"/>
+ <path d="M66 32 C58 22 54 10 56 0 C66 8 72 20 72 32Z" fill="url(#cr)" opacity=".9"/>
+ <path d="M52 40 C38 38 24 30 16 20 C32 20 46 26 56 36Z" fill="url(#cr)" opacity=".8"/>
+ <!-- head + neck silhouette -->
+ <path d="M38 112 C30 96 28 78 34 62 C40 44 56 32 74 32 C88 32 98 42 100 54 L118 62 L100 66 C100 80 92 92 80 98 C72 102 66 106 62 112Z" fill="url(#hd)"/>
+ <!-- beak -->
+ <path d="M99 53 L119 62 L99 67 C101 62 101 58 99 53Z" fill="#0a3a25"/>
+ <!-- pale face -->
+ <path d="M70 60 C80 58 92 62 99 67 C98 80 90 90 78 95 C80 82 78 70 70 60Z" fill="#eafff3"/>
+ <!-- necklace band -->
+ <path d="M50 104 C62 102 74 98 82 92 C90 86 96 78 99 68 C100 82 92 96 78 102 C70 106 62 110 56 112Z" fill="#0a3a25"/>
+ <!-- eye -->
+ <circle cx="84" cy="50" r="5" fill="#0a3a25"/><circle cx="85.6" cy="48.4" r="1.6" fill="#fff"/>
+ <!-- wing/leaf vein -->
+ <path d="M42 98 C46 80 54 64 68 52" fill="none" stroke="#0d6b42" stroke-width="2.4" stroke-linecap="round" opacity=".5"/>
+</svg>

@@ -1,8 +1,9 @@
-"""Daily open-data refresh for Green Jay (runs in GitHub Actions).
+"""Daily open-data refresh for Green Jays (runs in GitHub Actions).
 
 1. JHU building names, outlines and centers from OpenStreetMap (Overpass API)
 2. Maryland BEPS covered buildings near JHU campuses (opendata.maryland.gov, dataset b6vg-xryq)
 3. Sustainability news from JHU feeds
+4. Upcoming events from the JHU Office of Climate & Sustainability calendar (iCal), with each event's registration link
 
 Each step is independent: if one source is down, the previous file is kept.
 """
@@ -12,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-UA = {"User-Agent": "GreenJay/1.0 (student sustainability app; github.com/sahiljangra12/jhu-sustainability-app)"}
+UA = {"User-Agent": "GreenJays/1.0 (student sustainability app; github.com/sahiljangra12/jhu-sustainability-app)"}
 NOW = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
 
 CAMPUS_BOXES = {  # south, west, north, east
@@ -132,7 +133,7 @@ def fetch_buildings():
                     "levels": o["tags"].get("building:levels"), "start": o["tags"].get("start_date"),
                     "address": " ".join(x for x in (o["tags"].get("addr:housenumber"), o["tags"].get("addr:street")) if x) or None})
     path.write_text(json.dumps({"updated": NOW,
-        "source": "Building names from the Green Jay seed list; outlines, centers and extra JHU buildings from OpenStreetMap contributors (ODbL)",
+        "source": "Building names from the Green Jays seed list; outlines, centers and extra JHU buildings from OpenStreetMap contributors (ODbL)",
         "buildings": out}, indent=1))
     print("buildings:", len(out), "with coordinates:", sum(1 for b in out if b.get("lat")))
     return True
@@ -238,9 +239,60 @@ def fetch_news():
     return True
 
 
+def ics_time(v):
+    v = v.strip()
+    if "T" in v:
+        return f"{v[:4]}-{v[4:6]}-{v[6:8]}T{v[9:11]}:{v[11:13]}"
+    return f"{v[:4]}-{v[4:6]}-{v[6:8]}"
+
+
+def unesc(v):
+    return v.replace("\\,", ",").replace("\\;", ";").replace("\\n", " ").replace("\\\\", "\\").replace("&amp;", "&").strip()
+
+
+def fetch_events():
+    path = DATA / "events.json"
+    raw = http("https://sustainability.jhu.edu/events/list/?ical=1", timeout=60).decode("utf-8", "replace")
+    raw = re.sub(r"\r?\n[ \t]", "", raw)
+    old = {}
+    if path.exists():
+        old = {e["url"]: e for e in json.loads(path.read_text()).get("events", [])}
+    today = dt.date.today().isoformat()
+    events = []
+    for block in raw.split("BEGIN:VEVENT")[1:]:
+        def g(key):
+            m = re.search(r"\n" + key + r"[^:\n]*:([^\r\n]*)", block)
+            return unesc(m.group(1)) if m else ""
+        url = g("URL")
+        start, end = g("DTSTART"), g("DTEND")
+        if not url or not start:
+            continue
+        e = {"title": g("SUMMARY"), "start": ics_time(start), "end": ics_time(end or start), "all_day": "T" not in start,
+             "where": ", ".join(g("LOCATION").split(", ")[:2]) or "See event page", "category": g("CATEGORIES") or "Event",
+             "url": url, "register": old.get(url, {}).get("register", "")}
+        if e["end"][:10] < today:
+            continue
+        if not e["register"]:  # the event page's Register button
+            try:
+                page = http(url, timeout=30).decode("utf-8", "replace")
+                m = re.search(r'<a[^>]+href="([^"]+)"[^>]*>\s*Register\s*</a>', page, re.I)
+                e["register"] = m.group(1) if m else ""
+                time.sleep(1)
+            except Exception as ex:
+                print("event page failed", url, ex)
+        events.append(e)
+    if not events:
+        return False
+    events.sort(key=lambda e: e["start"])
+    path.write_text(json.dumps({"source": "JHU Office of Climate & Sustainability calendar", "source_url": "https://sustainability.jhu.edu/events/",
+                                "updated": NOW, "events": events}, indent=1, ensure_ascii=False))
+    print("events:", len(events))
+    return True
+
+
 if __name__ == "__main__":
     ok = {}
-    for name, fn in (("buildings", fetch_buildings), ("covered", fetch_covered), ("news", fetch_news)):
+    for name, fn in (("buildings", fetch_buildings), ("covered", fetch_covered), ("news", fetch_news), ("events", fetch_events)):
         try:
             ok[name] = fn()
         except Exception as e:

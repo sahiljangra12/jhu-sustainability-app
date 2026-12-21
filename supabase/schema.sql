@@ -1,4 +1,4 @@
--- Green Jay · Supabase schema
+-- Green Jays · Supabase schema
 -- Paste this whole file into Supabase → SQL Editor → Run, once.
 -- Students are anonymous: each device makes a random ID. No names, emails or locations are stored.
 -- The raw table is closed to the public; the app writes only through log_entry() and

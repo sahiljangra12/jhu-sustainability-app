@@ -1,4 +1,4 @@
-"""Builds the Green Jay quarterly report from the public aggregate views in Supabase.
+"""Builds the Green Jays quarterly report from the public aggregate views in Supabase.
 
 Outputs, in reports/<YYYY-Qn>/:
   greenjay-<Q>-buildings.csv   building totals (small groups merged for privacy)

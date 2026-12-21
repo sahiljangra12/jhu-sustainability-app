@@ -1,23 +1,81 @@
 {
-  "name": "Green Jay — JHU Sustainability",
-  "short_name": "Green Jay",
+  "name": "Green Jays — JHU Sustainability",
+  "short_name": "Green Jays",
   "description": "Track Johns Hopkins sustainability: campus emissions, live conditions, building and department leaderboards, and your own impact.",
   "id": "./",
   "start_url": "./?source=app#home",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#000000",
-  "theme_color": "#000000",
-  "categories": ["education", "lifestyle", "utilities"],
+  "background_color": "#03100a",
+  "theme_color": "#03100a",
+  "categories": [
+    "education",
+    "lifestyle",
+    "utilities"
+  ],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "shortcuts": [
-    { "name": "Log an action", "short_name": "Log", "url": "./?source=shortcut#log", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Building leaderboard", "short_name": "Buildings", "url": "./?source=shortcut#buildings", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Live campus", "short_name": "Live", "url": "./?source=shortcut#live", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+    {
+      "name": "Log an action",
+      "short_name": "Log",
+      "url": "./?source=shortcut#log",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Building leaderboard",
+      "short_name": "Buildings",
+      "url": "./?source=shortcut#buildings",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Live campus",
+      "short_name": "Live",
+      "url": "./?source=shortcut#live",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Events and green groups",
+      "short_name": "Join",
+      "url": "./?source=shortcut#involved",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ]
 }
