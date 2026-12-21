@@ -456,7 +456,7 @@ function lsItems(){const mi=usualMi();return [
 const kgOf=e=>e.k==='trip'?tripAvoid(e.mode,e.mi):e.k==='meal'?mealAvoid(e.p):0;
 function openLog(){if(!S.building){openSetup(1);return}
  $('#lsBuilding').textContent=S.building;
- $('#lsGrid').innerHTML=lsItems().map((it,i)=>{const kg=kgOf(it[2]);return `<button type="button" data-i="${i}"><svg viewBox="0 0 24 24">${IC[it[1]]}</svg><span>${it[0]}</span><small>${kg?'−'+kg.toFixed(2)+' kg':'habit'}</small></button>`}).join('');
+ $('#lsGrid').innerHTML=lsItems().map((it,i)=>{const kg=kgOf(it[2]);return `<button type="button" data-i="${i}"><svg viewBox="0 0 24 24">${IC[it[1]]}</svg><span>${it[0]}</span><small class="${kg?'':'hb'}">${kg?'−'+kg.toFixed(2)+' kg':'habit'}</small></button>`}).join('');
  $$('#lsGrid button').forEach(b=>b.addEventListener('click',()=>{const it=lsItems()[+b.dataset.i];const e={...it[2]};e.kg=kgOf(e);log(e,it[0]+(e.kg?' · '+e.kg.toFixed(2)+' kg avoided':' · logged'));if(navigator.vibrate)navigator.vibrate(12);closeSheets()}));
  const on=S.routines.filter(r=>r.on).length;$('#lsRoutine').textContent=on?`${on} routine${on>1?'s':''} log${on>1?'':'s'} automatically every day. Trips use your usual ${usualMi()} mi.`:'Tip: set up routines once and your usual week logs itself.';
  openSheet($('#logSheet'))}
