@@ -3675,3 +3675,33 @@ footer {
     padding: 0 14px !important;
   }
 }
+
+/* ---------- Find green spots ---------- */
+.pchips{display:flex;flex-wrap:wrap;gap:8px}
+.pchips::-webkit-scrollbar{display:none}
+.pchips button{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--gline);background:rgba(255,255,255,.05);color:var(--mute);font:600 12px var(--disp);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.pchips button i{width:10px;height:10px;border-radius:50%;flex:none}
+.pchips button b{font-weight:600;color:var(--faint)}
+.pchips button[aria-pressed=true]{background:#fff;color:#06080c;border-color:#fff}
+.pchips button[aria-pressed=true] b{color:rgba(6,8,12,.55)}
+.findbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.findbar .sbtn svg{width:16px;height:16px;margin-right:8px;fill:none;stroke:currentColor;stroke-width:1.8}
+.findbar select{min-height:40px;border-radius:999px;padding:0 14px;background:rgba(255,255,255,.07);border:1px solid var(--gline);color:#fff;font-size:14px}
+.nearlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.near{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);cursor:pointer;text-align:left;color:inherit;font:inherit}
+.near:hover{background:rgba(255,255,255,.1)}
+.near .pin{grid-row:1/3}
+.near b{font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.near small{grid-column:2;font-size:12.5px;color:var(--faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.near em{grid-row:1/3;grid-column:3;font-style:normal;font:600 15px var(--disp);letter-spacing:.04em;text-align:right;line-height:1.2}
+.near em span{display:block;font-size:11px;letter-spacing:.12em;color:var(--faint)}
+.pin{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(255,255,255,.85);box-shadow:0 2px 8px rgba(0,0,0,.45)}
+.pin svg{width:16px;height:16px;fill:none;stroke:#06080c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.leaflet-div-icon.pmark{background:transparent;border:0}
+.pmark .pin{width:22px;height:22px;border-width:1.5px}
+.pmark .pin svg{width:12px;height:12px}
+.ppop b{display:block;font-size:15px;margin-bottom:2px}
+.ppop small{display:block;color:rgba(255,255,255,.65);margin-bottom:6px}
+.ppop p{margin:0 0 6px;font-size:13px}
+.ppop .pl{display:flex;gap:12px;flex-wrap:wrap}
+.ppop .pl a{color:#8cc4f2;font-weight:600;font-size:13px}

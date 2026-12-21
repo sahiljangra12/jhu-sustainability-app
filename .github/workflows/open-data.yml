@@ -3,6 +3,9 @@ name: Open data and quarterly report
 on:
   schedule:
     - cron: "17 9 * * *"   # every day, 4:17 a.m. Baltimore time (EST)
+  push:
+    branches: [main]
+    paths: ["scripts/fetch_open_data.py"]
   workflow_dispatch:
     inputs:
       quarter:
@@ -27,7 +30,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Refresh open data (buildings, Maryland covered buildings, news)
+      - name: Refresh open data (buildings, Maryland covered buildings, news, events, green places)
         run: python scripts/fetch_open_data.py
 
       - name: Build quarterly report data

@@ -290,7 +290,7 @@ function initMap(){
   b.addEventListener('click',()=>{const on=!map.dragging.enabled();on?map.dragging.enable():map.dragging.disable();b.textContent=on?'Done':'Tap to move map';b.classList.toggle('on',on)})}
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
  bLayer=L.layerGroup().addTo(map);cLayer=L.layerGroup();
- drawShapes();
+ drawShapes();if(typeof drawPlaces==='function')drawPlaces();
  map.on('popupopen',e=>{const btn=e.popup.getElement().querySelector('[data-open]');if(btn)btn.addEventListener('click',()=>{location.hash='#buildings';setTimeout(()=>selectBuilding(btn.dataset.open),120)})});
  $('#lyrBld').addEventListener('change',e=>e.target.checked?bLayer.addTo(map):map.removeLayer(bLayer));
  $('#lyrBeps').addEventListener('change',e=>e.target.checked?cLayer.addTo(map):map.removeLayer(cLayer));
@@ -533,6 +533,35 @@ $('#insX').addEventListener('click',()=>{$('#install').hidden=true;try{localStor
 addEventListener('appinstalled',()=>{$('#install').hidden=true;toast('Green Jays installed')});
 if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 
+
+/* ---------- Find green spots (OpenStreetMap + JHU drop-offs, refreshed daily) ---------- */
+const PG={bin:'<path d="M5 7h14M9 7V5h6v2M7 7l1 13h8l1-13"/>',recycle:'<path d="M7 9l3-5 3 5M17 15l-3 5-3-5M4 15h6M20 15h-3l-3-5"/>',compost:'<path d="M12 3c4 4 6 7 6 10a6 6 0 0 1-12 0c0-3 2-6 6-10z"/>',water:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',bikepark:'<circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-8h5l3 8M13 8l-2 8"/>',bikefix:'<path d="M14 6a4 4 0 0 0 4 6l-8 8-2-2 8-8a4 4 0 0 0-2-4z"/>',ev:'<path d="M13 2L5 14h6l-1 8 8-12h-6z"/>',fridge:'<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M6 10h12M9 6v2M9 13v3"/>',market:'<path d="M4 10h16l-1-5H5zM5 10v10h14V10M10 20v-5h4v5"/>',garden:'<path d="M12 21V11M12 11c0-4 3-7 7-7 0 4-3 7-7 7zM12 14c0-3-2-5-6-5 0 3 2 5 6 5z"/>',reuse:'<path d="M5 4h10l4 4v12H5zM9 12h6M9 16h6"/>',bus:'<rect x="5" y="3" width="14" height="14" rx="2"/><path d="M5 11h14M8 20v-3M16 20v-3"/>'};
+const PCAT=[['bin','Trash bins','#aab2c0'],['recycle','Recycling','#4d9bf0'],['compost','Food scrap drop-off','#2fb571'],['water','Water refill','#6fd3f5'],['bikepark','Bike parking','#c9b8ff'],['bikefix','Bike repair','#a98bff'],['ev','EV charging','#f5cf3a'],['fridge','Community fridge','#ff9a6b'],['market','Farmers market','#ffbe76'],['garden','Community garden','#8be09b'],['reuse','Free libraries & reuse','#f0a6ff'],['bus','Bus stops','#e8edf3']];
+const PC=Object.fromEntries(PCAT.map(c=>[c[0],c]));
+const FROM={hw:[39.3299,-76.6205],eb:[39.2970,-76.5925],pea:[39.2975,-76.6155]};
+let PLACES=[],pOn=new Set(['bin','recycle','compost','water']),pLayer=null,here=null;
+const pin=(c,sz)=>`<span class="pin" style="background:${PC[c][2]}"><svg viewBox="0 0 24 24">${PG[c]}</svg></span>`;
+function dist(a,b){const R=6371e3,r=x=>x*Math.PI/180,dl=r(b[0]-a[0]),dn=r(b[1]-a[1]),h=Math.sin(dl/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function pName(p){const t=p.tags||{};if(t.name&&!/^\d+$/.test(t.name))return t.name;const n=PC[p.cat][1];return p.cat==='bin'?(t.waste&&/recycl/.test(t.waste)?'Trash and recycling bin':'Trash bin'):p.cat==='bikepark'?'Bike rack'+(t.capacity?' · '+t.capacity+' spots':''):p.cat==='water'?'Water fountain'+(t.bottle==='yes'?' · bottle filler':''):p.cat==='reuse'?'Little free library':n.replace(/s$/,'')}
+function pDetail(p){const t=p.tags||{},o=[];if(t.opening_hours)o.push(t.opening_hours==='24/7'?'Open 24/7':t.opening_hours);if(t.access==='customers')o.push('customers only');if(t.access==='private')o.push('private');if(t.access==='permit')o.push('permit holders');if(t.fee==='no')o.push('free');if(t.fee==='yes')o.push('paid');if(t.covered==='yes')o.push('covered');if(t.location==='indoor'||t.level&&t.level!=='0')o.push('indoors or garage level '+(t.level||''));if(t.route_ref)o.push('routes '+t.route_ref.replace(/;/g,', '));if(t.operator&&p.cat!=='bus')o.push(t.operator);return o.join(' · ')}
+function pPopup(p){const t=p.tags||{};const d=pDetail(p);const dir=`https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}&travelmode=walking`;
+ const fix=p.src==='OSM'&&/^[nw]\d+$/.test(p.id)?`https://www.openstreetmap.org/${p.id[0]==='n'?'node':'way'}/${p.id.slice(1)}`:'';
+ return `<div class="ppop"><b>${esc(pName(p))}</b><small>${esc(PC[p.cat][1])}${d?' · '+esc(d):''}</small>${t.note?`<p>${esc(t.note)}</p>`:''}<div class="pl"><a href="${dir}" target="_blank" rel="noopener">Walking directions</a>${t.website?`<a href="${esc(t.website)}" target="_blank" rel="noopener">Info</a>`:''}${fix?`<a href="${fix}" target="_blank" rel="noopener">Wrong or missing? Fix on OSM</a>`:''}</div></div>`}
+function drawChips(){const cnt={};PLACES.forEach(p=>cnt[p.cat]=(cnt[p.cat]||0)+1);
+ $('#pchips').innerHTML=PCAT.filter(c=>cnt[c[0]]).map(c=>`<button type="button" data-c="${c[0]}" aria-pressed="${pOn.has(c[0])}"><i style="background:${c[2]}"></i>${c[1]} <b>${cnt[c[0]]}</b></button>`).join('');
+ $$('#pchips button').forEach(b=>b.addEventListener('click',()=>{const c=b.dataset.c;pOn.has(c)?pOn.delete(c):pOn.add(c);b.setAttribute('aria-pressed',pOn.has(c));drawPlaces();drawNear()}))}
+function drawPlaces(){if(!map||!window.L||!PLACES.length)return;if(pLayer)map.removeLayer(pLayer);pLayer=L.layerGroup();
+ PLACES.filter(p=>pOn.has(p.cat)).forEach(p=>{L.marker([p.lat,p.lon],{icon:L.divIcon({className:'pmark',html:pin(p.cat),iconSize:[22,22],iconAnchor:[11,11]}),title:pName(p),keyboard:true}).bindPopup(pPopup(p)).addTo(pLayer)});pLayer.addTo(map)}
+function drawNear(){const el=$('#nearList');if(!el)return;const from=here||FROM[$('#findFrom').value];
+ const L2=PLACES.filter(p=>pOn.has(p.cat)&&p.cat!=='bus'||pOn.has('bus')&&p.cat==='bus').map(p=>({p,d:dist(from,[p.lat,p.lon])})).sort((a,b)=>a.d-b.d);
+ const pick=[];const per={};for(const x of L2){per[x.p.cat]=(per[x.p.cat]||0)+1;if(per[x.p.cat]<=3)pick.push(x);if(pick.length>=9)break}
+ el.innerHTML=pick.length?pick.map(({p,d})=>`<button type="button" class="near" data-id="${esc(p.id)}">${pin(p.cat)}<b>${esc(pName(p))}</b><small>${esc([pName(p).toLowerCase().includes(PC[p.cat][1].toLowerCase().replace(/s$/,'').split(' ')[0])?'':PC[p.cat][1],pDetail(p)||p.campus].filter(Boolean).join(' · '))}</small><em>${d<322?Math.round(d*3.281/10)*10+' ft':(d/1609).toFixed(1)+' mi'}<span>${Math.max(1,Math.round(d/80))} min walk</span></em></button>`).join(''):'<p class="mute">Pick a category above.</p>';
+ $$('#nearList .near').forEach(b=>b.addEventListener('click',()=>{const p=PLACES.find(x=>x.id===b.dataset.id);if(!p)return;if(map){$('#mapCard').scrollIntoView({behavior:'smooth',block:'center'});map.setView([p.lat,p.lon],18);setTimeout(()=>{pLayer&&pLayer.eachLayer(m=>{const ll=m.getLatLng();if(ll.lat===p.lat&&ll.lng===p.lon)m.openPopup()})},450)}else window.open(`https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}&travelmode=walking`,'_blank')}))}
+$('#findFrom').addEventListener('change',()=>{here=null;$('#nearMe').classList.remove('on');drawNear();if(map)map.setView(FROM[$('#findFrom').value],16)});
+$('#nearMe').addEventListener('click',()=>{if(!navigator.geolocation){toast('Location is not available on this device');return}toast('Finding you…');
+ navigator.geolocation.getCurrentPosition(pos=>{here=[pos.coords.latitude,pos.coords.longitude];drawNear();if(map){map.setView(here,17);L.circleMarker(here,{radius:7,color:'#fff',weight:3,fillColor:'#4d9bf0',fillOpacity:1}).addTo(map)}toast('Showing what is closest to you')},()=>toast('Location permission was not given. Using the campus instead.'),{enableHighAccuracy:true,timeout:10000,maximumAge:60000})});
+fetch('data/places.json?v='+Date.now().toString().slice(0,-5)).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;PLACES=j.places||[];drawChips();drawNear();drawPlaces();
+ const n=PLACES.filter(p=>p.cat!=='bus').length;{const el=$('#bnSpots');if(el){el.dataset.to=n;el.textContent=n}}const u=j.updated?new Date(j.updated.replace('Z',':00Z')).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'';$('#placesSrc').textContent=`${n} green spots from OpenStreetMap contributors and JHU's official food-scrap drop-offs${u?', updated '+u:''}. OpenStreetMap is volunteer-mapped, so some bins or fountains may be missing: tap a spot to fix it. Your location stays on this device.`}).catch(()=>{});
 /* ---------- boot ---------- */
 $('#yrsLeft').textContent=Math.max(0,2040-new Date().getFullYear());
 preview();renderTracker();drawBoard();drawReportsNow();drawOverview();
@@ -543,7 +572,7 @@ route();
  $('#newsSrc').textContent=nj&&nj.updated?'From the Office of Climate & Sustainability news page · updated '+new Date(nj.updated.length>10?nj.updated.replace('Z',':00Z'):nj.updated).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'From the Office of Climate & Sustainability news page.';
  fillBuildingSelect();drawNews();drawReports();drawBoard();drawOverview();wDraw();autoRun();
 
- {const n=D.buildings.filter(b=>b.lat).length,el=$('#bnBld');if(el&&n){el.dataset.to=n;el.textContent=n}}
+ 
  if(map)drawShapes();else if(current==='live')initMap();
  refreshTotals();
 })();

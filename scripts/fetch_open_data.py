@@ -4,6 +4,9 @@
 2. Maryland BEPS covered buildings near JHU campuses (opendata.maryland.gov, dataset b6vg-xryq)
 3. Sustainability news from JHU feeds
 4. Upcoming events from the JHU Office of Climate & Sustainability calendar (iCal), with each event's registration link
+5. Green places around each campus from OpenStreetMap: bins, recycling, water refill, bike parking and repair,
+   EV charging, community fridges, farmers markets, community gardens, reuse spots and bus stops,
+   plus JHU's official food-scrap drop-offs
 
 Each step is independent: if one source is down, the previous file is kept.
 """
@@ -308,9 +311,144 @@ def fetch_events():
     return True
 
 
+OVERPASS = ("https://overpass-api.de/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+            "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter")
+PLACE_BOXES = {  # south, west, north, east (a little wider than the campus boxes, to catch nearby spots)
+    "Homewood": (39.3215, -76.6290, 39.3395, -76.6090),
+    "East Baltimore": (39.2910, -76.6010, 39.3030, -76.5850),
+    "Peabody": (39.2940, -76.6195, 39.3005, -76.6115),
+}
+PLACE_KEEP = ["name", "operator", "brand", "waste", "capacity", "fee", "access", "opening_hours", "website", "bottle",
+              "covered", "level", "location", "network", "route_ref", "shelter", "addr:street", "addr:housenumber",
+              "service:bicycle:pump", "note"]
+# Official JHU locations that OpenStreetMap doesn't have. Sources in each entry.
+CURATED = [
+    {"cat": "compost", "lat": 39.33125, "lon": -76.62070, "campus": "Homewood",
+     "tags": {"name": "JHU food scrap drop-off (Mudd/Levi lot)", "opening_hours": "24/7",
+              "note": "Behind Mudd Hall, off Bowman Drive. Open to JHU affiliates and Baltimore residents. Position approximate.",
+              "website": "https://sustainability.jhu.edu/engage/live-sustainably/recycle-properly"}, "src": "JHU"},
+    {"cat": "compost", "lat": 39.29579, "lon": -76.59641, "campus": "East Baltimore",
+     "tags": {"name": "JHU food scrap drop-off (CRB II)", "opening_hours": "24/7",
+              "note": "In front of the Koch Cancer Research Building (CRB II), Orleans Street. Open to JHU affiliates and Baltimore residents.",
+              "website": "https://sustainability.jhu.edu/engage/live-sustainably/recycle-properly"}, "src": "JHU"},
+]
+
+
+def place_cat(t):
+    a = t.get("amenity", "")
+    if a == "recycling" or (a in ("waste_basket", "waste_disposal") and "recycl" in t.get("waste", "")):
+        return "recycle"
+    if a in ("waste_basket", "waste_disposal"):
+        return "bin"
+    if a in ("drinking_water", "water_point") or t.get("refill") == "yes" or t.get("drinking_water:refill") == "yes":
+        return "water"
+    if a == "bicycle_parking":
+        return "bikepark"
+    if a in ("bicycle_repair_station", "compressed_air") or t.get("shop") == "bicycle":
+        return "bikefix"
+    if a == "charging_station":
+        return "ev"
+    if a == "food_sharing":
+        return "fridge"
+    if a == "marketplace":
+        return "market"
+    if a in ("public_bookcase", "give_box") or t.get("shop") in ("second_hand", "charity"):
+        return "reuse"
+    if t.get("leisure") == "garden" and (t.get("garden:type") in ("community", "public") or "community" in t.get("name", "").lower()):
+        return "garden"
+    if t.get("highway") == "bus_stop":
+        return "bus"
+    return None
+
+
+def osm_elements(box):
+    """Overpass first (small answers); if every Overpass server is down, read the OSM map API in tiles."""
+    s, w, n, e = box
+    b = f"{s},{w},{n},{e}"
+    q = f"""[out:json][timeout:90];(
+node["amenity"~"^(waste_basket|recycling|waste_disposal|drinking_water|water_point|bicycle_parking|bicycle_repair_station|charging_station|compressed_air|marketplace|public_bookcase|give_box|food_sharing)$"]({b});
+way["amenity"~"^(recycling|bicycle_parking|charging_station|marketplace)$"]({b});
+node["refill"="yes"]({b});node["drinking_water:refill"="yes"]({b});
+node["leisure"="garden"]({b});way["leisure"="garden"]({b});
+node["shop"~"^(second_hand|charity|bicycle)$"]({b});way["shop"~"^(second_hand|charity|bicycle)$"]({b});
+node["highway"="bus_stop"]({b}););out center tags;"""
+    for url in OVERPASS:
+        try:
+            j = json.loads(http(url, data=urllib.parse.urlencode({"data": q}).encode(), timeout=120))
+            out = []
+            for el in j.get("elements", []):
+                c = el.get("center", el)
+                if "lat" in c:
+                    out.append((el["type"][0] + str(el["id"]), c["lat"], c["lon"], el.get("tags", {})))
+            return out
+        except Exception as ex:
+            print("overpass failed", url, ex)
+            time.sleep(3)
+    out, seen = [], set()
+    for i in range(2):
+        for k in range(2):
+            x0, x1 = w + (e - w) * i / 2, w + (e - w) * (i + 1) / 2
+            y0, y1 = s + (n - s) * k / 2, s + (n - s) * (k + 1) / 2
+            d = json.loads(http(f"https://api.openstreetmap.org/api/0.6/map.json?bbox={x0},{y0},{x1},{y1}", timeout=120))
+            nodes = {el["id"]: el for el in d["elements"] if el["type"] == "node"}
+            for el in d["elements"]:
+                t = el.get("tags") or {}
+                if not place_cat(t):
+                    continue
+                key = el["type"][0] + str(el["id"])
+                if key in seen:
+                    continue
+                if el["type"] == "node":
+                    lat, lon = el["lat"], el["lon"]
+                elif el["type"] == "way":
+                    ps = [nodes[x] for x in el.get("nodes", []) if x in nodes]
+                    if not ps:
+                        continue
+                    lat, lon = sum(p["lat"] for p in ps) / len(ps), sum(p["lon"] for p in ps) / len(ps)
+                else:
+                    continue
+                seen.add(key)
+                out.append((key, lat, lon, t))
+            time.sleep(2)
+    return out
+
+
+def fetch_places():
+    rows = []
+    for campus, box in PLACE_BOXES.items():
+        els = osm_elements(box)
+        for key, lat, lon, t in els:
+            c = place_cat(t)
+            if not c:
+                continue
+            tags = {k: t[k] for k in PLACE_KEEP if t.get(k)}
+            if c == "market" and "32nd street" in t.get("name", "").lower():
+                c, tags["note"] = "compost", "Saturday farmers market. Baltimore City collects food scraps here on market days; check the City's list of accepted items."
+            rows.append({"cat": c, "lat": round(lat, 6), "lon": round(lon, 6), "id": key, "campus": campus, "tags": tags, "src": "OSM"})
+        print("places", campus, len(els))
+        time.sleep(2)
+    if len(rows) < 50:
+        return False
+    seen, uniq = set(), []
+    for r in rows:
+        if r["id"] in seen:
+            continue
+        seen.add(r["id"])
+        uniq.append(r)
+    for c in CURATED:
+        uniq.append({**c, "id": "jhu-" + slug(c["tags"]["name"])})
+    counts = {}
+    for r in uniq:
+        counts[r["cat"]] = counts.get(r["cat"], 0) + 1
+    (DATA / "places.json").write_text(json.dumps({"updated": NOW, "source": "OpenStreetMap contributors (ODbL) and JHU Office of Climate & Sustainability",
+                                                  "counts": counts, "places": uniq}, separators=(",", ":"), ensure_ascii=False))
+    print("places total", len(uniq), counts)
+    return True
+
+
 if __name__ == "__main__":
     ok = {}
-    for name, fn in (("buildings", fetch_buildings), ("covered", fetch_covered), ("news", fetch_news), ("events", fetch_events)):
+    for name, fn in (("buildings", fetch_buildings), ("covered", fetch_covered), ("news", fetch_news), ("events", fetch_events), ("places", fetch_places)):
         try:
             ok[name] = fn()
         except Exception as e:

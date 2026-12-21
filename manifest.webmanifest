@@ -45,6 +45,17 @@
       ]
     },
     {
+      "name": "Find a bin, water or bike rack",
+      "short_name": "Find",
+      "url": "./?source=shortcut#findCard",
+      "icons": [
+        {
+          "src": "icons/icon-192.png?v=2",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
       "name": "Building leaderboard",
       "short_name": "Buildings",
       "url": "./?source=shortcut#buildings",
