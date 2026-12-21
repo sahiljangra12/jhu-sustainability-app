@@ -286,8 +286,8 @@ function initMap(){
  if(map){map.invalidateSize();if(D.focus){focusB(D.focus);D.focus=null}return}
  const touch=matchMedia('(pointer:coarse)').matches;
  map=L.map('map',{scrollWheelZoom:false,zoomControl:true,dragging:!touch,tap:false}).setView([39.3299,-76.6205],16);
- if(touch){const b=document.createElement('button');b.type='button';b.className='maplock';b.textContent='Tap to move the map';$('#map').appendChild(b);L.DomEvent.disableClickPropagation(b);
-  b.addEventListener('click',()=>{const on=!map.dragging.enabled();on?map.dragging.enable():map.dragging.disable();b.textContent=on?'Done · scroll the page':'Tap to move the map';b.classList.toggle('on',on)})}
+ if(touch){const b=document.createElement('button');b.type='button';b.className='maplock';b.textContent='Tap to move map';$('#map').appendChild(b);L.DomEvent.disableClickPropagation(b);
+  b.addEventListener('click',()=>{const on=!map.dragging.enabled();on?map.dragging.enable():map.dragging.disable();b.textContent=on?'Done':'Tap to move map';b.classList.toggle('on',on)})}
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
  bLayer=L.layerGroup().addTo(map);cLayer=L.layerGroup();
  drawShapes();
