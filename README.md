@@ -39,3 +39,9 @@ Students stay anonymous: each device creates a random code. The database accepts
 
 ### Automation
 `.github/workflows/open-data.yml` runs daily: it refreshes `data/buildings.json`, `data/covered_buildings.json` and `data/news.json`, and on the first run after a quarter ends it publishes that quarter's report. Run it by hand from the Actions tab; enter a quarter such as `2026-Q4` to force a report.
+
+## Code layout
+- `index.html` — page structure only
+- `css/app.css` — the one stylesheet for the app
+- `js/app.js` — interface and logic · `js/data.js` — storage and database sync · `js/config.js` — database keys
+- `widget.html`, `display.html` — embeddable widget and lobby screen (self-contained)
