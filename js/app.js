@@ -23,7 +23,8 @@ $$('.hero1 img,.feat img').forEach(wireImg);
 const pImg=$('#pheroImg');wireImg(pImg);
 const bgP=$('#bgPhoto');wireImg(bgP);
 function setBg(h){const f=PPH[h]||'Gilman_Hall_at_the_head_of_the_Upper_Quad,_Johns_Hopkins_University.jpg';if(!bgP||bgP.dataset.f===f)return;bgP.dataset.f=f;bgP.classList.remove('ok');bgP.src=FP(f,1280)}
-function setPageImg(h){setBg(h);const f=PPH[h];if(!f||!pImg)return;const u=FP(f);if(pImg.dataset.f===f)return;pImg.dataset.f=f;pImg.classList.remove('ok');pImg.style.display='';pImg.src=u}
+const abImg=$('#appBanImg');wireImg(abImg);
+function setPageImg(h){setBg(h);if(abImg&&PPH[h]&&abImg.dataset.f!==PPH[h]){abImg.dataset.f=PPH[h];abImg.classList.remove('ok');abImg.style.display='';abImg.src=FP(PPH[h],1280)}{const pg=PAGES[h];const sb=$('#appBanSub');if(sb&&pg)sb.textContent=pg[2]}const f=PPH[h];if(!f||!pImg)return;const u=FP(f);if(pImg.dataset.f===f)return;pImg.dataset.f=f;pImg.classList.remove('ok');pImg.style.display='';pImg.src=u}
 /* nav: solid on scroll, burger menu */
 const navEl=$('#nav');function navState(){navEl.classList.toggle('solid',scrollY>40||current!=='home'&&scrollY>10)}addEventListener('scroll',navState,{passive:true});
 const burger=$('#burger'),menu=$('#menu');
@@ -290,7 +291,7 @@ function initMap(){
   b.addEventListener('click',()=>{const on=!map.dragging.enabled();on?map.dragging.enable():map.dragging.disable();b.textContent=on?'Done':'Tap to move map';b.classList.toggle('on',on)})}
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
  bLayer=L.layerGroup().addTo(map);cLayer=L.layerGroup();
- drawShapes();if(typeof drawPlaces==='function')drawPlaces();
+ drawShapes();if(typeof drawPlaces==='function'){drawPlaces();markHere()}
  map.on('popupopen',e=>{const btn=e.popup.getElement().querySelector('[data-open]');if(btn)btn.addEventListener('click',()=>{location.hash='#buildings';setTimeout(()=>selectBuilding(btn.dataset.open),120)})});
  $('#lyrBld').addEventListener('change',e=>e.target.checked?bLayer.addTo(map):map.removeLayer(bLayer));
  $('#lyrBeps').addEventListener('change',e=>e.target.checked?cLayer.addTo(map):map.removeLayer(cLayer));
@@ -555,15 +556,40 @@ function drawChips(){const cnt={};PLACES.forEach(p=>cnt[p.cat]=(cnt[p.cat]||0)+1
  $$('#pchips button').forEach(b=>b.addEventListener('click',()=>{const c=b.dataset.c;pOn.has(c)?pOn.delete(c):pOn.add(c);b.setAttribute('aria-pressed',pOn.has(c));drawPlaces();drawNear()}))}
 function drawPlaces(){if(!map||!window.L||!PLACES.length)return;if(pLayer)map.removeLayer(pLayer);pLayer=L.layerGroup();
  PLACES.filter(p=>pOn.has(p.cat)).forEach(p=>{L.marker([p.lat,p.lon],{icon:L.divIcon({className:'pmark',html:pin(p.cat),iconSize:[22,22],iconAnchor:[11,11]}),title:pName(p),keyboard:true}).bindPopup(pPopup(p)).addTo(pLayer)});pLayer.addTo(map)}
-function drawNear(){const el=$('#nearList');if(!el)return;const from=here||FROM[$('#findFrom').value];
+function drawNear(){const el=$('#nearList');if(!el)return;const from=origin().pt;
  const L2=PLACES.filter(p=>pOn.has(p.cat)&&p.cat!=='bus'||pOn.has('bus')&&p.cat==='bus').map(p=>({p,d:dist(from,[p.lat,p.lon])})).sort((a,b)=>a.d-b.d);
  const pick=[];const per={};for(const x of L2){per[x.p.cat]=(per[x.p.cat]||0)+1;if(per[x.p.cat]<=3)pick.push(x);if(pick.length>=9)break}
  el.innerHTML=pick.length?pick.map(({p,d})=>`<button type="button" class="near" data-id="${esc(p.id)}">${pin(p.cat)}<b>${esc(pName(p))}</b><small>${esc([pName(p).toLowerCase().includes(PC[p.cat][1].toLowerCase().replace(/s$/,'').split(' ')[0])?'':PC[p.cat][1],pDetail(p)||p.campus].filter(Boolean).join(' · '))}</small><em>${d<322?Math.round(d*3.281/10)*10+' ft':(d/1609).toFixed(1)+' mi'}<span>${Math.max(1,Math.round(d/80))} min walk</span></em></button>`).join(''):'<p class="mute">Pick a category above.</p>';
  $$('#nearList .near').forEach(b=>b.addEventListener('click',()=>{const p=PLACES.find(x=>x.id===b.dataset.id);if(!p)return;if(map){$('#mapCard').scrollIntoView({behavior:'smooth',block:'center'});map.setView([p.lat,p.lon],18);setTimeout(()=>{pLayer&&pLayer.eachLayer(m=>{const ll=m.getLatLng();if(ll.lat===p.lat&&ll.lng===p.lon)m.openPopup()})},450)}else window.open(`https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}&travelmode=walking`,'_blank')}))}
-$('#findFrom').addEventListener('change',()=>{here=null;$('#nearMe').classList.remove('on');drawNear();if(map)map.setView(FROM[$('#findFrom').value],16)});
-$('#nearMe').addEventListener('click',()=>{if(!navigator.geolocation){toast('Location is not available on this device');return}toast('Finding you…');
- navigator.geolocation.getCurrentPosition(pos=>{here=[pos.coords.latitude,pos.coords.longitude];drawNear();if(map){map.setView(here,17);L.circleMarker(here,{radius:7,color:'#fff',weight:3,fillColor:'#4d9bf0',fillOpacity:1}).addTo(map)}toast('Showing what is closest to you')},()=>toast('Location permission was not given. Using the campus instead.'),{enableHighAccuracy:true,timeout:10000,maximumAge:60000})});
-fetch('data/places.json?v='+Date.now().toString().slice(0,-5)).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;PLACES=j.places||[];drawChips();drawNear();drawPlaces();
+/* where "near" is measured from: your phone's location, else your building, else a campus */
+let hereMark=null,fromPicked=false;
+function myBld(){const b=S.building&&D.buildings.find(x=>x.name===S.building&&x.lat);return b?[b.lat,b.lon]:null}
+function origin(){if(here)return{pt:here,label:'you',kind:'gps'};const v=$('#findFrom').value;if(v==='bld'&&myBld())return{pt:myBld(),label:S.building,kind:'bld'};const k=FROM[v]?v:'hw';return{pt:FROM[k],label:{hw:'Homewood',eb:'East Baltimore',pea:'Peabody'}[k],kind:'campus'}}
+function fillFrom(){const sel=$('#findFrom');const cur=sel.value;const has=!!myBld();
+ sel.innerHTML=(here?'<option value="gps">From where you are</option>':'')+(has?`<option value="bld">From ${esc(S.building)}</option>`:'')+'<option value="hw">From Homewood campus</option><option value="eb">From East Baltimore campus</option><option value="pea">From Peabody</option>';
+ sel.value=here?'gps':(fromPicked&&cur&&[...sel.options].some(o=>o.value===cur)&&cur!=='gps')?cur:(has?'bld':'hw')}
+function markHere(){if(!map||!here||!window.L)return;if(hereMark)hereMark.setLatLng(here);else hereMark=L.circleMarker(here,{radius:7,color:'#fff',weight:3,fillColor:'#4d9bf0',fillOpacity:1}).addTo(map).bindTooltip('You are here')}
+function locate(quiet){if(!navigator.geolocation){if(!quiet)toast('Location is not available on this device');return}if(!quiet)toast('Finding you…');
+ navigator.geolocation.getCurrentPosition(pos=>{here=[pos.coords.latitude,pos.coords.longitude];try{sessionStorage.setItem('gj.here',JSON.stringify(here))}catch(e){}fillFrom();$('#nearMe').classList.add('on');drawNear();drawNearHome();markHere();if(map&&!quiet)map.setView(here,17);if(!quiet)toast('Showing what is closest to you')},
+ ()=>{if(!quiet)toast('Location was not shared. Using '+origin().label+' instead.')},{enableHighAccuracy:true,timeout:10000,maximumAge:120000})}
+$('#findFrom').addEventListener('change',e=>{fromPicked=true;if(e.target.value!=='gps'){here=null;$('#nearMe').classList.remove('on');fillFrom()}drawNear();drawNearHome();if(map)map.setView(origin().pt,16)});
+$('#nearMe').addEventListener('click',()=>locate(false));
+/* if the person already allowed location for this site, use it without asking again */
+try{const h=JSON.parse(sessionStorage.getItem('gj.here')||'null');if(h)here=h}catch(e){}
+if(navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:'geolocation'}).then(st=>{if(st.state==='granted')locate(true)}).catch(()=>{});
+/* "Near you" on the Today screen: the closest spot of each everyday kind */
+const NEARKINDS=['bin','recycle','compost','water','bikepark','fridge'];
+function drawNearHome(){const el=$('#adNear');if(!el||!PLACES.length)return;const o=origin();
+ const cards=NEARKINDS.map(c=>{let best=null,bd=1e12;for(const p of PLACES){if(p.cat!==c)continue;const d=dist(o.pt,[p.lat,p.lon]);if(d<bd){bd=d;best=p}}return best&&bd<3200?{p:best,d:bd}:null}).filter(Boolean);
+ el.innerHTML=cards.map(({p,d})=>`<button type="button" class="adnear" data-id="${esc(p.id)}">${pin(p.cat)}<b>${esc({bin:'Bin',recycle:'Recycling',compost:'Compost',water:'Water refill',bikepark:'Bike rack',fridge:'Free fridge'}[p.cat]||PC[p.cat][1])}</b><span>${d<322?Math.round(d*3.281/10)*10+' ft':(d/1609).toFixed(1)+' mi'} · ${Math.max(1,Math.round(d/80))} min</span><small>${esc(pName(p))}</small></button>`).join('')||'<p class="mute">Nothing mapped close by yet.</p>';
+ $('#adNearFrom').textContent=o.kind==='gps'?'Near you':o.kind==='bld'?'Near '+o.label:'Near '+o.label+' campus';
+ $('#adNearBtn').hidden=o.kind==='gps';
+ $$('#adNear .adnear').forEach(b=>b.addEventListener('click',()=>focusPlace(b.dataset.id)))}
+function focusPlace(id){const p=PLACES.find(x=>x.id===id);if(!p)return;if(!pOn.has(p.cat)){pOn.add(p.cat);drawChips();drawPlaces()}location.hash='#mapCard';
+ setTimeout(()=>{if(!map)return;map.setView([p.lat,p.lon],18);setTimeout(()=>{pLayer&&pLayer.eachLayer(m=>{const ll=m.getLatLng();if(ll.lat===p.lat&&ll.lng===p.lon)m.openPopup()})},450)},500)}
+$('#adNearBtn').addEventListener('click',()=>locate(false));
+GJ.on('change',()=>{fillFrom();drawNear();drawNearHome()});
+fetch('data/places.json?v='+Date.now().toString().slice(0,-5)).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;PLACES=j.places||[];fillFrom();drawChips();drawNear();drawPlaces();drawNearHome();markHere();
  const n=PLACES.filter(p=>p.cat!=='bus').length;{const el=$('#bnSpots');if(el){el.dataset.to=n;el.textContent=n}}const u=j.updated?new Date(j.updated.replace('Z',':00Z')).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'';$('#placesSrc').textContent=`${n} green spots from OpenStreetMap contributors and JHU's official food-scrap drop-offs${u?', updated '+u:''}. OpenStreetMap is volunteer-mapped, so some bins or fountains may be missing: tap a spot to fix it. Your location stays on this device.`}).catch(()=>{});
 
 /* ---------- app mode: header, explore sheet, home groups ---------- */
@@ -592,7 +618,7 @@ route();
  const [bj,cj,nj,rj]=await Promise.all([jget('data/buildings.json').catch(()=>null),jget('data/covered_buildings.json').catch(()=>null),jget('data/news.json').catch(()=>null),jget('reports/index.json').catch(()=>null)]);
  D.buildings=(bj&&bj.buildings)||[];D.loaded=true;D.covered=(cj&&cj.buildings)||[];D.news=(nj&&nj.items)||[];D.reports=rj||{quarters:[]};
  $('#newsSrc').textContent=nj&&nj.updated?'From the Office of Climate & Sustainability news page · updated '+new Date(nj.updated.length>10?nj.updated.replace('Z',':00Z'):nj.updated).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'From the Office of Climate & Sustainability news page.';
- fillBuildingSelect();drawNews();drawReports();drawBoard();drawOverview();wDraw();autoRun();
+ fillBuildingSelect();if(PLACES.length){fillFrom();drawNear();drawNearHome()}drawNews();drawReports();drawBoard();drawOverview();wDraw();autoRun();
 
  
  if(map)drawShapes();else if(current==='live')initMap();
