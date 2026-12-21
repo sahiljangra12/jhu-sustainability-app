@@ -411,7 +411,7 @@ $('#myDept').addEventListener('change',e=>{GJ.setDept(e.target.value);toast(e.ta
 
 /* ---------- sheets ---------- */
 const scrim=$('#scrim');let openSh=null;
-function openSheet(el){if(openSh)openSh.hidden=true;openSh=el;el.hidden=false;scrim.hidden=false;document.body.style.overflow='hidden';el.setAttribute('tabindex','-1');setTimeout(()=>el.focus({preventScroll:true}),50)}
+function openSheet(el){if(openSh)openSh.hidden=true;$('#install').hidden=true;openSh=el;el.hidden=false;scrim.hidden=false;document.body.style.overflow='hidden';el.setAttribute('tabindex','-1');setTimeout(()=>el.focus({preventScroll:true}),50)}
 function closeSheets(){if(openSh)openSh.hidden=true;openSh=null;scrim.hidden=true;document.body.style.overflow=''}
 scrim.addEventListener('click',closeSheets);
 $$('[data-close]').forEach(b=>b.addEventListener('click',closeSheets));
@@ -489,8 +489,9 @@ $('#dCopy').addEventListener('click',()=>copyText($('#dOpen').href,'Lobby screen
 let deferredPrompt=null;const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function insDismissed(){try{return +localStorage.getItem('gj.insX')>Date.now()}catch(e){return false}}
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;if(!insDismissed())setTimeout(()=>$('#install').hidden=false,4000)});
-if(!standalone&&isIOS&&!insDismissed()){setTimeout(()=>{$('#insText').textContent='Tap the Share button, then “Add to Home Screen”. It opens like an app.';$('#insBtn').hidden=true;$('#install').hidden=false},6000)}
+function showInstall(){if(insDismissed())return;if(openSh){setTimeout(showInstall,8000);return}$('#install').hidden=false}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;setTimeout(showInstall,4000)});
+if(!standalone&&isIOS&&!insDismissed()){setTimeout(()=>{$('#insText').textContent='Tap the Share button, then “Add to Home Screen”. It opens like an app.';$('#insBtn').hidden=true;showInstall()},6000)}
 $('#insBtn').addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice.catch(()=>{});deferredPrompt=null;$('#install').hidden=true});
 $('#insX').addEventListener('click',()=>{$('#install').hidden=true;try{localStorage.setItem('gj.insX',Date.now()+14*864e5)}catch(e){}});
 addEventListener('appinstalled',()=>{$('#install').hidden=true;toast('Green Jay installed')});
