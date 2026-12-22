@@ -3921,3 +3921,4 @@ html.wide .scrim{background:rgba(6,8,12,.35)}
 html.spatial .appbar{box-shadow:var(--spec),0 20px 44px -14px rgba(0,0,0,.6)}
 @media(max-width:1599px){html.wide .s2{grid-column:span 4}}
 @media(max-width:1099px){html.wide .s2,html.wide .s3{grid-column:span 6}html.wide .s4,html.wide .s5,html.wide .s6,html.wide .s7,html.wide .s8{grid-column:span 12}}
+html.spatial body{background:transparent!important}
