@@ -17,12 +17,12 @@ function confetti(){if(reduce)return;const c=$('#fx'),x=c.getContext('2d');c.wid
 /* ---------- photography (Wikimedia Commons, chris.rycroft) ---------- */
 function showPhoto(){}
 const FP=(f,w=1920)=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width='+w;
-const PPH={live:'Panorama_of_the_Keyser_Quad_from_the_steps_of_Gilman_Hall.jpg',buildings:'Panorama_of_buildings_on_the_Decker_Quad.jpg',tracker:'Gilman_Hall_and_the_Keyser_Quad.jpg',reports:'Clark_Hall_on_the_Decker_Quad.jpg',footprint:'Gilman_Hall_at_the_head_of_the_Upper_Quad,_Johns_Hopkins_University.jpg',waste:'Clark_Hall_on_the_Decker_Quad.jpg',guide:'Gilman_Hall_and_the_Keyser_Quad.jpg',office:'Gilman_Hall_at_the_head_of_the_Upper_Quad,_Johns_Hopkins_University.jpg',involved:'Panorama_of_the_Keyser_Quad_from_the_steps_of_Gilman_Hall.jpg'};
+const PPH={live:'Panorama_of_the_Keyser_Quad_from_the_steps_of_Gilman_Hall.jpg',buildings:'Panorama_of_buildings_on_the_Decker_Quad.jpg',tracker:'Gilman_Hall_and_the_Keyser_Quad.jpg',reports:'Clark_Hall_on_the_Decker_Quad.jpg',footprint:'Gilman_Hall_on_Keyser_Quad.jpg',waste:'Clark_Hall_on_the_Decker_Quad.jpg',guide:'Gilman_Hall_and_the_Keyser_Quad.jpg',office:'Gilman_Hall_on_Keyser_Quad.jpg',involved:'Panorama_of_the_Keyser_Quad_from_the_steps_of_Gilman_Hall.jpg'};
 function wireImg(im){if(!im)return;const ok=()=>im.classList.add('ok');im.addEventListener('load',ok);im.addEventListener('error',()=>{im.style.display='none'});if(im.complete&&im.naturalWidth)ok()}
 $$('.hero1 img,.feat img').forEach(wireImg);
 const pImg=$('#pheroImg');wireImg(pImg);
 const bgP=$('#bgPhoto');wireImg(bgP);
-function setBg(h){const f=PPH[h]||'Gilman_Hall_at_the_head_of_the_Upper_Quad,_Johns_Hopkins_University.jpg';if(!bgP||bgP.dataset.f===f)return;bgP.dataset.f=f;bgP.classList.remove('ok');bgP.src=FP(f,innerWidth>1000?2400:1280)}
+function setBg(h){const f=PPH[h]||'Gilman_Hall_on_Keyser_Quad.jpg';if(!bgP||bgP.dataset.f===f)return;bgP.dataset.f=f;bgP.classList.remove('ok');bgP.src=FP(f,innerWidth>1000?2400:1280)}
 const abImg=$('#appBanImg');wireImg(abImg);
 function setPageImg(h){setBg(h);if(abImg&&PPH[h]&&abImg.dataset.f!==PPH[h]){abImg.dataset.f=PPH[h];abImg.classList.remove('ok');abImg.style.display='';abImg.src=FP(PPH[h],1280)}{const pg=PAGES[h];const sb=$('#appBanSub');if(sb&&pg)sb.textContent=pg[2]}const f=PPH[h];if(!f||!pImg)return;const u=FP(f);if(pImg.dataset.f===f)return;pImg.dataset.f=f;pImg.classList.remove('ok');pImg.style.display='';pImg.src=u}
 /* nav: solid on scroll, burger menu */

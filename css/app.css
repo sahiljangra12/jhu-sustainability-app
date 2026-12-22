@@ -3847,8 +3847,8 @@ html.app body.home .appban{display:none}
    ========================================================= */
 html.spatial{--spec:inset 0 1px 0 rgba(255,255,255,.24),inset 0 0 0 1px rgba(255,255,255,.07);--lift:0 26px 50px -22px rgba(0,0,0,.65),0 8px 18px -6px rgba(0,0,0,.28);--plat:rgba(255,255,255,.075);--plat2:rgba(255,255,255,.13)}
 /* the "room": a crisp campus photo that shifts a little as you move */
-html.spatial .glassbg img{filter:saturate(1.12) brightness(.62);transform:translate3d(var(--px,0px),var(--py,0px),0) scale(1.06);transition:opacity 1.2s,transform .6s cubic-bezier(.2,.8,.2,1)}
-html.spatial .glassbg::after{background:radial-gradient(90% 70% at 50% 0%,rgba(140,196,242,.12),transparent 60%),linear-gradient(180deg,rgba(6,8,12,.18),rgba(6,8,12,.55))}
+html.spatial .glassbg img{filter:saturate(1.1) brightness(.8);transform:translate3d(var(--px,0px),var(--py,0px),0) scale(1.06);transition:opacity 1.2s,transform .6s cubic-bezier(.2,.8,.2,1)}
+html.spatial .glassbg::after{background:radial-gradient(90% 70% at 50% 0%,rgba(140,196,242,.12),transparent 60%),linear-gradient(180deg,rgba(6,8,12,.08),rgba(6,8,12,.42))}
 /* glass panels: a bright top edge, soft depth shadow, no hard outline */
 html.spatial .g,html.spatial .adcard,html.spatial .adnews,html.spatial .adhero,html.spatial .appban{border-color:transparent;box-shadow:var(--spec),var(--lift)}
 html.spatial .g{border-radius:28px}
@@ -3869,8 +3869,8 @@ html.spatial .view.on{animation:svin .42s cubic-bezier(.2,.8,.2,1)}
 /* ---------- wide screens: one floating window ---------- */
 html.wide{--winw:min(1120px,calc(100vw - 190px));--wl:calc(50% - var(--winw)/2 + 34px)}
 html.wide body{padding:0!important;height:100vh;overflow:hidden}
-html.wide .main{position:fixed;top:24px;bottom:44px;left:var(--wl);width:var(--winw);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;border-radius:44px;background:linear-gradient(160deg,rgba(44,50,60,.5),rgba(22,26,32,.5));-webkit-backdrop-filter:blur(46px) saturate(165%);backdrop-filter:blur(46px) saturate(165%);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 0 0 1px rgba(255,255,255,.08),0 50px 120px -30px rgba(0,0,0,.75),0 18px 40px -12px rgba(0,0,0,.4);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent;padding-bottom:28px}
-html.wide .main::-webkit-scrollbar{width:10px}
+html.wide .main{position:fixed;top:24px;bottom:44px;left:var(--wl);width:var(--winw);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;border-radius:44px;background:linear-gradient(160deg,rgba(44,50,60,.5),rgba(22,26,32,.5));-webkit-backdrop-filter:blur(46px) saturate(165%);backdrop-filter:blur(46px) saturate(165%);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 0 0 1px rgba(255,255,255,.08),0 50px 120px -30px rgba(0,0,0,.75),0 18px 40px -12px rgba(0,0,0,.4);scrollbar-width:none;padding-bottom:28px}
+html.wide .main::-webkit-scrollbar{display:none}
 html.wide .main::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:10px;border:3px solid transparent;background-clip:content-box}
 html.wide .main [id]{scroll-margin-top:96px}
 /* window title bar */
