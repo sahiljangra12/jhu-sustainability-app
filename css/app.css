@@ -3839,3 +3839,85 @@ html.app body.home .appban{display:none}
 .adhin p b{color:var(--leaf)}
 .adhin .adwx{background:rgba(10,12,16,.5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .ahback:not([hidden])+.ahlogo{display:none}
+
+/* =========================================================
+   Spatial UI (html.spatial): floating glass over the campus,
+   light that follows the pointer, and on wide screens one
+   floating window with a side tab ornament
+   ========================================================= */
+html.spatial{--spec:inset 0 1px 0 rgba(255,255,255,.24),inset 0 0 0 1px rgba(255,255,255,.07);--lift:0 26px 50px -22px rgba(0,0,0,.65),0 8px 18px -6px rgba(0,0,0,.28);--plat:rgba(255,255,255,.075);--plat2:rgba(255,255,255,.13)}
+/* the "room": a crisp campus photo that shifts a little as you move */
+html.spatial .glassbg img{filter:saturate(1.12) brightness(.62);transform:translate3d(var(--px,0px),var(--py,0px),0) scale(1.06);transition:opacity 1.2s,transform .6s cubic-bezier(.2,.8,.2,1)}
+html.spatial .glassbg::after{background:radial-gradient(90% 70% at 50% 0%,rgba(140,196,242,.12),transparent 60%),linear-gradient(180deg,rgba(6,8,12,.18),rgba(6,8,12,.55))}
+/* glass panels: a bright top edge, soft depth shadow, no hard outline */
+html.spatial .g,html.spatial .adcard,html.spatial .adnews,html.spatial .adhero,html.spatial .appban{border-color:transparent;box-shadow:var(--spec),var(--lift)}
+html.spatial .g{border-radius:28px}
+html.spatial .adcard,html.spatial .adnews,html.spatial .adhero,html.spatial .appban{border-radius:28px}
+/* raised platters inside panels */
+html.spatial .adq>*,html.spatial .adnear,html.spatial .adstat,html.spatial .adgrp,html.spatial .extile{background:var(--plat);border:0;box-shadow:var(--spec);border-radius:22px;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s,box-shadow .25s}
+html.spatial .adq span,html.spatial .extile span{box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+html.spatial .adwx,html.spatial .ahbtn,html.spatial .ahback{border-color:transparent;box-shadow:var(--spec)}
+html.spatial .tilt{transition:transform .08s linear,background .2s,box-shadow .25s;box-shadow:var(--spec),0 24px 40px -18px rgba(0,0,0,.6)!important;z-index:1;position:relative}
+/* the pointer light */
+.gaze{position:fixed;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.14),rgba(255,255,255,.04) 45%,transparent 70%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);mix-blend-mode:plus-lighter;left:0;top:0}
+.gaze.on{opacity:1}
+/* views arrive with a little depth */
+html.spatial .view.on{animation:svin .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes svin{from{opacity:0;transform:translateY(14px) scale(.985)}}
+.wgrab{display:none}
+
+/* ---------- wide screens: one floating window ---------- */
+html.wide{--winw:min(1120px,calc(100vw - 190px));--wl:calc(50% - var(--winw)/2 + 34px)}
+html.wide body{padding:0!important;height:100vh;overflow:hidden}
+html.wide .main{position:fixed;top:24px;bottom:44px;left:var(--wl);width:var(--winw);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;border-radius:44px;background:linear-gradient(160deg,rgba(44,50,60,.5),rgba(22,26,32,.5));-webkit-backdrop-filter:blur(46px) saturate(165%);backdrop-filter:blur(46px) saturate(165%);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 0 0 1px rgba(255,255,255,.08),0 50px 120px -30px rgba(0,0,0,.75),0 18px 40px -12px rgba(0,0,0,.4);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent;padding-bottom:28px}
+html.wide .main::-webkit-scrollbar{width:10px}
+html.wide .main::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:10px;border:3px solid transparent;background-clip:content-box}
+html.wide .main [id]{scroll-margin-top:96px}
+/* window title bar */
+html.wide .apphead{position:sticky;top:0;left:auto;right:auto;z-index:20;padding:20px 30px 14px;background:linear-gradient(180deg,rgba(30,34,42,.78),rgba(30,34,42,.55));-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border-bottom:1px solid transparent}
+html.wide .apphead.sc{border-bottom-color:rgba(255,255,255,.08);background:linear-gradient(180deg,rgba(30,34,42,.88),rgba(30,34,42,.7))}
+html.wide .ahtxt h1{font-size:34px!important}
+html.wide .apphead.sc .ahtxt h1{font-size:26px!important}
+/* the grab bar under the window */
+html.wide .wgrab{display:block;position:fixed;left:calc(var(--wl) + var(--winw)/2 - 60px);bottom:18px;width:120px;height:7px;border-radius:7px;background:rgba(255,255,255,.4);box-shadow:0 2px 10px rgba(0,0,0,.35)}
+/* content inside the window: lighter platters, no glass-on-glass */
+html.wide .main .g,html.wide .main .adcard,html.wide .main .adnews{background:rgba(255,255,255,.065);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:var(--spec)}
+html.wide .main .g .g{background:transparent;box-shadow:none}
+html.wide .wrap.sec{padding:16px 30px 30px!important;max-width:none}
+html.wide .appban{margin:8px 30px 0;height:190px}
+html.wide .apphome{max-width:none!important;margin:0!important;padding:8px 30px 12px!important;gap:18px}
+html.wide .adhero{min-height:300px}
+html.wide .adhin{padding:26px 28px}
+html.wide .adhin p{font-size:19px;max-width:34ch}
+html.wide .adq{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(min-width:1100px){html.wide .adq>*{grid-auto-flow:column;justify-content:start;align-items:center;padding:14px 16px;font-size:14.5px;gap:12px}}
+html.wide .hscroll{margin:0 -30px;padding:4px 30px 8px;scroll-padding-inline:30px}
+html.wide .adnear{width:178px}
+html.wide .adstat{width:200px}
+html.wide .adgrp{width:240px}
+html.wide .hscroll .ev{width:340px}
+html.wide #wxCards{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;margin:0;padding:0}
+html.wide .pchips,html.wide .nearlist{margin:0 -22px;padding-inline:22px}
+html.wide .mapbox{height:58vh}
+/* side tab ornament: icons, labels slide out on hover */
+html.wide .appbar{display:flex!important;flex-direction:column;align-items:stretch;gap:4px;position:fixed;left:calc(var(--wl) - 82px);right:auto;top:50%;bottom:auto;transform:translateY(-50%);width:66px;padding:9px;border-radius:33px;background:rgba(30,34,42,.5);-webkit-backdrop-filter:blur(36px) saturate(170%);backdrop-filter:blur(36px) saturate(170%);border:0;box-shadow:var(--spec),0 30px 60px -20px rgba(0,0,0,.6);overflow:hidden;transition:width .32s cubic-bezier(.2,.8,.2,1);z-index:51}
+html.wide .appbar:hover,html.wide .appbar:focus-within{width:176px}
+html.wide .appbar a{display:flex;align-items:center;gap:14px;height:48px;min-height:48px;padding:0 12px;border-radius:24px;color:rgba(255,255,255,.62);text-decoration:none;font:600 15px/1 var(--sans);letter-spacing:0;text-transform:none;white-space:nowrap;transition:background .2s,color .2s}
+html.wide .appbar a span{letter-spacing:0;opacity:0;transform:translateX(-6px);transition:opacity .2s,transform .25s}
+html.wide .appbar:hover a span,html.wide .appbar:focus-within a span{opacity:1;transform:none}
+html.wide .appbar a svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+html.wide .appbar a:hover{color:#fff}
+html.wide .appbar a[aria-current]{background:rgba(255,255,255,.17);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+html.wide .fab{display:grid;place-items:center;flex:none;width:48px;height:48px;margin:6px 0;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(145deg,#8af5ba,#2ec27a);box-shadow:0 8px 22px rgba(46,194,122,.35),inset 0 1px 0 rgba(255,255,255,.45)}
+html.wide .fab svg{width:24px;height:24px;fill:none;stroke:#03210f;stroke-width:2.4;stroke-linecap:round}
+/* sheets open as floating windows */
+html.wide .bsheet{top:50%;bottom:auto;transform:translate(-50%,-50%);border-radius:40px;max-height:84vh;padding:18px 28px 26px;animation:spop .32s cubic-bezier(.2,.8,.2,1)}
+html.wide .bsheet .grab{display:none}
+@keyframes spop{from{opacity:0;transform:translate(-50%,-48%) scale(.96)}}
+html.wide .scrim{background:rgba(6,8,12,.35)}
+@media (prefers-reduced-motion:reduce){html.spatial .glassbg img{transform:scale(1.02)}html.wide .appbar,html.wide .appbar a span{transition:none}}
+@media (prefers-reduced-transparency:reduce){html.wide .main,html.wide .appbar,html.wide .apphead{-webkit-backdrop-filter:none;backdrop-filter:none;background:#161a21}}
+.ahtxt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.spatial .appbar{box-shadow:var(--spec),0 20px 44px -14px rgba(0,0,0,.6)}
+@media(max-width:1599px){html.wide .s2{grid-column:span 4}}
+@media(max-width:1099px){html.wide .s2,html.wide .s3{grid-column:span 6}html.wide .s4,html.wide .s5,html.wide .s6,html.wide .s7,html.wide .s8{grid-column:span 12}}

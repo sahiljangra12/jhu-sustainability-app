@@ -22,7 +22,7 @@ function wireImg(im){if(!im)return;const ok=()=>im.classList.add('ok');im.addEve
 $$('.hero1 img,.feat img').forEach(wireImg);
 const pImg=$('#pheroImg');wireImg(pImg);
 const bgP=$('#bgPhoto');wireImg(bgP);
-function setBg(h){const f=PPH[h]||'Gilman_Hall_at_the_head_of_the_Upper_Quad,_Johns_Hopkins_University.jpg';if(!bgP||bgP.dataset.f===f)return;bgP.dataset.f=f;bgP.classList.remove('ok');bgP.src=FP(f,1280)}
+function setBg(h){const f=PPH[h]||'Gilman_Hall_at_the_head_of_the_Upper_Quad,_Johns_Hopkins_University.jpg';if(!bgP||bgP.dataset.f===f)return;bgP.dataset.f=f;bgP.classList.remove('ok');bgP.src=FP(f,innerWidth>1000?2400:1280)}
 const abImg=$('#appBanImg');wireImg(abImg);
 function setPageImg(h){setBg(h);if(abImg&&PPH[h]&&abImg.dataset.f!==PPH[h]){abImg.dataset.f=PPH[h];abImg.classList.remove('ok');abImg.style.display='';abImg.src=FP(PPH[h],1280)}{const pg=PAGES[h];const sb=$('#appBanSub');if(sb&&pg)sb.textContent=pg[2]}const f=PPH[h];if(!f||!pImg)return;const u=FP(f);if(pImg.dataset.f===f)return;pImg.dataset.f=f;pImg.classList.remove('ok');pImg.style.display='';pImg.src=u}
 /* nav: solid on scroll, burger menu */
@@ -85,7 +85,7 @@ function route(){
  const pg=PAGES[h];$('#pbCrumb').textContent=pg[0];$('#pbTitle').textContent=pg[1];$('#pbSub').textContent=pg[2];document.title=pg[1]+' · Green Jays — JHU Sustainability';
  document.body.classList.toggle('home',h==='home');setPageImg(h);
  reveal(view);reveal($('footer'));
- if(anchor)setTimeout(()=>anchor.scrollIntoView({behavior:'smooth',block:'start'}),80);else if(current!==h)window.scrollTo(0,0);
+ if(anchor)setTimeout(()=>anchor.scrollIntoView({behavior:'smooth',block:'start'}),80);else if(current!==h){window.scrollTo(0,0);const mn=$('.main');if(mn)mn.scrollTop=0}
  current=h;navState();if(typeof appHead==='function')appHead(h);
  if(h==='footprint'||h==='waste')setTimeout(animateData,250);
  setTimeout(drawCharts,60);
@@ -594,7 +594,10 @@ fetch('data/places.json?v='+Date.now().toString().slice(0,-5)).then(r=>r.ok?r.js
 
 /* ---------- app mode: header, explore sheet, home groups ---------- */
 const appMQ=matchMedia('(max-width:760px),(display-mode:standalone)');
-appMQ.addEventListener&&appMQ.addEventListener('change',e=>{document.documentElement.classList.toggle('app',e.matches);if(map)setTimeout(()=>map.invalidateSize(),200)});
+/* spatial UI: one layout everywhere; on wide screens the app floats as a window with a side tab ornament */
+const wideMQ=matchMedia('(min-width:761px)');
+wideMQ.addEventListener&&wideMQ.addEventListener('change',e=>{document.documentElement.classList.toggle('wide',e.matches);if(map)setTimeout(()=>map.invalidateSize(),250);setTimeout(drawCharts,250)});
+{const mn=$('.main'),ah=$('#apphead');if(mn&&ah)mn.prepend(ah)}
 const TABS=['home','live','involved','tracker'];
 const KICK={live:'Weather · map · news',involved:'Groups and events',tracker:'Your week',footprint:'Campus data',waste:'Campus data',buildings:'Leaderboards',guide:'Which bin?',reports:'Open data',office:'For the Office'};
 function greet(){const h=new Date().getHours();return h<5?'Good night':h<12?'Good morning':h<17?'Good afternoon':'Good evening'}
@@ -607,6 +610,31 @@ $('#ahExplore').addEventListener('click',()=>openSheet($('#explore')));
 $$('#explore .extile').forEach(a=>a.addEventListener('click',()=>closeSheets()));
 $('#ahShare').addEventListener('click',async()=>{const u=location.href.split('?')[0];try{if(navigator.share){await navigator.share({title:document.title,url:u});return}await navigator.clipboard.writeText(u);toast('Link copied')}catch(e){}});
 addEventListener('scroll',()=>$('#apphead').classList.toggle('sc',scrollY>8),{passive:true});
+$('.main').addEventListener('scroll',e=>$('#apphead').classList.toggle('sc',e.target.scrollTop>8),{passive:true});
+/* spatial: light that follows the pointer, gentle tilt, and a background that shifts with you */
+(()=>{if(reduce)return;const R=document.documentElement,gz=$('#gaze'),bg=$('.glassbg');
+ const fine=matchMedia('(hover:hover) and (pointer:fine)');
+ const HOV='.adcard,.adhero,.adq>*,.adnear,.adstat,.adgrp,.extile,.g.tile-link,.g.kpi,.sbtn,.appbar a,.fab,.ahbtn,.ahback,.adnews a,.ev,.near,.pchip,.chip';
+ const TILT='.adcard,.adq>*,.adnear,.adstat,.adgrp,.extile,.g.tile-link,.g.kpi,.ev';
+ let el=null,tl=null,px=0,py=0,raf=0;
+ function paint(){raf=0;if(bg)bg.style.setProperty('--px',(px*-14).toFixed(1)+'px'),bg.style.setProperty('--py',(py*-10).toFixed(1)+'px');
+  if(!el||!fine.matches){gz.classList.remove('on');return}const r=el.getBoundingClientRect();if(!r.width){gz.classList.remove('on');return}
+  const cs=getComputedStyle(el);Object.assign(gz.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:cs.borderRadius});
+  gz.style.zIndex=el.closest('.bsheet')?'63':el.closest('.appbar')?'52':'49';gz.classList.add('on')}
+ function req(){if(!raf)raf=requestAnimationFrame(paint)}
+ addEventListener('pointermove',e=>{px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5;
+  const t=e.pointerType==='mouse'?e.target.closest(HOV):null;
+  if(t!==el){el=t}
+  if(el){const r=el.getBoundingClientRect();gz.style.setProperty('--mx',(e.clientX-r.left)+'px');gz.style.setProperty('--my',(e.clientY-r.top)+'px')}
+  const k=e.pointerType==='mouse'&&R.classList.contains('wide')?e.target.closest(TILT):null;
+  if(tl&&tl!==k){tl.style.transform='';tl.classList.remove('tilt')}tl=k;
+  if(tl){const r=tl.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5,m=Math.min(1,220/Math.max(r.width,r.height));
+   tl.classList.add('tilt');tl.style.transform=`perspective(900px) rotateX(${(-y*5*m).toFixed(2)}deg) rotateY(${(x*6*m).toFixed(2)}deg) translateZ(6px)`}
+  req()},{passive:true});
+ document.addEventListener('pointerleave',()=>{el=null;if(tl){tl.style.transform='';tl.classList.remove('tilt');tl=null}req()});
+ addEventListener('scroll',req,{passive:true,capture:true});
+ addEventListener('deviceorientation',e=>{if(e.gamma==null||fine.matches)return;px=Math.max(-.5,Math.min(.5,e.gamma/60));py=Math.max(-.5,Math.min(.5,(e.beta-45)/60));req()},{passive:true});
+})();
 {const f=$('footer .fcard');if(f)$('#exAbout').appendChild(f.cloneNode(true))}
 {const g=$('#adGroups');if(g){g.innerHTML=GROUPS.filter(o=>o[3].includes('campusgroups')&&!o[3].includes('/sga/')).slice(0,8).map(o=>`<div class="adgrp"><small>${OCAMP[o[1]]}</small><b>${esc(o[0])}</b><a class="sbtn sm join" href="${esc(o[3])}" target="_blank" rel="noopener">Join${ARR}</a></div>`).join('');$('#adGroupsN').textContent=GROUPS.length}}
 GJ.on('change',()=>{if(current==='home')appHead('home')});
