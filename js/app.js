@@ -707,7 +707,7 @@ if(P.loc&&typeof locate==='function')locate(true);
 /* ---------- icons that draw themselves and react ---------- */
 var ICONSEL='.appbar svg,.adq svg,.extile svg,.strow>i svg,.ahbtn svg,.ahback svg,.lsgrid svg,.pin svg';
 function prepIcons(root){(root||document).querySelectorAll(ICONSEL).forEach(svg=>svg.querySelectorAll('path,circle,rect,line,polyline,polygon,ellipse').forEach(el=>{if(!el.hasAttribute('pathLength'))el.setAttribute('pathLength','1')}))}
-function drawIcons(root){if(reduce||!root)return;prepIcons(root);root.querySelectorAll('.adq svg,.extile svg,.strow>i svg,.lsgrid svg').forEach((svg,i)=>{svg.classList.remove('draw');void svg.getBoundingClientRect();svg.style.setProperty('--dd',(i%12)*45+'ms');svg.classList.add('draw')})}
+function drawIcons(root){if(reduce||!root)return;prepIcons(root);root.querySelectorAll('.adq svg,.extile svg,.strow>i svg,.lsgrid svg').forEach((svg,i)=>{svg.classList.remove('draw');void svg.getBoundingClientRect();svg.style.setProperty('--dd',(i%12)*45+'ms');svg.classList.add('draw');clearTimeout(svg._dt);svg._dt=setTimeout(()=>svg.classList.remove('draw'),1500)})}
 prepIcons();
 $$('.appbar a').forEach(a=>a.addEventListener('click',()=>{const s=a.querySelector('svg');if(!s||reduce)return;s.classList.remove('pop');void s.getBoundingClientRect();s.classList.add('pop')}));
 ['explore','settings','logSheet'].forEach(id=>{const el=$('#'+id);if(el)new MutationObserver(()=>{if(!el.hidden)drawIcons(el)}).observe(el,{attributes:true,attributeFilter:['hidden']})});
