@@ -4117,3 +4117,6 @@ html.wide .adslogan{font-size:40px!important}
 html.wide .adhin p{font-size:16px!important}
 .launch small{font:500 14px/1 var(--sans);color:rgba(235,235,245,.6);opacity:0;animation:lt .6s .3s var(--ease) both}
 html.app:not(.wide) body{padding-top:calc(var(--ahh,74px) + 6px)!important}
+#adWxT{white-space:nowrap;flex:none}
+.adwx{max-width:100%;min-width:0}
+#adWxC{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
