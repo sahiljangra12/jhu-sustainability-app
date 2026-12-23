@@ -4120,3 +4120,31 @@ html.app:not(.wide) body{padding-top:calc(var(--ahh,74px) + 6px)!important}
 #adWxT{white-space:nowrap;flex:none}
 .adwx{max-width:100%;min-width:0}
 #adWxC{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* translucent bars: content scrolling underneath stays visible through the glass */
+html.spatial:not(.wide) .apphead{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;transition:background .3s,border-color .3s,-webkit-backdrop-filter .3s,backdrop-filter .3s}
+html.spatial:not(.wide) .apphead.sc{background:linear-gradient(180deg,rgba(14,16,22,.5),rgba(14,16,22,.28));-webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);border-bottom-color:rgba(255,255,255,.08)}
+html.spatial:not(.wide) .appbar{background:rgba(24,26,32,.42);-webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%)}
+html.wide .apphead{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;transition:background .3s,border-color .3s}
+html.wide .apphead.sc{background:rgba(34,38,46,.42);-webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%)}
+html.solid:not(.wide) .apphead.sc,html.solid:not(.wide) .appbar{background:#1c1c1e!important}
+/* colour with meaning, like iOS app icons */
+html.spatial .adq>*>span{background:linear-gradient(150deg,var(--c1),var(--c2))!important;box-shadow:0 8px 18px -8px var(--c2),inset 0 1px 0 rgba(255,255,255,.35)!important}
+html.spatial .adq>*>span svg{stroke:#fff!important}
+html.spatial .adq>:nth-child(1){--c1:#5ee08a;--c2:#30d158}
+html.spatial .adq>:nth-child(2){--c1:#5ac8fa;--c2:#0a84ff}
+html.spatial .adq>:nth-child(3){--c1:#ffc15e;--c2:#ff9f0a}
+html.spatial .adq>:nth-child(4){--c1:#ff7a8f;--c2:#ff375f}
+html.spatial .exgrid .extile>span{background:linear-gradient(150deg,var(--c1),var(--c2))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+html.spatial .exgrid .extile>span svg{stroke:#fff}
+html.spatial .exgrid .extile:nth-child(10n+1){--c1:#5ac8fa;--c2:#0a84ff}
+html.spatial .exgrid .extile:nth-child(10n+2){--c1:#5ee08a;--c2:#30d158}
+html.spatial .exgrid .extile:nth-child(10n+3){--c1:#ffc15e;--c2:#ff9f0a}
+html.spatial .exgrid .extile:nth-child(10n+4){--c1:#ff7a8f;--c2:#ff375f}
+html.spatial .exgrid .extile:nth-child(10n+5){--c1:#a5a3ff;--c2:#5e5ce6}
+html.spatial .exgrid .extile:nth-child(10n+6){--c1:#7ae3d4;--c2:#30b0c7}
+html.spatial .exgrid .extile:nth-child(10n+7){--c1:#d39bff;--c2:#bf5af2}
+html.spatial .exgrid .extile:nth-child(10n+8){--c1:#ffe066;--c2:#ffcc00}
+html.spatial .exgrid .extile:nth-child(10n+9){--c1:#64d2ff;--c2:#409cff}
+html.spatial .exgrid .extile:nth-child(10n){--c1:#ff8a7a;--c2:#ff453a}
+html.spatial .exgrid .extile:last-child{--c1:#aeaeb2;--c2:#636366}
+html.spatial .adweek{background:linear-gradient(135deg,rgba(48,209,88,.16),rgba(48,209,88,.03) 55%),rgba(24,28,36,.55)!important}
