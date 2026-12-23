@@ -1,14 +1,14 @@
 {
  "source": "JHU Office of Climate & Sustainability calendar",
  "source_url": "https://sustainability.jhu.edu/events/",
- "updated": "2026-12-21",
+ "updated": "2026-12-23T09:53Z",
  "events": [
   {
    "title": "Exhibit | Sewing is Revolutionary, Sewing is Community",
    "start": "2026-11-18",
    "end": "2027-01-07",
    "all_day": true,
-   "where": "Chesapeake Arts Center, Brooklyn Park, MD",
+   "where": "Chesapeake Arts Center, 194 Hammonds Lane",
    "category": "Community Event",
    "url": "https://sustainability.jhu.edu/event/exhibit-sewing-is-revolutionary-sewing-is-community/",
    "register": "https://www.chesapeakearts.org/current-exhibits"
@@ -18,27 +18,17 @@
    "start": "2026-12-11",
    "end": "2027-02-21",
    "all_day": true,
-   "where": "Crow's Nest Baltimore, 116 W Mulberry St",
+   "where": "Crow’s Nest Baltimore, 116 W Mulberry St",
    "category": "Community Event",
    "url": "https://sustainability.jhu.edu/event/evasive-invasive-by-samantha-sethi/",
    "register": "https://www.crowsnestbaltimore.com/current-programming"
-  },
-  {
-   "title": "DIY Body Care",
-   "start": "2026-12-22T18:00",
-   "end": "2026-12-22T21:00",
-   "all_day": false,
-   "where": "Station North Tool Library, 417 E Oliver St",
-   "category": "Community Event",
-   "url": "https://sustainability.jhu.edu/event/diy-body-care-3/",
-   "register": "https://toollibrary.org/classes"
   },
   {
    "title": "First Day Hike with Naturalist Kerry Wixted",
    "start": "2027-01-01T10:00",
    "end": "2027-01-01T13:00",
    "all_day": false,
-   "where": "Annapolis Waterworks Park",
+   "where": "Annapolis Waterworks Park, 270 Defense Hwy",
    "category": "Community Event",
    "url": "https://sustainability.jhu.edu/event/first-day-hike-with-naturalist-kerry-wixted-2/",
    "register": "https://www.marylandnature.org/get-involved/events/event/first-day-hike-with-kerry-wixted/"
@@ -48,7 +38,7 @@
    "start": "2027-01-02T10:00",
    "end": "2027-01-02T11:00",
    "all_day": false,
-   "where": "BeeTree Preserve, Parkton, MD",
+   "where": "BeeTree Preserve, 399 Kauffman Rd",
    "category": "Community Event",
    "url": "https://sustainability.jhu.edu/event/become-a-beaver-believer/",
    "register": "https://www.marylandnature.org/get-involved/events/event/become-a-beaver-believer/"
@@ -78,7 +68,7 @@
    "start": "2027-01-13T11:00",
    "end": "2027-01-13T14:00",
    "all_day": false,
-   "where": "Ferndale Ave & Haddon Ave, Baltimore",
+   "where": "Ferndale Ave and Haddon Ave, Ferndale Ave & Haddon Ave",
    "category": "Community Event",
    "url": "https://sustainability.jhu.edu/event/howard-park-pruning-party-4/",
    "register": "https://bluewaterbaltimore.org/event/howard-park-pruning-party-4/"
@@ -91,14 +81,14 @@
    "where": "Virtual",
    "category": "Community Event",
    "url": "https://sustainability.jhu.edu/event/growing-pawpaws-in-community-orchards/",
-   "register": "https://www.eventbrite.com/e/growing-pawpaws-in-community-orchards-tickets-2005896600730"
+   "register": "https://www.eventbrite.com/e/growing-pawpaws-in-community-orchards-tickets-2005896600730?aff=oddtdtcreator"
   },
   {
    "title": "Dr. Martin Luther King Jr. Day of Service",
    "start": "2027-01-18T08:30",
    "end": "2027-01-18T12:00",
    "all_day": false,
-   "where": "Ruth M. Kirk Recreation Center, 122 N Vincent St",
+   "where": "Ruth M. Kirk Recreation Center, 122 N Vincent St.",
    "category": "Community Event",
    "url": "https://sustainability.jhu.edu/event/dr-martin-luther-king-jr-day-of-service/",
    "register": "https://www.the6thbranch.org/mlk"

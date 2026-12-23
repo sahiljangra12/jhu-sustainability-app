@@ -283,7 +283,7 @@ async function loadWeather(){
   <div class="tip ${tip[0]==='warn'?'warn':''}">${esc(tip[1])}</div>
   <svg class="hourly" data-i="${i}" aria-label="Next 12 hours: temperature and chance of rain"></svg></div>`}).join('');
  res.forEach((r,i)=>{if(!r.err)drawHourly($(`.hourly[data-i="${i}"]`),r.w)});
- const h=res[0];if(h&&!h.err){const c=h.w.current,wm=WMO[c.weather_code]||['—'],aqi=h.a&&h.a.current?h.a.current.us_aqi:null;$('#hlTemp').innerHTML=`${Math.round(c.temperature_2m)}<small>°F</small>`;$('#hlCond').textContent=`${wm[0]} at Homewood`;$('#hlAir').textContent=aqi!=null?`Air quality ${aqi}, ${aqOf(aqi)[1].toLowerCase()}`:'';$('#hlTip').textContent=tipFor(h.w,h.a)[1];$('#adWxT').textContent=Math.round(c.temperature_2m)+'°';$('#adWxC').textContent=wm[0]+' at Homewood';if(aqi!=null){const q=aqOf(aqi);const a=$('#adAq');a.textContent='AQI '+aqi;a.style.background=aqi<=50?'#5fe09a':aqi<=100?'#f5cf3a':aqi<=150?'#ff9a3c':'#ff5a5a'}}
+ const h=res[0];if(h&&!h.err){const c=h.w.current,wm=WMO[c.weather_code]||['—'],aqi=h.a&&h.a.current?h.a.current.us_aqi:null;$('#hlTemp').innerHTML=`${Math.round(c.temperature_2m)}<small>°F</small>`;$('#hlCond').textContent=`${wm[0]} at Homewood`;$('#hlAir').textContent=aqi!=null?`Air quality ${aqi}, ${aqOf(aqi)[1].toLowerCase()}`:'';$('#hlTip').textContent=tipFor(h.w,h.a)[1];tempF=c.temperature_2m;$('#adWxT').textContent=Math.round(c.temperature_2m)+'°F · '+Math.round((c.temperature_2m-32)*5/9)+'°C';nowTick();$('#adWxC').textContent=wm[0]+' at Homewood';if(aqi!=null){const q=aqOf(aqi);const a=$('#adAq');a.textContent='AQI '+aqi;a.style.background=aqi<=50?'#5fe09a':aqi<=100?'#f5cf3a':aqi<=150?'#ff9a3c':'#ff5a5a'}}
  else{$('#hlCond').textContent='Live conditions unavailable';}
  window.__wx=res;
 }
@@ -587,9 +587,9 @@ function fillFrom(){const sel=$('#findFrom');const cur=sel.value;const has=!!myB
 function markHere(){if(!map||!here||!window.L)return;if(hereMark)hereMark.setLatLng(here);else hereMark=L.circleMarker(here,{radius:7,color:'#fff',weight:3,fillColor:'#4d9bf0',fillOpacity:1}).addTo(map).bindTooltip('You are here')}
 function locate(quiet){if(!navigator.geolocation){if(!quiet)toast('Location is not available on this device');return}if(!quiet)toast('Finding you…');
  navigator.geolocation.getCurrentPosition(pos=>{here=[pos.coords.latitude,pos.coords.longitude];try{sessionStorage.setItem('gj.here',JSON.stringify(here))}catch(e){}fillFrom();$('#nearMe').classList.add('on');drawNear();drawNearHome();markHere();if(map&&!quiet)map.setView(here,17);if(!quiet)toast('Showing what is closest to you')},
- ()=>{if(!quiet)toast('Location was not shared. Using '+origin().label+' instead.')},{enableHighAccuracy:true,timeout:10000,maximumAge:120000})}
+ err=>{if(quiet)return;if(err&&err.code===1)openLoc('denied');else toast('Couldn’t find you right now. Using '+origin().label+' instead.')},{enableHighAccuracy:true,timeout:10000,maximumAge:120000})}
 $('#findFrom').addEventListener('change',e=>{fromPicked=true;if(e.target.value!=='gps'){here=null;$('#nearMe').classList.remove('on');fillFrom()}drawNear();drawNearHome();if(map)map.setView(origin().pt,16)});
-$('#nearMe').addEventListener('click',()=>locate(false));
+$('#nearMe').addEventListener('click',()=>askLocation());
 /* if the person already allowed location for this site, use it without asking again */
 try{const h=JSON.parse(sessionStorage.getItem('gj.here')||'null');if(h)here=h}catch(e){}
 if(navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:'geolocation'}).then(st=>{if(st.state==='granted')locate(true)}).catch(()=>{});
@@ -599,11 +599,11 @@ function drawNearHome(){const el=$('#adNear');if(!el||!PLACES.length)return;cons
  const cards=NEARKINDS.map(c=>{let best=null,bd=1e12;for(const p of PLACES){if(p.cat!==c)continue;const d=dist(o.pt,[p.lat,p.lon]);if(d<bd){bd=d;best=p}}return best&&bd<3200?{p:best,d:bd}:null}).filter(Boolean);
  el.innerHTML=cards.map(({p,d})=>`<button type="button" class="adnear" data-id="${esc(p.id)}">${pin(p.cat)}<b>${esc({bin:'Bin',recycle:'Recycling',compost:'Compost',water:'Water refill',bikepark:'Bike rack',fridge:'Free fridge'}[p.cat]||PC[p.cat][1])}</b><span>${d<322?Math.round(d*3.281/10)*10+' ft':(d/1609).toFixed(1)+' mi'} · ${Math.max(1,Math.round(d/80))} min</span><small>${esc(pName(p))}</small></button>`).join('')||'<p class="mute">Nothing mapped close by yet.</p>';
  $('#adNearFrom').textContent=o.kind==='gps'?'Near you':o.kind==='bld'?'Near '+o.label:'Near '+o.label;
- $('#adNearBtn').hidden=o.kind==='gps';
+ {const nb=$('#adNearBtn');nb.classList.toggle('on',o.kind==='gps');nb.querySelector('span').textContent=o.kind==='gps'?'Using your location':'Use my location'}
  $$('#adNear .adnear').forEach(b=>b.addEventListener('click',()=>focusPlace(b.dataset.id)))}
 function focusPlace(id){const p=PLACES.find(x=>x.id===id);if(!p)return;if(!pOn.has(p.cat)){pOn.add(p.cat);drawChips();drawPlaces()}location.hash='#mapCard';
  setTimeout(()=>{if(!map)return;map.setView([p.lat,p.lon],18);setTimeout(()=>{pLayer&&pLayer.eachLayer(m=>{const ll=m.getLatLng();if(ll.lat===p.lat&&ll.lng===p.lon)m.openPopup()})},450)},500)}
-$('#adNearBtn').addEventListener('click',()=>locate(false));
+$('#adNearBtn').addEventListener('click',()=>askLocation());
 GJ.on('change',()=>{fillFrom();drawNear();drawNearHome()});
 fetch('data/places.json?v='+Date.now().toString().slice(0,-5)).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;PLACES=j.places||[];fillFrom();drawChips();drawNear();drawPlaces();drawNearHome();markHere();
  const n=PLACES.filter(p=>p.cat!=='bus').length;{const el=$('#bnSpots');if(el){el.dataset.to=n;el.textContent=n}}const u=j.updated?new Date(j.updated.replace('Z',':00Z')).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'';$('#placesSrc').textContent=`${n} green spots from OpenStreetMap contributors and JHU's official food-scrap drop-offs${u?', updated '+u:''}. OpenStreetMap is volunteer-mapped, so some bins or fountains may be missing: tap a spot to fix it. Your location stays on this device.`}).catch(()=>{});
@@ -620,7 +620,7 @@ function greet(){const h=new Date().getHours();return h<5?'Good night':h<12?'Goo
 function appHead(h){const pg=PAGES[h]||['',''];const home=h==='home';
  $('#ahKick').textContent=home?greet()+(S.building?' · '+S.building:''):(KICK[h]||pg[0]);
  $('#ahTitle').textContent=home?'Today':h==='live'?'Map':pg[1];
- $('#ahBack').hidden=TABS.includes(h)}
+ $('#ahBack').hidden=TABS.includes(h);$('#ahNow').hidden=!home;nowTick()}
 $('#ahBack').addEventListener('click',()=>{if(history.length>1)history.back();else location.hash='#home'});
 $('#ahExplore').addEventListener('click',()=>openSheet($('#explore')));
 $$('#explore .extile').forEach(a=>a.addEventListener('click',()=>closeSheets()));
@@ -677,7 +677,7 @@ function fillSettings(){
  $('#stBld').textContent=S.building||'Choose your building';
  $('#stBldV').textContent=S.building?(S.dept||''):'Choose';
  const n=(S.routines||[]).length;$('#stRtV').textContent=n?n+' on':'Off';
- $('#stLoc').checked=!!P.loc;$('#stTod').checked=P.tod!==false;$('#stCalm').checked=!!P.calm;$('#stHap').checked=P.hap!==false;
+ $('#stLoc').checked=!!P.loc&&typeof here!=='undefined'&&!!here;$('#stSolid').checked=document.documentElement.classList.contains('solid');$('#stTod').checked=P.tod!==false;$('#stCalm').checked=!!P.calm;$('#stHap').checked=P.hap!==false;
  $$('#stText button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===(P.text||0))));
  $$('#settings [data-st="erase"]').forEach(b=>b.disabled=!S.entries.length&&!S.building)}
 $('#ahMe').addEventListener('click',()=>{buzz(6);openSettings()});
@@ -693,15 +693,45 @@ $('#settings').addEventListener('click',e=>{const b=e.target.closest('[data-st]'
   try{localStorage.removeItem('greenjay.v1');localStorage.removeItem(PREF_KEY);sessionStorage.clear()}catch(e){}location.hash='#home';location.reload()}});
 function setPref(k,v){P[k]=v;savePrefs();applyPrefs();buzz(5)}
 function applyPrefs(){const R=document.documentElement;
- R.classList.toggle('calm',!!P.calm);R.classList.toggle('big',!!P.text);
+ R.classList.toggle('calm',!!P.calm);if(P.solid!=null)R.classList.toggle('solid',!!P.solid);R.classList.toggle('big',!!P.text);
  reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||!!P.calm;tod()}
-$('#stLoc').addEventListener('change',e=>{setPref('loc',e.target.checked);if(e.target.checked&&typeof locate==='function')locate(false);else if(typeof here!=='undefined'){here=null;try{sessionStorage.removeItem('gj.here')}catch(_){}$('#nearMe').classList.remove('on');fillFrom();drawNear();drawNearHome()}});
+$('#stLoc').addEventListener('change',e=>{if(e.target.checked){e.target.checked=false;askLocation();return}setPref('loc',false);if(false);else if(typeof here!=='undefined'){here=null;try{sessionStorage.removeItem('gj.here')}catch(_){}$('#nearMe').classList.remove('on');fillFrom();drawNear();drawNearHome()}});
 $('#stTod').addEventListener('change',e=>setPref('tod',e.target.checked));
 $('#stCalm').addEventListener('change',e=>setPref('calm',e.target.checked));
+$('#stSolid').addEventListener('change',e=>setPref('solid',e.target.checked));
 $('#stHap').addEventListener('change',e=>{P.hap=e.target.checked;savePrefs();buzz(10)});
 $('#stText').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setPref('text',+b.dataset.v);fillSettings();setTimeout(drawCharts,200)});
 GJ.on('change',()=>{if(!$('#settings').hidden)fillSettings()});
 if(P.loc&&typeof locate==='function')locate(true);
+
+/* ---------- live date and temperature beside "Today" ---------- */
+var tempF=null;
+function nowTick(){const d=$('#ahDate');if(!d)return;
+ d.textContent=new Intl.DateTimeFormat('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'America/New_York'}).format(new Date());
+ $('#ahTemp').textContent=tempF==null?'':Math.round(tempF)+'°F · '+Math.round((tempF-32)*5/9)+'°C'}
+nowTick();setInterval(nowTick,30000);
+if(window.ResizeObserver){const ah=$('#apphead');new ResizeObserver(()=>{if(!ah.classList.contains('sc'))document.documentElement.style.setProperty('--ahh',ah.offsetHeight+'px')}).observe(ah)}
+/* ---------- slogans ---------- */
+const SLOGANS=['Small habits. A greener Hopkins.','Every bin counts.','Walk more. Waste less.','Your campus. Your climate.','Net zero by 2040 starts today.','Green is a habit, not a hashtag.','Refill. Reuse. Repeat.','Be the jay that greens the quad.'];
+(()=>{const el=$('#adSlogan');if(!el)return;let i=(new Date().getDate()+new Date().getMonth()*31)%SLOGANS.length;el.textContent=SLOGANS[i];
+ if(reduce)return;setInterval(()=>{if(document.hidden||current!=='home')return;el.classList.add('out');setTimeout(()=>{i=(i+1)%SLOGANS.length;el.textContent=SLOGANS[i];el.classList.remove('out')},420)},7000)})();
+
+/* ---------- location: ask with a clear popup first ---------- */
+async function locState(){try{if(navigator.permissions&&navigator.permissions.query)return (await navigator.permissions.query({name:'geolocation'})).state}catch(e){}return 'prompt'}
+async function askLocation(){buzz(6);if(typeof here!=='undefined'&&here){openLoc('on');return}
+ if(!navigator.geolocation){openLoc('none');return}
+ const st=await locState();if(st==='granted'){P.loc=true;savePrefs();locate(false);return}openLoc(st==='denied'?'denied':'ask')}
+function openLoc(mode){const ios=/iP(hone|ad|od)/.test(navigator.userAgent),pwa=matchMedia('(display-mode: standalone)').matches;
+ const T={ask:['Find what’s closest to you','Green Jays can measure the walk to the nearest bin, compost drop-off, water refill and bike rack from where you are right now.','Allow location'],
+  denied:['Location is turned off for this site',ios?(pwa?'Open the Settings app › Privacy & Security › Location Services, and turn on location for Safari Websites. Then tap Try again.':'Tap “aA” in Safari’s address bar › Website Settings › Location › Allow. Then tap Try again.'):'Click the icon at the left of the address bar, set Location to Allow, then tap Try again.','Try again'],
+  on:['Using your location','Distances in Near you and on the map are measured from where you are. Nothing leaves this device.','Stop using my location'],
+  none:['Location isn’t available','This browser can’t share a location. Distances are measured from your building instead.','OK']}[mode];
+ $('#locTitle').textContent=T[0];$('#locText').textContent=T[1];$('#locAllow').textContent=T[2];
+ $('#locPts').hidden=mode!=='ask';$('#locNo').hidden=mode==='none';$('#locNo').textContent=mode==='on'?'Keep it on':'Not now';
+ $('#locSheet').dataset.mode=mode;openSheet($('#locSheet'))}
+$('#locAllow').addEventListener('click',()=>{const m=$('#locSheet').dataset.mode;closeSheets();
+ if(m==='on'){here=null;P.loc=false;savePrefs();try{sessionStorage.removeItem('gj.here')}catch(e){}$('#nearMe').classList.remove('on');if(hereMark&&map){map.removeLayer(hereMark);hereMark=null}fillFrom();drawNear();drawNearHome();toast('Location off. Using '+origin().label+'.');return}
+ if(m==='none')return;P.loc=true;savePrefs();locate(false)});
 
 /* ---------- light that follows the time of day (Baltimore time) ---------- */
 function tod(){const R=document.documentElement;if(P.tod===false){delete R.dataset.tod;return}

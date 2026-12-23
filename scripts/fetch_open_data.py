@@ -26,7 +26,17 @@ CAMPUS_BOXES = {  # south, west, north, east
 }
 
 
+# Johns Hopkins sites refuse GitHub's servers, so events and news can also come from pages a
+# real browser saved: `--cache grab.json` (made by scripts/browser_grab.js). {url: text}
+CACHE = {}
+
+
 def http(url, data=None, timeout=90):
+    if CACHE:
+        if url in CACHE:
+            return CACHE[url].encode("utf-8")
+        if "jhu.edu" in url:
+            raise OSError("not in browser cache: " + url)
     req = urllib.request.Request(url, data=data, headers=UA)
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read()
@@ -447,8 +457,18 @@ def fetch_places():
 
 
 if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--cache", help="JSON {url: text} saved by scripts/browser_grab.js")
+    ap.add_argument("--only", help="comma list: buildings,covered,news,events,places")
+    a = ap.parse_args()
+    if a.cache:
+        CACHE.update(json.loads(Path(a.cache).read_text()))
+    want = set(a.only.split(",")) if a.only else None
     ok = {}
     for name, fn in (("buildings", fetch_buildings), ("covered", fetch_covered), ("news", fetch_news), ("events", fetch_events), ("places", fetch_places)):
+        if want and name not in want:
+            continue
         try:
             ok[name] = fn()
         except Exception as e:
