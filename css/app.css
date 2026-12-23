@@ -4219,3 +4219,19 @@ html.spatial:not(.wide) .ahtxt h1{font-size:min(32px,8.4vw)!important}
 .ahrow h1{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html.spatial:not(.wide) body:not(.home) .ahtxt h1{font-size:min(27px,7.2vw)!important}
 html.spatial .ev .gact .sbtn.sm[aria-label]{width:38px!important;min-width:38px;flex:none}
+.locpts[hidden]{display:none}
+#adGroupsN:not(:empty)::before{content:" · "}
+/* log sheet: each action gets its colour */
+html.spatial .lsgrid button svg{width:30px;height:30px;padding:6px;border-radius:10px;stroke:#fff!important;background:linear-gradient(150deg,var(--c1),var(--c2));box-shadow:0 6px 14px -6px var(--c2),inset 0 1px 0 rgba(255,255,255,.35);box-sizing:content-box}
+html.spatial .lsgrid button:nth-child(1){--c1:#5ee08a;--c2:#30d158}
+html.spatial .lsgrid button:nth-child(2){--c1:#7ae3d4;--c2:#30b0c7}
+html.spatial .lsgrid button:nth-child(3){--c1:#5ac8fa;--c2:#0a84ff}
+html.spatial .lsgrid button:nth-child(4){--c1:#a5a3ff;--c2:#5e5ce6}
+html.spatial .lsgrid button:nth-child(5){--c1:#9be15d;--c2:#34c759}
+html.spatial .lsgrid button:nth-child(6){--c1:#ffc15e;--c2:#ff9f0a}
+html.spatial .lsgrid button:nth-child(7){--c1:#c8a27a;--c2:#a2845e}
+html.spatial .lsgrid button:nth-child(8){--c1:#64d2ff;--c2:#409cff}
+html.spatial .lsgrid button:nth-child(9){--c1:#ff8a7a;--c2:#ff453a}
+html.spatial .lsgrid button:nth-child(10){--c1:#d39bff;--c2:#bf5af2}
+html.spatial .lsgrid button:nth-child(11){--c1:#ffe066;--c2:#ffcc00}
+html.spatial .lsgrid button:nth-child(12){--c1:#ff7a8f;--c2:#ff375f}
