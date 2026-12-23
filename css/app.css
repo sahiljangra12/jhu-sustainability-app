@@ -3928,3 +3928,137 @@ html.spatial:not(.wide) .glassbg::after{background:linear-gradient(180deg,rgba(6
 html.spatial:not(.wide) .adq>*,html.spatial:not(.wide) .adnear,html.spatial:not(.wide) .adstat,html.spatial:not(.wide) .adgrp,html.spatial:not(.wide) .adnews{background:rgba(24,28,36,.58);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%)}
 html.spatial:not(.wide) .adsec h3,html.spatial:not(.wide) .adsec a,html.spatial:not(.wide) .adlink{text-shadow:0 1px 10px rgba(0,0,0,.7),0 0 2px rgba(0,0,0,.5)}
 html.spatial:not(.wide) .apphead{background:rgba(14,17,22,.5)}
+
+/* =========================================================
+   Design v2 — Apple-grade type, color, motion and settings
+   ========================================================= */
+@font-face{font-family:"InterVar";src:url(../fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+html.spatial{
+ --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","InterVar",system-ui,sans-serif;
+ --disp:-apple-system,BlinkMacSystemFont,"SF Pro Display","InterVar",system-ui,sans-serif;
+ --leaf:#30d158;--sky:#64d2ff;--gold:#ffd60a;--orange:#ff9f0a;--red:#ff453a;--purple:#bf5af2;
+ --faint:rgba(235,235,245,.6);--l3:rgba(235,235,245,.32);
+ --spring:cubic-bezier(.34,1.4,.64,1);--ease:cubic-bezier(.2,.8,.2,1);
+ font-feature-settings:"cv11","ss01","ss03";-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+html.spatial body{font-family:var(--sans);letter-spacing:-.011em}
+html.spatial :is(.kv,.adstat b,.adweek b,.evd b,#adWxT,.rkv,.bignum){font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+/* headings: sentence case, bold, tight */
+html.spatial :is(h1,h2,h3,.ahtxt h1,.bsh h2){text-transform:none;letter-spacing:-.022em;font-family:var(--disp)}
+html.spatial h2{font-weight:700}
+html.spatial h3{font-weight:650;letter-spacing:-.015em}
+html.spatial .ahtxt h1{font-weight:800!important;letter-spacing:-.03em}
+/* small captions stay uppercase but quiet, like iOS section footnotes */
+html.spatial :is(.kick,.crumb,.lbl,.evk,.grp .gmeta,.ahtxt small,.adweek small,.adgrp small,.evd span,.dt th,#yoy td[data-l]::before,.sthd){font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.045em;color:var(--faint);letter-spacing:.045em!important}
+html.spatial .ahtxt small{font-size:12.5px;letter-spacing:.01em!important;text-transform:none}
+/* controls: sentence case like iOS */
+html.spatial :is(.sbtn,.btn,.toggle button,.seg button,.qsel button,.filt button,.chips button,.quick button,.op,.chip,.pchips button,.dl a,.more,.arrow,.maplock,.install b,.lsgrid span,.toast,.fsrc summary,.priv b,.bandin span){text-transform:none!important;letter-spacing:-.005em!important;font-family:var(--sans);font-weight:600}
+html.spatial .sbtn{font-size:15px;border-radius:999px}
+html.spatial :is(.chip,.pchips button,.toggle button,.seg button,.filt button,.chips button,.quick button,.op){font-size:13.5px}
+html.spatial .lsgrid span{font-size:13.5px}
+html.spatial:not(.wide) .appbar a,html.spatial:not(.wide) .appbar a span{text-transform:none!important;letter-spacing:0!important;font:500 10.5px/1 var(--sans)!important}
+html.spatial .toast{font-size:14.5px;border-radius:999px}
+/* press feel: springy scale on touch/click */
+html.spatial :is(.adq>*,.adnear,.adstat,.adgrp,.extile,.sbtn,.ahbtn,.ahback,.chip,.pchip,.pchips button,.fab,.appbar a,.lsgrid button,.strow,.adwx,.ev,.near){transition:transform .45s var(--spring),background .2s,box-shadow .25s,color .2s}
+html.spatial :is(.adq>*,.adnear,.adstat,.adgrp,.extile,.sbtn,.ahbtn,.ahback,.chip,.pchips button,.appbar a,.lsgrid button,.adwx,.ev,.near):active{transform:scale(.955);transition-duration:.12s}
+html.spatial .fab:active{transform:scale(.9);transition-duration:.12s}
+html.spatial :is(.strow):active{background:rgba(255,255,255,.08)}
+/* page transitions — phones use View Transitions, windows animate in place */
+html:not(.wide) .view.on{view-transition-name:page}
+html:not(.wide) .appbar{view-transition-name:tabs}
+html:not(.wide) .apphead{view-transition-name:head}
+::view-transition-group(page){animation:none}
+::view-transition-old(page),::view-transition-new(page){height:auto;width:100%;object-fit:none;object-position:top;animation-duration:.46s;animation-timing-function:var(--ease,ease);animation-fill-mode:both}
+::view-transition-old(head),::view-transition-new(head){animation-duration:.3s}
+html[data-nav] .view.on{animation:none}
+html[data-nav=push]::view-transition-new(page){animation-name:vtInR}
+html[data-nav=push]::view-transition-old(page){animation-name:vtOutL}
+html[data-nav=pop]::view-transition-new(page){animation-name:vtInL}
+html[data-nav=pop]::view-transition-old(page){animation-name:vtOutR}
+html[data-nav=right]::view-transition-new(page){animation-name:vtInRs}
+html[data-nav=right]::view-transition-old(page){animation-name:vtFade}
+html[data-nav=left]::view-transition-new(page){animation-name:vtInLs}
+html[data-nav=left]::view-transition-old(page){animation-name:vtFade}
+@keyframes vtInR{from{transform:translateX(42%);opacity:0}}
+@keyframes vtOutL{to{transform:translateX(-18%) scale(.97);opacity:0;filter:brightness(.6)}}
+@keyframes vtInL{from{transform:translateX(-24%) scale(.97);opacity:0}}
+@keyframes vtOutR{to{transform:translateX(40%);opacity:0}}
+@keyframes vtInRs{from{transform:translateX(36px) scale(.99);opacity:0}}
+@keyframes vtInLs{from{transform:translateX(-36px) scale(.99);opacity:0}}
+@keyframes vtFade{to{opacity:0;transform:scale(.985)}}
+html.wide[data-nav=push] .view.on{animation:wInR .5s var(--ease) both}
+html.wide[data-nav=pop] .view.on{animation:wInL .5s var(--ease) both}
+html.wide[data-nav=right] .view.on{animation:wInRs .45s var(--ease) both}
+html.wide[data-nav=left] .view.on{animation:wInLs .45s var(--ease) both}
+@keyframes wInR{from{opacity:0;transform:translateX(48px) scale(.985);filter:blur(6px)}}
+@keyframes wInL{from{opacity:0;transform:translateX(-48px) scale(.985);filter:blur(6px)}}
+@keyframes wInRs{from{opacity:0;transform:translateY(10px) scale(.985)}}
+@keyframes wInLs{from{opacity:0;transform:translateY(10px) scale(.985)}}
+/* staggered arrival of the Today cards */
+html.spatial .view.on .apphome>*{animation:rise .7s var(--ease) both}
+html.spatial .view.on .apphome>*:nth-child(2){animation-delay:.05s}
+html.spatial .view.on .apphome>*:nth-child(3){animation-delay:.1s}
+html.spatial .view.on .apphome>*:nth-child(4){animation-delay:.14s}
+html.spatial .view.on .apphome>*:nth-child(5){animation-delay:.18s}
+html.spatial .view.on .apphome>*:nth-child(n+6){animation-delay:.22s}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.985)}}
+/* hero photo breathes slowly */
+html.spatial .adhero>img{animation:kb 28s ease-in-out infinite alternate;transform-origin:60% 40%}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.1) translate(-1.2%,-.8%)}}
+/* light follows the time of day */
+html.spatial .glassbg::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:soft-light;transition:background 2s}
+html[data-tod=dawn] .glassbg::before{background:linear-gradient(180deg,rgba(255,176,130,.55),rgba(255,214,170,.15))}
+html[data-tod=day] .glassbg::before{background:linear-gradient(180deg,rgba(170,215,255,.25),transparent 60%)}
+html[data-tod=dusk] .glassbg::before{background:linear-gradient(180deg,rgba(255,120,80,.6),rgba(140,70,160,.35))}
+html[data-tod=night] .glassbg::before{background:linear-gradient(180deg,rgba(30,60,140,.75),rgba(10,20,60,.6))}
+html[data-tod=night].spatial .glassbg img{filter:saturate(.85) brightness(.55)}
+/* launch */
+.launch{display:none}
+html.launching .launch{display:grid;position:fixed;inset:0;z-index:200;place-items:center;align-content:center;gap:14px;background:radial-gradient(60% 50% at 50% 45%,#0f1a14,#05070a 70%);transition:opacity .6s var(--ease)}
+.launch img{width:96px;height:96px;filter:drop-shadow(0 12px 30px rgba(48,209,88,.35));animation:lj .8s var(--spring) both}
+.launch b{font:700 22px/1 var(--disp);letter-spacing:-.02em;color:#fff;opacity:0;animation:lt .6s .15s var(--ease) both}
+@keyframes lj{from{transform:scale(.6);opacity:0;filter:blur(10px)}}
+@keyframes lt{to{opacity:1}}
+html.launched .launch{opacity:0;pointer-events:none}
+html.launched .launch img{transform:scale(1.35);transition:transform .6s var(--ease)}
+/* reduce motion and larger text */
+html.calm *,html.calm *::before,html.calm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+html.big .main,html.big .bsheet{zoom:1.1}
+/* header avatar button only on Today; share elsewhere */
+#ahMe{display:none}
+html.app body.home #ahMe{display:grid}
+html.app body.home #ahShare{display:none}
+/* ---------- Settings sheet, iOS grouped style ---------- */
+#settings{padding-bottom:30px}
+.stme{display:flex;align-items:center;gap:16px;padding:16px;margin:6px 0 4px;border-radius:22px;background:rgba(255,255,255,.07);box-shadow:var(--spec)}
+.stme img{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 40% 35%,rgba(48,209,88,.35),rgba(48,209,88,.06));padding:6px}
+.stme b{display:block;font:700 19px/1.2 var(--disp);letter-spacing:-.02em;color:#fff}
+.stme span{display:block;font-size:13.5px;color:var(--faint);margin-top:3px}
+.sthd{margin:22px 0 7px 16px;text-transform:uppercase}
+.stfoot{margin:8px 16px 0;font-size:12.5px;line-height:1.45;color:var(--faint)}
+.stgrp{border-radius:18px;overflow:hidden;background:rgba(255,255,255,.07);box-shadow:var(--spec)}
+.strow{display:flex;align-items:center;gap:13px;width:100%;min-height:52px;padding:8px 16px;border:0;background:none;color:#fff;font:500 16px/1.25 var(--sans);letter-spacing:-.01em;text-align:left;text-decoration:none;cursor:pointer;position:relative}
+.strow+.strow::before{content:"";position:absolute;top:0;left:60px;right:0;height:1px;background:rgba(255,255,255,.09)}
+.strow>i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--c);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.strow>i svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.strow>span{flex:1;min-width:0}
+.strow em{font-style:normal;color:var(--faint);font-size:15px;white-space:nowrap;max-width:44%;overflow:hidden;text-overflow:ellipsis}
+.strow s{text-decoration:none;color:var(--l3);font-size:22px;line-height:1;margin-left:-2px}
+.strow.danger span{color:var(--red)}
+.strow[disabled]{opacity:.4;cursor:default}
+@media(hover:hover){.strow:hover{background:rgba(255,255,255,.05)}}
+/* iOS switch */
+.tg{appearance:none;-webkit-appearance:none;flex:none;width:51px;height:31px;border-radius:31px;background:rgba(120,120,128,.36);position:relative;cursor:pointer;transition:background .25s;margin:0}
+.tg::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.25),0 1px 1px rgba(0,0,0,.16);transition:transform .35s var(--spring)}
+.tg:checked{background:#30d158}
+.tg:checked::after{transform:translateX(20px)}
+.tg:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.stseg{display:flex;padding:2px;border-radius:9px;background:rgba(118,118,128,.24)}
+.stseg button{border:0;background:none;color:#fff;font:600 13px/1 var(--sans);padding:7px 12px;border-radius:7px;cursor:pointer}
+.stseg button[aria-pressed=true]{background:rgba(255,255,255,.22);box-shadow:0 3px 8px rgba(0,0,0,.2)}
+html.spatial .ev .gact{flex-wrap:wrap;gap:8px}
+html.spatial .ev .gact .sbtn.sm{padding:0 13px!important;min-height:36px;font-size:14px!important;white-space:nowrap;gap:5px}
+html.spatial .ev .gact .sbtn.sm[aria-label]{padding:0!important;width:38px;justify-content:center}
+@media(min-width:380px){html.spatial .ev .gact{flex-wrap:nowrap}}
+html.spatial .bar .lab{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+html.spatial .bar .lab span{flex:1;min-width:0}
+html.spatial .bar .lab b{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}

@@ -6,7 +6,10 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fmt=(n,d=0)=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
 const C=window.GREENJAY_CONFIG||{},GJ=window.GJ,MIN=C.MIN_PARTICIPANTS||3;
 const jget=async(u,ms=12000)=>{const ac=new AbortController();const t=setTimeout(()=>ac.abort(),ms);try{const r=await fetch(u,{signal:ac.signal,cache:'no-cache'});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}};
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PREF_KEY='greenjay.prefs';let P={loc:false,tod:true,calm:false,hap:true,text:0};try{Object.assign(P,JSON.parse(localStorage.getItem(PREF_KEY)||'{}'))}catch(e){}
+function savePrefs(){try{localStorage.setItem(PREF_KEY,JSON.stringify(P))}catch(e){}}
+let reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||P.calm;
+function buzz(ms){if(P.hap&&navigator.vibrate)try{navigator.vibrate(ms||8)}catch(e){}}
 
 /* ---------- toast + confetti ---------- */
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
@@ -75,8 +78,21 @@ const PAGES={home:['Dashboard','Overview','Campus progress, live conditions and 
  involved:['Take action','Get involved','Join a green group in one tap, find events coming up, and get internships, grants and the newsletter.'],
  office:['For the Office','Office & widgets','What Green Jays offers the JHU Office of Climate & Sustainability: how it runs itself, widgets for every building and school, privacy, and how to launch.']};
 let current='';
+const TABORD=['home','live','involved','tracker'];
 function route(){
+ const want=location.hash.slice(1)||'home';
+ if(want==='settings'){history.replaceState(null,'',location.pathname+location.search+'#'+(current||'home'));openSettings();if(current)return}
+ const target=VIEWS.includes(want)?want:((document.getElementById(want)||{}).closest?.('.view')?.id.slice(2)||'home');
+ const R=document.documentElement;
+ if(!current||target===current||reduce||want==='log'){doRoute();return}
+ const a=TABORD.indexOf(current),b=TABORD.indexOf(target);
+ R.dataset.nav=(a>-1&&b>-1)?(b>a?'right':'left'):(b>-1?'pop':'push');
+ if(document.startViewTransition&&!R.classList.contains('wide')){const t=document.startViewTransition(doRoute);t.finished.finally(()=>{delete R.dataset.nav});return}
+ doRoute();clearTimeout(route.t);route.t=setTimeout(()=>{delete R.dataset.nav},600);
+}
+function doRoute(){
  let h=location.hash.slice(1)||'home',anchor=null;
+ if(h==='settings')h=current||'home';
  if(h==='log'){history.replaceState(null,'',location.pathname+location.search+'#'+(current||'home'));openLog();if(current)return;h='home'}
  if(!VIEWS.includes(h)){const el=document.getElementById(h);const v=el&&el.closest('.view');if(v){anchor=el;h=v.id.slice(2)}else h='home'}
  const view=$('#v-'+h);
@@ -468,7 +484,7 @@ const kgOf=e=>e.k==='trip'?tripAvoid(e.mode,e.mi):e.k==='meal'?mealAvoid(e.p):0;
 function openLog(){if(!S.building){openSetup(1);return}
  $('#lsBuilding').textContent=S.building;
  $('#lsGrid').innerHTML=lsItems().map((it,i)=>{const kg=kgOf(it[2]);return `<button type="button" data-i="${i}"><svg viewBox="0 0 24 24">${IC[it[1]]}</svg><span>${it[0]}</span><small class="${kg?'':'hb'}">${kg?'−'+kg.toFixed(2)+' kg':'habit'}</small></button>`}).join('');
- $$('#lsGrid button').forEach(b=>b.addEventListener('click',()=>{const it=lsItems()[+b.dataset.i];const e={...it[2]};e.kg=kgOf(e);log(e,it[0]+(e.kg?' · '+e.kg.toFixed(2)+' kg avoided':' · logged'));if(navigator.vibrate)navigator.vibrate(12);closeSheets()}));
+ $$('#lsGrid button').forEach(b=>b.addEventListener('click',()=>{const it=lsItems()[+b.dataset.i];const e={...it[2]};e.kg=kgOf(e);log(e,it[0]+(e.kg?' · '+e.kg.toFixed(2)+' kg avoided':' · logged'));buzz(12);closeSheets()}));
  const on=S.routines.filter(r=>r.on).length;$('#lsRoutine').textContent=on?`${on} routine${on>1?'s':''} log${on>1?'':'s'} automatically every day. Trips use your usual ${usualMi()} mi.`:'Tip: set up routines once and your usual week logs itself.';
  openSheet($('#logSheet'))}
 $('#fab').addEventListener('click',openLog);
@@ -608,6 +624,7 @@ function appHead(h){const pg=PAGES[h]||['',''];const home=h==='home';
 $('#ahBack').addEventListener('click',()=>{if(history.length>1)history.back();else location.hash='#home'});
 $('#ahExplore').addEventListener('click',()=>openSheet($('#explore')));
 $$('#explore .extile').forEach(a=>a.addEventListener('click',()=>closeSheets()));
+$$('.appbar a,.fab,.adq>*').forEach(a=>a.addEventListener('click',()=>buzz(6)));
 $('#ahShare').addEventListener('click',async()=>{const u=location.href.split('?')[0];try{if(navigator.share){await navigator.share({title:document.title,url:u});return}await navigator.clipboard.writeText(u);toast('Link copied')}catch(e){}});
 addEventListener('scroll',()=>$('#apphead').classList.toggle('sc',scrollY>8),{passive:true});
 $('.main').addEventListener('scroll',e=>$('#apphead').classList.toggle('sc',e.target.scrollTop>8),{passive:true});
@@ -653,4 +670,58 @@ route();
  refreshTotals();
 })();
 loadWeather();setInterval(loadWeather,15*60000);
+
+/* ---------- Settings ---------- */
+function openSettings(){fillSettings();openSheet($('#settings'))}
+function fillSettings(){
+ $('#stBld').textContent=S.building||'Choose your building';
+ $('#stBldV').textContent=S.building?(S.dept||''):'Choose';
+ const n=(S.routines||[]).length;$('#stRtV').textContent=n?n+' on':'Off';
+ $('#stLoc').checked=!!P.loc;$('#stTod').checked=P.tod!==false;$('#stCalm').checked=!!P.calm;$('#stHap').checked=P.hap!==false;
+ $$('#stText button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===(P.text||0))));
+ $$('#settings [data-st="erase"]').forEach(b=>b.disabled=!S.entries.length&&!S.building)}
+$('#ahMe').addEventListener('click',()=>{buzz(6);openSettings()});
+$('#settings').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;const k=b.dataset.st;
+ if(k==='bld')openSetup(1);
+ else if(k==='rout')openSetup(2);
+ else if(k==='export'){if(!S.entries.length){toast('Nothing logged yet');return}
+  const cols=['date','time','kind','detail','miles','kg_co2e_avoided','building','school','logged_by'];const q=v=>{v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const rows=S.entries.map(x=>{const d=new Date(x.t||x.ts||Date.now()),p=n=>String(n).padStart(2,'0');return[d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()),p(d.getHours())+':'+p(d.getMinutes()),x.k||'',x.mode||x.h||x.p||x.what||'',x.mi??'',x.kg!=null?(+x.kg).toFixed(2):'',x.building||'',x.dept||'',x.auto?'routine':'you']});
+  const blob=new Blob([[cols.join(','),...rows.map(r=>r.map(q).join(','))].join('\n')],{type:'text/csv'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='green-jays-log.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Log exported')}
+ else if(k==='erase'){if(!confirm('Erase your log, building, routines and settings on this device? This cannot be undone.'))return;
+  try{localStorage.removeItem('greenjay.v1');localStorage.removeItem(PREF_KEY);sessionStorage.clear()}catch(e){}location.hash='#home';location.reload()}});
+function setPref(k,v){P[k]=v;savePrefs();applyPrefs();buzz(5)}
+function applyPrefs(){const R=document.documentElement;
+ R.classList.toggle('calm',!!P.calm);R.classList.toggle('big',!!P.text);
+ reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||!!P.calm;tod()}
+$('#stLoc').addEventListener('change',e=>{setPref('loc',e.target.checked);if(e.target.checked&&typeof locate==='function')locate(false);else if(typeof here!=='undefined'){here=null;try{sessionStorage.removeItem('gj.here')}catch(_){}$('#nearMe').classList.remove('on');fillFrom();drawNear();drawNearHome()}});
+$('#stTod').addEventListener('change',e=>setPref('tod',e.target.checked));
+$('#stCalm').addEventListener('change',e=>setPref('calm',e.target.checked));
+$('#stHap').addEventListener('change',e=>{P.hap=e.target.checked;savePrefs();buzz(10)});
+$('#stText').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setPref('text',+b.dataset.v);fillSettings();setTimeout(drawCharts,200)});
+GJ.on('change',()=>{if(!$('#settings').hidden)fillSettings()});
+if(P.loc&&typeof locate==='function')locate(true);
+
+/* ---------- light that follows the time of day (Baltimore time) ---------- */
+function tod(){const R=document.documentElement;if(P.tod===false){delete R.dataset.tod;return}
+ const hr=+new Intl.DateTimeFormat('en-US',{hour:'numeric',hour12:false,timeZone:'America/New_York'}).format(new Date())%24;
+ R.dataset.tod=hr>=5&&hr<8?'dawn':hr>=8&&hr<17?'day':hr>=17&&hr<20?'dusk':'night'}
+tod();setInterval(tod,10*60*1000);
+
+/* ---------- numbers that count up when they come into view ---------- */
+(()=>{if(reduce||!('IntersectionObserver' in window))return;
+ const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;io.unobserve(en.target);const el=en.target;
+  const node=[...el.childNodes].find(n=>n.nodeType===3&&/\d/.test(n.nodeValue));if(!node)return;
+  const m=node.nodeValue.match(/^([^\d−-]*)([−-]?)([\d,]*\.?\d+)(.*)$/);if(!m)return;
+  const end=parseFloat(m[3].replace(/,/g,'')),dec=(m[3].split('.')[1]||'').length,comma=m[3].includes(','),t0=performance.now(),D=900;
+  const fmt=v=>{let x=v.toFixed(dec);if(comma)x=Number(x).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});return m[1]+m[2]+x+m[4]};
+  (function step(t){const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,4);node.nodeValue=fmt(end*e);if(k<1)requestAnimationFrame(step);else node.nodeValue=m[0]})(t0)}),{threshold:.6});
+ $$('.kv,.adstat b').forEach(el=>{if(!el.id)io.observe(el)})})();
+
+/* ---------- launch ---------- */
+(()=>{const R=document.documentElement,L=$('#launch');if(!R.classList.contains('launching')){L&&L.remove();return}
+ try{sessionStorage.setItem('gj.l','1')}catch(e){}
+ const go=()=>{R.classList.add('launched');setTimeout(()=>{R.classList.remove('launching','launched');L&&L.remove()},700)};
+ if(reduce)return go();setTimeout(go,520)})();
 }
