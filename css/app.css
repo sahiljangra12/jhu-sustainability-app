@@ -4148,3 +4148,74 @@ html.spatial .exgrid .extile:nth-child(10n+9){--c1:#64d2ff;--c2:#409cff}
 html.spatial .exgrid .extile:nth-child(10n){--c1:#ff8a7a;--c2:#ff453a}
 html.spatial .exgrid .extile:last-child{--c1:#aeaeb2;--c2:#636366}
 html.spatial .adweek{background:linear-gradient(135deg,rgba(48,209,88,.16),rgba(48,209,88,.03) 55%),rgba(24,28,36,.55)!important}
+
+/* =========================================================
+   Colour throughout: every page has its own accent
+   ========================================================= */
+body{--acc:#30d158;--accink:#fff}
+body[data-page=home]{--acc:#30d158}
+body[data-page=live]{--acc:#0a84ff}
+body[data-page=involved]{--acc:#ff375f}
+body[data-page=tracker]{--acc:#ff9f0a;--accink:#1a1000}
+body[data-page=footprint]{--acc:#ff6b4a}
+body[data-page=waste]{--acc:#30b0c7}
+body[data-page=buildings]{--acc:#bf5af2}
+body[data-page=guide]{--acc:#ffcc00;--accink:#1a1400}
+body[data-page=reports]{--acc:#5e5ce6}
+body[data-page=office]{--acc:#64d2ff;--accink:#00131d}
+/* header picks up the page colour */
+html.spatial .ahtxt small{color:var(--acc)!important;transition:color .4s}
+html.spatial .ahback{color:var(--acc)}
+html.spatial .apphead::after{content:"";position:absolute;left:0;right:0;top:0;height:120%;pointer-events:none;z-index:-1;background:radial-gradient(70% 100% at 15% 0%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 70%);opacity:.9;transition:background .5s}
+html.wide .apphead::after{border-radius:44px 44px 0 0}
+/* captions and card glows */
+html.spatial .view :is(.lbl,.kick,.evk,.crumb):not(.hop){color:color-mix(in srgb,var(--acc) 82%,#fff)!important}
+html.spatial .view .g:not(.g .g),html.spatial .view .adcard{background-image:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--acc) 13%,transparent),transparent 55%)!important}
+html.spatial .view .g.kpi:nth-child(3n+2){--acc2:#0a84ff}
+/* selected chips, toggles and filters in the page colour */
+html.spatial .view :is(.toggle,.seg,.filt,.qsel,.chips) button[aria-pressed=true],html.spatial .view :is(.toggle,.seg,.filt,.qsel,.chips) button.on{background:var(--acc)!important;color:var(--accink)!important;box-shadow:0 6px 16px -8px var(--acc)}
+html.spatial .view .pchips button[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--acc)}
+html.spatial .view .sbtn:not(.ghost):not(.join){background:var(--acc);color:var(--accink);border-color:transparent}
+html.spatial .view .more,html.spatial .view .arrow,html.spatial .adsec a{color:color-mix(in srgb,var(--acc) 85%,#fff)}
+/* tab bar: each tab has its own colour */
+.appbar a[href="#home"]{--t:#30d158}.appbar a[href="#live"]{--t:#0a84ff}.appbar a[href="#involved"]{--t:#ff375f}.appbar a[href="#tracker"]{--t:#ff9f0a}
+html.spatial .appbar a[aria-current]{color:var(--t)!important}
+html.spatial:not(.wide) .appbar a[aria-current] svg{filter:drop-shadow(0 0 8px color-mix(in srgb,var(--t) 70%,transparent))}
+html.wide .appbar a[aria-current]{background:color-mix(in srgb,var(--t) 22%,transparent)!important}
+/* the fab breathes */
+html.spatial .fab{animation:breathe 3.6s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:0 8px 30px rgba(48,209,88,.6),0 0 0 6px rgba(48,209,88,.08),inset 0 1px 0 rgba(255,255,255,.45)}}
+html.spatial .fab svg{transition:transform .5s var(--spring)}
+html.spatial .fab:hover svg,html.spatial .fab:active svg{transform:rotate(90deg)}
+/* ---------- icon animation ---------- */
+svg.draw :is(path,circle,rect,line,polyline,polygon,ellipse){stroke-dasharray:1;stroke-dashoffset:1;animation:idraw .75s cubic-bezier(.65,0,.35,1) var(--dd,0ms) forwards}
+@keyframes idraw{to{stroke-dashoffset:0}}
+svg.pop{animation:ipop .55s var(--spring)}
+@keyframes ipop{0%{transform:scale(.7)}55%{transform:scale(1.18) translateY(-2px)}100%{transform:none}}
+.boing{animation:boing .6s var(--spring)}
+@keyframes boing{0%{transform:scale(.8) rotate(-8deg)}60%{transform:scale(1.12) rotate(4deg)}100%{transform:none}}
+/* quick actions: each icon has its own move */
+html.spatial .adq>* svg{transition:transform .5s var(--spring);transform-origin:50% 50%}
+html.spatial .adq>:nth-child(1):is(:hover,:active) svg{transform:rotate(90deg) scale(1.1)}
+html.spatial .adq>:nth-child(2):is(:hover,:active) svg{animation:wobble .7s ease}
+html.spatial .adq>:nth-child(3):is(:hover,:active) svg{animation:shake .6s ease}
+html.spatial .adq>:nth-child(4):is(:hover,:active) svg{animation:hop .6s var(--spring)}
+@keyframes wobble{25%{transform:translate(-2px,-1px) rotate(-12deg)}50%{transform:translate(2px,1px) rotate(8deg)}75%{transform:rotate(-4deg)}}
+@keyframes shake{20%{transform:rotate(-14deg)}40%{transform:rotate(11deg)}60%{transform:rotate(-7deg)}80%{transform:rotate(3deg)}}
+@keyframes hop{40%{transform:translateY(-5px) scale(1.08)}70%{transform:translateY(1px) scale(.97)}}
+/* explore tiles and near cards lift their icon */
+html.spatial .extile>span,html.spatial .adnear .pin{transition:transform .5s var(--spring)}
+html.spatial .extile:is(:hover,:active)>span{transform:translateY(-3px) rotate(-6deg) scale(1.08)}
+html.spatial .adnear:is(:hover,:active) .pin{transform:translateY(-3px) scale(1.1)}
+html.spatial .locbtn:hover svg{animation:fly .7s var(--ease)}
+@keyframes fly{40%{transform:translate(4px,-4px);opacity:0}41%{transform:translate(-4px,4px);opacity:0}100%{transform:none;opacity:1}}
+/* progress bars fill with a soft shine */
+html.spatial .adstat i{position:relative;overflow:hidden}
+html.spatial .adstat i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-100%);animation:shine 3.2s 1s ease-in-out infinite}
+@keyframes shine{60%,100%{transform:translateX(100%)}}
+html.calm .fab,html.calm .adstat i::after{animation:none!important}
+
+html.spatial:not(.wide) .ahtxt h1{font-size:min(32px,8.4vw)!important}
+.ahrow h1{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.spatial:not(.wide) body:not(.home) .ahtxt h1{font-size:min(27px,7.2vw)!important}
+html.spatial .ev .gact .sbtn.sm[aria-label]{width:38px!important;min-width:38px;flex:none}

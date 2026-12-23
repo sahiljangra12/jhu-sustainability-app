@@ -99,7 +99,7 @@ function doRoute(){
  $$('.view').forEach(v=>v.classList.toggle('on',v===view));
  $$('.nlinks a,.menu a,.appbar a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  const pg=PAGES[h];$('#pbCrumb').textContent=pg[0];$('#pbTitle').textContent=pg[1];$('#pbSub').textContent=pg[2];document.title=pg[1]+' · Green Jays — JHU Sustainability';
- document.body.classList.toggle('home',h==='home');setPageImg(h);
+ document.body.classList.toggle('home',h==='home');document.body.dataset.page=h;setPageImg(h);if(typeof drawIcons==='function')drawIcons(view);
  reveal(view);reveal($('footer'));
  if(anchor)setTimeout(()=>anchor.scrollIntoView({behavior:'smooth',block:'start'}),80);else if(current!==h){window.scrollTo(0,0);const mn=$('.main');if(mn)mn.scrollTop=0}
  current=h;navState();if(typeof appHead==='function')appHead(h);
@@ -619,7 +619,7 @@ const KICK={live:'Weather · map · news',involved:'Groups and events',tracker:'
 function greet(){const h=new Date().getHours();return h<5?'Good night':h<12?'Good morning':h<17?'Good afternoon':'Good evening'}
 function appHead(h){const pg=PAGES[h]||['',''];const home=h==='home';
  $('#ahKick').textContent=home?greet()+(S.building?' · '+S.building:''):(KICK[h]||pg[0]);
- $('#ahTitle').textContent=home?'Today':h==='live'?'Map':pg[1];
+ $('#ahTitle').textContent=home?'Today':({live:'Map',waste:'Waste & food',footprint:'Emissions',reports:'Reports',office:'For the Office'})[h]||pg[1];
  $('#ahBack').hidden=TABS.includes(h);$('#ahNow').hidden=!home;nowTick()}
 $('#ahBack').addEventListener('click',()=>{if(history.length>1)history.back();else location.hash='#home'});
 $('#ahExplore').addEventListener('click',()=>openSheet($('#explore')));
@@ -703,6 +703,15 @@ $('#stHap').addEventListener('change',e=>{P.hap=e.target.checked;savePrefs();buz
 $('#stText').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setPref('text',+b.dataset.v);fillSettings();setTimeout(drawCharts,200)});
 GJ.on('change',()=>{if(!$('#settings').hidden)fillSettings()});
 if(P.loc&&typeof locate==='function')locate(true);
+
+/* ---------- icons that draw themselves and react ---------- */
+var ICONSEL='.appbar svg,.adq svg,.extile svg,.strow>i svg,.ahbtn svg,.ahback svg,.lsgrid svg,.pin svg';
+function prepIcons(root){(root||document).querySelectorAll(ICONSEL).forEach(svg=>svg.querySelectorAll('path,circle,rect,line,polyline,polygon,ellipse').forEach(el=>{if(!el.hasAttribute('pathLength'))el.setAttribute('pathLength','1')}))}
+function drawIcons(root){if(reduce||!root)return;prepIcons(root);root.querySelectorAll('.adq svg,.extile svg,.strow>i svg,.lsgrid svg').forEach((svg,i)=>{svg.classList.remove('draw');void svg.getBoundingClientRect();svg.style.setProperty('--dd',(i%12)*45+'ms');svg.classList.add('draw')})}
+prepIcons();
+$$('.appbar a').forEach(a=>a.addEventListener('click',()=>{const s=a.querySelector('svg');if(!s||reduce)return;s.classList.remove('pop');void s.getBoundingClientRect();s.classList.add('pop')}));
+['explore','settings','logSheet'].forEach(id=>{const el=$('#'+id);if(el)new MutationObserver(()=>{if(!el.hidden)drawIcons(el)}).observe(el,{attributes:true,attributeFilter:['hidden']})});
+document.addEventListener('change',e=>{const r=e.target.closest('.strow');const i=r&&r.querySelector('i');if(!i||reduce)return;i.classList.remove('boing');void i.offsetWidth;i.classList.add('boing')});
 
 /* ---------- live date and temperature beside "Today" ---------- */
 var tempF=null;
