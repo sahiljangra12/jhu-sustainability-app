@@ -598,7 +598,7 @@ const NEARKINDS=['bin','recycle','compost','water','bikepark','fridge'];
 function drawNearHome(){const el=$('#adNear');if(!el||!PLACES.length)return;const o=origin();
  const cards=NEARKINDS.map(c=>{let best=null,bd=1e12;for(const p of PLACES){if(p.cat!==c)continue;const d=dist(o.pt,[p.lat,p.lon]);if(d<bd){bd=d;best=p}}return best&&bd<3200?{p:best,d:bd}:null}).filter(Boolean);
  el.innerHTML=cards.map(({p,d})=>`<button type="button" class="adnear" data-id="${esc(p.id)}">${pin(p.cat)}<b>${esc({bin:'Bin',recycle:'Recycling',compost:'Compost',water:'Water refill',bikepark:'Bike rack',fridge:'Free fridge'}[p.cat]||PC[p.cat][1])}</b><span>${d<322?Math.round(d*3.281/10)*10+' ft':(d/1609).toFixed(1)+' mi'} · ${Math.max(1,Math.round(d/80))} min</span><small>${esc(pName(p))}</small></button>`).join('')||'<p class="mute">Nothing mapped close by yet.</p>';
- $('#adNearFrom').textContent=o.kind==='gps'?'Near you':o.kind==='bld'?'Near '+o.label:'Near '+o.label+' campus';
+ $('#adNearFrom').textContent=o.kind==='gps'?'Near you':o.kind==='bld'?'Near '+o.label:'Near '+o.label;
  $('#adNearBtn').hidden=o.kind==='gps';
  $$('#adNear .adnear').forEach(b=>b.addEventListener('click',()=>focusPlace(b.dataset.id)))}
 function focusPlace(id){const p=PLACES.find(x=>x.id===id);if(!p)return;if(!pOn.has(p.cat)){pOn.add(p.cat);drawChips();drawPlaces()}location.hash='#mapCard';

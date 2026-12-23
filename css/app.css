@@ -4062,3 +4062,6 @@ html.spatial .ev .gact .sbtn.sm[aria-label]{padding:0!important;width:38px;justi
 html.spatial .bar .lab{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
 html.spatial .bar .lab span{flex:1;min-width:0}
 html.spatial .bar .lab b{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+html.spatial .adsec{gap:12px}
+html.spatial .adsec h3{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.spatial .adsec>:last-child{flex:none}
