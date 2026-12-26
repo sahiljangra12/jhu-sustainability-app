@@ -8,7 +8,7 @@ const DAYS = 7, MAX = 400;
 // Events clearly for another campus or for members only.
 const OTHER_CAMPUS = /\b(SAIS|Carey|Bloomberg School|Public Health|Peabody|Nursing|School of Medicine|SOM|APL|Bologna|Nanjing|Washington,? DC|D\.C\.)\b/i;
 const MEMBERS_ONLY = /\b(e-?board|executive board|officer meeting|chapter meeting|exec meeting|board meeting|members only|initiat)/i;
-const SKIP_TYPES = /practice|rehearsal|training/i;
+const SKIP_TYPES = /practice|rehearsal|training|invoice|payment/i;
 const FOOD = /\b(free food|pizza|snacks?|dinner|lunch|breakfast|brunch|refreshments|boba|bubble tea|donuts?|cookies|food (will be|is) (provided|served)|catered|dessert|ice cream|coffee and)\b/i;
 
 const unfold = s => s.replace(/\r\n/g, "\n").replace(/\n[ \t]/g, "");
