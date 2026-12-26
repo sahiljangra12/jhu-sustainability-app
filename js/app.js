@@ -20,7 +20,6 @@ function confetti(){if(reduce)return;const c=$('#fx'),x=c.getContext('2d');c.wid
  (function step(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.45;p.a+=.15;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++f<110)requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height)})()}
 
 /* ---------- photography (Wikimedia Commons, chris.rycroft) ---------- */
-function showPhoto(){}
 const FP=(f,w=1920)=>f.startsWith('campus/')?f+(w>1300?'-1600':'-800')+'.webp':'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width='+w;
 const PPH={campus:'campus/photos/quad-spring',classes:'campus/photos/gilman-tower',shuttles:'campus/photos/penn',food:'campus/photos/levering',whatson:'campus/photos/shriver',health:'campus/photos/north-gate',services:'campus/photos/maryland',places:'campus/photos/decker',safety:'campus/photos/quad-dusk',howto:'campus/photos/peabody-library',live:'Panorama_of_the_Keyser_Quad_from_the_steps_of_Gilman_Hall.jpg',buildings:'Panorama_of_buildings_on_the_Decker_Quad.jpg',tracker:'Gilman_Hall_and_the_Keyser_Quad.jpg',reports:'Clark_Hall_on_the_Decker_Quad.jpg',footprint:'Gilman_Hall_on_Keyser_Quad.jpg',waste:'Clark_Hall_on_the_Decker_Quad.jpg',guide:'Gilman_Hall_and_the_Keyser_Quad.jpg',office:'Gilman_Hall_on_Keyser_Quad.jpg',involved:'Panorama_of_the_Keyser_Quad_from_the_steps_of_Gilman_Hall.jpg'};
 function wireImg(im){if(!im)return;const ok=()=>im.classList.add('ok');im.addEventListener('load',ok);im.addEventListener('error',()=>{im.style.display='none'});if(im.complete&&im.naturalWidth)ok()}
@@ -696,6 +695,7 @@ function greet(){const h=new Date().getHours();return h<5?'Good night':h<12?'Goo
 function appHead(h){const pg=PAGES[h]||['',''];const home=h==='home';
  $('#ahKick').textContent=home?greet()+(S.building?' · '+S.building:''):(KICK[h]||pg[0]);
  $('#ahTitle').textContent=home?'Today':({places:'Directions',howto:'Guides',live:'Map',involved:'Community',tracker:'My impact',living:'Living Lab',ask:'Ask',insights:'Performance',data:'Data',waste:'Waste & food',footprint:'Emissions',reports:'Reports',office:'For the Office'})[h]||pg[1];
+ {const v=$('#v-'+h),t=v&&v.querySelector('h2,h3,h4');if(v&&!v.querySelector(':scope>h2.vh')&&!(t&&t.tagName==='H2')){const e=document.createElement('h2');e.className='vh';e.textContent=$('#ahTitle').textContent+': details';v.prepend(e)}}
  $('#ahBack').hidden=TABS.includes(h);$('#ahNow').hidden=!home;nowTick()}
 let hops=0;addEventListener('hashchange',()=>hops++);
 $('#ahBack').addEventListener('click',()=>{if(hops>0){hops-=2;history.back()}else location.hash=LIFE.includes(current)?'#campus':'#home'});

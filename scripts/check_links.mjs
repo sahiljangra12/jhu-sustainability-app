@@ -1,15 +1,15 @@
 // Checks every link in data.js, guides.js and hours.js and writes a Markdown report.
 // Run: node scripts/check_links.mjs   (exit code 1 if any link is broken)
-import { readFileSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 
-const files = ["campus/data.js", "campus/guides.js", "campus/hours.js"];
+const files = ["campus/data.js", "campus/guides.js", "campus/hours.js", "index.html", "privacy.html", "js/app.js", "js/shell.js", ...readdirSync("lab").map(f => "lab/" + f), "data/registry.json", "data/institutional.json"];
 const urls = new Map();
 for (const f of files) {
   const text = readFileSync(f, "utf8");
   for (const m of text.matchAll(/https?:\/\/[^\s"'`<>)\\]+/g)) {
     const u = m[0].replace(/[.,;]+$/, "");
     // Skip search/map helpers and app-store search pages: they are generated, not hand-written links.
-    if (/google\.com\/(maps|search)|play\.google\.com\/store\/search|apps\.apple\.com\/us\/search|\$\{/.test(u)) continue;
+    if (/google\.com\/(maps|search)|play\.google\.com\/store\/search|apps\.apple\.com\/us\/search|\$\{|w3\.org\/|supabase\.co|[?&=]$|\/api\/|\{/.test(u)) continue;
     if (!urls.has(u)) urls.set(u, f);
   }
 }

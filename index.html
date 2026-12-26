@@ -30,7 +30,7 @@
 <div class="stage" aria-hidden="true" id="stage"></div>
 
 <!-- navigation -->
-<div class="glassbg" aria-hidden="true"><img id="bgPhoto" alt="" decoding="async" referrerpolicy="no-referrer"></div>
+<div class="glassbg" aria-hidden="true"><img id="bgPhoto" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async" referrerpolicy="no-referrer"></div>
 <header class="apphead" id="apphead">
  <div class="ahrow">
   <button type="button" class="ahback" id="ahBack" aria-label="Back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -204,8 +204,8 @@
 <!-- bento system -->
 
 <main class="main" id="mainArea" tabindex="-1">
-<div class="appban" id="appBan" aria-hidden="true"><img id="appBanImg" alt="" decoding="async" referrerpolicy="no-referrer"><p id="appBanSub"></p></div>
-<div class="phero" id="phero"><img id="pheroImg" alt="" decoding="async" referrerpolicy="no-referrer"><div class="wrap pin"><p class="crumb" id="pbCrumb">Dashboard</p><h1 id="pbTitle">Overview</h1><p class="psub" id="pbSub"></p><div class="pbact"><span class="chip on" id="pbLive"><i></i><span>Live data</span></span><button type="button" class="sbtn sm" id="copyLink">Copy link</button></div></div></div>
+<div class="appban" id="appBan" aria-hidden="true"><img id="appBanImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async" referrerpolicy="no-referrer"><p id="appBanSub"></p></div>
+<div class="phero" id="phero"><img id="pheroImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async" referrerpolicy="no-referrer"><div class="wrap pin"><p class="crumb" id="pbCrumb">Dashboard</p><h1 id="pbTitle">Overview</h1><p class="psub" id="pbSub"></p><div class="pbact"><span class="chip on" id="pbLive"><i></i><span>Live data</span></span><button type="button" class="sbtn sm" id="copyLink">Copy link</button></div></div></div>
 
 <!-- ============ HOME ============ -->
 <section class="view" id="v-home" data-photo="0">
@@ -472,7 +472,7 @@
   <div class="ptabs" role="group" aria-label="Get involved" data-tabs="inv"><button type="button" data-pane="events" aria-pressed="true">Events</button><button type="button" data-pane="groups" aria-pressed="false">Groups</button><button type="button" data-pane="money" aria-pressed="false">Grants &amp; jobs</button></div>
   <div data-in="inv" data-p="events">
   <div class="g t s12 rv evwrap" id="eventsCard">
-   <div class="ph"><span class="lbl">Coming up <small id="evUpd">Office calendar</small></span>
+   <div class="ph"><h3 class="lbl">Coming up <small id="evUpd">Office calendar</small></h3>
     <div class="toggle" role="group" aria-label="Event type" id="evFilt"><button type="button" data-v="all" aria-pressed="true">All</button><button type="button" data-v="hop" aria-pressed="false">Hopkins</button><button type="button" data-v="com" aria-pressed="false">Community</button></div></div>
    <div class="evlist" id="events"></div>
    <div class="gact"><a class="sbtn sm ghost" href="https://sustainability.jhu.edu/events/" target="_blank" rel="noopener">Full calendar</a><a class="sbtn sm ghost" href="https://sustainability.jhu.edu/events/list/?ical=1">Add all to calendar</a><a class="sbtn sm ghost" href="https://jhu.campusgroups.com/events" target="_blank" rel="noopener">Hopkins Groups events</a></div>
@@ -630,11 +630,11 @@
       <div class="field"><label>Theme</label><div class="toggle" role="group" aria-label="Widget theme" id="wTheme"><button type="button" data-v="dark" aria-pressed="true">Dark</button><button type="button" data-v="light" aria-pressed="false">Light</button></div></div>
       <label for="wCode" class="lbl">Embed code</label>
       <textarea class="code" id="wCode" readonly></textarea>
-      <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="sbtn sm" id="wCopy">Copy embed code</button><a class="sbtn ghost sm" id="wOpen" target="_blank" rel="noopener">Open widget</a></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="sbtn sm" id="wCopy">Copy embed code</button><a class="sbtn ghost sm" id="wOpen" href="widget.html" target="_blank" rel="noopener">Open widget</a></div>
       <div style="border-top:1px solid var(--line2);padding-top:14px;display:grid;gap:10px">
        <span class="lbl">Lobby screen mode</span>
        <p class="mute" style="font-size:15px">Full-screen slides with goals, the leaderboard, live air quality and a QR code to join. Open it on any TV browser and leave it.</p>
-       <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="sbtn sm" id="dOpen" target="_blank" rel="noopener">Open lobby screen</a><button type="button" class="sbtn ghost sm" id="dCopy">Copy screen link</button></div>
+       <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="sbtn sm" id="dOpen" href="display.html" target="_blank" rel="noopener">Open lobby screen</a><button type="button" class="sbtn ghost sm" id="dCopy">Copy screen link</button></div>
       </div>
      </div>
      <div class="prev" id="wPrev"><iframe id="wFrame" title="Widget preview" loading="lazy"></iframe></div>

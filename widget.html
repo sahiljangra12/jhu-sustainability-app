@@ -55,6 +55,7 @@ body{font:14px/1.4 var(--sans);color:var(--fg);-webkit-font-smoothing:antialiase
 .goal b{color:var(--fg);font:600 15px var(--disp);letter-spacing:.04em}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<style>.gonly .mid{grid-template-columns:minmax(0,1fr)!important}</style>
 </head>
 <body>
 <div class="w" id="w" role="region" aria-label="Green Jays sustainability widget">
@@ -69,13 +70,13 @@ body{font:14px/1.4 var(--sans);color:var(--fg);-webkit-font-smoothing:antialiase
    <svg class="spark" id="spark" viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true"></svg>
    <div class="stats"><div><b id="s1">–</b><span id="s1l">people</span></div><div><b id="s2">–</b><span id="s2l">actions</span></div><div><b id="s3">–</b><span id="s3l">this week</span></div></div>
   </div>
-  <div class="goals" id="goals" aria-label="JHU climate goals">
+  <div class="goals" id="goals" role="group" aria-label="JHU climate goals">
    <div class="goal"><div><span>Emissions cut since 2008 · net zero by 2040</span><b>62%</b></div><div class="bar"><i style="width:0" data-w="62"></i><u style="left:calc(100% - 2px)"></u></div></div>
    <div class="goal"><div><span>Clean electricity · goal 100% by 2030</span><b>74%</b></div><div class="bar"><i style="width:0;background:var(--sky)" data-w="74"></i><u style="left:calc(100% - 2px)"></u></div></div>
    <div class="goal"><div><span>Waste diverted · goal 50% by 2030</span><b>37%</b></div><div class="bar"><i style="width:0;background:var(--gold)" data-w="37"></i><u style="left:50%"></u></div></div>
   </div>
  </div>
- <div class="foot"><span class="aq" id="aq">Homewood air · loading</span><a id="cta" target="_blank" rel="noopener">Log yours</a></div>
+ <div class="foot"><span class="aq" id="aq">Homewood air · loading</span><a id="cta" href="./#log" target="_blank" rel="noopener">Log yours</a></div>
 </div>
 <script src="js/config.js"></script>
 <script>
@@ -128,6 +129,6 @@ async function air(){try{const r=await fetch('https://air-quality-api.open-meteo
 load();air();setInterval(()=>{load();air()},10*60*1000);
 })();
 </script>
-<style>.gonly .mid{grid-template-columns:minmax(0,1fr)!important}</style>
+
 </body>
 </html>

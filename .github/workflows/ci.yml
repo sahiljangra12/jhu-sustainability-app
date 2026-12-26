@@ -1,0 +1,65 @@
+name: Tests
+# Runs on every change. Needs no secrets and writes nothing back. It does not deploy.
+on:
+  push:
+    branches: [main, green-jays-2.0]
+    paths-ignore: ["data/**", "reports/**", "**.md"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  core:
+    name: Calculations, database, data, code
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: npm ci
+      - run: node tests/unit.mjs
+      - run: node tests/db.mjs
+      - run: python tests/test_validate.py
+      - run: python scripts/validate_data.py
+      - run: npx eslint . --quiet
+      - run: npx html-validate index.html privacy.html widget.html display.html
+      - run: python grant/build.py --check
+      - name: Outside links (live, information only)
+        continue-on-error: true
+        run: node scripts/check_links.mjs
+  browser:
+    name: ${{ matrix.engine }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: { engine: [chromium, firefox, webkit] }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: npm ci && pip install playwright && playwright install --with-deps ${{ matrix.engine }}
+      - name: Existing features
+        if: always()
+        run: python tests/regression.py ${{ matrix.engine }} ph,sm,pad,dk
+      - name: New features
+        if: always()
+        run: python tests/features.py ${{ matrix.engine }}
+      - name: Offline and updates
+        if: always()
+        run: python tests/offline.py ${{ matrix.engine }}
+      - name: Every page, every size
+        if: always()
+        run: python tests/layout.py ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "results-${{ matrix.engine }}", path: "tests/out/*.json" }

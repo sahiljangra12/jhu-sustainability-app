@@ -190,3 +190,6 @@ html.light .evd span{color:var(--tx2)!important}html.light .kd.up{color:#0f6e4d}
 @media(max-width:359px){html .ahnow{display:none}html.app .kpi .kv,html.app .kpi .kv[style]{font-size:20px!important}.fx b{font-size:20px;overflow-wrap:anywhere}}
 html.light .dt .ch.up{color:#0f6e4d!important}html.light .dt .ch.down{color:#8a5a00!important}
 @media(max-width:359px){#v-living .kpi b,#v-living .bignum{font-size:20px!important}}
+/* figures shrink to fit their card instead of being cut */
+.kpi{container-type:inline-size}html.spatial .kpi .kv{font-size:clamp(19px,19cqi,40px)!important}
+#v-office h3{white-space:normal;overflow-wrap:anywhere;min-width:0}
