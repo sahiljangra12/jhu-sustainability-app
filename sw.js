@@ -2,8 +2,8 @@
    Pages, scripts and data: network first, cache as fallback (so updates arrive at once).
    Icons and other static files: cache first, refreshed in the background.
    Live APIs (weather, database) are never cached. */
-const V = "greenjays-v48";
-const SHELL = ["./", "index.html", "css/app.css", "css/theme.css", "css/lab.css", "js/boot.js", "js/config.js", "js/data.js", "js/app.js", "js/shell.js", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css",
+const V = "greenjays-v49";
+const SHELL = ["./", "index.html", "css/app.css", "css/theme.css", "css/look.css", "css/lab.css", "js/boot.js", "js/config.js", "js/data.js", "js/app.js", "js/shell.js", "js/feel.js", "js/campus3d.js", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css",
   ...["factors", "impact", "stats", "data", "store", "kit", "research", "pilot", "insights", "ask", "pages"].map(f => `lab/${f}.js`), "data/registry.json", "data/institutional.json", "data/places.json", "manifest.webmanifest", "fonts/inter.woff2",
   "icons/icon-192.png", "icons/icon-512.png", "icons/mark.svg", "data/events.json", "data/buildings.json", "data/news.json", "data/covered_buildings.json", "reports/index.json",
   "css/campus.css", "privacy.html", "data/campus_events.json", ...["data", "guides", "photos", "hours", "canvas", "import", "live", "ui", "tools", "near"].map(f => `campus/${f}.js`)];

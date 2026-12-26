@@ -9,6 +9,7 @@ index.html
  ├─ js/data.js      saved entries, upgrade from version 1, optional database sync
  ├─ js/app.js       pages, router, map, bin search, tracker, groups
  ├─ js/shell.js     sidebar, workspaces, Today, recent pages, demo tour
+ ├─ js/feel.js      sliding thumbs, chart reading, loads js/campus3d.js when needed
  ├─ campus/*.js     student life, drawn inside a shadow root so styles do not clash
  └─ lab/*.js        impact, statistics, projects, insights, assistant. Loaded when first opened
 sw.js               offline copy

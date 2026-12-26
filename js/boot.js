@@ -13,7 +13,7 @@
   }
   let P = {}; try { P = JSON.parse(w.localStorage.getItem("greenjay.prefs") || "{}") || {}; } catch (e) {}
   const mq = q => w.matchMedia(q).matches;
-  w.GJTheme = v => { const t = v || "auto", light = t === "light" || t === "auto" && mq("(prefers-color-scheme: light)"); d.classList.toggle("light", light); const m = document.querySelector("meta[name=theme-color]"); if (m) m.content = light ? "#F4F7F2" : "#081713"; d.style.colorScheme = light ? "light" : "dark"; };
+  w.GJTheme = v => { const t = v || "dark", light = t === "light" || t === "auto" && mq("(prefers-color-scheme: light)"); d.classList.toggle("light", light); const m = document.querySelector("meta[name=theme-color]"); if (m) m.content = light ? "#F2F2F7" : "#000000"; d.style.colorScheme = light ? "light" : "dark"; };
   d.classList.add("app", "spatial"); w.GJTheme(P.theme);
   w.matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => { let p = {}; try { p = JSON.parse(w.localStorage.getItem("greenjay.prefs") || "{}"); } catch (e) {} w.GJTheme(p.theme); });
   if (P.calm) d.classList.add("calm"); if (P.text) d.classList.add("big"); if (P.hc || P.hc == null && mq("(prefers-contrast: more)")) d.classList.add("hc");

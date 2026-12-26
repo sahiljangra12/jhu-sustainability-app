@@ -6,10 +6,11 @@
 <title>Green Jays: campus life and sustainability at Johns Hopkins</title>
 <meta name="claude:search" content="One app for Johns Hopkins campus life and sustainability. Students get their class schedule, Canvas deadlines, live shuttles, dining, events, safety numbers, health and services, building directions, how-to guides and study tools. The sustainability side has live campus weather and air quality, an interactive building map, building leaderboards, a personal impact tracker, emissions goals, a which-bin guide, green student groups and quarterly open data.">
 <meta name="description" content="One app for Johns Hopkins students: classes, deadlines, shuttles, food, safety and guides, plus campus sustainability data, a which-bin guide and your own impact. No login.">
-<meta name="theme-color" content="#081713">
-<script src="js/boot.js?v=48"></script>
-<link rel="stylesheet" href="css/app.css?v=48">
-<link rel="stylesheet" href="css/theme.css?v=48">
+<meta name="theme-color" content="#000000">
+<script src="js/boot.js?v=49"></script>
+<link rel="stylesheet" href="css/app.css?v=49">
+<link rel="stylesheet" href="css/theme.css?v=49">
+<link rel="stylesheet" href="css/look.css?v=49">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
@@ -18,7 +19,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Green Jays">
 <meta name="robots" content="index,follow">
-<link rel="preload" href="css/campus.css?v=48" as="style">
+<link rel="preload" href="css/campus.css?v=49" as="style">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 
 </head>
@@ -222,6 +223,7 @@
   <nav class="adq" id="adq" aria-label="Quick buttons"></nav>
   <div class="adsec slim"><span></span><button type="button" class="linkb" id="tdEdit" aria-haspopup="dialog">Customize Today</button></div>
   <div id="cxToday" class="cxhost"></div>
+  <div data-mod="campus3d"><div class="adsec"><h3>Homewood in 3D</h3><a href="#live">Open the map</a></div><div data-c3="home"></div><p class="c3cap">Drag to turn it. Tap a building. Move the slider to see where shade falls. Outlines are from OpenStreetMap; heights are estimated.</p></div>
   <div class="adcard adask" id="adAsk" hidden><h3>Did you do these?</h3><div class="asklist" id="adAskList"></div></div>
   <a class="adcard adweek" href="#tracker" data-mod="week">
    <div><small>Your week</small><b><span id="adMine">0.0</span> kg CO₂e saved, estimated</b><span id="adWeekD">Log your first activity</span></div>
@@ -507,6 +509,9 @@
   <div class="head rv"><h2>Campus, <em class="s">right now.</em></h2><p>Live weather and air quality for Homewood and East Baltimore, every JHU building on one map, and the latest sustainability news.</p></div>
   <div class="b">
    <div class="g t s12 rv" id="findCard">
+    <div class="ptabs m3" id="m3" role="group" aria-label="Map style"><button type="button" data-m="flat" aria-pressed="true">Map</button><button type="button" data-m="3d" aria-pressed="false">3D campus</button></div>
+    <div id="map3dBox" hidden><div data-c3="map"></div><p class="c3cap">Tap a building for directions. Outlines are from OpenStreetMap; heights are estimated.</p></div>
+    <div id="findFlat">
     <div class="pchips" id="pchips" role="group" aria-label="What to show on the map"></div>
     <div class="finder">
      <div id="mapCard"><div class="mapbox" id="map"><div class="mapnote" id="mapNote">Loading the map…</div></div></div>
@@ -515,6 +520,7 @@
       <h3 class="ct">Closest to you</h3>
       <div class="nearlist" id="nearList"></div>
      </div>
+    </div>
     </div>
     <details class="more-opt"><summary>Map layers and sources</summary>
      <div class="maptools">
@@ -712,22 +718,23 @@
 <div class="gaze" id="gaze" aria-hidden="true"></div>
 <div class="launch" id="launch" aria-hidden="true"><img src="icons/mark.svg" alt="" width="96" height="96"><b>Green Jays</b><small>A smarter campus. A greener future.</small></div>
 <div class="wgrab" aria-hidden="true"></div>
-<script src="js/config.js?v=48"></script>
-<script src="lab/factors.js?v=48"></script>
-<script src="lab/impact.js?v=48"></script>
-<script src="js/data.js?v=48"></script>
-<script src="js/app.js?v=48"></script>
-<script src="campus/data.js?v=48"></script>
-<script src="campus/guides.js?v=48"></script>
-<script src="campus/photos.js?v=48"></script>
-<script src="campus/hours.js?v=48"></script>
-<script src="campus/canvas.js?v=48"></script>
-<script src="campus/import.js?v=48"></script>
-<script src="campus/live.js?v=48"></script>
-<script src="campus/ui.js?v=48"></script>
-<script src="campus/tools.js?v=48"></script>
-<script src="campus/near.js?v=48"></script>
-<script src="js/shell.js?v=48"></script>
+<script src="js/config.js?v=49"></script>
+<script src="lab/factors.js?v=49"></script>
+<script src="lab/impact.js?v=49"></script>
+<script src="js/data.js?v=49"></script>
+<script src="js/app.js?v=49"></script>
+<script src="campus/data.js?v=49"></script>
+<script src="campus/guides.js?v=49"></script>
+<script src="campus/photos.js?v=49"></script>
+<script src="campus/hours.js?v=49"></script>
+<script src="campus/canvas.js?v=49"></script>
+<script src="campus/import.js?v=49"></script>
+<script src="campus/live.js?v=49"></script>
+<script src="campus/ui.js?v=49"></script>
+<script src="campus/tools.js?v=49"></script>
+<script src="campus/near.js?v=49"></script>
+<script src="js/shell.js?v=49"></script>
+<script src="js/feel.js?v=49"></script>
 
 </body>
 </html>

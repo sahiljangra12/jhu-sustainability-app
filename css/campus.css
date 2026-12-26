@@ -428,3 +428,19 @@ input[type=checkbox],input[type=radio]{accent-color:var(--acc)}
 .ev-main{min-width:0;grid-template-columns:minmax(0,1fr)}.ev-main :is(b,span){min-width:0;overflow-wrap:anywhere}
 .light .later{color:var(--tx2)}
 @media(max-width:359px){.times{flex-wrap:wrap;gap:2px 8px;justify-content:flex-end;white-space:normal}li>span,li b,.l{min-width:0;overflow-wrap:anywhere;hyphens:auto}}
+
+/* ==== look 3: flat neutral surfaces, white main buttons, colour only for meaning ==== */
+.tile,.card,.keydate,.open-pill{background:var(--s1)!important;background-image:none!important;box-shadow:var(--spec)!important;border:0}
+.tile,.card{border-radius:26px}.tile .card,.tile .tile,.card .card{background:var(--s2)!important}
+.next{--acc:var(--blue)}.next .count{color:var(--blue)}.wx-note{color:var(--tx2)}.keydate-ic{color:var(--tx)}
+.pill{background:var(--s2);box-shadow:none}.tile .pill,.card .pill{background:rgb(var(--w)/.12)}
+.pill.primary,.tile .pill.primary,.card .pill.primary{background:var(--fg)!important;color:var(--onfg)!important}
+.badge{background:rgb(var(--w)/.1)!important;color:var(--fg);box-shadow:none;border-radius:50%}.b-safety,.s-safety,.b-health,.s-health{color:var(--red)}
+.big{font-weight:750;letter-spacing:-.03em}.subhead,h2,h3{letter-spacing:-.025em}
+.empty{background:var(--s1)}
+.sec .sec-ic,.sec-ic{background:none!important;box-shadow:none!important;width:30px;height:30px;color:var(--fg)!important;justify-content:start}.sec-ic svg{width:27px;height:27px}
+.sec,.sec b{color:var(--fg)!important}.sec.s-safety .sec-ic,.sec.s-health .sec-ic{color:var(--red)!important}.sec{background:var(--s1)!important;box-shadow:var(--spec)!important;border-radius:24px}
+@media(hover:hover){.sec:hover,.applink:hover,.chiplink:hover,.searchbar:hover,.keydate:hover{background:var(--s2)!important}}
+.applink,.chiplink,.searchbar{background:var(--s1)!important;box-shadow:var(--spec)!important}
+.mini,.tile .mini,.card .mini{background:rgb(var(--w)/.12);color:var(--fg);box-shadow:none!important}.mini.call{background:color-mix(in srgb,var(--green) 18%,transparent)!important;color:var(--green)!important}
+.act,.card .act,a.act{background:rgb(var(--w)/.12)!important;color:var(--fg)!important;box-shadow:none!important}

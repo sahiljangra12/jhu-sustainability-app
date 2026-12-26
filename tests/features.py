@@ -91,6 +91,21 @@ def pages(b):
         s.click("[data-fold]", 400); T("sidebar folds", s.p.locator("#side").bounding_box()["width"] < 90); s.click("[data-fold]", 400)
     s.p.keyboard.press("Tab"); s.go("more", 500); T("#more opens the menu", s.p.locator("#explore").is_visible()); s.p.keyboard.press("Escape"); s.end("pages")
 
+def look(b):
+    for dev, size in (("phone", (390, 844)), ("computer", (1280, 900))):
+        s = S(b, {"bjb-classes": [{"id": 1, "name": "Data Mining", "days": [0, 1, 2, 3, 4, 5, 6], "start": "23:00", "end": "23:59", "bldg": "Hodson Hall", "room": "110", "mode": "person"}]}, size=size); n = dev + ": "
+        T(n + "dark unless you choose", not s.p.evaluate("document.documentElement.classList.contains('light')")); c = "[data-c3=home]"; s.p.locator(c).scroll_into_view_if_needed(); s.w(2600)
+        if not s.p.evaluate("!!document.createElement('canvas').getContext('webgl')"): T(n + "no 3D here: says so in words", "cannot draw" in s.t(c)); s.end(n + "look"); continue
+        g = lambda: s.p.evaluate("GJFeel.c3()[0].state()"); T(n + "59 buildings in 3D", s.p.evaluate("GJFeel.c3()[0].buildings") == 59); T(n + "something is drawn", s.p.evaluate("GJFeel.c3()[0].drawn")); T(n + "next class marked", "Next: Data Mining" in s.p.locator(c + " .c3lab").text_content())
+        cv = s.p.locator(c + " canvas"); s.p.evaluate("document.querySelector('[data-c3=home]').scrollIntoView({block:'center'})"); s.w(400); bx = cv.bounding_box(); a = g()["a"]; s.p.mouse.move(bx["x"] + 100, bx["y"] + 200); s.p.mouse.down(); s.p.mouse.move(bx["x"] + 220, bx["y"] + 205, steps=6); s.p.mouse.up(); s.w(900); T(n + "drag turns it", abs(g()["a"] - a - .78) < .1, g()); T(n + "a drag is not a tap", g()["sel"] == 0)
+        at = s.p.evaluate("GJFeel.c3()[0].at('Gilman Hall')"); s.p.mouse.click(bx["x"] + at[0], bx["y"] + at[1] + 2); s.w(900); T(n + "tap picks the building", "Gilman Hall" in s.t(c + " .c3card"), s.t(c + " .c3card") if g()["sel"] else g()); s.click(c + " .c3x"); T(n + "clear", g()["sel"] == 0)
+        cv.focus(); d = g()["d"]; s.p.keyboard.press("+"); s.p.keyboard.press("ArrowLeft"); T(n + "keyboard works", g()["d"] < d); s.p.locator(c + " input").evaluate("e=>{e.value=1320;e.dispatchEvent(new Event('input'))}"); s.w(200); T(n + "slider: 10 PM is night", "10:00 PM" in s.t(c + " .c3time") and "Night" in s.t(c + " .c3time")); s.click(c + " [data-now]"); T(n + "back to now", g()["live"])
+        y0 = s.p.locator(c).bounding_box()['y']; s.click(c + " [data-full]", 600); f = s.p.locator(c).bounding_box(); T(n + "full screen", f["width"] == size[0] and f["height"] == size[1], f); s.p.keyboard.press("Escape"); s.w(300); T(n + "same place on the page", abs(s.p.locator(c).bounding_box()['y'] - y0) < 3, (y0, s.p.locator(c).bounding_box())); T(n + "escape leaves it", not s.p.evaluate("document.documentElement.classList.contains('c3open')"))
+        s.go("live"); s.click("#m3 [data-m='3d']", 1800); T(n + "map page switches to 3D", s.p.locator("#map3dBox canvas").is_visible() and not s.p.locator("#map").is_visible()); s.click("#m3 [data-m=flat]", 600); T(n + "and back", s.p.locator("#map").is_visible())
+        s.p.evaluate("location.hash='#more'"); s.w(700); T(n + "sheet opens", s.p.locator("#explore").is_visible()); s.p.evaluate("location.hash='#lab'"); s.w(900); T(n + "sheet closes when the page changes", not s.p.locator("#explore").is_visible()); s.go("settings"); T(n + "settings stay open", s.p.locator("#settings").is_visible()); s.p.keyboard.press("Escape")
+        s.go("insights", 1400); v = s.p.locator(".cfig svg").first; v.scroll_into_view_if_needed(); s.w(300); q = v.bounding_box(); s.p.mouse.move(q["x"] + q["width"] * .15, q["y"] + q["height"] / 2); s.w(200); T(n + "sliding along a chart reads it out", s.p.locator(".cbub").count() == 1 and "2008" in s.t(".cbub"), s.p.locator(".cbub").count()); T(n + "title is not cut", s.p.evaluate("(()=>{const t=document.querySelector('#ahTitle');return t.scrollWidth<=t.clientWidth+1})()"))
+        s.go("tracker"); s.p.locator("#week .day").nth(6).click(); T(n + "press a day", "activit" in s.t("#dayNote"), s.t("#dayNote")); s.p.locator("#week .day").nth(6).click(); T(n + "press again to let go", "Press a bar" in s.t("#dayNote")); s.end(n + "look")
+
 def demo(b):
     real = {"greenjay.v1": V1, "bjb-classes": [{"id": 1, "name": "Real class", "days": [1], "start": "11:00", "end": "12:00"}]}
     s = S(b, real, hash="home"); before = s.p.evaluate("JSON.stringify(Object.entries(localStorage).sort())"); s.p.goto(BASE + "?demo=1#home"); s.w(1800); T("demo label always on", "All records are made up" in s.t("#demoBar")); T("real class not shown", "Real class" not in s.p.locator("#cxToday").inner_text())
@@ -116,7 +131,7 @@ def trouble(b):
 
 with sync_playwright() as p:
     b = launch(p, ENGINE)
-    for f in (impact, lab, perf, ask, pages, demo, trouble):
+    for f in (impact, lab, perf, ask, pages, look, demo, trouble):
         if len(sys.argv) > 2 and f.__name__ not in sys.argv[2]: continue
         try: f(b)
         except Exception as e:

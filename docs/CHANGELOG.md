@@ -1,5 +1,17 @@
 # Change log
 
+## 2.1.0 (December 2026)
+
+**New look.** Black and neutral, edge-to-edge photos, large folding titles, a floating tab bar, white main buttons. Dark is now the default.
+
+**Added**
+- Homewood in 3D, lit by the real sun, on Today and on the map page.
+- Slide along a chart to read it. Press a day in My impact.
+- Long page titles shrink instead of being cut.
+
+**Fixed**
+- A sheet stayed open when the page behind it changed.
+
 ## 2.0.0 (live since December 26, 2026)
 
 **Added**

@@ -16,7 +16,7 @@ with sync_playwright() as p:
     b = launch(p, ENGINE); bad = []
     for theme in ("dark", "light"):
         for w, h in (SIZES if not QUICK else [(320, 568), (390, 844), (820, 1180), (1440, 900)]):
-            touch = w < 1100; c = b.new_context(viewport={"width": w, "height": h}, color_scheme=theme, timezone_id="America/New_York", has_touch=touch); hh, _ = mk(MS); c.route("**/*", hh); c.add_init_script("sessionStorage.setItem('gj.l','1')"); pg = c.new_page(); pg.clock.install(time=NOW); er = []
+            touch = w < 1100; c = b.new_context(viewport={"width": w, "height": h}, color_scheme=theme, timezone_id="America/New_York", has_touch=touch); hh, _ = mk(MS); c.route("**/*", hh); c.add_init_script("sessionStorage.setItem('gj.l','1');localStorage.setItem('greenjay.prefs',JSON.stringify({theme:'%s'}))" % theme); pg = c.new_page(); pg.clock.install(time=NOW); er = []
             pg.on("pageerror", lambda e: er.append(str(e)[:200])); pg.on("response", lambda r: bad.append(r.url) if r.status >= 400 and "localhost" in r.url else None); pg.goto(BASE); pg.wait_for_timeout(900)
             for x in PAGES:
                 pg.evaluate(f"location.hash='#{x}'"); pg.wait_for_timeout(260 if "lab" not in x else 420); o = pg.evaluate(CHECK); T(f"{theme} {w}x{h} {x}", not o, o)
@@ -26,7 +26,7 @@ with sync_playwright() as p:
         axe = open(N + "axe-core/axe.min.js").read(); found = {}
         for theme in ("dark", "light"):
             for w, h in ((390, 844), (1440, 900)):
-                c = b.new_context(viewport={"width": w, "height": h}, color_scheme=theme, timezone_id="America/New_York", reduced_motion="reduce"); hh, _ = mk(MS); c.route("**/*", hh); c.add_init_script("sessionStorage.setItem('gj.l','1')"); pg = c.new_page(); pg.clock.install(time=NOW); pg.goto(BASE + "?demo=1"); pg.wait_for_timeout(1500); pg.evaluate(axe)
+                c = b.new_context(viewport={"width": w, "height": h}, color_scheme=theme, timezone_id="America/New_York", reduced_motion="reduce"); hh, _ = mk(MS); c.route("**/*", hh); c.add_init_script("sessionStorage.setItem('gj.l','1');localStorage.setItem('greenjay.prefs',JSON.stringify({theme:'%s'}))" % theme); pg = c.new_page(); pg.clock.install(time=NOW); pg.goto(BASE + "?demo=1"); pg.wait_for_timeout(1500); pg.evaluate(axe)
                 for x in PAGES + ["lab/projects/demo", "lab/analyze/demo", "lab/projects/demo/report", "sheet:settings", "sheet:more", "sheet:log", "sheet:tdEdit"]:
                     if x.startswith("sheet:"):
                         pg.evaluate("location.hash='#home'"); pg.wait_for_timeout(400); k = x[6:]; pg.evaluate(f"location.hash='#{k}'" if k in ("settings", "more", "log") else f"document.querySelector('#{k}').click()")
