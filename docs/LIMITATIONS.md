@@ -16,7 +16,6 @@
 
 | What | Who |
 |---|---|
-| Approval to merge and publish 2.0 | Owner |
 | A Supabase project, if shared totals are wanted | Owner |
 | Administrative partner for the grant | A JHU office |
 | Whether the pilot needs ethics review | JHU IRB |

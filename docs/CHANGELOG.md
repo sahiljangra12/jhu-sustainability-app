@@ -1,6 +1,6 @@
 # Change log
 
-## 2.0.0 (release candidate, December 2026, not yet live)
+## 2.0.0 (live since December 26, 2026)
 
 **Added**
 - Light, dark and automatic themes. A sidebar with five workspaces on computers.

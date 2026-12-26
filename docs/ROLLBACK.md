@@ -6,7 +6,7 @@ Last version before 2.0: `9999ed548860f201d6e6eb4d0bb2c074b8cb523d`.
 
 ```
 git checkout main
-git revert -m 1 <merge commit>
+git revert -m 1 d82348c
 git push
 ```
 

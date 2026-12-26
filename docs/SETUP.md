@@ -7,7 +7,6 @@ You need Python 3.10 or newer. For the tests you also need Node 22.
 ```
 git clone https://github.com/sahiljangra12/jhu-sustainability-app
 cd jhu-sustainability-app
-git checkout green-jays-2.0
 python3 -m http.server 8101
 ```
 
