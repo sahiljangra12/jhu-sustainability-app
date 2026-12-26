@@ -1,5 +1,20 @@
 # Test and regression report
 
+## Update: 2.1.0, new look (December 26, 2026)
+
+Run: https://github.com/sahiljangra12/jhu-sustainability-app/actions/runs/51936209080
+
+| Check | Chromium | Firefox | WebKit |
+|---|---|---|---|
+| Existing features | 464 of 464 | 464 of 464 | 464 of 464 |
+| New features and failures | 237 of 237 | 195 of 195 | 237 of 237 |
+| Offline and updates | 21 of 21 | 21 of 21 | 21 of 21 |
+| Every page, 12 sizes, two themes | 921 of 921 | 769 of 769 | 769 of 769 |
+
+Firefox ran fewer checks because the test machine gave it no 3D graphics, so it showed the written message instead. **3D in Firefox: NOT TESTED.**
+
+The report below is for 2.0.0.
+
 Release candidate 2.0.0, December 26, 2026. App code at commit `1dcfdab`. Later commits change documents only.
 
 Every number below comes from a run, not an estimate. GitHub run: https://github.com/sahiljangra12/jhu-sustainability-app/actions/runs/51916070752
