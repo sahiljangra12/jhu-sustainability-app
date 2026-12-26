@@ -197,3 +197,9 @@ html.light .dt .ch.up{color:#0f6e4d!important}html.light .dt .ch.down{color:#8a5
 @media(max-width:1099px){html.asked #v-guide .popbox{display:none}}
 .gact.noprint{margin-bottom:14px}
 html.spatial .view .g .popbox>.lbl{display:block;margin-bottom:10px;font:650 17px/1.25 var(--sans)!important;letter-spacing:-.012em!important;color:var(--tx)!important;text-transform:none}
+html.spatial .pchips button[aria-pressed=true] b{color:var(--onfg)!important;opacity:.82}html.demo,html.demo body,html.demo .main{overflow-anchor:none}
+/* map follows the theme */
+html.light .mapbox .leaflet-container{background:#e9eee9}html.light .mapbox .leaflet-tile-pane{filter:saturate(.75)}
+html.light .leaflet-control-attribution{background:rgb(255 255 255/.9)!important;color:#2b3b34!important}html.light .leaflet-control-attribution a{color:#0b5a86!important}
+html:not(.light) .leaflet-control-attribution{background:rgb(8 18 15/.82)!important;color:#d6e2dc!important}html:not(.light) .leaflet-control-attribution a{color:#8fd0f5!important}
+html.light .mapbox path[stroke="rgba(255,255,255,.35)"]{stroke:#5b746a;fill:#8ea59a}
