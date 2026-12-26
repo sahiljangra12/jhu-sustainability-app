@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Green Jays — JHU Sustainability App</title>
-<meta name="claude:search" content="A sustainability app for the Johns Hopkins community: live campus weather and air quality, an interactive building map, building leaderboards fed by anonymous student logs, a personal impact tracker with badges and challenges, quarterly reports with open CSV data, campus emissions goals, a which-bin guide and green student groups. Frosted-glass bento cards over full-screen Homewood campus photos, with a floating pill navigation and a phone tab bar.">
-<meta name="description" content="Green Jays: campus sustainability data, a which-bin guide, a personal impact tracker and green groups for the Johns Hopkins community.">
+<title>Green Jays — the Johns Hopkins campus app</title>
+<meta name="claude:search" content="One app for Johns Hopkins campus life and sustainability. Students get their class schedule, Canvas deadlines, live shuttles, dining, events, safety numbers, health and services, building directions, how-to guides and study tools. The sustainability side has live campus weather and air quality, an interactive building map, building leaderboards, a personal impact tracker, emissions goals, a which-bin guide, green student groups and quarterly open data.">
+<meta name="description" content="One app for Johns Hopkins students: classes, deadlines, shuttles, food, safety and guides, plus campus sustainability data, a which-bin guide and your own impact. No login.">
 <meta name="theme-color" content="#06080c">
 <script>(function(d){d.classList.add("app","spatial");try{var P=JSON.parse(localStorage.getItem("greenjay.prefs")||"{}");if(P.calm)d.classList.add("calm");if(P.solid===true||(P.solid==null&&matchMedia("(prefers-reduced-transparency: reduce)").matches))d.classList.add("solid");if(P.text)d.classList.add("big")}catch(e){}if(!sessionStorage.getItem("gj.l"))d.classList.add("launching");if(matchMedia("(min-width:761px)").matches)d.classList.add("wide")})(document.documentElement)</script>
-<link rel="stylesheet" href="css/app.css?v=44">
+<link rel="stylesheet" href="css/app.css?v=45">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <meta name="robots" content="index,follow">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preload" href="css/campus.css?v=45" as="style">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 
 </head>
@@ -35,6 +36,7 @@
   <button type="button" class="ahback" id="ahBack" aria-label="Back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <a class="ahlogo" href="#home" aria-label="Green Jays home"><img src="icons/mark.svg" alt="" width="34" height="34"></a>
   <div class="ahtxt"><small id="ahKick">Green Jays</small><div class="ahrow"><h1 id="ahTitle">Today</h1><span class="ahnow" id="ahNow" aria-live="polite"><b id="ahDate"></b><span id="ahTemp"></span></span></div></div>
+  <button type="button" class="ahbtn" id="ahSearch" data-find aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg></button>
   <button type="button" class="ahbtn" id="ahMe" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><circle cx="12" cy="10" r="3.2"/><path d="M6.2 18.4c1.4-2.2 3.4-3.2 5.8-3.2s4.4 1 5.8 3.2"/></svg></button>
   <button type="button" class="ahbtn" id="ahShare" aria-label="Share this page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
   <button type="button" class="ahbtn" id="ahExplore" aria-label="Explore all sections" aria-controls="explore"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></button>
@@ -46,21 +48,21 @@
   <span>GREEN JAYS</span>
  </a>
  <nav class="nlinks" aria-label="Main">
-  <a href="#home">Overview</a><a href="#live">Live</a><a href="#footprint">Emissions</a><a href="#waste">Waste</a><a href="#buildings">Buildings</a><a href="#guide">Guide</a><a href="#involved">Get involved</a><a href="#tracker">My impact</a>
+  <a href="#home">Overview</a><a href="#campus">Campus</a><a href="#live">Live</a><a href="#footprint">Emissions</a><a href="#waste">Waste</a><a href="#buildings">Buildings</a><a href="#guide">Guide</a><a href="#involved">Get involved</a><a href="#tracker">My impact</a>
  </nav>
  <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i><i></i></button>
 </header>
 <div class="menu" id="menu" hidden>
  <nav aria-label="All sections">
-  <a href="#home">Overview</a><a href="#live">Live campus</a><a href="#findCard">Find bins, water &amp; bikes</a><a href="#buildings">Buildings</a><a href="#tracker">My impact</a><a href="#reports">Quarterly reports</a><a href="#footprint">Emissions</a><a href="#waste">Waste, food &amp; transport</a><a href="#guide">Green guide</a><a href="#involved">Get involved</a><a href="#office">For the Office &amp; widgets</a>
+  <a href="#home">Overview</a><a href="#campus">Campus life</a><a href="#classes">Classes</a><a href="#shuttles">Shuttles</a><a href="#food">Food</a><a href="#whatson">Events &amp; rec</a><a href="#safety">Safety</a><a href="#howto">How-to guides</a><a href="#live">Live campus</a><a href="#findCard">Find bins, water &amp; bikes</a><a href="#buildings">Buildings</a><a href="#tracker">My impact</a><a href="#reports">Quarterly reports</a><a href="#footprint">Emissions</a><a href="#waste">Waste, food &amp; transport</a><a href="#guide">Green guide</a><a href="#involved">Get involved</a><a href="#office">For the Office &amp; widgets</a>
  </nav>
  <div class="mfoot"><a href="https://github.com/sahiljangra12/jhu-sustainability-app" target="_blank" rel="noopener">Source code ↗</a><a href="https://github.com/sahiljangra12/jhu-sustainability-app/tree/main/reports" target="_blank" rel="noopener">Open data ↗</a><a href="#sources">Sources</a></div>
 </div>
 <nav class="appbar" id="appbar" aria-label="App">
  <a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
- <a href="#live"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l-5 2v14l5-2 6 2 5-2V4l-5 2-6-2zM9 4v14M15 6v14"/></svg><span>Map</span></a>
+ <a href="#campus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5V16c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.5M21.5 9.5V15"/></svg><span>Campus</span></a>
  <button type="button" class="fab" id="fab" aria-label="Log an action" aria-controls="logSheet"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
- <a href="#involved"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3"/></svg><span>Join</span></a>
+ <a href="#live"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l-5 2v14l5-2 6 2 5-2V4l-5 2-6-2zM9 4v14M15 6v14"/></svg><span>Map</span></a>
  <a href="#tracker"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>Impact</span></a>
 </nav>
 
@@ -68,7 +70,11 @@
 <section class="bsheet tall" id="explore" role="dialog" aria-modal="true" aria-labelledby="exTitle" hidden>
  <div class="grab" aria-hidden="true"></div>
  <div class="bsh"><div><p class="kick">Green Jays</p><h2 id="exTitle">Explore</h2></div><button type="button" class="x" data-close aria-label="Close">✕</button></div>
- <div class="exgrid"><a class="extile" href="#live"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l-5 2v14l5-2 6 2 5-2V4l-5 2-6-2zM9 4v14M15 6v14"/></svg></span><b>Live campus</b><small>Weather, air, map</small></a><a class="extile" href="#findCard"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span><b>Find a spot</b><small>Bins, water, bikes</small></a><a class="extile" href="#guide"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9 7V5h6v2M7 7l1 13h8l1-13"/></svg></span><b>Which bin?</b><small>Sort any item</small></a><a class="extile" href="#involved"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c0-3 2.5-5 5-5s5 2 5 5M11 19c0-3 2.5-5 5-5s5 2 5 5"/></svg></span><b>Get involved</b><small>Groups and events</small></a><a class="extile" href="#footprint"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><b>Emissions</b><small>Scope 1 and 2</small></a><a class="extile" href="#waste"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 4 6 7 6 10a6 6 0 0 1-12 0c0-3 2-6 6-10z"/></svg></span><b>Waste, food & transport</b><small>Diversion and dining</small></a><a class="extile" href="#buildings"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 12h.01M15 12h.01M9 16h.01M15 16h.01"/></svg></span><b>Buildings</b><small>Leaderboards</small></a><a class="extile" href="#tracker"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span><b>My impact</b><small>Your logs and badges</small></a><a class="extile" href="#reports"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg></span><b>Quarterly reports</b><small>PDF and open data</small></a><a class="extile" href="#office"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><b>For the Office</b><small>Widgets and screens</small></a><a class="extile" href="#settings"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-2.7-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3.6 15H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.1-2.7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 9.7 4.4V4a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></span><b>Settings</b><small>Building, motion, data</small></a></div>
+ <button type="button" class="findbar2" data-find><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg><span>Search everything</span></button>
+ <p class="exlab">Student life</p>
+ <div class="exgrid stu"><a class="extile" href="#classes"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5V16c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.5M21.5 9.5V15"/></svg></span><b>Classes</b><small>Schedule and deadlines</small></a><a class="extile" href="#shuttles"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="13" rx="2.5"/><path d="M4 11h16M8 20v-3M16 20v-3M8 14h.01M16 14h.01"/></svg></span><b>Shuttles</b><small>Live arrivals</small></a><a class="extile" href="#food"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v6a2.5 2.5 0 0 0 5 0V3M6.5 3v18M19 14V3c-2.6.4-4 2.7-4 6v5zM19 14v7"/></svg></span><b>Food</b><small>Where to eat</small></a><a class="extile" href="#whatson"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a2.5 2.5 0 0 1 0 6v3h18v-3a2.5 2.5 0 0 1 0-6V6H3zM14 6v2M14 11v2M14 16v2"/></svg></span><b>Events &amp; rec</b><small>This week at Hopkins</small></a><a class="extile" href="#safety"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 2.5v5.5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V5.5z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Safety</b><small>Emergency and escorts</small></a><a class="extile" href="#health"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 14.5 4 9a4.3 4.3 0 0 1 8-2 4.3 4.3 0 0 1 8 2c0 5.5-8 11-8 11z"/></svg></span><b>Health</b><small>Doctors and counseling</small></a><a class="extile" href="#services"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.6-1.5 1.7-2 3-2s2.4.5 3 2M14.5 10h4M14.5 14h4"/></svg></span><b>Services</b><small>IDs, IT, visas, careers</small></a><a class="extile" href="#places"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M12 3l8 4H4zM6 18v-8M10 18v-8M14 18v-8M18 18v-8"/></svg></span><b>Find a building</b><small>Walking directions</small></a><a class="extile" href="#howto"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l1.5 1.5L8 5M4 12.5l1.5 1.5L8 11.5M4 19l1.5 1.5L8 18M11.5 6.5H20M11.5 13H20M11.5 19.5H20"/></svg></span><b>How-to guides</b><small>Step by step</small></a></div>
+ <p class="exlab">Sustainability</p>
+ <div class="exgrid"><a class="extile" href="#live"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l-5 2v14l5-2 6 2 5-2V4l-5 2-6-2zM9 4v14M15 6v14"/></svg></span><b>Live campus</b><small>Weather, air, map</small></a><a class="extile" href="#findCard"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span><b>Find a spot</b><small>Bins, water, bikes</small></a><a class="extile" href="#guide"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9 7V5h6v2M7 7l1 13h8l1-13"/></svg></span><b>Which bin?</b><small>Sort any item</small></a><a class="extile" href="#involved"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c0-3 2.5-5 5-5s5 2 5 5M11 19c0-3 2.5-5 5-5s5 2 5 5"/></svg></span><b>Get involved</b><small>Groups and events</small></a><a class="extile" href="#footprint"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><b>Emissions</b><small>Scope 1 and 2</small></a><a class="extile" href="#waste"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 4 6 7 6 10a6 6 0 0 1-12 0c0-3 2-6 6-10z"/></svg></span><b>Waste, food & transport</b><small>Diversion and dining</small></a><a class="extile" href="#buildings"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 12h.01M15 12h.01M9 16h.01M15 16h.01"/></svg></span><b>Leaderboards</b><small>Buildings and schools</small></a><a class="extile" href="#tracker"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span><b>My impact</b><small>Your logs and badges</small></a><a class="extile" href="#reports"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg></span><b>Quarterly reports</b><small>PDF and open data</small></a><a class="extile" href="#office"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><b>For the Office</b><small>Widgets and screens</small></a><a class="extile" href="#settings"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-2.7-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3.6 15H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.1-2.7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 9.7 4.4V4a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></span><b>Settings</b><small>Building, motion, data</small></a></div>
  <div class="exabout" id="exAbout"></div>
 </section>
 
@@ -126,12 +132,20 @@
   <button type="button" class="strow" data-st="bld"><i style="--c:#30D158"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6"/></svg></i><span>Building and school</span><em id="stBldV"></em><s aria-hidden="true">›</s></button>
   <button type="button" class="strow" data-st="rout"><i style="--c:#0A84FF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg></i><span>Daily routines</span><em id="stRtV"></em><s aria-hidden="true">›</s></button>
  </div>
+ <p class="sthd">Student life</p>
+ <div class="stgrp">
+  <button type="button" class="strow" data-st="plan"><i style="--c:#5e5ce6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l1.8 5L19 11l-5.2 2L12 18l-1.8-5L5 11l5.2-2z"/></svg></i><span>My plan</span><em id="stPlV"></em><s aria-hidden="true">›</s></button>
+  <button type="button" class="strow" data-st="student"><i style="--c:#0a84ff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5V16c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.5M21.5 9.5V15"/></svg></i><span>Classes, Canvas and reminders</span><s aria-hidden="true">›</s></button>
+  <button type="button" class="strow" data-st="sos"><i style="--c:#ff453a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 2.5v5.5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V5.5z"/><path d="M9 12l2 2 4-4"/></svg></i><span>Emergency card</span><s aria-hidden="true">›</s></button>
+  <button type="button" class="strow" data-st="student"><i style="--c:#30b0c7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3zM12 8v8M9 13l3 3 3-3"/></svg></i><span>Backup and restore</span><s aria-hidden="true">›</s></button>
+ </div>
  <p class="sthd">Experience</p>
  <div class="stgrp">
   <label class="strow"><i style="--c:#FF9F0A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><span>Use my location</span><input type="checkbox" class="tg" id="stLoc"></label>
   <label class="strow"><i style="--c:#BF5AF2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></i><span>Time-of-day light</span><input type="checkbox" class="tg" id="stTod"></label>
   <label class="strow"><i style="--c:#64D2FF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></i><span>Reduce motion</span><input type="checkbox" class="tg" id="stCalm"></label>
   <label class="strow"><i style="--c:#5e5ce6"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M4 12h16"/></svg></i><span>Reduce transparency</span><input type="checkbox" class="tg" id="stSolid"></label>
+  <label class="strow"><i style="--c:#636366"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M12 7h5M12 11h7M12 15h6"/></svg></i><span>Increase contrast</span><input type="checkbox" class="tg" id="stHc"></label>
   <label class="strow"><i style="--c:#FF375F"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M3 9v6M21 9v6"/></svg></i><span>Haptics</span><input type="checkbox" class="tg" id="stHap"></label>
   <div class="strow"><i style="--c:#8E8E93"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19l5-14 5 14M5 14h6M15 19l3.5-9 3.5 9M16.2 16h4.6"/></svg></i><span>Text size</span><div class="stseg" id="stText" role="group" aria-label="Text size"><button type="button" data-v="0">Default</button><button type="button" data-v="1">Larger</button></div></div>
  </div>
@@ -140,13 +154,14 @@
   <button type="button" class="strow" data-st="export"><i style="--c:#30D158"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></i><span>Export my log</span><em>CSV</em><s aria-hidden="true">›</s></button>
   <button type="button" class="strow danger" data-st="erase"><i style="--c:#FF453A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/></svg></i><span>Erase everything on this device</span></button>
  </div>
- <p class="stfoot">Your log stays on this phone or computer until the campus database is switched on. Even then it is tied to a random code, never to you.</p>
+ <p class="stfoot">Your classes, deadlines and plan stay on this device. Your log stays on this phone or computer until the campus database is switched on. Even then it is tied to a random code, never to you.</p>
  <p class="sthd">About</p>
  <div class="stgrp">
   <a class="strow" href="#office" data-close><i style="--c:#0A84FF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-5h6v5"/></svg></i><span>For the Sustainability Office</span><s aria-hidden="true">›</s></a>
   <a class="strow" href="#reports" data-close><i style="--c:#FFD60A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><span>Reports and open data</span><s aria-hidden="true">›</s></a>
+  <a class="strow" href="privacy.html"><i style="--c:#5e5ce6"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i><span>Privacy</span><s aria-hidden="true">›</s></a>
   <a class="strow" href="#sources"><i style="--c:#8E8E93"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5zM14 4v5h5M8 13h8M8 17h6"/></svg></i><span>Sources</span><s aria-hidden="true">›</s></a>
-  <div class="strow"><i style="--c:#30D158"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></i><span>Version</span><em>2.0</em></div>
+  <div class="strow"><i style="--c:#30D158"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></i><span>Version</span><em>3.0</em></div>
  </div>
 </section>
 
@@ -176,19 +191,26 @@
     <a class="adwx" href="#live" id="adWx"><span id="adWxT">—</span><span id="adWxC">Loading weather…</span><span class="adaq" id="adAq"></span></a>
    </div>
   </div>
+  <button type="button" class="findbar2" data-find><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg><span>Search shuttles, lost ID, pizza box</span></button>
   <div class="adq">
+   <a href="#classes"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5V16c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.5M21.5 9.5V15"/></svg></span>Classes</a>
+   <a href="#shuttles"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="13" rx="2.5"/><path d="M4 11h16M8 20v-3M16 20v-3M8 14h.01M16 14h.01"/></svg></span>Shuttles</a>
+   <a href="#food"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v6a2.5 2.5 0 0 0 5 0V3M6.5 3v18M19 14V3c-2.6.4-4 2.7-4 6v5zM19 14v7"/></svg></span>Food</a>
+   <a href="#safety"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 2.5v5.5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V5.5z"/><path d="M9 12l2 2 4-4"/></svg></span>Safety</a>
    <button type="button" data-log><span class="hi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Log</button>
    <a href="#findCard"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span>Find a bin</a>
    <a href="#guide"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9 7V5h6v2M7 7l1 13h8l1-13"/></svg></span>Which bin?</a>
    <a href="#involved"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>Events</a>
   </div>
+  <div id="cxToday" class="cxhost"></div>
   <div class="adsec"><h3 id="adNearFrom">Near you</h3><button type="button" class="locbtn" id="adNearBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 3.8 10.4c-.8.3-.7 1.5.1 1.7l6.6 1.5 1.5 6.6c.2.8 1.4.9 1.7.1z"/></svg><span>Use my location</span></button></div>
   <div class="hscroll" id="adNear"></div>
   <a class="adcard adweek" href="#tracker">
    <div><small>Your week</small><b><span id="adMine">0.0</span> kg CO₂e avoided</b><span id="adWeekD">Tap + to log your first action</span></div>
    <svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18"/><circle id="adRing" cx="22" cy="22" r="18" pathLength="100" stroke-dasharray="0 100"/></svg>
   </a>
-  <div class="adsec"><h3>Coming up</h3><a href="#involved">All</a></div>
+  <div id="cxPlan" class="cxhost"></div>
+  <div class="adsec"><h3>Green events</h3><a href="#involved">All</a></div>
   <div class="hscroll" id="adEvents"></div>
   <div class="adsec"><h3>Campus progress</h3><a href="#footprint">Details</a></div>
   <div class="hscroll">
@@ -250,6 +272,9 @@
  </div>
 </section>
 
+
+<!-- ============ CAMPUS LIFE (drawn by campus/ui.js) ============ -->
+<section class="view" id="v-campus"><div id="cxPage" class="cxhost"></div></section>
 
 <!-- ============ FOOTPRINT ============ -->
 <section class="view" id="v-footprint" data-photo="1">
@@ -420,8 +445,9 @@
    <div class="g t s4 rv"><span class="mon">October</span><h3>Campus Sustainability Month</h3><p class="mute">The Office, student groups and partners run a month of events.</p></div>
    <div class="g t s4 rv" style="--d:1"><span class="mon">April</span><h3>Earth Week &amp; Earth Fest</h3><p class="mute">JHU's yearly Earth Week, with Earth Fest co-hosted by the Office and SHIP.</p></div>
    <div class="g t s4 rv" style="--d:2"><span class="mon">All year</span><h3>Picnic for the Planet &amp; more</h3><p class="mute">Picnic attendance grew 25% in a year. Check the Office calendar for this semester's dates.</p></div>
+   <div class="g t s12 rv" id="livinglab"><span class="mon" id="llWhen">Apply by January 29, 2027</span><h3>Campus as a Living Lab: up to $50,000 for your idea</h3><p class="mute">Open to all JHU students, faculty, researchers and staff. Test a sustainability idea on a JHU campus. Seed awards go up to $5,000, Project awards to $15,000 and Impact awards to $50,000. Student-led projects need an administrative partner to manage the money. Decisions come in February 2027.</p><div class="gact"><a class="sbtn sm" href="https://jhu.infoready4.com/#freeformCompetitionDetail/2044214" target="_blank" rel="noopener">Apply</a><a class="sbtn sm ghost" href="https://sustainability.jhu.edu/research/livinglab" target="_blank" rel="noopener">Rules and scoring</a></div></div>
    <a class="g t s3 tile-link rv" href="https://sustainability.jhu.edu/engage/internship-program/" target="_blank" rel="noopener"><h3>Become an intern</h3><p class="mute">The Office has hired student interns since it began, to build campus solutions.</p><span class="arrow">Internship Program →</span></a>
-   <a class="g t s3 tile-link rv" style="--d:1" href="https://sustainability.jhu.edu/engage/student-organization-sustainability-grants/" target="_blank" rel="noopener"><h3>Get a grant</h3><p class="mute">Student Organization Sustainability Grants fund green projects by student groups.</p><span class="arrow">Apply →</span></a>
+   <a class="g t s3 tile-link rv" style="--d:1" href="https://sustainability.jhu.edu/engage/student-organization-sustainability-grants/" target="_blank" rel="noopener"><h3>Student group grants</h3><p class="mute">Student Organization Sustainability Grants fund green projects by student groups.</p><span class="arrow">Apply →</span></a>
    <a class="g t s3 tile-link rv" style="--d:2" href="https://sustainability.jhu.edu/engage/green-labs/" target="_blank" rel="noopener"><h3>Green your lab</h3><p class="mute">My Green Lab certification and the Freezer Challenge, where a JHU lab has topped the global rankings every year since 2023.</p><span class="arrow">Green Labs →</span></a>
    <a class="g t s3 tile-link rv" style="--d:3" href="https://sustainability.jhu.edu/news-and-listserv/" target="_blank" rel="noopener"><h3>Stay in the loop</h3><p class="mute">The Office newsletter and listserv, or email sustainability@jhu.edu.</p><span class="arrow">Subscribe →</span></a>
   </div>
@@ -620,15 +646,26 @@
  </div>
 </footer>
 
+<div id="cxPop"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="gaze" id="gaze" aria-hidden="true"></div>
 <div class="launch" id="launch" aria-hidden="true"><img src="icons/mark.svg" alt="" width="96" height="96"><b>Green Jays</b><small>Small habits. A greener Hopkins.</small></div>
 <div class="wgrab" aria-hidden="true"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="js/config.js?v=44"></script>
-<script src="js/data.js?v=44"></script>
-<script src="js/app.js?v=44"></script>
+<script src="js/config.js?v=45"></script>
+<script src="js/data.js?v=45"></script>
+<script src="js/app.js?v=45"></script>
+<script src="campus/data.js?v=45"></script>
+<script src="campus/guides.js?v=45"></script>
+<script src="campus/photos.js?v=45"></script>
+<script src="campus/hours.js?v=45"></script>
+<script src="campus/canvas.js?v=45"></script>
+<script src="campus/import.js?v=45"></script>
+<script src="campus/live.js?v=45"></script>
+<script src="campus/ui.js?v=45"></script>
+<script src="campus/tools.js?v=45"></script>
+<script src="campus/near.js?v=45"></script>
 
 </body>
 </html>

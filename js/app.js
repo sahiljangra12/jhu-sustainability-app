@@ -8,6 +8,8 @@ const C=window.GREENJAY_CONFIG||{},GJ=window.GJ,MIN=C.MIN_PARTICIPANTS||3;
 const jget=async(u,ms=12000)=>{const ac=new AbortController();const t=setTimeout(()=>ac.abort(),ms);try{const r=await fetch(u,{signal:ac.signal,cache:'no-cache'});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}};
 const PREF_KEY='greenjay.prefs';let P={loc:false,tod:true,calm:false,hap:true,text:0};try{Object.assign(P,JSON.parse(localStorage.getItem(PREF_KEY)||'{}'))}catch(e){}
 function savePrefs(){try{localStorage.setItem(PREF_KEY,JSON.stringify(P))}catch(e){}}
+try{const v=k=>JSON.parse(localStorage.getItem(k)||'null');if(v('bjb-text')&&v('bjb-text')!=='normal'&&!P.text)P.text=1;if(v('bjb-contrast')&&P.hc==null)P.hc=true;if(v('bjb-text')!==null||v('bjb-contrast')!==null){localStorage.removeItem('bjb-text');localStorage.removeItem('bjb-contrast');savePrefs()}}catch(e){}
+document.documentElement.classList.toggle('hc',!!P.hc);document.documentElement.classList.toggle('big',!!P.text);
 let reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||P.calm;
 function buzz(ms){if(P.hap&&navigator.vibrate)try{navigator.vibrate(ms||8)}catch(e){}}
 
@@ -19,15 +21,15 @@ function confetti(){if(reduce)return;const c=$('#fx'),x=c.getContext('2d');c.wid
 
 /* ---------- photography (Wikimedia Commons, chris.rycroft) ---------- */
 function showPhoto(){}
-const FP=(f,w=1920)=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width='+w;
-const PPH={live:'Panorama_of_the_Keyser_Quad_from_the_steps_of_Gilman_Hall.jpg',buildings:'Panorama_of_buildings_on_the_Decker_Quad.jpg',tracker:'Gilman_Hall_and_the_Keyser_Quad.jpg',reports:'Clark_Hall_on_the_Decker_Quad.jpg',footprint:'Gilman_Hall_on_Keyser_Quad.jpg',waste:'Clark_Hall_on_the_Decker_Quad.jpg',guide:'Gilman_Hall_and_the_Keyser_Quad.jpg',office:'Gilman_Hall_on_Keyser_Quad.jpg',involved:'Panorama_of_the_Keyser_Quad_from_the_steps_of_Gilman_Hall.jpg'};
+const FP=(f,w=1920)=>f.startsWith('campus/')?f+(w>1300?'-1600':'-800')+'.webp':'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width='+w;
+const PPH={campus:'campus/photos/quad-spring',classes:'campus/photos/gilman-tower',shuttles:'campus/photos/penn',food:'campus/photos/levering',whatson:'campus/photos/shriver',health:'campus/photos/north-gate',services:'campus/photos/maryland',places:'campus/photos/decker',safety:'campus/photos/quad-dusk',howto:'campus/photos/peabody-library',live:'Panorama_of_the_Keyser_Quad_from_the_steps_of_Gilman_Hall.jpg',buildings:'Panorama_of_buildings_on_the_Decker_Quad.jpg',tracker:'Gilman_Hall_and_the_Keyser_Quad.jpg',reports:'Clark_Hall_on_the_Decker_Quad.jpg',footprint:'Gilman_Hall_on_Keyser_Quad.jpg',waste:'Clark_Hall_on_the_Decker_Quad.jpg',guide:'Gilman_Hall_and_the_Keyser_Quad.jpg',office:'Gilman_Hall_on_Keyser_Quad.jpg',involved:'Panorama_of_the_Keyser_Quad_from_the_steps_of_Gilman_Hall.jpg'};
 function wireImg(im){if(!im)return;const ok=()=>im.classList.add('ok');im.addEventListener('load',ok);im.addEventListener('error',()=>{im.style.display='none'});if(im.complete&&im.naturalWidth)ok()}
 $$('.hero1 img,.feat img').forEach(wireImg);
 const pImg=$('#pheroImg');wireImg(pImg);
 const bgP=$('#bgPhoto');wireImg(bgP);
 function setBg(h){const f=PPH[h]||'Gilman_Hall_on_Keyser_Quad.jpg';if(!bgP||bgP.dataset.f===f)return;bgP.dataset.f=f;bgP.classList.remove('ok');bgP.src=FP(f,innerWidth>1000?2400:1280)}
 const abImg=$('#appBanImg');wireImg(abImg);
-function setPageImg(h){setBg(h);if(abImg&&PPH[h]&&abImg.dataset.f!==PPH[h]){abImg.dataset.f=PPH[h];abImg.classList.remove('ok');abImg.style.display='';abImg.src=FP(PPH[h],1280)}{const pg=PAGES[h];const sb=$('#appBanSub');if(sb&&pg)sb.textContent=pg[2]}const f=PPH[h];if(!f||!pImg)return;const u=FP(f);if(pImg.dataset.f===f)return;pImg.dataset.f=f;pImg.classList.remove('ok');pImg.style.display='';pImg.src=u}
+function setPageImg(h){setBg(h);if(abImg&&PPH[h]&&abImg.dataset.f!==PPH[h]){abImg.dataset.f=PPH[h];abImg.classList.remove('ok');abImg.style.display='';abImg.src=FP(PPH[h],innerWidth>760?1400:1280)}{const pg=PAGES[h];const sb=$('#appBanSub');if(sb&&pg)sb.textContent=pg[2]}const f=PPH[h];if(!f||!pImg)return;const u=FP(f);if(pImg.dataset.f===f)return;pImg.dataset.f=f;pImg.classList.remove('ok');pImg.style.display='';pImg.src=u}
 /* nav: solid on scroll, burger menu */
 const navEl=$('#nav');function navState(){navEl.classList.toggle('solid',scrollY>40||current!=='home'&&scrollY>10)}addEventListener('scroll',navState,{passive:true});
 const burger=$('#burger'),menu=$('#menu');
@@ -66,8 +68,20 @@ const qOf=d=>{const x=new Date(d);return x.getFullYear()+'-Q'+(Math.floor(x.getM
 const bById=id=>D.buildings.find(b=>b.id===id),bByName=n=>D.buildings.find(b=>b.name===n);
 
 /* ---------- router ---------- */
-const VIEWS=['home','live','buildings','tracker','reports','footprint','waste','guide','involved','office'];
+/* student-life pages: one view, drawn by campus/ui.js */
+const LIFE=['campus','classes','shuttles','food','whatson','health','services','places','safety','howto'];
+const VIEWS=[...LIFE,'home','live','buildings','tracker','reports','footprint','waste','guide','involved','office'];
 const PAGES={home:['Dashboard','Overview','Campus progress, live conditions and community tracking for Johns Hopkins.'],
+ campus:['Student life','Campus','Classes, shuttles, food, safety and every Hopkins service in one place.'],
+ classes:['Student life','Classes','Your week, deadlines, key dates and study tools.'],
+ shuttles:['Student life','Shuttles','Live arrivals, night rides, free city buses and parking.'],
+ food:['Student life','Food','Where to eat. Hours change often, so cards open the official page.'],
+ whatson:['Student life','Events & rec','What’s on at Hopkins this week, clubs and the rec center.'],
+ health:['Student life','Health','Doctor visits, counseling and 24/7 crisis support.'],
+ services:['Student life','Services','Offices that sort out IDs, IT, visas, careers and housing.'],
+ places:['Student life','Find a building','Tap a building for walking directions.'],
+ safety:['Student life','Safety','Save these numbers in your phone now.'],
+ howto:['Student life','How-to guides','Step-by-step help, with app download links.'],
  live:['Dashboard','Live campus','Weather and air quality right now, every JHU building on the map, and the latest sustainability news.'],
  buildings:['Track','Buildings','Leaderboards from anonymous student logs, with a profile for every building and a slot for metered energy data.'],
  tracker:['Track','My impact','Log trips, meals and habits. Your actions count for your building. No name, no login.'],
@@ -78,7 +92,7 @@ const PAGES={home:['Dashboard','Overview','Campus progress, live conditions and 
  involved:['Take action','Get involved','Join a green group in one tap, find events coming up, and get internships, grants and the newsletter.'],
  office:['For the Office','Office & widgets','What Green Jays offers the JHU Office of Climate & Sustainability: how it runs itself, widgets for every building and school, privacy, and how to launch.']};
 let current='';
-const TABORD=['home','live','involved','tracker'];
+const TABORD=['home','campus','live','tracker'];
 function route(){
  const want=location.hash.slice(1)||'home';
  if(want==='settings'){history.replaceState(null,'',location.pathname+location.search+'#'+(current||'home'));openSettings();if(current)return}
@@ -95,14 +109,14 @@ function doRoute(){
  if(h==='settings')h=current||'home';
  if(h==='log'){history.replaceState(null,'',location.pathname+location.search+'#'+(current||'home'));openLog();if(current)return;h='home'}
  if(!VIEWS.includes(h)){const el=document.getElementById(h);const v=el&&el.closest('.view');if(v){anchor=el;h=v.id.slice(2)}else h='home'}
- const view=$('#v-'+h);
+ const view=$('#v-'+(LIFE.includes(h)?'campus':h));
  $$('.view').forEach(v=>v.classList.toggle('on',v===view));
  $$('.nlinks a,.menu a,.appbar a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- const pg=PAGES[h];$('#pbCrumb').textContent=pg[0];$('#pbTitle').textContent=pg[1];$('#pbSub').textContent=pg[2];document.title=pg[1]+' · Green Jays — JHU Sustainability';
+ const pg=PAGES[h];$('#pbCrumb').textContent=pg[0];$('#pbTitle').textContent=pg[1];$('#pbSub').textContent=pg[2];document.title=pg[1]+' · Green Jays';
  document.body.classList.toggle('home',h==='home');document.body.dataset.page=h;setPageImg(h);if(typeof drawIcons==='function')drawIcons(view);
  reveal(view);reveal($('footer'));
  if(anchor)setTimeout(()=>anchor.scrollIntoView({behavior:'smooth',block:'start'}),80);else if(current!==h){window.scrollTo(0,0);const mn=$('.main');if(mn)mn.scrollTop=0}
- current=h;navState();if(typeof appHead==='function')appHead(h);
+ current=h;navState();if(window.GJCampus)window.GJCampus.show(h);if(typeof appHead==='function')appHead(h);
  if(h==='footprint'||h==='waste')setTimeout(animateData,250);
  setTimeout(drawCharts,60);
  if(h==='live')setTimeout(initMap,60);
@@ -614,15 +628,17 @@ const appMQ=matchMedia('(max-width:760px),(display-mode:standalone)');
 const wideMQ=matchMedia('(min-width:761px)');
 wideMQ.addEventListener&&wideMQ.addEventListener('change',e=>{document.documentElement.classList.toggle('wide',e.matches);if(map)setTimeout(()=>map.invalidateSize(),250);setTimeout(drawCharts,250)});
 {const mn=$('.main'),ah=$('#apphead');if(mn&&ah)mn.prepend(ah)}
-const TABS=['home','live','involved','tracker'];
-const KICK={live:'Weather · map · news',involved:'Groups and events',tracker:'Your week',footprint:'Campus data',waste:'Campus data',buildings:'Leaderboards',guide:'Which bin?',reports:'Open data',office:'For the Office'};
+const TABS=['home','campus','live','tracker'];
+const KICK={campus:'Student life',classes:'Schedule and deadlines',shuttles:'Live arrivals',food:'Dining',whatson:'This week',health:'Care and support',services:'Offices',places:'Directions',safety:'Help, any time',howto:'Step by step',live:'Weather · map · news',involved:'Groups and events',tracker:'Your week',footprint:'Campus data',waste:'Campus data',buildings:'Leaderboards',guide:'Which bin?',reports:'Open data',office:'For the Office'};
 function greet(){const h=new Date().getHours();return h<5?'Good night':h<12?'Good morning':h<17?'Good afternoon':'Good evening'}
 function appHead(h){const pg=PAGES[h]||['',''];const home=h==='home';
  $('#ahKick').textContent=home?greet()+(S.building?' · '+S.building:''):(KICK[h]||pg[0]);
- $('#ahTitle').textContent=home?'Today':({live:'Map',waste:'Waste & food',footprint:'Emissions',reports:'Reports',office:'For the Office'})[h]||pg[1];
+ $('#ahTitle').textContent=home?'Today':({places:'Directions',howto:'Guides',live:'Map',waste:'Waste & food',footprint:'Emissions',reports:'Reports',office:'For the Office'})[h]||pg[1];
  $('#ahBack').hidden=TABS.includes(h);$('#ahNow').hidden=!home;nowTick()}
-$('#ahBack').addEventListener('click',()=>{if(history.length>1)history.back();else location.hash='#home'});
+let hops=0;addEventListener('hashchange',()=>hops++);
+$('#ahBack').addEventListener('click',()=>{if(hops>0){hops-=2;history.back()}else location.hash=LIFE.includes(current)?'#campus':'#home'});
 $('#ahExplore').addEventListener('click',()=>openSheet($('#explore')));
+$$('[data-find]').forEach(b=>b.addEventListener('click',()=>{buzz(6);closeSheets();window.GJCampus&&window.GJCampus.search()}));
 $$('#explore .extile').forEach(a=>a.addEventListener('click',()=>closeSheets()));
 $$('.appbar a,.fab,.adq>*').forEach(a=>a.addEventListener('click',()=>buzz(6)));
 $('#ahShare').addEventListener('click',async()=>{const u=location.href.split('?')[0];try{if(navigator.share){await navigator.share({title:document.title,url:u});return}await navigator.clipboard.writeText(u);toast('Link copied')}catch(e){}});
@@ -655,6 +671,18 @@ $('.main').addEventListener('scroll',e=>$('#apphead').classList.toggle('sc',e.ta
 {const f=$('footer .fcard');if(f)$('#exAbout').appendChild(f.cloneNode(true))}
 {const g=$('#adGroups');if(g){g.innerHTML=GROUPS.filter(o=>o[3].includes('campusgroups')&&!o[3].includes('/sga/')).slice(0,8).map(o=>`<div class="adgrp"><small>${OCAMP[o[1]]}</small><b>${esc(o[0])}</b><a class="sbtn sm join" href="${esc(o[3])}" target="_blank" rel="noopener">Join${ARR}</a></div>`).join('');$('#adGroupsN').textContent=GROUPS.length}}
 GJ.on('change',()=>{if(current==='home')appHead('home')});
+/* ---------- shared with the student-life side (campus/ui.js) ---------- */
+window.GJUI={closeSheets,
+ setSchool(d){if(d&&!S.dept){GJ.setDept(d);fillDepts()}},
+ sortBin(item){location.hash='#guide';setTimeout(()=>{$('#q').value=item;sortItem();$('#q').scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})},reduce?60:420)},
+ search(q){const w=q.toLowerCase().split(/\s+/).filter(Boolean),hit=t=>w.every(x=>t.toLowerCase().includes(x));
+  const extra={guide:'recycle compost trash sort garbage',tracker:'log badges challenges streak carbon footprint',live:'weather air quality map news water refill bike rack ev charging',footprint:'carbon co2 climate energy electricity',waste:'dining transport diversion',buildings:'leaderboard ranking school department',involved:'groups clubs volunteer internship grant funding living lab newsletter earth',reports:'data csv pdf download',office:'widget lobby screen embed'};
+  const pages=Object.entries(PAGES).filter(([h,p])=>h!=='home'&&hit(p[1]+' '+p[2]+' '+(extra[h]||''))).map(([h,p])=>({href:'#'+h,t:p[1],d:p[2],icon:LIFE.includes(h)?'arrow':'leaf'}));
+  const bins=ITEMS.filter(i=>hit(i[0]+' bin')).slice(0,5).map(i=>({href:'#guide',bin:i[0],t:'Which bin: '+i[0],d:i[2]||'See where it goes on your campus',icon:'trash'}));
+  const groups=GROUPS.filter(o=>hit(o[0])).slice(0,4).map(o=>({href:'#involved',t:o[0],d:'Green group · '+OCAMP[o[1]],icon:'users'}));
+  return[...pages.slice(0,6),...bins,...groups]}};
+/* the Living Lab card drops its date once the first deadline has passed */
+{const el=$('#llWhen');if(el&&Date.now()>new Date('2027-01-30T05:00Z'))el.textContent='Rolling applications, while funds last'}
 /* ---------- boot ---------- */
 $('#yrsLeft').textContent=Math.max(0,2040-new Date().getFullYear());
 preview();renderTracker();drawBoard();drawReportsNow();drawOverview();
@@ -677,28 +705,30 @@ function fillSettings(){
  $('#stBld').textContent=S.building||'Choose your building';
  $('#stBldV').textContent=S.building?(S.dept||''):'Choose';
  const n=(S.routines||[]).length;$('#stRtV').textContent=n?n+' on':'Off';
- $('#stLoc').checked=!!P.loc&&typeof here!=='undefined'&&!!here;$('#stSolid').checked=document.documentElement.classList.contains('solid');$('#stTod').checked=P.tod!==false;$('#stCalm').checked=!!P.calm;$('#stHap').checked=P.hap!==false;
+ $('#stLoc').checked=!!P.loc&&typeof here!=='undefined'&&!!here;$('#stSolid').checked=document.documentElement.classList.contains('solid');$('#stTod').checked=P.tod!==false;$('#stCalm').checked=!!P.calm;$('#stHap').checked=P.hap!==false;$('#stHc').checked=!!P.hc;{let pl=null;try{pl=JSON.parse(localStorage.getItem('bjb-profile')||'null')}catch(e){}$('#stPlV').textContent=pl?'Edit':'Set up'}
  $$('#stText button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===(P.text||0))));
- $$('#settings [data-st="erase"]').forEach(b=>b.disabled=!S.entries.length&&!S.building)}
+ $$('#settings [data-st="erase"]').forEach(b=>b.disabled=!S.entries.length&&!S.building&&!Object.keys(localStorage).some(k=>k.startsWith('bjb-')))}
 $('#ahMe').addEventListener('click',()=>{buzz(6);openSettings()});
 $('#settings').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;const k=b.dataset.st;
- if(k==='bld')openSetup(1);
+ if(k==='plan'||k==='sos'||k==='student'){closeSheets();k==='student'?window.GJCampus.settings():window.GJCampus.open(k)}
+ else if(k==='bld')openSetup(1);
  else if(k==='rout')openSetup(2);
  else if(k==='export'){if(!S.entries.length){toast('Nothing logged yet');return}
   const cols=['date','time','kind','detail','miles','kg_co2e_avoided','building','school','logged_by'];const q=v=>{v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
   const rows=S.entries.map(x=>{const d=new Date(x.t||x.ts||Date.now()),p=n=>String(n).padStart(2,'0');return[d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()),p(d.getHours())+':'+p(d.getMinutes()),x.k||'',x.mode||x.h||x.p||x.what||'',x.mi??'',x.kg!=null?(+x.kg).toFixed(2):'',x.building||'',x.dept||'',x.auto?'routine':'you']});
   const blob=new Blob([[cols.join(','),...rows.map(r=>r.map(q).join(','))].join('\n')],{type:'text/csv'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='green-jays-log.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Log exported')}
- else if(k==='erase'){if(!confirm('Erase your log, building, routines and settings on this device? This cannot be undone.'))return;
-  try{localStorage.removeItem('greenjay.v1');localStorage.removeItem(PREF_KEY);sessionStorage.clear()}catch(e){}location.hash='#home';location.reload()}});
+ else if(k==='erase'){if(!confirm('Erase your classes, deadlines, plan, log, building, routines and settings on this device? This cannot be undone.'))return;
+  window.GJCampus&&window.GJCampus.erase();try{localStorage.removeItem('greenjay.v1');localStorage.removeItem(PREF_KEY);sessionStorage.clear()}catch(e){}location.hash='#home';location.reload()}});
 function setPref(k,v){P[k]=v;savePrefs();applyPrefs();buzz(5)}
 function applyPrefs(){const R=document.documentElement;
- R.classList.toggle('calm',!!P.calm);if(P.solid!=null)R.classList.toggle('solid',!!P.solid);R.classList.toggle('big',!!P.text);
+ R.classList.toggle('calm',!!P.calm);if(P.solid!=null)R.classList.toggle('solid',!!P.solid);R.classList.toggle('big',!!P.text);R.classList.toggle('hc',!!P.hc);
  reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||!!P.calm;tod()}
 $('#stLoc').addEventListener('change',e=>{if(e.target.checked){e.target.checked=false;askLocation();return}setPref('loc',false);if(false);else if(typeof here!=='undefined'){here=null;try{sessionStorage.removeItem('gj.here')}catch(_){}$('#nearMe').classList.remove('on');fillFrom();drawNear();drawNearHome()}});
 $('#stTod').addEventListener('change',e=>setPref('tod',e.target.checked));
 $('#stCalm').addEventListener('change',e=>setPref('calm',e.target.checked));
 $('#stSolid').addEventListener('change',e=>setPref('solid',e.target.checked));
+$('#stHc').addEventListener('change',e=>setPref('hc',e.target.checked));
 $('#stHap').addEventListener('change',e=>{P.hap=e.target.checked;savePrefs();buzz(10)});
 $('#stText').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setPref('text',+b.dataset.v);fillSettings();setTimeout(drawCharts,200)});
 GJ.on('change',()=>{if(!$('#settings').hidden)fillSettings()});

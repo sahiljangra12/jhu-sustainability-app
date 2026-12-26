@@ -4235,3 +4235,68 @@ html.spatial .lsgrid button:nth-child(9){--c1:#ff8a7a;--c2:#ff453a}
 html.spatial .lsgrid button:nth-child(10){--c1:#d39bff;--c2:#bf5af2}
 html.spatial .lsgrid button:nth-child(11){--c1:#ffe066;--c2:#ffcc00}
 html.spatial .lsgrid button:nth-child(12){--c1:#ff7a8f;--c2:#ff375f}
+
+/* =========================================================
+   Student life: hosts, search bar, tab, page colours
+   (what is inside the hosts is styled by css/campus.css)
+   ========================================================= */
+.cxhost{display:block;min-width:0}
+#v-campus .cxhost{padding:14px 14px 24px}
+html.wide #v-campus .cxhost{padding:16px 30px 30px}
+#adGroupsN{margin-left:4px}
+.findbar2{display:flex;align-items:center;gap:11px;width:100%;min-height:50px;padding:0 18px;border:0;border-radius:999px;background:var(--plat);box-shadow:var(--spec);color:rgba(235,235,245,.72);font:500 15.5px/1.2 var(--sans);letter-spacing:-.01em;text-align:left;cursor:pointer;transition:background .2s,transform .45s var(--spring)}
+.findbar2 svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.findbar2 span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.findbar2:active{transform:scale(.98)}
+@media(hover:hover){.findbar2:hover{background:var(--plat2);color:#fff}}
+html.solid .findbar2{background:#1c1c1e}
+.exlab{margin:16px 4px 8px;font:650 17px/1.2 var(--disp);letter-spacing:-.015em;color:#fff}
+#explore>.findbar2{margin-top:4px}
+.exgrid.stu{grid-template-columns:repeat(3,minmax(0,1fr))}
+html.spatial .exgrid.stu .extile{min-height:92px;padding:12px}
+.exgrid.stu .extile b{font-size:14px}
+.exgrid.stu .extile small{font-size:12px;line-height:1.3}
+html.spatial .exgrid.stu .extile:last-child{--c1:#ffe066;--c2:#ffcc00}
+@media(max-width:359px){.exgrid.stu{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* quick actions, 2 rows: student life, then sustainability */
+html.spatial .adq>:nth-child(1){--c1:#a5a3ff;--c2:#5e5ce6}
+html.spatial .adq>:nth-child(2){--c1:#5ac8fa;--c2:#0a84ff}
+html.spatial .adq>:nth-child(3){--c1:#ffc15e;--c2:#ff9f0a}
+html.spatial .adq>:nth-child(4){--c1:#ff8a7a;--c2:#ff453a}
+html.spatial .adq>:nth-child(5){--c1:#5ee08a;--c2:#30d158}
+html.spatial .adq>:nth-child(6){--c1:#7ae3d4;--c2:#30b0c7}
+html.spatial .adq>:nth-child(7){--c1:#ffe066;--c2:#e6b800}
+html.spatial .adq>:nth-child(8){--c1:#9be15d;--c2:#34c759}
+html.spatial .adq>:nth-child(1):is(:hover,:active) svg{transform:none;animation:hop .6s var(--spring)}
+html.spatial .adq>:nth-child(5):is(:hover,:active) svg{transform:rotate(90deg) scale(1.1)}
+html.spatial .adq>:nth-child(6):is(:hover,:active) svg{animation:wobble .7s ease}
+html.spatial .adq>:nth-child(7):is(:hover,:active) svg{animation:shake .6s ease}
+html.spatial .adq>:nth-child(8):is(:hover,:active) svg{animation:hop .6s var(--spring)}
+/* accents */
+body[data-page=campus]{--acc:#4c8dff}
+body[data-page=classes]{--acc:#7d7aff}
+body[data-page=shuttles]{--acc:#0a84ff}
+body[data-page=food]{--acc:#ff9f0a;--accink:#1a1000}
+body[data-page=whatson]{--acc:#ff375f}
+body[data-page=health]{--acc:#ff5c7a}
+body[data-page=services]{--acc:#30b0c7}
+body[data-page=places]{--acc:#bf5af2}
+body[data-page=safety]{--acc:#ff453a}
+body[data-page=howto]{--acc:#ffcc00;--accink:#1a1400}
+.appbar a[href="#campus"]{--t:#4c8dff}
+/* student pages carry text straight on the backdrop: keep the photo soft and dark behind it */
+html.spatial body:is([data-page=campus],[data-page=classes],[data-page=shuttles],[data-page=food],[data-page=whatson],[data-page=health],[data-page=services],[data-page=places],[data-page=safety],[data-page=howto]) .glassbg img{filter:blur(16px) saturate(1.1) brightness(.46)!important}
+/* wide: cards scrolling under the header must not show through the title */
+html.wide .apphead.sc{background:rgba(33,38,47,.95)!important}
+/* header search: on phones Today has its own search bar */
+html:not(.wide) body.home #ahSearch{display:none}
+html:not(.wide) #ahShare{display:none!important}
+#livinglab{margin-bottom:0}
+#livinglab .gact{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+#livinglab .mute{max-width:76ch}
+@media(max-width:430px){html.spatial .ev .gact{gap:6px}html.spatial .ev .gact .sbtn.sm:not([aria-label]){padding:0 11px!important;font-size:13.5px!important}}
+@media(max-width:389px){html.spatial .adaq{letter-spacing:0;padding:3px 7px;flex:none}html.app .kpi .kv[style]{font-size:23px!important}.grp .gmeta{overflow:hidden;text-overflow:ellipsis}}
+/* Increase contrast */
+html.hc.spatial{--faint:rgba(255,255,255,.86);--mute:rgba(255,255,255,.92);--l3:rgba(255,255,255,.7);--plat:rgba(20,24,32,.88);--plat2:rgba(44,50,62,.95);--gline:rgba(255,255,255,.45);--spec:inset 0 0 0 1px rgba(255,255,255,.42)}
+html.hc .findbar2{color:#fff}
+html.hc .glassbg{opacity:.35}

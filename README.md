@@ -1,13 +1,24 @@
-# Green Jays — JHU Sustainability App
+# Green Jays — the Johns Hopkins campus app
 
-A no-login sustainability app for the Johns Hopkins community and the JHU Office of Climate & Sustainability. Static files on GitHub Pages; installs on phones like an app.
+One no-login app for campus life and sustainability at Johns Hopkins. Students get their classes, deadlines, shuttles, food, safety and guides; the community and the JHU Office of Climate & Sustainability get campus data, building leaderboards and quarterly reports. Static files on GitHub Pages; installs on phones like an app.
 
-## Sections
-- **Home** — headline progress, quick actions, the Climate Action and Sustainability Plan timeline
+**Live:** https://sahiljangra12.github.io/jhu-sustainability-app/
+
+Blue Jay Buddy, the earlier student hub, is now part of Green Jays. Classes, deadlines and settings saved there on the same browser carry over by themselves.
+
+## Student life
+- **Today** — next class with a leave-by time, what's due, weather advice, the next JHMI shuttle, what's open, key dates, a checklist and a card that follows the time of day
+- **Campus** — every section and tool in one place, pinned cards and picks for your program
+- **Classes** — week view from an SIS PDF, screenshot or pasted text (read on the device), Canvas deadlines, reminders, calendar export, key dates, GPA, final-grade and focus-timer tools
+- **Shuttles** — live arrivals every 30 seconds, a live bus map, the stops nearest to you, night rides and city buses
+- **Food, Events & rec, Health, Services, Find a building, Safety, How-to guides** — official links and phone numbers, each with the month it was last checked
+- **Search** — one search across student services, guides, buildings, bins and green groups (press `/` on a computer)
+
+## Sustainability
 - **Campus data** — goal rings (clean power, waste, emissions), 2025 emissions breakdown with market/location-based toggle, transport, dining, labs
 - **Green guide** — campus-aware "which bin?" search, special items, car-free transport, low-waste food and moving tips
-- **My impact** — trip/meal/habit tracker with weekly chart, streak and challenges (stored in the browser's localStorage)
-- **Get involved** — 18 green student groups filterable by campus, yearly events, internships, grants, Green Labs, newsletter
+- **My impact** — trip/meal/habit tracker with weekly chart, streak and challenges (stored in the browser)
+- **Get involved** — green student groups filterable by campus, events, internships, grants (including Campus as a Living Lab), Green Labs, newsletter
 
 ## Phone app, automation and widgets
 - **Install**: open the site on a phone → *Add to Home Screen* (iPhone: Share menu; Android/Chrome: Install). It opens full-screen with an app bar, works offline (`sw.js`) and has shortcuts to Log, Buildings and Live.
@@ -40,8 +51,23 @@ Students stay anonymous: each device creates a random code. The database accepts
 ### Automation
 `.github/workflows/open-data.yml` runs daily: it refreshes `data/buildings.json`, `data/covered_buildings.json` and `data/news.json`, and on the first run after a quarter ends it publishes that quarter's report. Run it by hand from the Actions tab; enter a quarter such as `2026-Q4` to force a report.
 
+## Student-life content
+
+| File | What it holds |
+|---|---|
+| `campus/data.js` | Links, phone numbers, buildings, key semester dates. Update `reviewed` after each check. |
+| `campus/guides.js` | Step-by-step guides |
+| `campus/hours.js` | Opening hours by date range. Copy only from official pages; outside those dates the app says "Check hours". |
+| `campus/ui.js` → `TERMS` | First and last day of classes for each term |
+| `data/campus_events.json` | Hopkins Groups events, refreshed every 2 hours by `campus-events.yml` |
+
+`link-check.yml` checks every link on the 1st of each month and opens an issue if any fail. The Canvas helper and push reminders run as Netlify functions from the [blue-jay-buddy](https://github.com/sahiljangra12/blue-jay-buddy) repository (`blue-jay-buddy.netlify.app/api/*`), so keep that site running.
+
 ## Code layout
-- `index.html` — page structure only
-- `css/app.css` — the one stylesheet for the app
-- `js/app.js` — interface and logic · `js/data.js` — storage and database sync · `js/config.js` — database keys
+- `index.html` — page structure
+- `css/app.css` — main stylesheet · `css/campus.css` — student-life stylesheet, loaded inside shadow roots so the two never clash
+- `js/app.js` — interface, router and logic · `js/data.js` — storage and database sync · `js/config.js` — database keys
+- `campus/ui.js` — student-life screens and sheets · `campus/tools.js` — study tools, emergency card, map, backup, feedback · `campus/near.js` — nearest shuttle stops · `campus/live.js` — weather, shuttle and event feeds · `campus/canvas.js`, `campus/import.js` — Canvas feed and SIS schedule readers
 - `widget.html`, `display.html` — embeddable widget and lobby screen (self-contained)
+
+When you change a file, bump the `?v=` numbers in `index.html` and `V` in `sw.js`.

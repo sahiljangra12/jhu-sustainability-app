@@ -1,7 +1,7 @@
 {
-  "name": "Green Jays — JHU Sustainability",
+  "name": "Green Jays — JHU campus app",
   "short_name": "Green Jays",
-  "description": "Track Johns Hopkins sustainability: campus emissions, live conditions, building and department leaderboards, and your own impact.",
+  "description": "One app for Johns Hopkins: classes, deadlines, shuttles, food, safety and guides, plus campus sustainability and your own impact.",
   "id": "./",
   "start_url": "./?source=app#home",
   "scope": "./",
@@ -34,6 +34,28 @@
   ],
   "shortcuts": [
     {
+      "name": "Live shuttles",
+      "short_name": "Shuttles",
+      "url": "./?source=shortcut#shuttles",
+      "icons": [
+        {
+          "src": "icons/icon-192.png?v=2",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "My classes and deadlines",
+      "short_name": "Classes",
+      "url": "./?source=shortcut#classes",
+      "icons": [
+        {
+          "src": "icons/icon-192.png?v=2",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
       "name": "Log an action",
       "short_name": "Log",
       "url": "./?source=shortcut#log",
@@ -56,31 +78,9 @@
       ]
     },
     {
-      "name": "Building leaderboard",
-      "short_name": "Buildings",
-      "url": "./?source=shortcut#buildings",
-      "icons": [
-        {
-          "src": "icons/icon-192.png?v=2",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
-      "name": "Live campus",
-      "short_name": "Live",
-      "url": "./?source=shortcut#live",
-      "icons": [
-        {
-          "src": "icons/icon-192.png?v=2",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
-      "name": "Events and green groups",
-      "short_name": "Join",
-      "url": "./?source=shortcut#involved",
+      "name": "Safety numbers",
+      "short_name": "Safety",
+      "url": "./?source=shortcut#safety",
       "icons": [
         {
           "src": "icons/icon-192.png?v=2",
