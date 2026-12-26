@@ -168,3 +168,5 @@ html.c3open :is(.main,.view,.wrap,.g,.apphome,.apphome>*,.b,.sec):has(.c3.full){
 html.app.spatial [data-mod=campus3d]{animation:none!important;transform:none!important}
 html.spatial .apphead.sc,html.spatial.wide .main>.apphead.sc{background:color-mix(in srgb,var(--bg) 88%,transparent)!important}
 [data-mod=campus3d]{display:grid;gap:12px;min-width:0}[data-mod=campus3d] .c3cap{margin-top:0}
+html{--ahh:72px}html.wide{--ahh:86px}
+html:not(.wide) .main{display:flow-root}body:not([data-page]) .appban{display:none!important}
