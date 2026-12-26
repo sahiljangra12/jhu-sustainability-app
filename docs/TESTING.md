@@ -1,8 +1,8 @@
 # Test and regression report
 
-Release candidate 2.0.0, December 26, 2026. App code at commit `12439ec`. Later commits change documents and one link.
+Release candidate 2.0.0, December 26, 2026. App code at commit `1dcfdab`. Later commits change documents only.
 
-Every number below comes from a run, not an estimate. GitHub run: https://github.com/sahiljangra12/jhu-sustainability-app/actions/runs/RUNID
+Every number below comes from a run, not an estimate. GitHub run: https://github.com/sahiljangra12/jhu-sustainability-app/actions/runs/51916070752
 
 ## Results
 
