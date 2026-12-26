@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Green Jays — the Johns Hopkins campus app</title>
+<title>Green Jays: campus life and sustainability at Johns Hopkins</title>
 <meta name="claude:search" content="One app for Johns Hopkins campus life and sustainability. Students get their class schedule, Canvas deadlines, live shuttles, dining, events, safety numbers, health and services, building directions, how-to guides and study tools. The sustainability side has live campus weather and air quality, an interactive building map, building leaderboards, a personal impact tracker, emissions goals, a which-bin guide, green student groups and quarterly open data.">
 <meta name="description" content="One app for Johns Hopkins students: classes, deadlines, shuttles, food, safety and guides, plus campus sustainability data, a which-bin guide and your own impact. No login.">
-<meta name="theme-color" content="#06080c">
-<script>(function(d){d.classList.add("app","spatial");try{var P=JSON.parse(localStorage.getItem("greenjay.prefs")||"{}");if(P.calm)d.classList.add("calm");if(P.solid===true||(P.solid==null&&matchMedia("(prefers-reduced-transparency: reduce)").matches))d.classList.add("solid");if(P.text)d.classList.add("big")}catch(e){}if(!sessionStorage.getItem("gj.l"))d.classList.add("launching");if(matchMedia("(min-width:761px)").matches)d.classList.add("wide")})(document.documentElement)</script>
-<link rel="stylesheet" href="css/app.css?v=47">
+<meta name="theme-color" content="#081713">
+<script src="js/boot.js?v=48"></script>
+<link rel="stylesheet" href="css/app.css?v=48">
+<link rel="stylesheet" href="css/theme.css?v=48">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
@@ -16,15 +17,14 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Green Jays">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <meta name="robots" content="index,follow">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="preload" href="css/campus.css?v=47" as="style">
+<link rel="preload" href="css/campus.css?v=48" as="style">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 
 </head>
 <body>
+<a class="skip" href="#mainArea">Skip to content</a>
+<div class="demobar" id="demoBar" hidden></div>
 
 <!-- backdrop: campus photos + color field -->
 <div class="stage" aria-hidden="true" id="stage"></div>
@@ -39,6 +39,7 @@
   <button type="button" class="ahbtn" id="ahSearch" data-find aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg></button>
   <button type="button" class="ahbtn" id="ahMe" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><circle cx="12" cy="10" r="3.2"/><path d="M6.2 18.4c1.4-2.2 3.4-3.2 5.8-3.2s4.4 1 5.8 3.2"/></svg></button>
   <button type="button" class="ahbtn" id="ahShare" aria-label="Share this page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
+<button type="button" class="ahbtn logb" id="fab" aria-label="Log an activity" aria-haspopup="dialog" aria-controls="logSheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
   <button type="button" class="ahbtn" id="ahExplore" aria-label="Explore all sections" aria-controls="explore"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></button>
  </div>
 </header>
@@ -58,19 +59,22 @@
  </nav>
  <div class="mfoot"><a href="https://github.com/sahiljangra12/jhu-sustainability-app" target="_blank" rel="noopener">Source code ↗</a><a href="https://github.com/sahiljangra12/jhu-sustainability-app/tree/main/reports" target="_blank" rel="noopener">Open data ↗</a><a href="#sources">Sources</a></div>
 </div>
-<nav class="appbar" id="appbar" aria-label="App">
- <a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
- <a href="#campus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5V16c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.5M21.5 9.5V15"/></svg><span>Campus</span></a>
- <button type="button" class="fab" id="fab" aria-label="Log an action" aria-controls="logSheet"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
- <a href="#live"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l-5 2v14l5-2 6 2 5-2V4l-5 2-6-2zM9 4v14M15 6v14"/></svg><span>Map</span></a>
- <a href="#tracker"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>Impact</span></a>
+<nav class="appbar" id="appbar" aria-label="Main sections">
+ <a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h4v-6h4v6h4V10"/></svg><span>Today</span></a>
+ <a href="#campus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5"/></svg><span>Campus</span></a>
+ <a href="#tracker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 6-14 15-14-1 9-7 15-15 14zM5 19l7-7"/></svg><span>Impact</span></a>
+ <a href="#involved"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 5.5a3 3 0 0 1 0 5.6M18 14.5c2 .8 3 2.6 3 5.5"/></svg><span>Community</span></a>
+ <button type="button" id="barMore" aria-haspopup="dialog" aria-controls="explore"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg><span>More</span></button>
 </nav>
+<aside class="side" id="side" aria-label="Sections"></aside>
 
 <div class="scrim" id="scrim" hidden></div>
 <section class="bsheet tall" id="explore" role="dialog" aria-modal="true" aria-labelledby="exTitle" hidden>
  <div class="grab" aria-hidden="true"></div>
- <div class="bsh"><div><p class="kick">Green Jays</p><h2 id="exTitle">Explore</h2></div><button type="button" class="x" data-close aria-label="Close">✕</button></div>
+ <div class="bsh"><div><p class="kick">Green Jays</p><h2 id="exTitle">All of Green Jays</h2></div><button type="button" class="x" data-close aria-label="Close">✕</button></div>
  <button type="button" class="findbar2" data-find><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg><span>Search everything</span></button>
+ <p class="exlab">Research and data</p>
+ <div class="exgrid res"><a class="extile" href="#lab"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"/></svg></span><b>Research Lab</b><small>Plan and analyze studies</small></a><a class="extile" href="#living"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V11M12 11c0-4 3-7 7-7 0 4-3 7-7 7zM12 14c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg></span><b>Living Lab proposal</b><small>The 2027 waste pilot</small></a><a class="extile" href="#insights"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></svg></span><b>Campus performance</b><small>Targets, trends, quality</small></a><a class="extile" href="#ask"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><b>Ask Green Jays</b><small>Answers with sources</small></a><a class="extile" href="#methods"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 10h8M8 14h8M8 18h5"/></svg></span><b>Methods</b><small>Factors and formulas</small></a><a class="extile" href="#data"><span><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 4 14 4 14 0V6M5 12c0 4 14 4 14 0"/></svg></span><b>Data sources</b><small>Freshness and limits</small></a></div>
  <p class="exlab">Student life</p>
  <div class="exgrid stu"><a class="extile" href="#classes"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5V16c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.5M21.5 9.5V15"/></svg></span><b>Classes</b><small>Schedule and deadlines</small></a><a class="extile" href="#shuttles"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="13" rx="2.5"/><path d="M4 11h16M8 20v-3M16 20v-3M8 14h.01M16 14h.01"/></svg></span><b>Shuttles</b><small>Live arrivals</small></a><a class="extile" href="#food"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v6a2.5 2.5 0 0 0 5 0V3M6.5 3v18M19 14V3c-2.6.4-4 2.7-4 6v5zM19 14v7"/></svg></span><b>Food</b><small>Where to eat</small></a><a class="extile" href="#whatson"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a2.5 2.5 0 0 1 0 6v3h18v-3a2.5 2.5 0 0 1 0-6V6H3zM14 6v2M14 11v2M14 16v2"/></svg></span><b>Events &amp; rec</b><small>This week at Hopkins</small></a><a class="extile" href="#safety"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 2.5v5.5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V5.5z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Safety</b><small>Emergency and escorts</small></a><a class="extile" href="#health"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 14.5 4 9a4.3 4.3 0 0 1 8-2 4.3 4.3 0 0 1 8 2c0 5.5-8 11-8 11z"/></svg></span><b>Health</b><small>Doctors and counseling</small></a><a class="extile" href="#services"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.6-1.5 1.7-2 3-2s2.4.5 3 2M14.5 10h4M14.5 14h4"/></svg></span><b>Services</b><small>IDs, IT, visas, careers</small></a><a class="extile" href="#places"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M12 3l8 4H4zM6 18v-8M10 18v-8M14 18v-8M18 18v-8"/></svg></span><b>Find a building</b><small>Walking directions</small></a><a class="extile" href="#howto"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l1.5 1.5L8 5M4 12.5l1.5 1.5L8 11.5M4 19l1.5 1.5L8 18M11.5 6.5H20M11.5 13H20M11.5 19.5H20"/></svg></span><b>How-to guides</b><small>Step by step</small></a></div>
  <p class="exlab">Sustainability</p>
@@ -91,25 +95,41 @@
  <div class="bsh"><div><p class="kick" id="suStep">Step 1 of 3 · asked once</p><h2 id="suTitle">Set up Green Jays</h2></div><button type="button" class="x" data-close aria-label="Close">✕</button></div>
  <div class="steps">
   <div class="step" data-s="1">
-   <p class="mute">Your logs count for the building where you live or spend most of your day. You can change it later in Me.</p>
+   <p class="mute">Your entries count for the building where you live or spend most of your day. You can change it later.</p>
    <div class="field"><label for="suBuilding">Building</label><select id="suBuilding"></select></div>
    <div class="field"><label for="suDept">School or division (optional)</label><select id="suDept"></select></div>
   </div>
   <div class="step" data-s="2" hidden>
-   <p class="mute">Tell us your usual week once. Green Jays logs it for you automatically every day. Undo any entry in one tap.</p>
-   <div class="field"><label for="suMode">How do you usually get to campus?</label><select id="suMode"><option value="">I'll log trips myself</option><option value="walk">Walk</option><option value="bike">Bike or scooter</option><option value="shuttle">JHU shuttle</option><option value="transit">MTA bus, Light Rail or Metro</option><option value="circ">Circulator or Collegetown</option><option value="carpool">Carpool</option></select></div>
+   <p class="mute">Tell us your usual week once. Green Jays then asks “Did you do this?” each day, and counts it only when you say yes.</p>
+   <div class="field"><label for="suMode">How do you usually get to campus?</label><select id="suMode"><option value="">I'll log trips myself</option><option value="walk">Walk</option><option value="bike">Bike or scooter</option><option value="shuttle">JHU shuttle</option><option value="transit">MTA bus, Light Rail or Metro</option><option value="rail">Light Rail or Metro</option><option value="circ">Circulator or Collegetown</option><option value="carpool">Carpool</option></select></div>
+   <div class="field"><label for="suBase">If you didn’t, you would</label><select id="suBase"><option value="">I’m not sure (claim no saving)</option><option value="same">Do the same. This is my normal way</option><option value="car">Drive alone</option><option value="carpool">Carpool</option><option value="transit">Take a bus</option></select></div>
    <div class="field"><label for="suMiles">One-way distance (miles)</label><input id="suMiles" type="number" inputmode="decimal" min="0.1" max="50" step="0.1" value="0.8"></div>
    <div class="field"><label>On these days</label><div class="days" id="suDays"></div></div>
    <label class="sw"><input type="checkbox" id="suRound" checked><span>Count the trip home too</span></label>
   </div>
   <div class="step" data-s="3" hidden>
-   <p class="mute">Daily habits you already do. These log themselves too.</p>
+   <p class="mute">Habits you want to be asked about.</p>
    <label class="sw"><input type="checkbox" id="suCup"><span>I carry a reusable cup or bottle every weekday</span></label>
    <label class="sw"><input type="checkbox" id="suPlant"><span>Plant-based lunch on weekdays</span></label>
    <label class="sw"><input type="checkbox" id="suCompost"><span>I compost or sort my food waste every day</span></label>
   </div>
  </div>
  <div class="bsfoot"><button type="button" class="sbtn ghost sm" id="suBack">Back</button><button type="button" class="sbtn sm" id="suNext">Next</button></div>
+</section>
+
+<section class="bsheet" id="editSheet" role="dialog" aria-modal="true" aria-labelledby="edTitle" hidden>
+ <div class="grab" aria-hidden="true"></div>
+ <div class="bsh"><div><p class="kick" id="edName"></p><h2 id="edTitle">Edit entry</h2></div><button type="button" class="x" data-close aria-label="Close">✕</button></div>
+ <form id="editForm" class="form" novalidate><div class="field" id="edMilesF"><label for="edMiles">Distance (miles)</label><input id="edMiles" type="number" inputmode="decimal" min="0.1" max="100" step="0.1"></div><div class="field"><label for="edBase">Otherwise, I would have</label><select id="edBase"></select></div><div class="field"><label for="edDate">When</label><input id="edDate" type="date"></div><p class="err" id="edErr" role="alert"></p><button class="btn full" type="submit">Save</button></form>
+</section>
+
+<section class="bsheet tall" id="todaySheet" role="dialog" aria-modal="true" aria-labelledby="tdTitle" hidden>
+ <div class="grab" aria-hidden="true"></div>
+ <div class="bsh"><div><h2 id="tdTitle">Your Today screen</h2></div><button type="button" class="x" data-close aria-label="Close">✕</button></div>
+ <div class="field"><label for="tdCampus">Your campus</label><select id="tdCampus"><option value="hw">Homewood</option><option value="eb">East Baltimore</option><option value="pea">Peabody</option></select></div>
+ <p class="sthd">Quick buttons. Pick up to 8</p><div class="pick" id="tdQuick"></div>
+ <p class="sthd">Sections to show</p><div class="stgrp" id="tdMods"></div>
+ <div class="bsfoot"><button type="button" class="sbtn ghost sm" id="tdReset">Use the standard screen</button><button type="button" class="sbtn sm" data-close>Done</button></div>
 </section>
 
 <section class="bsheet" id="locSheet" role="dialog" aria-modal="true" aria-labelledby="locTitle" hidden>
@@ -126,7 +146,7 @@
 <section class="bsheet tall" id="settings" role="dialog" aria-modal="true" aria-labelledby="stTitle" hidden>
  <div class="grab" aria-hidden="true"></div>
  <div class="bsh"><div><p class="kick">Green Jays</p><h2 id="stTitle">Settings</h2></div><button type="button" class="x" data-close aria-label="Close">✕</button></div>
- <div class="stme"><img src="icons/mark.svg" alt="" width="58" height="58"><div><b id="stBld">Choose your building</b><span>Anonymous on this device. No account, no email.</span></div></div>
+ <div class="stme"><img src="icons/mark.svg" alt="" width="58" height="58"><div><b id="stBld">Choose your building</b><span>Stored on this device. No account, no email.</span></div></div>
  <p class="sthd">Your campus</p>
  <div class="stgrp">
   <button type="button" class="strow" data-st="bld"><i style="--c:#30D158"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6"/></svg></i><span>Building and school</span><em id="stBldV"></em><s aria-hidden="true">›</s></button>
@@ -147,21 +167,29 @@
   <label class="strow"><i style="--c:#5e5ce6"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M4 12h16"/></svg></i><span>Reduce transparency</span><input type="checkbox" class="tg" id="stSolid"></label>
   <label class="strow"><i style="--c:#636366"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M12 7h5M12 11h7M12 15h6"/></svg></i><span>Increase contrast</span><input type="checkbox" class="tg" id="stHc"></label>
   <label class="strow"><i style="--c:#FF375F"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M3 9v6M21 9v6"/></svg></i><span>Haptics</span><input type="checkbox" class="tg" id="stHap"></label>
+  <div class="strow"><i style="--c:#103E32"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></i><span>Appearance</span><div class="stseg" id="stTheme" role="group" aria-label="Appearance"><button type="button" data-v="auto">Auto</button><button type="button" data-v="light">Light</button><button type="button" data-v="dark">Dark</button></div></div>
   <div class="strow"><i style="--c:#8E8E93"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19l5-14 5 14M5 14h6M15 19l3.5-9 3.5 9M16.2 16h4.6"/></svg></i><span>Text size</span><div class="stseg" id="stText" role="group" aria-label="Text size"><button type="button" data-v="0">Default</button><button type="button" data-v="1">Larger</button></div></div>
+ </div>
+ <p class="sthd">Taking part</p>
+ <div class="stgrp">
+  <label class="strow"><i style="--c:#39A77B"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg></i><span>Ask me about my routines</span><input type="checkbox" class="tg" id="stAsk"></label>
+  <label class="strow"><i style="--c:#C98216"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM12 13v4M8 20h8"/></svg></i><span>Badges, streaks and challenges</span><input type="checkbox" class="tg" id="stGame"></label>
+  <label class="strow"><i style="--c:#2878B8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M8 8l4-4 4 4M5 14v5h14v-5"/></svg></i><span>Share my totals with campus<small id="stShareD"></small></span><input type="checkbox" class="tg" id="stShare"></label>
  </div>
  <p class="sthd">Your data</p>
  <div class="stgrp">
   <button type="button" class="strow" data-st="export"><i style="--c:#30D158"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></i><span>Export my log</span><em>CSV</em><s aria-hidden="true">›</s></button>
   <button type="button" class="strow danger" data-st="erase"><i style="--c:#FF453A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/></svg></i><span>Erase everything on this device</span></button>
  </div>
- <p class="stfoot">Your classes, deadlines and plan stay on this device. Your log stays on this phone or computer until the campus database is switched on. Even then it is tied to a random code, never to you.</p>
+ <p class="stfoot">Your classes, deadlines and plan stay on this device. Your log stays on this phone or computer until the campus database is switched on. Even then nothing is sent unless you turn on sharing. Shared entries carry a random device code instead of your name.</p>
  <p class="sthd">About</p>
  <div class="stgrp">
+  <a class="strow" href="?demo=1#living"><i style="--c:#2878B8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i><span>Reviewer demonstration</span><s aria-hidden="true">›</s></a>
   <a class="strow" href="#office" data-close><i style="--c:#0A84FF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-5h6v5"/></svg></i><span>For the Sustainability Office</span><s aria-hidden="true">›</s></a>
   <a class="strow" href="#reports" data-close><i style="--c:#FFD60A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><span>Reports and open data</span><s aria-hidden="true">›</s></a>
   <a class="strow" href="privacy.html"><i style="--c:#5e5ce6"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i><span>Privacy</span><s aria-hidden="true">›</s></a>
   <a class="strow" href="#sources"><i style="--c:#8E8E93"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5zM14 4v5h5M8 13h8M8 17h6"/></svg></i><span>Sources</span><s aria-hidden="true">›</s></a>
-  <div class="strow"><i style="--c:#30D158"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></i><span>Version</span><em>3.0</em></div>
+  <div class="strow"><i style="--c:#30D158"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></i><span>Version</span><em>Green Jays 2.0</em></div>
  </div>
 </section>
 
@@ -175,7 +203,7 @@
 
 <!-- bento system -->
 
-<main class="main">
+<main class="main" id="mainArea" tabindex="-1">
 <div class="appban" id="appBan" aria-hidden="true"><img id="appBanImg" alt="" decoding="async" referrerpolicy="no-referrer"><p id="appBanSub"></p></div>
 <div class="phero" id="phero"><img id="pheroImg" alt="" decoding="async" referrerpolicy="no-referrer"><div class="wrap pin"><p class="crumb" id="pbCrumb">Dashboard</p><h1 id="pbTitle">Overview</h1><p class="psub" id="pbSub"></p><div class="pbact"><span class="chip on" id="pbLive"><i></i><span>Live data</span></span><button type="button" class="sbtn sm" id="copyLink">Copy link</button></div></div></div>
 
@@ -186,30 +214,26 @@
    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Gilman_Hall_on_Keyser_Quad.jpg?width=1280" alt="Gilman Hall on Keyser Quad, Homewood campus" onerror="this.remove()" decoding="async" referrerpolicy="no-referrer">
    <div class="adhin">
     <img class="adjay" src="icons/mark.svg" alt="" width="40" height="40">
-    <h2 class="adslogan" id="adSlogan">Small habits. A greener Hopkins.</h2>
+    <h2 class="adslogan" id="adSlogan">A smarter campus. A greener future.</h2>
     <a class="adwx" href="#live" id="adWx"><span id="adWxT">—</span><span id="adWxC">Loading weather…</span><span class="adaq" id="adAq"></span></a>
    </div>
   </div>
   <button type="button" class="findbar2" data-find><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg><span>Search shuttles, lost ID, pizza box</span></button>
-  <div class="adq">
-   <a href="#classes"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5V16c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.5M21.5 9.5V15"/></svg></span>Classes</a>
-   <a href="#shuttles"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="13" rx="2.5"/><path d="M4 11h16M8 20v-3M16 20v-3M8 14h.01M16 14h.01"/></svg></span>Shuttles</a>
-   <a href="#food"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v6a2.5 2.5 0 0 0 5 0V3M6.5 3v18M19 14V3c-2.6.4-4 2.7-4 6v5zM19 14v7"/></svg></span>Food</a>
-   <a href="#safety"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 2.5v5.5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V5.5z"/><path d="M9 12l2 2 4-4"/></svg></span>Safety</a>
-   <button type="button" data-log><span class="hi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Log</button>
-   <a href="#findCard"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span>Find a bin</a>
-   <a href="#guide"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9 7V5h6v2M7 7l1 13h8l1-13"/></svg></span>Which bin?</a>
-   <a href="#involved"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>Events</a>
-  </div>
+  <nav class="adq" id="adq" aria-label="Quick buttons"></nav>
+  <div class="adsec slim"><span></span><button type="button" class="linkb" id="tdEdit" aria-haspopup="dialog">Customize Today</button></div>
   <div id="cxToday" class="cxhost"></div>
-  <a class="adcard adweek" href="#tracker">
-   <div><small>Your week</small><b><span id="adMine">0.0</span> kg CO₂e avoided</b><span id="adWeekD">Tap + to log your first action</span></div>
+  <div class="adcard adask" id="adAsk" hidden><h3>Did you do these?</h3><div class="asklist" id="adAskList"></div></div>
+  <a class="adcard adweek" href="#tracker" data-mod="week">
+   <div><small>Your week</small><b><span id="adMine">0.0</span> kg CO₂e saved, estimated</b><span id="adWeekD">Log your first activity</span></div>
    <svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18"/><circle id="adRing" cx="22" cy="22" r="18" pathLength="100" stroke-dasharray="0 100"/></svg>
   </a>
-  <div class="adsec"><h3 id="adNearFrom">Near you</h3><button type="button" class="locbtn" id="adNearBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 3.8 10.4c-.8.3-.7 1.5.1 1.7l6.6 1.5 1.5 6.6c.2.8 1.4.9 1.7.1z"/></svg><span>Use my location</span></button></div>
-  <div class="hscroll" id="adNear"></div>
-  <div id="cxPlan" class="cxhost"></div>
-  <div class="adsec"><h3>Green at Hopkins</h3></div>
+  <div data-mod="near"><div class="adsec"><h3 id="adNearFrom">Near you</h3><button type="button" class="locbtn" id="adNearBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 3.8 10.4c-.8.3-.7 1.5.1 1.7l6.6 1.5 1.5 6.6c.2.8 1.4.9 1.7.1z"/></svg><span>Use my location</span></button></div>
+  <div class="hscroll" id="adNear"></div></div>
+  <div id="cxPlan" class="cxhost" data-mod="plan"></div>
+  <div data-mod="research"><div class="adsec"><h3>Research at Green Jays</h3><a href="#lab">Open the lab</a></div>
+  <div class="reslist"><a class="adcard rescard" href="#living"><b>Can a campus app help people sort waste better?</b><span>A proposed 12-week study at Homewood. Not started, not yet funded.</span></a><a class="adcard rescard" href="#insights"><b>Is Hopkins on track?</b><span>Targets, trends and what is not measured yet.</span></a></div></div>
+  <div data-mod="recent" id="recentMod" hidden><div class="adsec"><h3>Recently opened</h3></div><div class="chiprow" id="recentRow"></div></div>
+  <div data-mod="green"><div class="adsec"><h3>Green at Hopkins</h3></div>
   <div class="ptabs" role="group" aria-label="Green at Hopkins" data-tabs="adg"><button type="button" data-pane="events" aria-pressed="true">Events</button><button type="button" data-pane="progress" aria-pressed="false">Progress</button><button type="button" data-pane="groups" aria-pressed="false">Groups</button><button type="button" data-pane="news" aria-pressed="false">News</button></div>
   <div data-in="adg" data-p="events"><div class="hscroll" id="adEvents"></div><a class="adall" href="#eventsCard">All green events</a></div>
   <div data-in="adg" data-p="progress" hidden><div class="hscroll">
@@ -219,7 +243,7 @@
    <a class="adstat" href="#waste"><b>1.5M+</b><span>bus and shuttle rides</span><i style="--w:100%;--c:#bf5af2"></i><small>in 2025</small></a>
   </div><a class="adall" href="#footprint">See the campus data</a></div>
   <div data-in="adg" data-p="groups" hidden><div class="hscroll" id="adGroups"></div><a class="adall" href="#groupsCard">All <span id="adGroupsN"></span> groups</a></div>
-  <div data-in="adg" data-p="news" hidden><div class="adnews" id="adNews"></div><a class="adall" href="#newsCard">More news</a></div>
+  <div data-in="adg" data-p="news" hidden><div class="adnews" id="adNews"></div><a class="adall" href="#newsCard">More news</a></div></div>
  </div>
 
  <div class="hero1" id="hero1">
@@ -247,7 +271,7 @@
    <div class="g t s2 kpi rv" style="--d:1"><span class="lbl">Scope 1 + 2, 2025</span><b class="kv">114.9k<small> t</small></b><span class="kd up">▼ 4.0% vs 2024</span><svg class="spark" id="spS"></svg></div>
    <div class="g t s2 kpi rv" style="--d:2"><span class="lbl">Clean electricity</span><b class="kv">74%</b><span class="kd">Goal 100% by 2030</span><div class="mini"><i style="width:74%"></i></div></div>
    <div class="g t s2 kpi rv" style="--d:3"><span class="lbl">Waste diverted</span><b class="kv">37%</b><span class="kd up">▲ from 21% in 2008</span><svg class="spark" id="spW"></svg></div>
-   <div class="g t s2 kpi rv" style="--d:4"><span class="lbl">Community · this week</span><b class="kv" id="kCom">0<small> kg</small></b><span class="kd" id="kComD">CO₂e avoided by app users</span><svg class="spark" id="spC"></svg></div>
+   <div class="g t s2 kpi rv" style="--d:4"><span class="lbl">Community · this week</span><b class="kv" id="kCom">0<small> kg</small></b><span class="kd" id="kComD">Estimated savings reported by app users</span><svg class="spark" id="spC"></svg></div>
    <div class="g t s2 kpi rv" style="--d:5"><span class="lbl">Years to net zero</span><b class="kv" id="yrsLeft">14</b><span class="kd">Target year 2040</span><div class="mini"><i id="yrsBar" style="width:56%"></i></div></div>
 
    <div class="g t s8 rv"><div class="ph"><span class="lbl">Path to net zero · Scope 1 &amp; 2 emissions, % of 2008</span><span class="legend"><span><i style="background:#5fe09a"></i>Measured</span><span><i style="background:#f5cf3a"></i>Goal: net zero 2040</span></span></div><svg class="chart" id="chPath" role="img" aria-label="Emissions as a share of 2008: 100% in 2008, 43% in 2022, 40% in 2024, 38% in 2025, goal 0% in 2040"></svg><p class="src">2008 baseline = 100. 2022: 57% reduction (2023 annual report). 2024: 60% (2025 Progress Report). 2025: 62% (2026 Progress Report). The dashed line is the university's goal, not a forecast.</p></div>
@@ -257,7 +281,7 @@
    <div class="g t s6 rv" style="--d:1"><div class="ph"><span class="lbl">Waste diverted from landfill &amp; incineration</span><a class="more" href="#waste">Waste →</a></div><svg class="chart" id="chWaste" role="img" aria-label="Waste diversion: 21% in 2008, 30% in 2020, 33% in 2022, 37% in 2024 and 2025, goal 50% by 2030"></svg><p class="src">Annual reports and the 2025 and 2026 Progress Reports. Fiscal years before 2024, calendar year from 2024.</p></div>
 
    <div class="g t s4 rv" style="--d:1"><div class="ph"><span class="lbl">Building leaderboard · this week</span><a class="more" href="#buildings">All →</a></div><div id="hbBattle" class="battle"></div></div>
-   <div class="g t s4 rv"><div class="ph"><span class="lbl">Your week</span><a class="more" href="#tracker">My impact →</a></div><div class="figs"><div class="fig"><b id="ovMine">0</b><span>kg CO₂e you avoided</span></div><div class="fig"><b id="ovStreak">0</b><span>day streak</span></div></div><div class="quick" id="ovQuick"></div></div>
+   <div class="g t s4 rv"><div class="ph"><span class="lbl">Your week</span><a class="more" href="#tracker">My impact →</a></div><div class="figs"><div class="fig"><b id="ovMine">0</b><span>kg CO₂e saved, estimated</span></div><div class="fig"><b id="ovStreak">0</b><span>day streak</span></div></div><div class="quick" id="ovQuick"></div></div>
    <div class="g t s4 rv" style="--d:1"><div class="ph"><span class="lbl">Next quarterly report</span><a class="more" href="#reports">Reports →</a></div><div class="big" id="ovDays">—</div><p class="mute" id="ovNext"></p></div>
    <div class="g t s5 rv"><div class="ph"><span class="lbl">Coming up</span><a class="more" href="#involved">All events →</a></div><div class="evlist" id="ovEvents"></div></div>
    <div class="g t s7 rv" style="--d:1"><div class="ph"><span class="lbl">Latest news</span><a class="more" href="#live">More →</a></div><div class="news" id="ovNews"></div></div>
@@ -387,42 +411,55 @@
  <div class="wrap sec">
   <div class="head rv"><h2>Your week, in <em class="s">carbon you didn't emit.</em></h2><p>Log a trip, a meal or a habit and it counts for your building. Green Jays estimates what you avoided against driving alone or eating beef. No name, no login: your phone gets a random code.</p></div>
   <div class="b">
+   <div class="g t s12 rv" id="askCard" hidden><div class="ph"><h3 class="lbl">Did you do these?</h3><button type="button" class="linkb" id="askAll">Yes to all</button></div><p class="src">From your routines. Nothing is counted until you say yes.</p><div class="asklist" id="askList"></div></div>
    <div class="g t s7 rv" id="weekCard">
-    <div class="wktop"><div><span class="lbl">Avoided this week</span><div class="big"><span id="kAvoid">0</span><small> kg CO₂e</small></div><p class="src" id="equiv"></p></div>
-     <div class="wkfigs"><div><b id="kStreak">0</b><span>day streak</span></div><div><b id="kHab">0</b><span>habits</span></div></div></div>
-    <div class="week" id="week" role="img" aria-label="Avoided emissions in the last 7 days, in kilograms"></div>
+    <div class="ptabs sm" role="group" aria-label="Period" id="rng"><button type="button" data-r="today" aria-pressed="false">Today</button><button type="button" data-r="week" aria-pressed="true">Week</button><button type="button" data-r="month" aria-pressed="false">Month</button><button type="button" data-r="term" aria-pressed="false" aria-label="Semester">Term</button><button type="button" data-r="custom" aria-pressed="false">Dates</button></div>
+    <div class="rngdates" id="rngDates" hidden><label>From <input type="date" id="rFrom"></label><label>To <input type="date" id="rTo"></label></div>
+    <div class="wktop"><div><h3 class="lbl" id="kTitle">Estimated savings this week</h3><div class="big"><span id="kAvoid">0</span><small> kg CO₂e</small></div><p class="src" id="equiv"></p></div>
+     <div class="wkfigs"><div><b id="kActs">0</b><span>activities</span></div><div class="game"><b id="kStreak">0</b><span>day streak</span></div></div></div>
+    <div class="week" id="week" role="img" aria-label="Estimated savings by day"></div>
+    <dl class="split" id="split"></dl>
+    <details class="more-opt"><summary>What this number means</summary><div class="srcbox" id="meth"></div><a class="adall" href="#methods">All factors and formulas</a></details>
    </div>
    <div class="g t s5 rv" id="quickCard" style="--d:1">
-    <span class="lbl">What did you do today?</span>
-    <p class="src">One tap and it counts for your building.</p>
+    <h3 class="lbl">What did you do today?</h3>
+    <p class="src">One tap to log it. Your comparison below decides whether it counts as a saving.</p>
     <div class="qlog" id="quick"></div>
     <details class="more-opt" id="exact"><summary>Log with exact details</summary>
     <div class="seg" role="group" aria-label="What to log"><button type="button" data-k="trip" aria-pressed="true">Trip</button><button type="button" data-k="meal" aria-pressed="false">Meal</button><button type="button" data-k="habit" aria-pressed="false">Habit</button></div>
     <form class="form" id="f-trip">
-     <div class="field"><label for="tmode">How did you travel?</label><select id="tmode"><option value="walk">Walked</option><option value="bike">Biked or scooted</option><option value="shuttle">JHU shuttle</option><option value="transit">MTA bus, Light Rail or Metro</option><option value="circ">Circulator or Collegetown</option><option value="carpool">Carpool (2+ people)</option><option value="car">Drove alone</option></select></div>
-     <div class="field"><label for="tmiles">Distance (miles)</label><input id="tmiles" type="number" inputmode="decimal" min="0.1" max="500" step="0.1" value="2.5"></div>
+     <div class="field"><label for="tmode">How did you travel?</label><select id="tmode"><option value="walk">Walked</option><option value="bike">Biked or scooted</option><option value="shuttle">JHU shuttle</option><option value="transit">MTA bus</option><option value="rail">Light Rail or Metro</option><option value="circ">Circulator or Collegetown</option><option value="carpool">Carpool (2+ people)</option><option value="car">Drove alone (car)</option><option value="suv">Drove alone (SUV or truck)</option></select></div>
+     <div class="field"><label for="tmiles">Distance (miles)</label><input id="tmiles" type="number" inputmode="decimal" min="0.1" max="100" step="0.1" value="2.5" required></div>
+     <div class="field" id="tpeopleF" hidden><label for="tpeople">People in the car, with you</label><input id="tpeople" type="number" inputmode="numeric" min="2" max="8" step="1" value="2"></div>
+     <div class="field"><label for="tbase">Otherwise, I would have</label><select id="tbase"><option value="">Pick one (or leave blank to claim no saving)</option><option value="same">The same. I already do this</option><option value="car">Driven alone in a car</option><option value="suv">Driven alone in an SUV or truck</option><option value="carpool">Carpooled</option><option value="shuttle">Taken the JHU shuttle</option><option value="transit">Taken an MTA bus</option><option value="rail">Taken Light Rail or Metro</option><option value="walk">Walked or biked</option></select></div>
+     <div class="field"><label for="twhen">When</label><input id="twhen" type="date"></div>
      <button class="btn full" type="submit">Log trip</button>
     </form>
-    <form class="form" id="f-meal" hidden><div class="field"><label>Main protein</label><div class="opts" id="mealOpts"></div></div><button class="btn full" type="submit">Log meal</button></form>
-    <form class="form" id="f-habit" hidden><div class="field"><label>What did you do?</label><div class="opts" id="habitOpts"></div></div><button class="btn full" type="submit">Log habit</button></form>
-    <p class="src" id="preview"></p>
+    <form class="form" id="f-meal" hidden><div class="field"><label id="mealL">Main protein</label><div class="opts" id="mealOpts" role="group" aria-labelledby="mealL"></div></div><div class="field"><label for="mbase">Otherwise, I would have eaten</label><select id="mbase"></select></div><button class="btn full" type="submit">Log meal</button></form>
+    <form class="form" id="f-habit" hidden><div class="field"><label id="habitL">What did you do?</label><div class="opts" id="habitOpts" role="group" aria-labelledby="habitL"></div></div><button class="btn full" type="submit">Log habit</button></form>
+    <p class="src" id="preview" aria-live="polite"></p>
     </details>
    </div>
-   <div class="g t s7 rv" id="chalCard"><span class="lbl">This week's challenges</span><div id="chal" class="chlist"></div></div>
-   <div class="g t s5 rv" style="--d:1"><span class="lbl">Recent</span><div class="log" id="log"></div></div>
-   <div class="g t s12 rv" id="badgesCard"><div class="ph"><span class="lbl">Badges</span><span class="src" id="bdgN"></span></div><div class="badges" id="badges"></div></div>
-   <div class="g t s7 rv" id="routinesCard"><div class="ph"><span class="lbl">Routines that log themselves</span><button type="button" class="sbtn sm ghost" id="editSetup">Edit</button></div><div id="routines" class="rlist"></div></div>
-   <div class="g t s5 rv" style="--d:1"><span class="lbl">You count for</span>
+   <div class="g t s7 rv" id="usualCard"><h3 class="lbl">Your comparison</h3><p class="src">A saving needs something to compare with. Tell us what you would normally do and we use it for new entries. Leave it blank and we count the activity only.</p>
+    <div class="two"><div class="field"><label for="uTrip">For trips, I would otherwise have</label><select id="uTrip"><option value="">Pick one (or leave blank to claim no saving)</option><option value="same">The same. I already do this</option><option value="car">Driven alone in a car</option><option value="suv">Driven alone in an SUV or truck</option><option value="carpool">Carpooled</option><option value="shuttle">Taken the JHU shuttle</option><option value="transit">Taken an MTA bus</option><option value="rail">Taken Light Rail or Metro</option><option value="walk">Walked or biked</option></select></div><div class="field"><label for="uMeal">For meals, I would otherwise have eaten</label><select id="uMeal"></select></div></div>
+    <div id="oldNote" class="note" hidden></div></div>
+   <div class="g t s5 rv" id="goalCard" style="--d:1"><h3 class="lbl">Your goal</h3><div class="two"><div class="field"><label for="gKind">Each week I want to</label><select id="gKind"><option value="">No goal</option><option value="active">Walk or bike trips</option><option value="shared">Take the bus, shuttle or rail</option><option value="plant">Eat plant-based meals</option><option value="habit">Do low-waste habits</option></select></div><div class="field"><label for="gN">Times a week</label><input type="number" id="gN" min="1" max="50" step="1" value="3"></div></div><div id="gBar"></div></div>
+   <div class="g t s7 rv game" id="chalCard"><h3 class="lbl">This week's challenges</h3><div id="chal" class="chlist"></div></div>
+   <div class="g t s5 rv" style="--d:1"><h3 class="lbl">Your entries</h3><div class="log" id="log" tabindex="0" role="region" aria-label="Your entries"></div><button type="button" class="sbtn sm ghost" id="logCsv">Download my entries (CSV)</button></div>
+   <div class="g t s12 rv game" id="badgesCard"><div class="ph"><h3 class="lbl">Badges for taking part</h3><span class="src" id="bdgN"></span></div><div class="badges" id="badges"></div></div>
+   <div class="g t s7 rv" id="routinesCard"><div class="ph"><h3 class="lbl">Your routines</h3><button type="button" class="sbtn sm ghost" id="editSetup">Edit</button></div><div id="routines" class="rlist"></div></div>
+   <div class="g t s5 rv" style="--d:1"><h3 class="lbl">You count for</h3>
     <div class="field"><label for="myBuilding">Your building</label><select id="myBuilding"><option value="">Choose where you live or study…</option></select></div>
     <div class="field"><label for="myDept">School or division</label><select id="myDept"></select></div>
     <p class="chip" id="syncChip"></p>
    </div>
    <details class="g t s12 rv">
     <summary>How the numbers are worked out</summary>
-    <p class="mute">Trips: a typical U.S. passenger car emits about 400 g of CO₂ per mile (EPA). Walking, biking, shuttle or transit counts as car miles not driven, 0.40 kg per mile; this is an upper estimate, since buses also emit unless electric. A carpool of two counts half. Driving alone avoids nothing.</p>
-    <p class="mute">Meals: each meal is assumed to hold 25 g of protein. Footprints are global median kg CO₂e per 100 g of protein from Poore &amp; Nemecek (2018), via Our World in Data, compared with a beef meal.</p>
-    <div class="scroll"><table id="mtable"><thead><tr><th>Protein</th><th>kg CO₂e / 100 g protein</th><th>kg per meal</th><th>Avoided vs beef</th></tr></thead><tbody></tbody></table></div>
-    <p class="mute">Habits count toward streaks and challenges, not carbon: their per-action effect is too small and varied to estimate honestly.</p>
+    <p class="mute">Saving = what you would otherwise have done, minus what you did. It can be negative. Without a comparison we count the activity and claim no saving.</p>
+    <p class="mute">Trips use the US EPA's 2025 averages per mile. Buses and shuttles use an average US bus, because JHU and Baltimore services are not measured separately. Meals assume 25 g of protein and use global medians from Poore &amp; Nemecek (2018).</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Meal factors"><table id="mtable"><thead><tr><th scope="col">Protein</th><th scope="col">kg CO₂e per 100 g protein</th><th scope="col">kg CO₂e per meal</th></tr></thead><tbody></tbody></table></div>
+    <p class="mute">Habits are counted, not converted to carbon: their effect is too small and varied to estimate honestly.</p>
+    <a class="adall" href="#methods">Every factor, source and formula</a>
    </details>
   </div>
  </div>
@@ -527,7 +564,7 @@
    <div class="g t s12 rv"><span class="lbl">Building energy meters</span>
     <div class="b" style="gap:12px">
      <div class="s8"><p class="mute">JHU doesn't publish meter-by-meter energy data yet. Each building profile has a ready slot for monthly electricity, gas, steam and chilled water. When the Office of Climate &amp; Sustainability or Facilities shares data, it is dropped into <code>data/meters/</code> and the charts appear automatically, next to the student leaderboard.</p></div>
-     <div class="s4"><div class="slot"><b>Meter data slot</b><span>Monthly kWh, therms, steam and chilled water per building</span></div></div>
+     <div class="s4"><div class="slot"><b>No meter data yet</b><span>JHU does not publish it by building. <a href="#insights">Check a meter file</a></span></div></div>
     </div>
    </div>
   </div>
@@ -546,8 +583,8 @@
    </div>
    <div class="g t s5 rv" style="--d:1">
     <span class="lbl">How publishing works</span>
-    <p class="mute">On the first day of each quarter, an automated job reads the anonymous totals, writes the report, typesets the PDF and adds open CSV files to this site's public repository.</p>
-    <p class="mute">Open data is free to reuse with credit to Green Jays. Buildings with fewer than 3 participants are merged into "Other".</p>
+    <p class="mute">On the first day of each quarter, an automated job reads the privacy-checked totals, writes the report, typesets the PDF and adds open CSV files to this site's public repository.</p>
+    <p class="mute">Open data is free to reuse with credit to Green Jays. Buildings with fewer than 10 contributors are left out.</p>
    </div>
    <div class="g t s12 rv" id="qPub">
     <span class="lbl">Published reports</span>
@@ -564,10 +601,10 @@
    <div class="g t s12 rv">
     <span class="lbl">What Green Jays gives the Office of Climate &amp; Sustainability</span>
     <div class="figs" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
-     <div class="fig"><b>Buildings + schools</b><span>Live leaderboards for every residence hall, academic building and school, from anonymous student logs.</span></div>
+     <div class="fig"><b>Buildings + schools</b><span>Totals for residence halls, academic buildings and schools, from entries students choose to share.</span></div>
      <div class="fig"><b>Widgets + screens</b><span>Copy-paste widgets for department websites and a full-screen mode for lobby displays. They update themselves.</span></div>
      <div class="fig"><b>Quarterly report</b><span>Published automatically each quarter: web page, typeset PDF and open CSV data.</span></div>
-     <div class="fig"><b>Zero upkeep</b><span>Students set up once; routines log daily. Open data refreshes every morning.</span></div>
+     <div class="fig"><b>Zero upkeep</b><span>Students set up once and confirm with one tap. Open data refreshes every morning.</span></div>
     </div>
    </div>
 
@@ -575,7 +612,7 @@
     <span class="lbl">How it runs itself</span>
     <div class="flow">
      <div><b>1</b><h3>Set up once</h3><p>A student picks a building, school and usual week. Asked one time only.</p></div>
-     <div><b>2</b><h3>Logs itself</h3><p>Routines are logged every day automatically. One-tap button for anything extra.</p></div>
+     <div><b>2</b><h3>One tap to confirm</h3><p>Routines come back as a question each day. Only a “yes” is counted.</p></div>
      <div><b>3</b><h3>Totals instantly</h3><p>The database recalculates every entry and adds it to building and school totals.</p></div>
      <div><b>4</b><h3>Screens update</h3><p>Widgets and lobby displays refresh every 10 minutes, untouched.</p></div>
      <div><b>5</b><h3>Data refreshes</h3><p>Every morning a job updates building outlines, Maryland building data and news.</p></div>
@@ -607,11 +644,11 @@
    <div class="g t s6 rv">
     <span class="lbl">Privacy and data</span>
     <div class="priv">
-     <div><b>Anonymous</b><p>No names, emails or locations. Each phone makes a random code.</p></div>
+     <div><b>No names</b><p>No names, emails or locations. Each device makes a random code. That is not full anonymity, so small groups stay hidden.</p></div>
      <div><b>Totals only</b><p>The public only ever sees aggregates. Raw entries are closed.</p></div>
-     <div><b>Small groups hidden</b><p>A building or school appears only once 3 or more people log there.</p></div>
+     <div><b>Small groups hidden</b><p>A building or school appears only once 10 or more people share entries there.</p></div>
      <div><b>Checked by the server</b><p>Every number is recalculated server-side, with a daily cap per phone.</p></div>
-     <div><b>Office-owned</b><p>The database can live in a Supabase project the Office owns.</p></div>
+     <div><b>Not connected yet</b><p>No campus database is running. One could live in a project the Office owns.</p></div>
      <div><b>Open source</b><p>All code, methods and data files are public on GitHub.</p></div>
     </div>
    </div>
@@ -634,13 +671,21 @@
  </div>
 </section>
 
+<!-- ============ RESEARCH, PERFORMANCE, ASSISTANT (loaded when opened, see lab/) ============ -->
+<section class="view" id="v-lab" aria-labelledby="ahTitle"><div class="wrap sec" id="labRoot"><div class="skel" role="status"><i></i><i></i><i></i><span class="vh">Loading</span></div></div></section>
+<section class="view" id="v-insights" aria-labelledby="ahTitle"><div class="wrap sec" id="insightsRoot"><div class="skel" role="status"><i></i><i></i><i></i><span class="vh">Loading</span></div></div></section>
+<section class="view" id="v-living" aria-labelledby="ahTitle"><div class="wrap sec" id="livingRoot"><div class="skel" role="status"><i></i><i></i><i></i><span class="vh">Loading</span></div></div></section>
+<section class="view" id="v-ask" aria-labelledby="ahTitle"><div class="wrap sec" id="askRoot"><div class="skel" role="status"><i></i><i></i><i></i><span class="vh">Loading</span></div></div></section>
+<section class="view" id="v-methods" aria-labelledby="ahTitle"><div class="wrap sec" id="methodsRoot"><div class="skel" role="status"><i></i><i></i><i></i><span class="vh">Loading</span></div></div></section>
+<section class="view" id="v-data" aria-labelledby="ahTitle"><div class="wrap sec" id="dataRoot"><div class="skel" role="status"><i></i><i></i><i></i><span class="vh">Loading</span></div></div></section>
+
 </main>
 
 
 <footer id="sources">
  <div class="wrap">
   <div class="g t fcard">
-   <div class="fabout"><img class="jay" src="icons/mark.svg" alt="" width="30" height="30"><div><h3>Green Jays</h3><p class="mute">An independent, student-built app for the Johns Hopkins community. Not an official Johns Hopkins University product. If a bin sign or official page differs, follow the official source. Data checked December 2026. Campus photos by chris.rycroft via Wikimedia Commons.</p></div></div>
+   <div class="fabout"><img class="jay" src="icons/mark.svg" alt="" width="30" height="30"><div><h3>Green Jays</h3><p class="mute">An independent, student-built app for the Johns Hopkins community. Not an official Johns Hopkins University product. If a bin sign or official page differs, follow the official source. Built by Sahil Lab. Data checked December 2026. Campus photos by chris.rycroft via Wikimedia Commons.</p></div></div>
    <details class="fsrc"><summary>Sources (12)</summary>
     <ol>
      <li><a href="https://sustainability.jhu.edu/who-we-are/our-progress/progressreport-2026/climate-action/">JHU 2026 Progress Report: Climate Action</a> · <a href="https://sustainability.jhu.edu/who-we-are/our-progress/progressreport-2026/responsible-consumption/">Responsible Consumption</a> · <a href="https://sustainability.jhu.edu/who-we-are/our-progress/progressreport-2026/transportation-mobility/">Transportation</a> · <a href="https://sustainability.jhu.edu/who-we-are/our-progress/progressreport-2026/built-natural-environments/">Buildings</a></li>
@@ -652,7 +697,7 @@
      <li><a href="https://sustainability.jhu.edu/events/">Office of Climate &amp; Sustainability events calendar</a> · <a href="https://sustainability.jhu.edu/news/">Office news</a></li>
      <li><a href="https://open-meteo.com/">Open-Meteo weather and air quality</a> · <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · <a href="https://opendata.maryland.gov/">Maryland open data (BEPS)</a></li>
      <li><a href="https://jhfre.jhu.edu/transportation/">JHU Transportation Services</a> · <a href="https://ois.jhu.edu/university-community-resources/local-resources/transportation">OIS transportation</a></li>
-     <li><a href="https://www.epa.gov/greenvehicles/greenhouse-gas-emissions-typical-passenger-vehicle">EPA: Typical passenger vehicle emissions</a></li>
+     <li><a href="https://www.epa.gov/climateleadership/ghg-emission-factors-hub">US EPA: GHG Emission Factors Hub 2025</a></li>
      <li><a href="https://ourworldindata.org/less-meat-or-sustainable-meat">Our World in Data: emissions per 100 g of protein</a></li>
      <li>Photos: <a href="https://commons.wikimedia.org/wiki/Category:Johns_Hopkins_Homewood_Campus">Wikimedia Commons, Johns Hopkins Homewood Campus</a></li>
     </ol>
@@ -665,22 +710,24 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="gaze" id="gaze" aria-hidden="true"></div>
-<div class="launch" id="launch" aria-hidden="true"><img src="icons/mark.svg" alt="" width="96" height="96"><b>Green Jays</b><small>Small habits. A greener Hopkins.</small></div>
+<div class="launch" id="launch" aria-hidden="true"><img src="icons/mark.svg" alt="" width="96" height="96"><b>Green Jays</b><small>A smarter campus. A greener future.</small></div>
 <div class="wgrab" aria-hidden="true"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="js/config.js?v=47"></script>
-<script src="js/data.js?v=47"></script>
-<script src="js/app.js?v=47"></script>
-<script src="campus/data.js?v=47"></script>
-<script src="campus/guides.js?v=47"></script>
-<script src="campus/photos.js?v=47"></script>
-<script src="campus/hours.js?v=47"></script>
-<script src="campus/canvas.js?v=47"></script>
-<script src="campus/import.js?v=47"></script>
-<script src="campus/live.js?v=47"></script>
-<script src="campus/ui.js?v=47"></script>
-<script src="campus/tools.js?v=47"></script>
-<script src="campus/near.js?v=47"></script>
+<script src="js/config.js?v=48"></script>
+<script src="lab/factors.js?v=48"></script>
+<script src="lab/impact.js?v=48"></script>
+<script src="js/data.js?v=48"></script>
+<script src="js/app.js?v=48"></script>
+<script src="campus/data.js?v=48"></script>
+<script src="campus/guides.js?v=48"></script>
+<script src="campus/photos.js?v=48"></script>
+<script src="campus/hours.js?v=48"></script>
+<script src="campus/canvas.js?v=48"></script>
+<script src="campus/import.js?v=48"></script>
+<script src="campus/live.js?v=48"></script>
+<script src="campus/ui.js?v=48"></script>
+<script src="campus/tools.js?v=48"></script>
+<script src="campus/near.js?v=48"></script>
+<script src="js/shell.js?v=48"></script>
 
 </body>
 </html>

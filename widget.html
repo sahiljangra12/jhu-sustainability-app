@@ -6,11 +6,10 @@
 <title>Green Jays widget</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="icons/favicon-32.png?v=2">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:InterVar;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--bg:#000;--fg:#fff;--mute:rgba(255,255,255,.62);--faint:rgba(255,255,255,.4);--line:rgba(255,255,255,.16);--leaf:#5fe09a;--sky:#8cc4f2;--gold:#f5cf3a;
- --disp:"Barlow Condensed","Arial Narrow",sans-serif;--sans:"Inter Tight",system-ui,sans-serif}
+ --disp:InterVar,"Arial Narrow",sans-serif;--sans:InterVar,system-ui,sans-serif}
 .light{--bg:#fff;--fg:#0a0d12;--mute:rgba(10,13,18,.64);--faint:rgba(10,13,18,.45);--line:rgba(10,13,18,.14);--leaf:#138a4f;--sky:#1f6fb5;--gold:#a87900}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;background:transparent}
@@ -66,7 +65,7 @@ body{font:14px/1.4 var(--sans);color:var(--fg);-webkit-font-smoothing:antialiase
  </div>
  <div class="mid">
   <div id="main">
-   <div class="big"><b id="big">–</b><span id="bigU">kg CO₂ avoided this quarter</span></div>
+   <div class="big"><b id="big">–</b><span id="bigU">kg CO₂e saved this quarter, estimated</span></div>
    <svg class="spark" id="spark" viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true"></svg>
    <div class="stats"><div><b id="s1">–</b><span id="s1l">people</span></div><div><b id="s2">–</b><span id="s2l">actions</span></div><div><b id="s3">–</b><span id="s3l">this week</span></div></div>
   </div>
@@ -87,7 +86,7 @@ const name=P.get('name')||P.get('b')||P.get('dept')||'';
 const size=['s','m','l'].includes(P.get('size'))?P.get('size'):'m';
 document.documentElement.className=(P.get('theme')==='light'?'light ':'')+size;
 const $=s=>document.getElementById(s);
-const live=!!(C.SUPABASE_URL&&C.SUPABASE_ANON_KEY),MIN=C.MIN_PARTICIPANTS||3;
+const live=!!(C.SUPABASE_URL&&C.SUPABASE_ANON_KEY),MIN=C.MIN_PARTICIPANTS||10;
 const H={apikey:C.SUPABASE_ANON_KEY,Authorization:'Bearer '+C.SUPABASE_ANON_KEY};
 const get=p=>fetch(C.SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/'+p,{headers:H}).then(r=>{if(!r.ok)throw r.status;return r.json()});
 const fmt=n=>n>=1e4?(n/1e3).toFixed(1)+'k':n>=100?Math.round(n).toLocaleString():(+n).toFixed(n<10?1:0);
@@ -113,9 +112,9 @@ async function load(){
  if(!live){goalsOnly('Goals');return}
  try{
   let row,daily;
-  if(scope==='campus'){row=(await get('campus_totals?select=*'))[0]||{};daily=await get('daily_totals?select=day,kg')}
-  else if(scope==='building'){row=(await get('building_totals?select=*&building=eq.'+encodeURIComponent(name)))[0];daily=await get('building_daily?select=day,kg&building=eq.'+encodeURIComponent(name))}
-  else{row=(await get('dept_totals?select=*&dept=eq.'+encodeURIComponent(name)))[0];daily=[]}
+  if(scope==='campus'){row=(await get('safe_campus_totals?select=*'))[0]||{};daily=[]}
+  else if(scope==='building'){row=(await get('safe_building_totals?select=*&building=eq.'+encodeURIComponent(name)))[0];daily=[]}
+  else{row=(await get('safe_dept_totals?select=*&dept=eq.'+encodeURIComponent(name)))[0];daily=[]}
   if(scope!=='campus'&&(!row||(+row.people_q||0)<MIN)){goalsOnly('Starting');$('liveTxt').textContent='Not enough people yet';return}
   $('big').textContent=fmt(+row.kg_q||0);$('s1').textContent=fmt(+row.people_q||0);$('s1l').textContent='people this quarter';
   $('s2').textContent=fmt(+row.actions_q||0);$('s2l').textContent='green actions';$('s3').textContent=fmt(+row.kg_7d||0);$('s3l').textContent='kg in 7 days';

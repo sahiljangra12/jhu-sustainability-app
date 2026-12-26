@@ -6,10 +6,9 @@
 <title>Green Jays · Lobby screen</title>
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" href="icons/favicon-32.png?v=2">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--fg:#fff;--mute:rgba(255,255,255,.66);--faint:rgba(255,255,255,.42);--line:rgba(255,255,255,.16);--leaf:#5fe09a;--sky:#8cc4f2;--gold:#f5cf3a;--disp:"Barlow Condensed","Arial Narrow",sans-serif;--sans:"Inter Tight",system-ui,sans-serif}
+@font-face{font-family:InterVar;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--fg:#fff;--mute:rgba(255,255,255,.66);--faint:rgba(255,255,255,.42);--line:rgba(255,255,255,.16);--leaf:#5fe09a;--sky:#8cc4f2;--gold:#f5cf3a;--disp:InterVar,"Arial Narrow",sans-serif;--sans:InterVar,system-ui,sans-serif}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;background:#000;color:var(--fg);overflow:hidden}
 body{font:2vmin/1.4 var(--sans);-webkit-font-smoothing:antialiased;cursor:none}
@@ -94,7 +93,7 @@ footer{position:fixed;left:0;right:0;bottom:0;padding:3vmin 5vmin 4vmin;display:
 <section class="slide" data-img="Gilman_Hall_and_the_Keyser_Quad.jpg" id="slTotals"><div class="in">
  <span class="k">Students logging green actions</span>
  <h1 id="ttH">Every action counts for your building</h1>
- <div class="figs"><div><b id="t1">–</b><span id="t1l">kg CO₂ avoided this quarter</span></div><div><b id="t2">–</b><span>people taking part</span></div><div><b id="t3">–</b><span>green actions logged</span></div></div>
+ <div class="figs"><div><b id="t1">–</b><span id="t1l">kg CO₂e saved this quarter, estimated</span></div><div><b id="t2">–</b><span>people taking part</span></div><div><b id="t3">–</b><span>green actions logged</span></div></div>
 </div></section>
 
 <section class="slide" data-img="Panorama_of_buildings_on_the_Decker_Quad.jpg" id="slWx"><div class="in">
@@ -114,22 +113,22 @@ footer{position:fixed;left:0;right:0;bottom:0;padding:3vmin 5vmin 4vmin;display:
  <div style="display:grid;gap:2.4vmin">
   <span class="k">Join in 30 seconds · no login</span>
   <h1 id="joinH">Make your building count</h1>
-  <div class="steps"><div><b>01</b>Scan and pick your building</div><div><b>02</b>Set your usual week once</div><div><b>03</b>It logs itself every day</div></div>
+  <div class="steps"><div><b>01</b>Scan and pick your building</div><div><b>02</b>Set your usual week once</div><div><b>03</b>Confirm with one tap a day</div></div>
   <span class="url" id="url"></span>
  </div>
 </div></section>
 
-<footer><div class="pips" id="pips"></div><div class="src">Sources: JHU Office of Climate &amp; Sustainability; The Climate Registry; Open-Meteo. Student logs are anonymous.</div></footer>
+<footer><div class="pips" id="pips"></div><div class="src">Sources: JHU Office of Climate &amp; Sustainability; The Climate Registry; Open-Meteo. Savings are estimates from what people report.</div></footer>
 
 <script src="js/config.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="vendor/qrcode.min.js"></script>
 <script>
 (function(){
 const P=new URLSearchParams(location.search),C=window.GREENJAY_CONFIG||{};
 const B=P.get('building')||P.get('b')||'',DEP=P.get('dept')||'';
 const DUR=(+P.get('sec')||12)*1000;
 const $=s=>document.getElementById(s),$$=s=>[...document.querySelectorAll(s)];
-const live=!!(C.SUPABASE_URL&&C.SUPABASE_ANON_KEY),MIN=C.MIN_PARTICIPANTS||3;
+const live=!!(C.SUPABASE_URL&&C.SUPABASE_ANON_KEY),MIN=C.MIN_PARTICIPANTS||10;
 const H={apikey:C.SUPABASE_ANON_KEY,Authorization:'Bearer '+C.SUPABASE_ANON_KEY};
 const get=p=>fetch(C.SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/'+p,{headers:H}).then(r=>{if(!r.ok)throw r.status;return r.json()});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -149,10 +148,10 @@ async function data(){
  if(!live)return;
  try{
   const key=DEP?'dept':'building';
-  const rows=(await get((DEP?'dept_totals':'building_totals')+'?select=*')).filter(r=>(+r.people_q||0)>=MIN&&+r.kg_q>0).sort((a,b)=>b.kg_q-a.kg_q);
+  const rows=(await get((DEP?'safe_dept_totals':'safe_building_totals')+'?select=*')).filter(r=>(+r.people_q||0)>=MIN&&+r.kg_q>0).sort((a,b)=>b.kg_q-a.kg_q);
   if(rows.length>=2){haveBoard=true;$('bdK').textContent=(DEP?'School':'Building')+' leaderboard · this quarter';$('bdH').textContent=DEP?'Which school saves the most?':'Which building saves the most?';
    $('board').innerHTML=rows.slice(0,6).map((r,i)=>`<div class="row${r[key]===(B||DEP)?' me':''}"><span class="n">${String(i+1).padStart(2,'0')}</span><span class="nm">${esc(r[key])}</span><span class="v">${fmt(+r.kg_q)}<small>kg CO₂ avoided</small></span></div>`).join('')}
-  let t;if(B||DEP){t=rows.find(r=>r[key]===(B||DEP))}else{t=(await get('campus_totals?select=*'))[0]}
+  let t;if(B||DEP){t=rows.find(r=>r[key]===(B||DEP))}else{t=(await get('safe_campus_totals?select=*'))[0]}
   if(t&&(+t.people_q||0)>=MIN){haveTotals=true;$('t1').textContent=fmt(+t.kg_q);$('t2').textContent=fmt(+t.people_q);$('t3').textContent=fmt(+t.actions_q);$('ttH').textContent=(B||DEP)?`${B||DEP} this quarter`:'Johns Hopkins this quarter'}
  }catch(e){}
 }

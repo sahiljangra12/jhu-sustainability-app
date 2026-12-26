@@ -18,12 +18,12 @@ function surface(id, name, extra = ""){
   link.addEventListener("load", ok); link.addEventListener("error", ok);
   ROOTS[name] = r; return box;
 }
-const LEAF = '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">';
+const LEAF = '<link rel="stylesheet" href="vendor/leaflet/leaflet.css">';
 const todayBox = surface("cxToday", "today"), planBox = surface("cxPlan", "plan"), pageBox = surface("cxPage", "page", LEAF), popBox = surface("cxPop", "pop");
 popBox.innerHTML = `<dialog id="sheet" class="sheet" aria-labelledby="sheetTitle"><div class="sheet-grab" aria-hidden="true"></div><div id="sheetBody" class="sheet-body"></div></dialog><div class="toast" id="toast" popover="manual" role="status" aria-live="polite"></div>`;
 const roots = Object.values(ROOTS);
 // Mirror the app's display settings (set on <html>) onto every surface.
-const mirror = () => roots.forEach(r => { const c = document.documentElement.classList; r.querySelector(".cx").className = `cx ${Object.keys(ROOTS).find(k => ROOTS[k] === r)} ${["solid","calm","hc","wide","big"].filter(x => c.contains(x)).join(" ")}`; });
+const mirror = () => roots.forEach(r => { const c = document.documentElement.classList; r.querySelector(".cx").className = `cx ${Object.keys(ROOTS).find(k => ROOTS[k] === r)} ${["light","solid","calm","hc","wide","big"].filter(x => c.contains(x)).join(" ")}`; });
 new MutationObserver(mirror).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] }); mirror();
 // Works like document, but looks inside the surfaces.
 const doc = {

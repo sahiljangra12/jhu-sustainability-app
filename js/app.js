@@ -14,7 +14,7 @@ let reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||P.calm;
 function buzz(ms){if(P.hap&&navigator.vibrate)try{navigator.vibrate(ms||8)}catch(e){}}
 
 /* ---------- toast + confetti ---------- */
-let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
+let tt;function toast(m,act){const t=$('#toast');t.textContent=m;if(act){const b=document.createElement('button');b.type='button';b.textContent=act[0];b.addEventListener('click',()=>{t.classList.remove('show');act[1]()});t.append(b)}t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),act?6500:2600)}
 function confetti(){if(reduce)return;const c=$('#fx'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#5fe09a','#f5cf3a','#8cc4f2','#ffffff'];
  const P=Array.from({length:120},()=>({x:innerWidth/2,y:innerHeight*.55,vx:(Math.random()-.5)*14,vy:-Math.random()*15-5,r:Math.random()*6+3,c:cols[Math.random()*4|0],a:Math.random()*6}));let f=0;
  (function step(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.45;p.a+=.15;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++f<110)requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height)})()}
@@ -59,7 +59,7 @@ const MEALS=[['beef','Beef',25],['lamb','Lamb',20],['cheese','Cheese',8.4],['por
 const HABITS=[['cup','Reusable cup or bottle'],['compost','Composted food scraps'],['sort','Sorted my waste right'],['ffa','Free Food Alert pickup'],['lights','Lights and chargers off'],['used','Bought secondhand'],['bag','Brought my own bag'],['event','Went to a green event']];
 const GROUPS=[["Students for Environmental Action", "hw", "Environmental advocacy on Homewood. Brought composting to Nolan's and the FFC, planted a pollinator garden and ran the Planet Runway fashion show.", "https://jhu.campusgroups.com/SEA/club_signup", "https://jhu.campusgroups.com/SEA/", "https://jhu.campusgroups.com/sea/events/"], ["Sustainable Hopkins Innovative Projects (SHIP)", "hw", "Students who find, promote and carry out sustainability projects at Johns Hopkins.", "https://jhu.campusgroups.com/club_signup?group_type=9999&search=Sustainable%20Hopkins%20Innovative%20Projects", "https://www.instagram.com/jhu.ship/", ""], ["GreenHacks", "hw", "Competitive ideation events that spark sustainable design solutions.", "https://jhu.campusgroups.com/club_signup?group_type=9999&search=GreenHacks", "https://www.greenhacksjhu.com/", ""], ["Hopkins Student Wind Energy Team", "hw", "Hands-on wind turbine design and testing, wind farm siting and campus education.", "https://jhu.campusgroups.com/HSWE/club_signup", "https://jhu.campusgroups.com/HSWE/", "https://jhu.campusgroups.com/hswe/events/"], ["Engineers Without Borders", "hw", "Environmentally and economically sustainable engineering projects with partner communities.", "https://jhu.campusgroups.com/club_signup?group_type=9999&search=Engineers%20Without%20Borders", "http://ewb.jhu.edu/", ""], ["Alternative Protein Project", "hw", "Building nutritious, sustainable, equitable and ethical food systems.", "https://jhu.campusgroups.com/club_signup?group_type=9999&search=Alternative%20Protein%20Project", "https://linktr.ee/jhualtprotein", ""], ["Planetary Health Action and Research Network", "hw", "Connects students across JHU to planetary health opportunities from the Institute for Planetary Health.", "https://jhu.campusgroups.com/PHARNet/club_signup", "https://jhu.campusgroups.com/PHARNet/", "https://jhu.campusgroups.com/pharnet/events/"], ["Terrarium Talk", "hw", "Terrarium making, plant care and soil microbes, with green displays around campus.", "https://jhu.campusgroups.com/TerrariumTalk/club_signup", "https://jhu.campusgroups.com/TerrariumTalk/", "https://jhu.campusgroups.com/terrariumtalk/events/"], ["SGA Health, Safety & Sustainability Committee", "hw", "Brings student interests to campus facilities and sustainability decisions.", "https://jhu.campusgroups.com/sga/health,-safety,-and-sustainability/", "https://jhu.campusgroups.com/sga/health,-safety,-and-sustainability/", ""], ["Experiential Education", "hw", "Outdoor trips that get you into nature and teach environmental stewardship.", "https://studentaffairs.jhu.edu/recreation/experiential-education/", "https://studentaffairs.jhu.edu/recreation/experiential-education/", ""], ["Environmental Health & Engineering Student Org", "sph", "For students, staff and faculty of the EHE department (members of the department only).", "https://jhu.campusgroups.com/EHESO/club_signup", "https://jhu.campusgroups.com/EHESO/", "https://jhu.campusgroups.com/eheso/events/"], ["One Health Student Group", "sph", "Links human, animal and environmental health across health professions.", "https://jhu.campusgroups.com/ohsg/club_signup", "https://jhu.campusgroups.com/ohsg/", "https://jhu.campusgroups.com/ohsg/events/"], ["Food Security Coalition", "sph", "Connects Bloomberg School students with food and basic-needs resources.", "https://jhu.campusgroups.com/FoodSecurityCoalition/club_signup", "https://jhu.campusgroups.com/FoodSecurityCoalition/", "https://jhu.campusgroups.com/foodsecuritycoalition/events/"], ["Planetary Health Interest Group", "med", "Advocacy, education and research on environmental and human health, and greener health care.", "https://jhu.campusgroups.com/PlanetHIG/club_signup", "https://jhu.campusgroups.com/PlanetHIG/", "https://jhu.campusgroups.com/planethig/events/"], ["Hopkins Medicine Gardening", "med", "Green spaces on the medical campus for wellness, stewardship and community.", "https://jhu.campusgroups.com/HMG/club_signup", "https://jhu.campusgroups.com/HMG/", "https://jhu.campusgroups.com/hmg/events/"], ["Hopkins Medicine Cycling", "med", "A cycling community for the medical campus.", "https://jhu.campusgroups.com/HMC/club_signup", "https://jhu.campusgroups.com/HMC/", "https://jhu.campusgroups.com/hmc/events/"], ["Energy and Environment Club at SAIS", "dc", "Panels, workshops and career programs on energy policy, sustainability and international relations.", "https://jhu.campusgroups.com/SAISEandE/club_signup", "https://jhu.campusgroups.com/SAISEandE/", "https://jhu.campusgroups.com/saiseande/events/"], ["Net Impact", "carey", "Events on socially and environmentally sustainable business at Carey.", "https://jhu.campusgroups.com/netimpact/club_signup", "https://jhu.campusgroups.com/netimpact/", "https://jhu.campusgroups.com/netimpact/events/"], ["Blue Jay's Perch Community Garden", "eas", "Learn and practice safe, sustainable food growing with neighbors at Eastern.", "https://jhu.campusgroups.com/BlueJP/club_signup", "https://jhu.campusgroups.com/BlueJP/", "https://jhu.campusgroups.com/bluejp/events/"], ["Office of Climate & Sustainability", "any", "Follow the Office on Hopkins Groups for event invites and volunteer calls.", "https://jhu.campusgroups.com/SUSTAIN/club_signup", "https://jhu.campusgroups.com/SUSTAIN/", "https://jhu.campusgroups.com/sustain/events/"], ["Sustainability Leadership Council", "any", "Advises the Provost on sustainability policy and programs.", "https://jhu.campusgroups.com/SLC/club_signup", "https://jhu.campusgroups.com/SLC/", "https://jhu.campusgroups.com/slc/events/"], ["Ralph O'Connor Sustainable Energy Institute", "any", "University-wide clean and renewable energy research and education.", "https://jhu.campusgroups.com/ROSEI/club_signup", "https://jhu.campusgroups.com/ROSEI/", "https://jhu.campusgroups.com/rosei/events/"], ["JHU PLAN chapter", "any", "Part of the Post-Landfill Action Network zero-waste movement; JHU members get PLAN Store discounts.", "mailto:sustainability@jhu.edu?subject=Joining%20the%20JHU%20PLAN%20chapter", "https://www.postlandfill.org/", ""]];
 const OCAMP={hw:'Homewood',sph:'Public Health',med:'Medicine',dc:'SAIS · D.C.',carey:'Carey',eas:'Eastern',any:'All of JHU'};
-const CAR=0.40;
+const IMP=window.GJImpact,FAC=IMP.registry,CAR=FAC.travel.car.value;
 
 /* ---------- shared state ---------- */
 const D={buildings:[],covered:[],news:[],reports:{quarters:[]},totals:null,campus:null,period:'7d',metric:'kg',type:'all',who:'b',sel:null,dtotals:null};
@@ -70,8 +70,15 @@ const bById=id=>D.buildings.find(b=>b.id===id),bByName=n=>D.buildings.find(b=>b.
 /* ---------- router ---------- */
 /* student-life pages: one view, drawn by campus/ui.js */
 const LIFE=['campus','classes','shuttles','food','whatson','health','services','places','safety','howto'];
-const VIEWS=[...LIFE,'home','live','buildings','tracker','reports','footprint','waste','guide','involved','office'];
-const PAGES={home:['Dashboard','Overview','Campus progress, live conditions and community tracking for Johns Hopkins.'],
+const LAB=['lab','insights','living','ask','methods','data'];
+const VIEWS=[...LIFE,...LAB,'home','live','buildings','tracker','reports','footprint','waste','guide','involved','office'];
+const PAGES={lab:['Research','Research Lab','Plan a study, check a dataset and run the right analysis. Everything stays on this device.'],
+ insights:['Campus performance','Campus performance','University-reported targets and trends, with the gaps marked.'],
+ living:['Research','Living Lab proposal','A proposed waste-sorting study for Campus as a Living Lab 2027.'],
+ ask:['Help','Ask Green Jays','Answers from checked campus information, with links to the source.'],
+ methods:['Research','Methods','Every factor, formula and assumption behind a number in this app.'],
+ data:['Data','Data sources','Where each dataset comes from, when it was refreshed and what it cannot tell you.'],
+ home:['Dashboard','Overview','Campus progress, live conditions and community tracking for Johns Hopkins.'],
  campus:['Student life','Campus','Classes, shuttles, food, safety and every Hopkins service in one place.'],
  classes:['Student life','Classes','Your week, deadlines, key dates and study tools.'],
  shuttles:['Student life','Shuttles','Live arrivals, night rides, free city buses and parking.'],
@@ -83,7 +90,7 @@ const PAGES={home:['Dashboard','Overview','Campus progress, live conditions and 
  safety:['Student life','Safety','Save these numbers in your phone now.'],
  howto:['Student life','How-to guides','Step-by-step help, with app download links.'],
  live:['Dashboard','Live campus','Weather and air quality right now, every JHU building on the map, and the latest sustainability news.'],
- buildings:['Track','Buildings','Leaderboards from anonymous student logs, with a profile for every building and a slot for metered energy data.'],
+ buildings:['Track','Buildings','Totals from entries people choose to share. They follow how many people use the app, not how well a building performs.'],
  tracker:['Track','My impact','Log trips, meals and habits. Your actions count for your building. No name, no login.'],
  reports:['Track','Quarterly reports','Published each quarter as a web page, a typeset PDF and open CSV data.'],
  footprint:['Campus data','Emissions','JHU Scope 1 and 2 greenhouse gas emissions, goals and year-over-year change.'],
@@ -92,11 +99,12 @@ const PAGES={home:['Dashboard','Overview','Campus progress, live conditions and 
  involved:['Take action','Get involved','Join a green group in one tap, find events coming up, and get internships, grants and the newsletter.'],
  office:['For the Office','Office & widgets','What Green Jays offers the JHU Office of Climate & Sustainability: how it runs itself, widgets for every building and school, privacy, and how to launch.']};
 let current='';
-const TABORD=['home','campus','live','tracker'];
+const TABORD=['home','campus','tracker','involved'];
 function route(){
  const want=location.hash.slice(1)||'home';
  if(want==='settings'){history.replaceState(null,'',location.pathname+location.search+'#'+(current||'home'));openSettings();if(current)return}
- const target=VIEWS.includes(want)?want:((document.getElementById(want)||{}).closest?.('.view')?.id.slice(2)||'home');
+ if(want==='more'){history.replaceState(null,'',location.pathname+location.search+'#'+(current||'home'));openSheet($('#explore'));if(current)return}
+ const base=want.split('/')[0];const target=VIEWS.includes(base)?base:((document.getElementById(want)||{}).closest?.('.view')?.id.slice(2)||'home');
  const R=document.documentElement;
  if(!current||target===current||reduce||want==='log'){doRoute();return}
  const a=TABORD.indexOf(current),b=TABORD.indexOf(target);
@@ -108,8 +116,8 @@ function route(){
 function showPane(set,p){$$(`[data-tabs="${set}"] button`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.pane===p));$$(`[data-in="${set}"]`).forEach(d=>{const on=d.dataset.p===p;d.hidden=!on;if(on)d.querySelectorAll('.rv').forEach(x=>x.classList.add('in'))})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tabs] button');if(b)showPane(b.closest('[data-tabs]').dataset.tabs,b.dataset.pane)});
 function doRoute(){
- let h=location.hash.slice(1)||'home',anchor=null;
- if(h==='settings')h=current||'home';
+ let h=location.hash.slice(1)||'home',anchor=null,sub='';{const k=h.indexOf('/');if(k>0&&LAB.includes(h.slice(0,k))){sub=h.slice(k+1);h=h.slice(0,k)}}
+ if(h==='settings'||h==='more')h=current||'home';
  if(h==='log'){history.replaceState(null,'',location.pathname+location.search+'#'+(current||'home'));openLog();if(current)return;h='home'}
  if(!VIEWS.includes(h)){const el=document.getElementById(h);const v=el&&el.closest('.view');if(v){anchor=el;h=v.id.slice(2);const pn=el.closest('[data-in]');if(pn)showPane(pn.dataset.in,pn.dataset.p)}else h='home'}
  const view=$('#v-'+(LIFE.includes(h)?'campus':h));
@@ -119,7 +127,7 @@ function doRoute(){
  document.body.classList.toggle('home',h==='home');document.body.dataset.page=h;setPageImg(h);if(typeof drawIcons==='function')drawIcons(view);
  reveal(view);reveal($('footer'));
  if(anchor)setTimeout(()=>anchor.scrollIntoView({behavior:'smooth',block:'start'}),80);else if(current!==h){window.scrollTo(0,0);const mn=$('.main');if(mn)mn.scrollTop=0}
- current=h;navState();if(window.GJCampus)window.GJCampus.show(h);if(typeof appHead==='function')appHead(h);
+ current=h;navState();if(window.GJShell)window.GJShell.show(h,sub);if(window.GJCampus)window.GJCampus.show(h);if(typeof appHead==='function')appHead(h);
  if(h==='footprint'||h==='waste')setTimeout(animateData,250);
  setTimeout(drawCharts,60);
  if(h==='live')setTimeout(initMap,60);
@@ -170,50 +178,93 @@ $('#habitOpts').innerHTML=HABITS.map(h=>`<button type="button" data-v="${h[0]}" 
 $$('#mealOpts button').forEach(b=>b.addEventListener('click',()=>{meal=b.dataset.v;$$('#mealOpts button').forEach(x=>x.setAttribute('aria-pressed',x===b));preview()}));
 $$('#habitOpts button').forEach(b=>b.addEventListener('click',()=>{habit=b.dataset.v;$$('#habitOpts button').forEach(x=>x.setAttribute('aria-pressed',x===b));preview()}));
 $$('.seg button').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.k;$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));['trip','meal','habit'].forEach(k=>$('#f-'+k).hidden=k!==kind);preview()}));
-const tripAvoid=(m,mi)=>m==='car'?0:m==='carpool'?mi*CAR/2:mi*CAR;
-const mealKg=p=>MEALS.find(m=>m[0]===p)[2]/4;
-const mealAvoid=p=>Math.max(0,mealKg('beef')-mealKg(p));
-const MODE={walk:'Walked',bike:'Biked',shuttle:'JHU shuttle',transit:'MTA transit',circ:'Free city/college bus',carpool:'Carpool',car:'Drove alone'};
-function preview(){$('#preview').textContent=kind==='trip'?`This trip avoids about ${tripAvoid($('#tmode').value,+$('#tmiles').value||0).toFixed(2)} kg CO₂e vs driving alone.`:kind==='meal'?`A ${MEALS.find(m=>m[0]===meal)[1].toLowerCase()} meal is about ${mealKg(meal).toFixed(2)} kg CO₂e, ${mealAvoid(meal).toFixed(2)} kg less than beef.`:'Habits count toward your streak, badges and challenges.'}
-$('#tmode').addEventListener('change',preview);$('#tmiles').addEventListener('input',preview);
+const MODE=Object.fromEntries(Object.entries(FAC.MODES).map(([k,v])=>[k,v.label]));
+const sgn=kg=>kg>0?IMP.show(kg)+' kg saved':kg<0?IMP.show(-kg)+' kg added':'no change';
+/* what an entry says about itself, in words */
+function verdict(e){const r=IMP.safe(e);if(e.status==='unconfirmed')return'not confirmed';if(e.k==='habit')return'counted, no carbon claim';if(r.kind==='activity')return'counted, no saving claimed';if(r.kind==='existing')return'your usual way, no change';return sgn(r.avoided)}
+const baseName=(k,b)=>!b?'':b==='same'?'your usual way':k==='trip'?({car:'driving alone',suv:'driving an SUV or truck alone',carpool:'carpooling',shuttle:'the JHU shuttle',transit:'an MTA bus',rail:'Light Rail or Metro',walk:'walking or biking',circ:'a free city bus',bike:'biking'}[b]||b):(FAC.food[b]||{label:b}).label.toLowerCase();
+const MOPT='<option value="">Pick one (or leave blank to claim no saving)</option><option value="same">The same. This is my usual</option>'+Object.entries(FAC.food).map(([k,f])=>`<option value="${k}">${f.label}</option>`).join('');
+$('#mbase').innerHTML=MOPT;$('#uMeal').innerHTML=MOPT;
+$('#mtable tbody').innerHTML=Object.values(FAC.food).map(f=>`<tr><th scope="row">${f.label}</th><td>${f.value}${f.low||f.high?` <small>(most farms ${f.low?'above '+f.low:''}${f.low&&f.high?', ':''}${f.high?'below '+f.high:''})</small>`:''}</td><td>${IMP.mealKg(Object.keys(FAC.food).find(k=>FAC.food[k]===f)).toFixed(2)}</td></tr>`).join('');
+function draft(){if(kind==='trip'){const m=$('#tmode').value,e={k:'trip',mode:m,mi:parseFloat($('#tmiles').value),base:$('#tbase').value||undefined};if(m==='carpool')e.n=+$('#tpeople').value;return e}if(kind==='meal')return{k:'meal',p:meal,base:$('#mbase').value||undefined};return{k:'habit',h:habit}}
+function preview(){$('#tpeopleF').hidden=$('#tmode').value!=='carpool';const e=draft(),r=IMP.safe(e);let t;if(r.kind==='invalid')t=r.error+'.';else if(e.k==='habit')t='Counted as an activity. We make no carbon claim for habits.';else{t=`This ${e.k==='trip'?'trip':'meal'} is about ${IMP.show(r.actual)} kg CO₂e. `;t+=r.kind==='changed'?`Compared with ${baseName(e.k,e.base)}: ${sgn(r.avoided)}.`:r.kind==='existing'?'It is your usual way, so nothing changes.':'Pick what you would otherwise have done to see a saving.'}$('#preview').textContent=t}
+['#tmode','#tbase','#mbase'].forEach(q=>$(q).addEventListener('change',preview));['#tmiles','#tpeople'].forEach(q=>$(q).addEventListener('input',preview));
 function needBuilding(){if(S.building)return false;openSetup(1);return true}
-function log(e,msg){if(needBuilding())return;const before=earned();GJ.add({...e,t:Date.now()});toast(msg||'Logged');const after=earned();const nb=after.filter(b=>!before.includes(b));if(nb.length){setTimeout(()=>{toast('New badge: '+BADGES.find(b=>b.id===nb[0]).h);confetti()},700)}}
-$('#f-trip').addEventListener('submit',e=>{e.preventDefault();const mi=Math.min(100,Math.max(0,+$('#tmiles').value||0));if(!mi)return;const m=$('#tmode').value;log({k:'trip',mode:m,mi,kg:tripAvoid(m,mi)},`${MODE[m]} ${mi} mi · ${tripAvoid(m,mi).toFixed(2)} kg avoided`)});
-$('#f-meal').addEventListener('submit',e=>{e.preventDefault();log({k:'meal',p:meal,kg:mealAvoid(meal)},`${MEALS.find(m=>m[0]===meal)[1]} meal · ${mealAvoid(meal).toFixed(2)} kg avoided`)});
-$('#f-habit').addEventListener('submit',e=>{e.preventDefault();log({k:'habit',h:habit,kg:0},(HABITS.find(h=>h[0]===habit)||['',''])[1]+' · logged')});
+function log(e,force){if(needBuilding())return null;e={...e,t:e.t||Date.now(),status:'confirmed'};if(!e.base&&e.k!=='habit'&&S.usual[e.k])e.base=S.usual[e.k];if(!e.base)delete e.base;
+ const bad=IMP.safe(e);if(bad.kind==='invalid'){toast(bad.error);return null}
+ if(!force&&IMP.duplicate(S.entries,e)){toast('You logged this a moment ago.',['Log it again',()=>log(e,true)]);return null}
+ const before=earned(),x=GJ.add(e);toast('Logged: '+verdict(x),['Undo',()=>GJ.remove(x.lid)]);const nb=P.game===false?[]:earned().filter(b=>!before.includes(b));if(nb.length)setTimeout(()=>{toast('New badge: '+BADGES.find(b=>b.id===nb[0]).h);confetti()},1800);return x}
+const noonOf=v=>{if(!v)return Date.now();const[y,m,d]=v.split('-').map(Number),t=new Date(y,m-1,d,12).getTime();return GJ.dayKey(new Date())===v?Date.now():t};
+$('#f-trip').addEventListener('submit',e=>{e.preventDefault();const d=draft(),t=noonOf($('#twhen').value);if(t>Date.now()+6e4){toast('Pick today or an earlier day');return}d.t=t;log(d)});
+$('#f-meal').addEventListener('submit',e=>{e.preventDefault();log(draft())});
+$('#f-habit').addEventListener('submit',e=>{e.preventDefault();log(draft())});
 
 const BADGES=[
  {id:'first',h:'First step',p:'Log anything',f:E=>E.length>=1,ic:'<path d="M12 21V8M6 14l6-6 6 6"/>'},
  {id:'streak3',h:'Three in a row',p:'3-day streak',f:()=>streak()>=3,ic:'<path d="M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/>'},
- {id:'car10',h:'Car-free 10',p:'10 car-free trips',f:E=>E.filter(e=>e.k==='trip'&&e.mode!=='car'&&e.mode!=='carpool').length>=10,ic:'<circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l4-9h5l3 9M10 8h-2"/>'},
+ {id:'car10',h:'Car-free 10',p:'10 car-free trips',f:E=>E.filter(e=>e.k==='trip'&&!['car','suv','carpool'].includes(e.mode)).length>=10,ic:'<circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l4-9h5l3 9M10 8h-2"/>'},
  {id:'plant5',h:'Plant power',p:'5 plant-based meals',f:E=>E.filter(e=>e.k==='meal'&&['tofu','beans','peas','nuts'].includes(e.p)).length>=5,ic:'<path d="M5 19c0-8 6-14 15-14-1 9-7 15-15 14zM5 19l7-7"/>'},
  {id:'habit20',h:'Habit builder',p:'20 green habits',f:E=>E.filter(e=>e.k==='habit').length>=20,ic:'<path d="M4 12l5 5L20 6"/>'},
- {id:'kg25',h:'25 kg saved',p:'25 kg CO₂e avoided',f:E=>E.reduce((a,e)=>a+(e.kg||0),0)>=25,ic:'<circle cx="12" cy="12" r="8"/><path d="M9 12h6M12 9v6"/>'},
- {id:'kg100',h:'Century',p:'100 kg CO₂e avoided',f:E=>E.reduce((a,e)=>a+(e.kg||0),0)>=100,ic:'<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>'},
+ {id:'kg25',h:'25 active days',p:'Logged something on 25 days',f:E=>new Set(E.map(e=>dayKey(e.t))).size>=25,ic:'<circle cx="12" cy="12" r="8"/><path d="M9 12h6M12 9v6"/>'},
+ {id:'kg100',h:'Century',p:'100 activities confirmed',f:E=>E.length>=100,ic:'<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>'},
  {id:'all3',h:'All-rounder',p:'A trip, meal and habit in one day',f:E=>{const by={};E.forEach(e=>{const k=dayKey(e.t);(by[k]=by[k]||new Set).add(e.k)});return Object.values(by).some(s=>s.size===3)},ic:'<circle cx="7" cy="12" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="17" cy="17" r="3"/>'}
 ];
-function streak(){const days=new Set(S.entries.map(e=>dayKey(e.t)));let st=0;const d=new Date();if(!days.has(dayKey(d)))d.setDate(d.getDate()-1);while(days.has(dayKey(d))){st++;d.setDate(d.getDate()-1)}return st}
-const earned=()=>BADGES.filter(b=>b.f(S.entries)).map(b=>b.id);
-const CHAL=[{h:'Car-free week',p:'7 trips by foot, bike, shuttle or transit.',goal:7,f:e=>e.k==='trip'&&e.mode!=='car'&&e.mode!=='carpool'},{h:'Five plant-based meals',p:'Tofu, beans, peas, lentils or nuts.',goal:5,f:e=>e.k==='meal'&&['tofu','beans','peas','nuts'].includes(e.p)},{h:'Zero-waste habits',p:'10 habits: cups, compost, sorting and more.',goal:10,f:e=>e.k==='habit'}];
+const conf=()=>S.entries.filter(IMP.confirmed);
+function streak(){const days=new Set(conf().map(e=>dayKey(e.t)));let st=0;const d=new Date();if(!days.has(dayKey(d)))d.setDate(d.getDate()-1);while(days.has(dayKey(d))){st++;d.setDate(d.getDate()-1)}return st}
+const earned=()=>BADGES.filter(b=>b.f(conf())).map(b=>b.id);
+const CHAL=[{h:'Car-free week',p:'7 trips by foot, bike, shuttle or transit.',goal:7,f:e=>e.k==='trip'&&!['car','suv','carpool'].includes(e.mode)},{h:'Five plant-based meals',p:'Tofu, beans, peas, lentils or nuts.',goal:5,f:e=>e.k==='meal'&&['tofu','beans','peas','nuts'].includes(e.p)},{h:'Zero-waste habits',p:'10 habits: cups, compost, sorting and more.',goal:10,f:e=>e.k==='habit'}];
+/* periods */
+let RG='week';const day0=(d,n=0)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+function period(){const now=new Date(),t0=day0(now),end=day0(now,1);if(RG==='today')return{a:t0,b:end,n:'today'};if(RG==='week')return{a:day0(now,-6),b:end,n:'this week'};if(RG==='month')return{a:day0(now,-29),b:end,n:'in the last 30 days'};
+ if(RG==='term'){const y=now.getFullYear(),a=now.getMonth()>=7?new Date(y,7,15):new Date(y,0,1);return{a:a>t0?t0:a,b:end,n:'since '+a.toLocaleDateString('en-US',{month:'short',day:'numeric'})}}
+ const p=v=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};let a=p($('#rFrom').value)||day0(now,-6),b=p($('#rTo').value)||t0;if(b<a)[a,b]=[b,a];return{a,b:day0(b,1),n:'in these dates'}}
+function buckets(a,b){const n=Math.round((b-a)/864e5),step=n>45?7:1,o=[];for(let d=a;d<b;d=day0(d,step)){const e=day0(d,step);o.push([d,e>b?b:e])}return{o,step,n}}
+$$('#rng button').forEach(b=>b.addEventListener('click',()=>{RG=b.dataset.r;$$('#rng button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#rngDates').hidden=RG!=='custom';if(RG==='custom'&&!$('#rFrom').value){const n=new Date();$('#rFrom').value=dayKey(day0(n,-13));$('#rTo').value=dayKey(n)}renderTracker()}));
+['#rFrom','#rTo'].forEach(q=>$(q).addEventListener('change',()=>renderTracker()));
+const eName=e=>e.k==='trip'?`${MODE[e.mode]||'Trip'}, ${e.mi} mi`:e.k==='meal'?`${(FAC.food[e.p]||{label:'Meal'}).label} meal`:(HABITS.find(h=>h[0]===e.h)||['','Habit'])[1];
 function renderTracker(){
- const d0=new Date();d0.setHours(0,0,0,0);d0.setDate(d0.getDate()-6);const wk=S.entries.filter(e=>e.t>=d0.getTime());
- const kg=wk.reduce((a,e)=>a+(e.kg||0),0);
- $('#kAvoid').textContent=kg<10?kg.toFixed(1):fmt(kg);$('#kHab').textContent=wk.filter(e=>e.k==='habit').length;$('#kStreak').textContent=streak();
- const per=[];for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const k=dayKey(x);per.push([x,S.entries.filter(e=>dayKey(e.t)===k).reduce((a,e)=>a+(e.kg||0),0),i===0])}
- const mx=Math.max(1,...per.map(p=>p[1]));
- $('#week').innerHTML=per.map(p=>`<div class="day${p[2]?' today':''}"><em>${p[1]?p[1].toFixed(1):''}</em><i class="${p[1]?'':'zero'}" style="height:${p[1]?Math.max(6,p[1]/mx*110):3}px"></i><small>${p[0].toLocaleDateString('en-US',{weekday:'short'})}</small></div>`).join('');
- $('#log').innerHTML=S.entries.length?S.entries.slice(0,30).map(e=>{const when=new Date(e.t).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'});const name=e.k==='trip'?`${MODE[e.mode]||'Trip'}, ${e.mi} mi`:e.k==='meal'?`${(MEALS.find(m=>m[0]===e.p)||['','Meal'])[1]} meal`:(HABITS.find(h=>h[0]===e.h)||['','Habit'])[1];return `<div class="ent"><div>${esc(name)}<small>${esc(when)}${e.building?' · '+esc(e.building):''}</small></div><b>${e.k==='habit'?'habit':'−'+(e.kg||0).toFixed(2)+' kg'}</b><button type="button" data-l="${esc(e.lid)}" aria-label="Delete entry">✕</button></div>`}).join(''):'<p class="mute">Nothing yet. Tap something you did today.</p>';
- $$('#log button').forEach(b=>b.addEventListener('click',()=>GJ.remove(b.dataset.l)));
- $('#equiv').textContent=kg>0?`About ${fmt(kg/CAR)} fewer miles in a typical car.`:'Your first action starts the chart.';$('#weekCard').classList.toggle('empty',!S.entries.length);
+ const pr=period(),sm=IMP.summary(S.entries,pr.a.getTime(),pr.b.getTime()),d0=day0(new Date(),-6),wk=conf().filter(e=>e.t>=d0.getTime());
+ $('#kTitle').textContent='Estimated savings '+pr.n;$('#kAvoid').textContent=(sm.avoided<0?'−':'')+IMP.show(Math.abs(sm.avoided));$('#kActs').textContent=sm.n;$('#kStreak').textContent=streak();
+ const B=buckets(pr.a,pr.b),per=B.o.map(([a,b])=>[a,b,IMP.summary(S.entries,a.getTime(),b.getTime())]),mx=Math.max(.05,...per.map(p=>Math.abs(p[2].avoided))),today=dayKey(new Date());
+ $('#week').style.gridTemplateColumns=`repeat(${per.length},minmax(0,1fr))`;$('#week').classList.toggle('dense',per.length>10);
+ const lab=(d,i)=>per.length<=7?d.toLocaleDateString('en-US',{weekday:'short'}):i%Math.ceil(per.length/5)?'':d.toLocaleDateString('en-US',{month:'numeric',day:'numeric'});
+ $('#week').innerHTML=per.map(([a,b,s],i)=>{const v=s.avoided;return `<div class="day${dayKey(a)===today?' today':''}${v<0?' neg':''}" title="${esc(a.toLocaleDateString('en-US',{month:'short',day:'numeric'}))}: ${esc(sgn(v))}, ${s.n} activities"><em>${v&&per.length<=10?(v<0?'−':'')+IMP.show(Math.abs(v)):''}</em><i class="${v?'':'zero'}" style="height:${v?Math.max(6,Math.abs(v)/mx*96):3}px"></i><small>${lab(a,i)}</small></div>`}).join('');
+ $('#week').setAttribute('aria-label',`Estimated savings ${pr.n}, by ${B.step===7?'week':'day'}: `+per.map(([a,,s])=>`${a.toLocaleDateString('en-US',{month:'short',day:'numeric'})} ${s.avoided.toFixed(1)} kg`).join('; '));
+ $('#split').innerHTML=[['Changed from your usual',sm.kinds.changed],['Your usual way already',sm.kinds.existing],['No comparison given',sm.kinds.activity]].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
+ $('#equiv').textContent=sm.avoided>.05?`About ${fmt(sm.avoided/CAR)} miles in an average car.`:sm.avoided<-.05?'You used more than your comparison.':sm.n?'Activities counted. No net saving in this period.':'Your first activity starts the chart.';
+ $('#meth').innerHTML=`<p>These are estimates from what you reported, not measurements. They compare what you did with what you said you would otherwise do${sm.added?`. ${IMP.show(sm.saved)} kg saved and ${IMP.show(sm.added)} kg added`:''}.</p><p>What you did ${pr.n} emitted about ${IMP.show(sm.actual)} kg CO₂e.${sm.unconfirmed?` ${sm.unconfirmed} entr${sm.unconfirmed>1?'ies are':'y is'} not confirmed and not counted.`:''}</p><p>We cannot tell whether Green Jays caused any change. That needs a study with a comparison group.</p><p>Method version ${FAC.METHOD}.</p>`;
+ $('#weekCard').classList.toggle('empty',!sm.n);
+ $('#log').innerHTML=S.entries.length?S.entries.slice(0,60).map(e=>{const when=new Date(e.t).toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric'});return `<div class="ent"><div>${esc(eName(e))}<small>${esc(when)} · ${esc(verdict(e))}${e.base&&e.base!=='same'?' vs '+esc(baseName(e.k,e.base)):''}</small></div>${e.status==='unconfirmed'?`<button type="button" class="yes" data-y="${esc(e.lid)}">Confirm</button>`:e.k==='habit'?'':`<button type="button" class="ed" data-e="${esc(e.lid)}" aria-label="Edit ${esc(eName(e))}, ${esc(when)}">Edit</button>`}<button type="button" data-l="${esc(e.lid)}" aria-label="Delete ${esc(eName(e))}, ${esc(when)}">✕</button></div>`}).join(''):'<p class="mute">Nothing yet. Tap something you did today.</p>';
+ $$('#log [data-l]').forEach(b=>b.addEventListener('click',async()=>{const e=await GJ.remove(b.dataset.l);if(e)toast('Deleted',['Undo',()=>GJ.restore(e)])}));
+ $$('#log [data-y]').forEach(b=>b.addEventListener('click',()=>GJ.update(b.dataset.y,{status:'confirmed'})));
+ $$('#log [data-e]').forEach(b=>b.addEventListener('click',()=>editEntry(b.dataset.e)));
  $('#chal').innerHTML=CHAL.map(c=>{const n=wk.filter(c.f).length,pct=Math.min(100,n/c.goal*100),dn=n>=c.goal;return `<div class="chrow${dn?' done':''}"><div><b>${c.h}</b><small>${c.p}</small></div><em>${dn?'Done':Math.min(n,c.goal)+' of '+c.goal}</em><i><u style="width:${pct}%"></u></i></div>`}).join('');
  const got=earned();
  $('#bdgN').textContent=got.length?`${got.length} of ${BADGES.length} earned`:'Log something to earn the first';
  $('#badges').innerHTML=BADGES.map(b=>`<div class="badge${got.includes(b.id)?' got':''}"><svg viewBox="0 0 24 24" fill="none" stroke="${got.includes(b.id)?'#f5cf3a':'currentColor'}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${b.ic}</svg><b>${b.h}</b><span>${b.p}</span></div>`).join('');
  const chip=$('#syncChip'),pend=GJ.pending();
  chip.className='chip'+(GJ.live?' on':'');
- chip.innerHTML=GJ.live?`<i></i>${pend?`${pend} waiting to sync to the campus totals`:'Synced to campus totals'} · device code ${esc(S.device.slice(0,8))}`:'<i></i>Saved on this device. Campus totals switch on once the app\'s database is connected.';
+ chip.innerHTML=GJ.live&&!S.share?'<i></i>Kept on this device. Turn on sharing in Settings to add your totals to the campus.':GJ.live?`<i></i>${pend?`${pend} waiting to sync to the campus totals`:'Synced to campus totals'} · device code ${esc(S.device.slice(0,8))}`:'<i></i>Saved on this device. Campus totals switch on once the app\'s database is connected.';
 }
-$('#mtable tbody').innerHTML=MEALS.map(m=>`<tr><td>${m[1]}</td><td>${m[2]}</td><td>${(m[2]/4).toFixed(2)}</td><td>${mealAvoid(m[0]).toFixed(2)}</td></tr>`).join('');
+/* edit an entry */
+function editEntry(lid){const e=S.entries.find(x=>x.lid===lid);if(!e)return;const f=$('#editForm');f.dataset.lid=lid;$('#edName').textContent=eName(e);$('#edMilesF').hidden=e.k!=='trip';if(e.k==='trip')$('#edMiles').value=e.mi;$('#edBase').innerHTML=(e.k==='trip'?$('#tbase'):$('#mbase')).innerHTML;$('#edBase').value=e.base||'';$('#edDate').value=dayKey(e.t);$('#edDate').max=dayKey(new Date());$('#edErr').textContent='';openSheet($('#editSheet'))}
+$('#editForm').addEventListener('submit',ev=>{ev.preventDefault();const lid=ev.target.dataset.lid,e=S.entries.find(x=>x.lid===lid);if(!e)return;const p={base:$('#edBase').value||undefined};if(e.k==='trip')p.mi=parseFloat($('#edMiles').value);if($('#edDate').value&&$('#edDate').value!==dayKey(e.t))p.t=noonOf($('#edDate').value);if(p.t>Date.now()+6e4){$('#edErr').textContent='Pick today or an earlier day.';return}const c=IMP.safe({...e,...p});if(c.kind==='invalid'){$('#edErr').textContent=c.error+'.';return}GJ.update(lid,p);closeSheets();toast('Saved')});
+/* routines come back as questions */
+function renderAsk(){const Q=P.ask===false?[]:GJ.questions(),nice=q=>q.ago===0?'Today':q.ago===1?'Yesterday':q.date.toLocaleDateString('en-US',{weekday:'long'});
+ const row=q=>`<div class="askrow"><div><b>${esc(q.r.label)}</b><small>${nice(q)}</small></div><button type="button" class="sbtn sm" data-q="${esc(q.id)}" data-a="1" aria-label="Yes, ${esc(q.r.label)}, ${nice(q)}">Yes</button><button type="button" class="sbtn sm ghost" data-q="${esc(q.id)}" data-a="0" aria-label="No, ${esc(q.r.label)}, ${nice(q)}">No</button></div>`;
+ [['#askCard','#askList',8],['#adAsk','#adAskList',2]].forEach(([c,l,n])=>{const C=$(c);if(!C)return;C.hidden=!Q.length;$(l).innerHTML=Q.slice(0,n).map(row).join('');$$(l+' button').forEach(b=>b.addEventListener('click',()=>{const q=GJ.questions().find(x=>x.id===b.dataset.q);if(!q)return;const e=GJ.answer(q,b.dataset.a==='1');toast(e?'Counted: '+verdict(e):'Not counted')}))})}
+$('#askAll').addEventListener('click',()=>{const Q=GJ.questions();Q.forEach(q=>GJ.answer(q,true));toast(`${Q.length} confirmed`)});
+/* comparison, goal, earlier entries */
+function renderUsual(){$('#uTrip').value=S.usual.trip||'';$('#uMeal').value=S.usual.meal||'';const n=S.entries.filter(e=>e.from1&&!e.base&&e.k!=='habit').length,box=$('#oldNote');box.hidden=!n;if(n){const ready=S.usual.trip||S.usual.meal;box.innerHTML=`<p><b>${n} earlier entr${n>1?'ies':'y'}</b> used the old method, which assumed every trip replaced a car and every meal replaced beef. We stopped claiming that. ${ready?'You can apply your comparison to them.':'Pick your comparison above to include them again.'}</p>${ready?'<button type="button" class="sbtn sm" id="oldGo">Apply my comparison</button>':''}`;const b=$('#oldGo');if(b)b.addEventListener('click',()=>{let k=0;['trip','meal'].forEach(t=>{if(S.usual[t])k+=GJ.applyBaseline(t,S.usual[t])});toast(`${k} entries updated`)})}}
+$('#uTrip').addEventListener('change',e=>{GJ.setUsual('trip',e.target.value);toast('Used for new trips')});$('#uMeal').addEventListener('change',e=>{GJ.setUsual('meal',e.target.value);toast('Used for new meals')});
+const GOALF={active:['walk or bike trips',e=>e.k==='trip'&&(e.mode==='walk'||e.mode==='bike')],shared:['bus, shuttle or rail trips',e=>e.k==='trip'&&['shuttle','transit','circ','rail'].includes(e.mode)],plant:['plant-based meals',e=>e.k==='meal'&&['tofu','beans','peas','nuts'].includes(e.p)],habit:['low-waste habits',e=>e.k==='habit']};
+function renderGoal(){const g=S.goal||{},f=GOALF[g.kind];$('#gKind').value=f?g.kind:'';if(document.activeElement!==$('#gN'))$('#gN').value=g.n||3;$('#gN').disabled=!f;if(!f){$('#gBar').innerHTML='<p class="src">Optional. Only you can see it.</p>';return}const d=day0(new Date(),-6).getTime(),n=conf().filter(e=>e.t>=d&&f[1](e)).length,pc=Math.min(100,n/g.n*100);$('#gBar').innerHTML=`<div class="chrow${n>=g.n?' done':''}"><div><b>${n} of ${g.n} ${f[0]}</b><small>In the last 7 days</small></div><em>${n>=g.n?'Reached':''}</em><i><u style="width:${pc}%"></u></i></div>`}
+function setGoal(){const k=$('#gKind').value,n=Math.min(50,Math.max(1,Math.round(+$('#gN').value||3)));S.goal=k?{kind:k,n}:null;GJ.save();renderGoal()}
+$('#gKind').addEventListener('change',setGoal);$('#gN').addEventListener('change',setGoal);
+$('#logCsv').addEventListener('click',()=>exportLog());
+$('#twhen').value=dayKey(new Date());$('#twhen').max=dayKey(new Date());
+[renderAsk,renderUsual,renderGoal].forEach(f=>GJ.on('change',f));
+GJ.on('full',()=>toast('This browser is out of storage. Download your entries so nothing is lost.'));
 $('#myBuilding').addEventListener('change',e=>{GJ.setBuilding(e.target.value);toast(e.target.value?'Your logs now count for '+e.target.value:'Building cleared')});
 GJ.on('change',()=>{renderTracker();drawBoard()});
 GJ.on('sync',()=>{renderTracker();refreshTotals()});
@@ -235,13 +286,13 @@ function drawBoard(){
  const key=D.metric==='kg'?'kg':D.metric==='pp'?'pp':'n';shown.sort((a,b)=>b[key]-a[key]);
  const mx=Math.max(1e-9,...shown.map(r=>r[key]));
  const val=r=>D.metric==='n'?fmt(r.n):fmt(r[key],1)+' kg';
- const sub=r=>D.metric==='n'?`${fmt(r.kg,1)} kg avoided`:`${fmt(r.n)} actions`+(GJ.live?` · ${r.people} people`:'');
+ const sub=r=>D.metric==='n'?`${fmt(r.kg,1)} kg saved`:`${fmt(r.n)} actions`+(GJ.live?` · ${r.people} people`:'');
  const lb=$('#lb');
  if(!shown.length){lb.innerHTML=`<div class="empty"><b>${GJ.live?'No building has reached the privacy threshold yet':'No building totals yet'}</b><span>${GJ.live?`A building appears once ${MIN} people have logged there in this period.`:'Campus-wide leaderboards switch on once the database is connected. Until then, only your own logs show here.'}</span><a class="btn glass" href="#tracker" style="justify-self:start">Log your first action</a></div>`}
  else lb.innerHTML=shown.slice(0,25).map((r,i)=>`<button type="button" class="lbr${r.name===(D.who==='d'?S.dept:S.building)?' mine':''}${D.sel===r.name?' sel':''}" data-n="${esc(r.name)}"><span class="n">${i+1}</span><span class="nm">${esc(r.name)}<small>${esc(r.b?r.b.type+' · '+r.b.campus:'')}</small></span><span class="v">${val(r)}<small>${sub(r)}</small></span><span class="tr"><i data-w="${(r[key]/mx*100).toFixed(1)}"></i></span></button>`).join('');
  requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#lb .tr i').forEach(i=>i.style.width=i.dataset.w+'%')));
  if(D.who==='b')$$('#lb .lbr').forEach(b=>b.addEventListener('click',()=>selectBuilding(b.dataset.n)));
- $('#lbNote').textContent=(GJ.live?'Anonymous totals from all Green Jays users.':'Showing logs from this device only.')+(hidden?` ${hidden} more building${hidden>1?'s have':' has'} fewer than ${MIN} participants and ${hidden>1?'are':'is'} hidden for privacy.`:'')+' kg = kg CO₂e avoided.';
+ $('#lbNote').textContent=(GJ.live?'Totals from people who chose to share.':'Showing entries from this device only.')+(hidden?` ${hidden} more building${hidden>1?'s have':' has'} fewer than ${MIN} contributors and ${hidden>1?'are':'is'} hidden for privacy.`:'')+' More app users means a bigger total, so this is not a ranking of building performance. kg = estimated kg CO₂e saved.';
  // home battle
  const top=rowsFor('7d').filter(r=>!GJ.live||r.people>=MIN).sort((a,b)=>b.kg-a.kg).slice(0,5),tm=Math.max(1e-9,...top.map(r=>r.kg));
  $('#hbBattle').innerHTML=top.length?top.map((r,i)=>`<div class="brow"><span class="n">${i+1}</span><span>${esc(r.name)}</span><b>${fmt(r.kg,1)} kg</b><span class="tr"><i style="width:${(r.kg/tm*100).toFixed(0)}%"></i></span></div>`).join(''):`<p class="mute">${S.building?`Your logs count for ${esc(S.building)}.`:'Pick your building in My impact.'} ${GJ.live?'The first building to reach 3 people takes the top spot.':'Campus totals switch on once the database is connected.'}</p>`;
@@ -258,7 +309,7 @@ async function selectBuilding(name){
  const r=rowsFor(D.period).find(x=>x.name===name);
  const cov=nearestCovered(b);
  const facts=[];
- if(r&&(!GJ.live||r.people>=MIN))facts.push(['Avoided ('+({'7d':'this week',q:'this quarter',all:'all time'})[D.period]+')',fmt(r.kg,1)+' kg CO₂e'],['Actions logged',fmt(r.n)]);
+ if(r&&(!GJ.live||r.people>=MIN))facts.push(['Estimated savings ('+({'7d':'this week',q:'this quarter',all:'all time'})[D.period]+')',fmt(r.kg,1)+' kg CO₂e'],['Actions logged',fmt(r.n)]);
  else facts.push(['Student activity',GJ.live?`Hidden until ${MIN} people log here`:'No logs from this device']);
  if(b&&b.address)facts.push(['Address',b.address]);
  if(b&&b.levels)facts.push(['Floors',b.levels]);
@@ -315,7 +366,7 @@ addEventListener('resize',()=>{(window.__wx||[]).forEach((r,i)=>{if(!r.err)drawH
 let map,bLayer,cLayer,shapes={};
 function scoreColor(name){const r=rowsFor('7d').find(x=>x.name===name);if(!r||(GJ.live&&r.people<MIN))return['rgba(255,255,255,.35)',0];const all=rowsFor('7d').map(x=>x.kg),mx=Math.max(...all,1e-9);return r.kg/mx>.5?['#5fe09a',r]:['#8cc4f2',r]}
 function initMap(){
- if(!window.L){$('#mapNote').textContent='The map library could not load here. Open the live site to see the map.';return}
+ if(!window.L){$('#mapNote').textContent='Loading the map…';window.GJLeaflet().then(initMap,()=>{$('#mapNote').innerHTML='The map could not load. The list still works. <button type="button" class="sbtn sm" id="mapRetry">Try again</button>';$('#mapRetry').addEventListener('click',initMap)});return}
  if(map){map.invalidateSize();if(D.focus){focusB(D.focus);D.focus=null}return}
  const touch=matchMedia('(pointer:coarse)').matches;
  map=L.map('map',{scrollWheelZoom:false,zoomControl:true,dragging:!touch,tap:false}).setView([39.3299,-76.6205],16);
@@ -336,7 +387,7 @@ function drawShapes(){if(!map||!window.L)return;const withGeo=D.buildings.filter
  if(D.loaded&&!withGeo.length){const d=document.createElement('div');d.className='mapnote wait';d.style.pointerEvents='none';d.innerHTML='<span>Building outlines are being prepared from OpenStreetMap and will appear after the first daily data refresh.</span>';$('#map').appendChild(d)}
  withGeo.forEach(b=>{const [col]=scoreColor(b.name);const opt={color:col,weight:1.5,fillColor:col,fillOpacity:.45};
   const shp=b.poly&&b.poly.length>2?L.polygon(b.poly,opt):L.circleMarker([b.lat,b.lon],{...opt,radius:8});
-  shp.bindPopup(()=>{const [,r]=scoreColor(b.name);return `<b>${esc(b.name)}</b><br><span style="color:rgba(255,255,255,.7)">${esc(b.type)} · ${esc(b.campus)}</span><br>${r?`${fmt(r.kg,1)} kg avoided this week`:'No logs this week'}<br><button type="button" data-open="${esc(b.name)}">Open profile</button>`});
+  shp.bindPopup(()=>{const [,r]=scoreColor(b.name);return `<b>${esc(b.name)}</b><br><span style="color:rgba(255,255,255,.7)">${esc(b.type)} · ${esc(b.campus)}</span><br>${r?`${fmt(r.kg,1)} kg saved this week, estimated`:'No logs this week'}<br><button type="button" data-open="${esc(b.name)}">Open profile</button>`});
   shp.addTo(bLayer);shapes[b.name]=shp});
  D.covered.forEach(c=>{const P=c.properties||{},ub=P.ubid_combi,ad=P.first_addr,sq=P.mde_sf,ty=P.espm_prope;
   L.circleMarker([c.lat,c.lon],{radius:6,color:'#f5cf3a',weight:2,fillColor:'#f5cf3a',fillOpacity:.6}).bindPopup(`<b>Maryland BEPS covered building</b><br>${ad?esc(ad)+'<br>':''}${ty?esc(ty)+'<br>':''}${sq?fmt(+sq)+' sq ft (state estimate)<br>':''}${ub?'<span style="color:rgba(255,255,255,.6)">ID '+esc(ub)+'</span>':''}`).addTo(cLayer)});
@@ -483,8 +534,10 @@ $('#myDept').addEventListener('change',e=>{GJ.setDept(e.target.value);toast(e.ta
 
 /* ---------- sheets ---------- */
 const scrim=$('#scrim');let openSh=null;
-function openSheet(el){if(openSh)openSh.hidden=true;$('#install').hidden=true;openSh=el;el.hidden=false;scrim.hidden=false;document.body.style.overflow='hidden';el.setAttribute('tabindex','-1');setTimeout(()=>el.focus({preventScroll:true}),50)}
-function closeSheets(){if(openSh)openSh.hidden=true;openSh=null;scrim.hidden=true;document.body.style.overflow=''}
+let backTo=null;
+function openSheet(el){if(!openSh)backTo=document.activeElement;if(openSh)openSh.hidden=true;$('#install').hidden=true;openSh=el;el.hidden=false;scrim.hidden=false;document.body.style.overflow='hidden';el.setAttribute('tabindex','-1');setTimeout(()=>el.focus({preventScroll:true}),50)}
+function closeSheets(){const was=openSh;if(openSh)openSh.hidden=true;openSh=null;scrim.hidden=true;document.body.style.overflow='';if(was&&backTo&&backTo.isConnected&&backTo.focus)backTo.focus({preventScroll:true});backTo=null}
+addEventListener('keydown',e=>{if(e.key!=='Tab'||!openSh)return;const f=[...openSh.querySelectorAll('a[href],button,input,select,textarea,summary,[tabindex="0"]')].filter(x=>!x.disabled&&x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1],c=document.activeElement;if(e.shiftKey&&(c===a||c===openSh)){e.preventDefault();z.focus()}else if(!e.shiftKey&&c===z){e.preventDefault();a.focus()}});
 scrim.addEventListener('click',closeSheets);
 $$('[data-close]').forEach(b=>b.addEventListener('click',closeSheets));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&openSh)closeSheets()});
@@ -496,12 +549,11 @@ const IC={walk:'<path d="M13 4a1.5 1.5 0 1 0 0-.01M9 21l2-6 3 3v3M10 12l1-4 4 3 
 function usualMi(){const r=S.routines.find(r=>r.entry&&r.entry.k==='trip');return r?+(r.entry.mi/(r.round?2:1)).toFixed(1):1}
 function lsItems(){const mi=usualMi();return [
  ['Walked','walk',{k:'trip',mode:'walk',mi}],['Biked','bike',{k:'trip',mode:'bike',mi}],['Shuttle','bus',{k:'trip',mode:'shuttle',mi}],
- ['MTA transit','tram',{k:'trip',mode:'transit',mi}],['Plant meal','leaf',{k:'meal',p:'beans'}],['Reusable cup','cup',{k:'habit',h:'cup'}],
+ ['MTA bus','tram',{k:'trip',mode:'transit',mi}],['Plant meal','leaf',{k:'meal',p:'beans'}],['Reusable cup','cup',{k:'habit',h:'cup'}],
  ['Composted','compost',{k:'habit',h:'compost'}],['Sorted waste','sort',{k:'habit',h:'sort'}],['Free food','food',{k:'habit',h:'ffa'}],
  ['Secondhand','used',{k:'habit',h:'used'}],['Lights off','bolt',{k:'habit',h:'lights'}],['Own bag','bag',{k:'habit',h:'bag'}]]}
-const kgOf=e=>e.k==='trip'?tripAvoid(e.mode,e.mi):e.k==='meal'?mealAvoid(e.p):0;
 /* one-tap tiles on My impact: the six everyday ones, then everything else in the sheet */
-function logItem(it){const e={...it[2]};e.kg=kgOf(e);log(e,it[0]+(e.kg?' · '+e.kg.toFixed(2)+' kg avoided':' · logged'));buzz(12)}
+function logItem(it){if(log({...it[2]}))buzz(12)}
 const QPICK=['Walked','Shuttle','Plant meal','Reusable cup','Composted'];
 function drawQuick(){const L=lsItems(),el=$('#quick');if(!el)return;
  el.innerHTML=QPICK.map(n=>{const it=L.find(x=>x[0]===n);return `<button type="button" data-n="${n}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[it[1]]}</svg><span>${n}</span></button>`}).join('')+'<button type="button" data-log><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>More</span></button>';
@@ -509,9 +561,9 @@ function drawQuick(){const L=lsItems(),el=$('#quick');if(!el)return;
 drawQuick();
 function openLog(){if(!S.building){openSetup(1);return}
  $('#lsBuilding').textContent=S.building;
- $('#lsGrid').innerHTML=lsItems().map((it,i)=>{const kg=kgOf(it[2]);return `<button type="button" data-i="${i}"><svg viewBox="0 0 24 24">${IC[it[1]]}</svg><span>${it[0]}</span><small class="${kg?'':'hb'}">${kg?'−'+kg.toFixed(2)+' kg':'habit'}</small></button>`}).join('');
+ $('#lsGrid').innerHTML=lsItems().map((it,i)=>{const e=it[2],kg=e.k==='trip'?e.mi+' mi':e.k==='meal'?'meal':'habit';return `<button type="button" data-i="${i}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[it[1]]}</svg><span>${it[0]}</span><small class="hb">${kg}</small></button>`}).join('');
  $$('#lsGrid button').forEach(b=>b.addEventListener('click',()=>{logItem(lsItems()[+b.dataset.i]);closeSheets()}));
- const on=S.routines.filter(r=>r.on).length;$('#lsRoutine').textContent=on?`${on} routine${on>1?'s':''} log${on>1?'':'s'} automatically every day. Trips use your usual ${usualMi()} mi.`:'Tip: set up routines once and your usual week logs itself.';
+ const on=S.routines.filter(r=>r.on).length;$('#lsRoutine').textContent=on?`${on} routine${on>1?'s':''} on. We ask you each day and count only a yes. Trips use your usual ${usualMi()} mi.`:'Tip: set up routines once and confirm your usual week with one tap.';
  openSheet($('#logSheet'))}
 $('#fab').addEventListener('click',openLog);
 $('#lsSetup').addEventListener('click',()=>openSetup(1));
@@ -520,7 +572,7 @@ $('#lsSetup').addEventListener('click',()=>openSetup(1));
 const DN=['Su','Mo','Tu','We','Th','Fr','Sa'];let suStep=1,suDays=[1,2,3,4,5];
 function openSetup(step){suStep=step||1;
  $('#suBuilding').innerHTML=$('#myBuilding').innerHTML;$('#suBuilding').value=S.building;$('#suDept').value=S.dept;
- const tr=S.routines.find(r=>r.id==='commute');if(tr){$('#suMode').value=tr.entry.mode;$('#suMiles').value=(tr.entry.mi/(tr.round?2:1)).toFixed(1);$('#suRound').checked=!!tr.round;suDays=[...tr.days]}
+ const tr=S.routines.find(r=>r.id==='commute');if(tr){$('#suMode').value=tr.entry.mode;$('#suMiles').value=(tr.entry.mi/(tr.round?2:1)).toFixed(1);$('#suRound').checked=!!tr.round;suDays=[...tr.days];$('#suBase').value=tr.entry.base||''}else $('#suBase').value=S.usual.trip||'';
  $('#suCup').checked=S.routines.some(r=>r.id==='cup'&&r.on);$('#suPlant').checked=S.routines.some(r=>r.id==='plant'&&r.on);$('#suCompost').checked=S.routines.some(r=>r.id==='compost'&&r.on);
  drawDays();showStep();openSheet($('#setup'))}
 function drawDays(){$('#suDays').innerHTML=DN.map((d,i)=>`<button type="button" data-d="${i}" aria-pressed="${suDays.includes(i)}">${d}</button>`).join('');$$('#suDays button').forEach(b=>b.addEventListener('click',()=>{const d=+b.dataset.d;suDays=suDays.includes(d)?suDays.filter(x=>x!==d):[...suDays,d].sort();drawDays()}))}
@@ -531,20 +583,18 @@ $('#suNext').addEventListener('click',()=>{
  if(suStep<3){suStep++;showStep();return}
  GJ.setBuilding($('#suBuilding').value);GJ.setDept($('#suDept').value);$('#myBuilding').value=S.building;$('#myDept').value=S.dept;
  const R=[];const mode=$('#suMode').value,mi=Math.min(50,Math.max(.1,+$('#suMiles').value||.8)),round=$('#suRound').checked;
- if(mode&&suDays.length)R.push({id:'commute',on:true,days:suDays,round,label:`${MODE[mode]} to campus${round?' and back':''}, ${(round?mi*2:mi).toFixed(1)} mi`,entry:{k:'trip',mode,mi:+(round?mi*2:mi).toFixed(1)}});
+ if(mode&&suDays.length)R.push({id:'commute',on:true,days:suDays,round,label:`${MODE[mode]} to campus${round?' and back':''}, ${(round?mi*2:mi).toFixed(1)} mi`,entry:{k:'trip',mode,mi:+(round?mi*2:mi).toFixed(1),base:$('#suBase').value||undefined}});
  if($('#suCup').checked)R.push({id:'cup',on:true,days:[1,2,3,4,5],label:'Reusable cup or bottle',entry:{k:'habit',h:'cup'}});
  if($('#suPlant').checked)R.push({id:'plant',on:true,days:[1,2,3,4,5],label:'Plant-based lunch',entry:{k:'meal',p:'beans'}});
  if($('#suCompost').checked)R.push({id:'compost',on:true,days:[0,1,2,3,4,5,6],label:'Composted or sorted food waste',entry:{k:'habit',h:'compost'}});
- R.forEach(r=>r.entry.kg=kgOf(r.entry));
- if(!S.lastAuto){const y=new Date(Date.now()-864e5);S.lastAuto=y.toLocaleDateString('en-CA')}GJ.setRoutines(R);S.setupDone=true;GJ.save();closeSheets();
- const n=GJ.runRoutines();toast(n?`All set. Today's routine${n>1?'s are':' is'} logged; from now on it happens by itself.`:'All set. Your routines start on your next active day.');if(n)confetti()});
+ if($('#suBase').value)S.usual.trip=$('#suBase').value;if(!S.since)S.since=dayKey(new Date());GJ.setRoutines(R);S.setupDone=true;GJ.save();closeSheets();
+ toast(R.length?'All set. We will ask you each day and count only a yes.':'All set.')});
 $('#editSetup').addEventListener('click',()=>openSetup(1));
 function renderRoutines(){const el=$('#routines');if(!el)return;
- el.innerHTML=S.routines.length?S.routines.map((r,i)=>`<label class="sw"><span>${esc(r.label)}<small>${r.days.length===7?'Every day':r.days.length===5&&!r.days.includes(0)&&!r.days.includes(6)?'Weekdays':r.days.map(d=>DN[d]).join(' ')} · ${r.entry.kg?'−'+r.entry.kg.toFixed(2)+' kg each':'habit'}</small></span><input type="checkbox" data-i="${i}" ${r.on?'checked':''} aria-label="${esc(r.label)} on or off"></label>`).join(''):'<p class="mute">No routines yet. Set up your usual week once and it logs itself every day.</p>';
+ el.innerHTML=S.routines.length?S.routines.map((r,i)=>`<label class="sw"><span>${esc(r.label)}<small>${r.days.length===7?'Every day':r.days.length===5&&!r.days.includes(0)&&!r.days.includes(6)?'Weekdays':r.days.map(d=>DN[d]).join(' ')} · ${r.entry.k==='habit'?'habit':esc(verdict(r.entry))}</small></span><input type="checkbox" data-i="${i}" ${r.on?'checked':''} aria-label="${esc(r.label)} on or off"></label>`).join(''):'<p class="mute">No routines yet. Set up your usual week once, then confirm it with one tap a day.</p>';
  $$('#routines input').forEach(c=>c.addEventListener('change',()=>{S.routines[+c.dataset.i].on=c.checked;GJ.save();toast(c.checked?'Routine on':'Routine paused')}))}
 GJ.on('change',renderRoutines);renderRoutines();
-function autoRun(){const n=GJ.runRoutines();if(n)toast(`Routine logged automatically · ${n} entr${n>1?'ies':'y'}`)}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')autoRun()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){renderAsk();$('#twhen').max=dayKey(new Date())}});
 
 /* ---------- widget builder ---------- */
 const BASE=location.href.split('#')[0].split('?')[0].replace(/index\.html$/,'');
@@ -640,19 +690,19 @@ const appMQ=matchMedia('(max-width:760px),(display-mode:standalone)');
 const wideMQ=matchMedia('(min-width:761px)');
 wideMQ.addEventListener&&wideMQ.addEventListener('change',e=>{document.documentElement.classList.toggle('wide',e.matches);if(map)setTimeout(()=>map.invalidateSize(),250);setTimeout(drawCharts,250)});
 {const mn=$('.main'),ah=$('#apphead');if(mn&&ah)mn.prepend(ah)}
-const TABS=['home','campus','live','tracker'];
-const KICK={campus:'Student life',classes:'Schedule and deadlines',shuttles:'Live arrivals',food:'Dining',whatson:'This week',health:'Care and support',services:'Offices',places:'Directions',safety:'Help, any time',howto:'Step by step',live:'Weather · map · news',involved:'Groups and events',tracker:'Your week',footprint:'Campus data',waste:'Campus data',buildings:'Leaderboards',guide:'Which bin?',reports:'Open data',office:'For the Office'};
+const TABS=['home','campus','tracker','involved'];
+const KICK={campus:'Student life',classes:'Schedule and deadlines',shuttles:'Live arrivals',food:'Dining',whatson:'This week',health:'Care and support',services:'Offices',places:'Directions',safety:'Help, any time',howto:'Step by step',live:'Weather · map · news',involved:'Groups and events',tracker:'Activities and estimates',lab:'Campus as a Living Lab',insights:'Targets and trends',living:'Proposal, not started',ask:'Rule-based, with sources',methods:'How numbers are made',data:'Freshness and limits',footprint:'Campus data',waste:'Campus data',buildings:'Leaderboards',guide:'Which bin?',reports:'Open data',office:'For the Office'};
 function greet(){const h=new Date().getHours();return h<5?'Good night':h<12?'Good morning':h<17?'Good afternoon':'Good evening'}
 function appHead(h){const pg=PAGES[h]||['',''];const home=h==='home';
  $('#ahKick').textContent=home?greet()+(S.building?' · '+S.building:''):(KICK[h]||pg[0]);
- $('#ahTitle').textContent=home?'Today':({places:'Directions',howto:'Guides',live:'Map',waste:'Waste & food',footprint:'Emissions',reports:'Reports',office:'For the Office'})[h]||pg[1];
+ $('#ahTitle').textContent=home?'Today':({places:'Directions',howto:'Guides',live:'Map',involved:'Community',tracker:'My impact',living:'Living Lab',ask:'Ask',insights:'Performance',data:'Data',waste:'Waste & food',footprint:'Emissions',reports:'Reports',office:'For the Office'})[h]||pg[1];
  $('#ahBack').hidden=TABS.includes(h);$('#ahNow').hidden=!home;nowTick()}
 let hops=0;addEventListener('hashchange',()=>hops++);
 $('#ahBack').addEventListener('click',()=>{if(hops>0){hops-=2;history.back()}else location.hash=LIFE.includes(current)?'#campus':'#home'});
-$('#ahExplore').addEventListener('click',()=>openSheet($('#explore')));
+$('#ahExplore').addEventListener('click',()=>openSheet($('#explore')));$('#barMore').addEventListener('click',()=>{buzz(6);openSheet($('#explore'))});
 $$('[data-find]').forEach(b=>b.addEventListener('click',()=>{buzz(6);closeSheets();window.GJCampus&&window.GJCampus.search()}));
 $$('#explore .extile').forEach(a=>a.addEventListener('click',()=>closeSheets()));
-$$('.appbar a,.fab,.adq>*').forEach(a=>a.addEventListener('click',()=>buzz(6)));
+$$('.appbar a,#fab').forEach(a=>a.addEventListener('click',()=>buzz(6)));
 $('#ahShare').addEventListener('click',async()=>{const u=location.href.split('?')[0];try{if(navigator.share){await navigator.share({title:document.title,url:u});return}await navigator.clipboard.writeText(u);toast('Link copied')}catch(e){}});
 addEventListener('scroll',()=>$('#apphead').classList.toggle('sc',scrollY>8),{passive:true});
 $('.main').addEventListener('scroll',e=>$('#apphead').classList.toggle('sc',e.target.scrollTop>8),{passive:true});
@@ -684,6 +734,7 @@ $('.main').addEventListener('scroll',e=>$('#apphead').classList.toggle('sc',e.ta
 {const g=$('#adGroups');if(g){g.innerHTML=GROUPS.filter(o=>o[3].includes('campusgroups')&&!o[3].includes('/sga/')).slice(0,8).map(o=>`<div class="adgrp"><small>${OCAMP[o[1]]}</small><b>${esc(o[0])}</b><a class="sbtn sm join" href="${esc(o[3])}" target="_blank" rel="noopener">Join${ARR}</a></div>`).join('');$('#adGroupsN').textContent=GROUPS.length}}
 GJ.on('change',()=>{if(current==='home')appHead('home')});
 /* ---------- shared with the student-life side (campus/ui.js) ---------- */
+window.GJApp={$,$$,esc,fmt,toast,openSheet,closeSheets,saveFile,P,savePrefs,D,jget,dayKey,get places(){return PLACES},get events(){return upcoming()},PCAT,dist,origin,focusPlace,ITEMS,LABEL,CNAME,GROUPS,PAGES,VIEWS,LIFE,HABITS,sort:(q,c)=>{$('#q').value=q;if(c)$('#campus').value=c;sortItem()},get current(){return current},reveal,setCampus(v){const f=$('#findFrom');if([...f.options].some(o=>o.value===v)){f.value=v;fromPicked=true;drawNear();drawNearHome()}}};
 window.GJUI={closeSheets,
  setSchool(d){if(d&&!S.dept){GJ.setDept(d);fillDepts()}},
  sortBin(item){location.hash='#guide';setTimeout(()=>{$('#q').value=item;sortItem();$('#q').scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})},reduce?60:420)},
@@ -703,7 +754,7 @@ route();
  const [bj,cj,nj,rj]=await Promise.all([jget('data/buildings.json').catch(()=>null),jget('data/covered_buildings.json').catch(()=>null),jget('data/news.json').catch(()=>null),jget('reports/index.json').catch(()=>null)]);
  D.buildings=(bj&&bj.buildings)||[];D.loaded=true;D.covered=(cj&&cj.buildings)||[];D.news=(nj&&nj.items)||[];D.reports=rj||{quarters:[]};
  $('#newsSrc').textContent=nj&&nj.updated?'From the Office of Climate & Sustainability news page · updated '+new Date(nj.updated.length>10?nj.updated.replace('Z',':00Z'):nj.updated).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'From the Office of Climate & Sustainability news page.';
- fillBuildingSelect();if(PLACES.length){fillFrom();drawNear();drawNearHome()}drawNews();drawReports();drawBoard();drawOverview();wDraw();autoRun();
+ fillBuildingSelect();if(PLACES.length){fillFrom();drawNear();drawNearHome()}drawNews();drawReports();drawBoard();drawOverview();wDraw();renderAsk();renderUsual();renderGoal();
 
  
  if(map)drawShapes();else if(current==='live')initMap();
@@ -718,6 +769,7 @@ function fillSettings(){
  $('#stBldV').textContent=S.building?(S.dept||''):'Choose';
  const n=(S.routines||[]).length;$('#stRtV').textContent=n?n+' on':'Off';
  $('#stLoc').checked=!!P.loc&&typeof here!=='undefined'&&!!here;$('#stSolid').checked=document.documentElement.classList.contains('solid');$('#stTod').checked=P.tod!==false;$('#stCalm').checked=!!P.calm;$('#stHap').checked=P.hap!==false;$('#stHc').checked=!!P.hc;{let pl=null;try{pl=JSON.parse(localStorage.getItem('bjb-profile')||'null')}catch(e){}$('#stPlV').textContent=pl?'Edit':'Set up'}
+ $$('#stTheme button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===(P.theme||'auto'))));$('#stAsk').checked=P.ask!==false;$('#stGame').checked=P.game!==false;$('#stShare').checked=GJ.live&&S.share;$('#stShareD').textContent=GJ.live?'Off unless you turn it on':'Not available yet: no campus database';
  $$('#stText button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===(P.text||0))));
  $$('#settings [data-st="erase"]').forEach(b=>b.disabled=!S.entries.length&&!S.building&&!Object.keys(localStorage).some(k=>k.startsWith('bjb-')))}
 $('#ahMe').addEventListener('click',()=>{buzz(6);openSettings()});
@@ -725,13 +777,14 @@ $('#settings').addEventListener('click',e=>{const b=e.target.closest('[data-st]'
  if(k==='plan'||k==='sos'||k==='student'){closeSheets();k==='student'?window.GJCampus.settings():window.GJCampus.open(k)}
  else if(k==='bld')openSetup(1);
  else if(k==='rout')openSetup(2);
- else if(k==='export'){if(!S.entries.length){toast('Nothing logged yet');return}
-  const cols=['date','time','kind','detail','miles','kg_co2e_avoided','building','school','logged_by'];const q=v=>{v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
-  const rows=S.entries.map(x=>{const d=new Date(x.t||x.ts||Date.now()),p=n=>String(n).padStart(2,'0');return[d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()),p(d.getHours())+':'+p(d.getMinutes()),x.k||'',x.mode||x.h||x.p||x.what||'',x.mi??'',x.kg!=null?(+x.kg).toFixed(2):'',x.building||'',x.dept||'',x.auto?'routine':'you']});
-  const blob=new Blob([[cols.join(','),...rows.map(r=>r.map(q).join(','))].join('\n')],{type:'text/csv'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='green-jays-log.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Log exported')}
+ else if(k==='export')exportLog();
  else if(k==='erase'){if(!confirm('Erase your classes, deadlines, plan, log, building, routines and settings on this device? This cannot be undone.'))return;
-  window.GJCampus&&window.GJCampus.erase();try{localStorage.removeItem('greenjay.v1');localStorage.removeItem(PREF_KEY);sessionStorage.clear()}catch(e){}location.hash='#home';location.reload()}});
+  window.GJCampus&&window.GJCampus.erase();try{['greenjay.v1','greenjay.v1.bak','greenjay.v1.corrupt','gj.recent'].forEach(k=>localStorage.removeItem(k));if(window.GJShell)window.GJShell.eraseLab();localStorage.removeItem(PREF_KEY);sessionStorage.clear()}catch(e){}location.hash='#home';location.reload()}});
+function exportLog(){if(!S.entries.length){toast('Nothing logged yet');return}const cols=['date','kind','what','miles','compared_with','status','actual_kg_co2e','baseline_kg_co2e','estimated_saving_kg_co2e','kind_of_result','factor_ids','method_version','self_reported','building','school'];
+ const q=v=>{v=v==null?'':String(v);if(/^[=+\-@]/.test(v)&&isNaN(v))v="'"+v;return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v},n3=v=>v==null?'':v.toFixed(4);
+ const rows=S.entries.map(x=>{const r=IMP.safe(x);return[dayKey(x.t),x.k,x.mode||x.h||x.p||'',x.mi??'',x.base||'',x.status||'confirmed',n3(r.actual),n3(r.baseline),n3(r.avoided),r.kind,r.factors.join(' '),r.method,'yes',x.building||'',x.dept||'']});
+ saveFile('green-jays-log.csv',[cols.join(','),...rows.map(r=>r.map(q).join(','))].join('\n'),'text/csv');toast('Entries downloaded')}
+function saveFile(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 function setPref(k,v){P[k]=v;savePrefs();applyPrefs();buzz(5)}
 function applyPrefs(){const R=document.documentElement;
  R.classList.toggle('calm',!!P.calm);if(P.solid!=null)R.classList.toggle('solid',!!P.solid);R.classList.toggle('big',!!P.text);R.classList.toggle('hc',!!P.hc);
@@ -740,6 +793,9 @@ $('#stLoc').addEventListener('change',e=>{if(e.target.checked){e.target.checked=
 $('#stTod').addEventListener('change',e=>setPref('tod',e.target.checked));
 $('#stCalm').addEventListener('change',e=>setPref('calm',e.target.checked));
 $('#stSolid').addEventListener('change',e=>setPref('solid',e.target.checked));
+$('#stTheme').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;P.theme=b.dataset.v;savePrefs();window.GJTheme(P.theme);fillSettings();setTimeout(drawCharts,60);GJ.emit('theme')});
+$('#stAsk').addEventListener('change',e=>{P.ask=e.target.checked;savePrefs();renderAsk()});$('#stGame').addEventListener('change',e=>{P.game=e.target.checked;savePrefs();document.documentElement.classList.toggle('nogame',!P.game)});
+$('#stShare').addEventListener('change',e=>{if(!GJ.live){e.target.checked=false;toast('The campus database is not connected yet, so nothing can be shared.');return}GJ.setShare(e.target.checked);toast(e.target.checked?'New and confirmed entries will be shared':'Sharing is off')});
 $('#stHc').addEventListener('change',e=>setPref('hc',e.target.checked));
 $('#stHap').addEventListener('change',e=>{P.hap=e.target.checked;savePrefs();buzz(10)});
 $('#stText').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setPref('text',+b.dataset.v);fillSettings();setTimeout(drawCharts,200)});
@@ -763,7 +819,7 @@ function nowTick(){const d=$('#ahDate');if(!d)return;
 nowTick();setInterval(nowTick,30000);
 if(window.ResizeObserver){const ah=$('#apphead');new ResizeObserver(()=>{if(!ah.classList.contains('sc'))document.documentElement.style.setProperty('--ahh',ah.offsetHeight+'px')}).observe(ah)}
 /* ---------- slogans ---------- */
-const SLOGANS=['Small habits. A greener Hopkins.','Every bin counts.','Walk more. Waste less.','Your campus. Your climate.','Net zero by 2040 starts today.','Green is a habit, not a hashtag.','Refill. Reuse. Repeat.','Be the jay that greens the quad.'];
+const SLOGANS=['A smarter campus. A greener future.','Small habits. A greener Hopkins.','Every bin counts.','Walk more. Waste less.','Your campus. Your climate.','Net zero by 2040 starts today.','Green is a habit, not a hashtag.','Refill. Reuse. Repeat.','Be the jay that greens the quad.'];
 (()=>{const el=$('#adSlogan');if(!el)return;let i=(new Date().getDate()+new Date().getMonth()*31)%SLOGANS.length;el.textContent=SLOGANS[i];
  if(reduce)return;setInterval(()=>{if(document.hidden||current!=='home')return;el.classList.add('out');setTimeout(()=>{i=(i+1)%SLOGANS.length;el.textContent=SLOGANS[i];el.classList.remove('out')},420)},7000)})();
 

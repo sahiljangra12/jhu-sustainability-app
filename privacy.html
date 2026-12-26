@@ -5,34 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Privacy · Green Jays</title>
 <meta name="description" content="What Green Jays keeps on your device, what it sends, and what it never collects.">
-<meta name="theme-color" content="#06080c">
+<meta name="theme-color" content="#f4f7f2">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=2">
 <style>
 @font-face{font-family:InterVar;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:#fff;background:radial-gradient(90% 50% at 50% 0,#12301f,#06080c 70%) #06080c;font:16.5px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text",InterVar,system-ui,sans-serif;letter-spacing:-.011em}
-main{max-width:720px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) 20px 60px}
-a{color:#7cf0a0;text-underline-offset:3px}
-.back{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#fff;text-decoration:none;font-weight:600}
-.back img{width:32px;height:32px}
-h1{margin:26px 0 8px;font-size:38px;line-height:1.08;letter-spacing:-.03em}
-.lead{margin:0 0 26px;font-size:18px;color:rgba(235,235,245,.78)}
-section{margin:12px 0;padding:18px 20px;border-radius:22px;background:rgba(255,255,255,.065);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.07)}
-h2{margin:0 0 6px;font-size:19px;letter-spacing:-.015em}
-p{margin:0 0 8px;color:rgba(235,235,245,.84)}p:last-child{margin:0}
+body{margin:0;min-height:100vh;color:#17231f;background:#f4f7f2;font:16.5px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text",InterVar,system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) 20px 60px}a{color:#0f6e4d;text-underline-offset:3px}
+.back{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:inherit;text-decoration:none;font-weight:600}.back img{width:32px;height:32px}
+h1{margin:26px 0 8px;font-size:36px;line-height:1.1;letter-spacing:-.03em}.lead{margin:0 0 26px;font-size:18px;color:#42544c}
+section{padding:18px 0;border-top:1px solid rgba(16,46,36,.16)}h2{margin:0 0 6px;font-size:19px}p{margin:0 0 8px;color:#33443d}p:last-child{margin:0}:focus-visible{outline:3px solid #1b5f98;outline-offset:2px}
+@media(prefers-color-scheme:dark){body{color:#eef5f1;background:#081713}a{color:#4fc592}.lead,p{color:#c9d8d0}section{border-color:rgba(255,255,255,.14)}:focus-visible{outline-color:#6db3e8}}
 </style>
 </head>
 <body><main>
 <a class="back" href="./"><img src="icons/mark.svg" alt="">Back to Green Jays</a>
 <h1>Your data stays with you</h1>
 <p class="lead">Green Jays has no accounts and no login. It never asks for your JHED password. Updated December 2026.</p>
-<section><h2>What stays on your device</h2><p>Your plan, classes, deadlines, checklist, pinned cards, settings and sustainability log are saved in your browser. Settings → Erase everything on this device deletes them.</p></section>
+<section><h2>What stays on your device</h2><p>Your plan, classes, deadlines, checklist, pinned cards, settings and sustainability log are saved in your browser. Settings → Erase everything on this device deletes them. You can download your entries first.</p></section>
 <section><h2>Schedule uploads</h2><p>An SIS schedule PDF or screenshot is read on your device and is not uploaded. The first time, your browser downloads two open-source readers (PDF.js and Tesseract.js) from public code hosts.</p></section>
 <section><h2>Canvas deadlines</h2><p>You can add the calendar file (.ics) that Canvas gives you. It is read on your device and is not uploaded. Green Jays never asks for your Canvas login or your private Calendar Feed link.</p></section>
 <section><h2>Phone notifications</h2><p>If you turn on deadline notifications, a small helper on Netlify stores your browser's notification address with the titles, courses and times of your upcoming deadlines so it can send them. Turning notifications off removes them. Calendar reminders don't use the helper at all.</p></section>
-<section><h2>Sustainability log</h2><p>Your log stays on this device until the campus database is switched on. Even then it is tied to a random code, never to your name or email, and buildings with only a few people show no numbers.</p></section>
+<section><h2>Activities and estimates</h2><p>Your entries stay on this device. There is no campus database connected today, so nothing is shared. If one is connected later, nothing is sent unless you turn on sharing in Settings. Shared entries would carry a random device code, your building, your school if you chose one, and what you logged.</p><p>A random code is not the same as being anonymous. Someone who knows your building and habits could guess. So totals would show only for groups of at least 10 contributors, with counts rounded, and no daily figures for single buildings. That lowers the risk. It does not remove it.</p></section>
+<section><h2>Research Lab</h2><p>Projects and files you open in the Research Lab stay in this browser. Columns that look like names, emails, phone numbers or student IDs are emptied before a file is saved. This check can miss things, so remove personal details first.</p></section>
+<section><h2>Taking part in a study</h2><p>No study is running. A future study would have its own information sheet and consent, separate from using this app. You could leave and have your study data deleted.</p></section>
+<section><h2>Ask Green Jays</h2><p>Questions are answered on your device by fixed rules. They are not sent to any AI service and are gone when you close the page.</p></section>
 <section><h2>Your location</h2><p>Location is used only after you allow it, to measure the walk to shuttle stops, bins, water and bike racks. It is worked out on your device and never sent to us.</p></section>
-<section><h2>Live information</h2><p>Your browser asks other services directly for some things: weather and air quality (Open-Meteo), shuttle times (the Hopkins shuttle tracker), map tiles (OpenStreetMap), some campus photos (Wikimedia Commons), and fonts and code libraries. Like any website, they can see your IP address.</p></section>
+<section><h2>Live information</h2><p>Your browser asks other services directly for some things: weather and air quality (Open-Meteo), shuttle times (the Hopkins shuttle tracker), map tiles (OpenStreetMap), some campus photos (Wikimedia Commons), and, only when you import a schedule, two code libraries. Like any website, they can see your IP address.</p></section>
 <section><h2>Feedback</h2><p>If you use the feedback box, your comment, its type, the page you were on and (only if you type it) your email are sent to the student who runs this app through FormSubmit, a form-to-email service.</p></section>
 <section><h2>What we never collect</h2><p>Passwords or JHED logins, grades, student ID numbers, or advertising and tracking cookies. Green Jays earns nothing from any link.</p></section>
 <section><h2>Questions</h2><p>Green Jays is an independent student project, not an official Johns Hopkins University app. Email <a href="mailto:sfnu1@jh.edu">sfnu1@jh.edu</a>.</p></section>

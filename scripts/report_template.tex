@@ -30,31 +30,31 @@
 {\Large <<QUARTER>>}\hfill{\small\color{mute}Published <<PUBLISHED>>}
 
 \vspace{14pt}
-\kpi{<<KG>>}{kg CO\textsubscript{2}e avoided}\hfill
+\kpi{<<KG>>}{kg CO\textsubscript{2}e saved, estimated}\hfill
 \kpi{<<ACTIONS>>}{actions logged}\hfill
 \kpi{<<PEOPLE>>}{participants}\hfill
 \kpi{<<BUILDINGS>>}{buildings represented}
 
 \vspace{10pt}
-{\color{mute}Change in avoided emissions: <<DELTA>>. The avoided total equals about <<CARMI>> miles not driven in a typical U.S. car.}
+{\color{mute}Change in estimated savings: <<DELTA>>. That equals about <<CARMI>> miles in an average U.S. car. Savings are estimated from what people reported, against what they said they would otherwise have done. They are not measurements, and app users are not a random sample of the university.}
 
 \section{What people logged}
 <<TRIPS>> trips, <<MEALS>> meals and <<HABITS>> habits, covering <<MILES>> miles of travel.
 
 \begin{tabularx}{\linewidth}{@{}l X r r r@{}}
 \toprule
-Type & Action & Count & Miles & kg avoided \\
+Type & Action & Count & Miles & kg saved, est. \\
 \midrule
 <<AROWS>>
 \bottomrule
 \end{tabularx}
 
 \section{Building leaderboard}
-Buildings are ranked by avoided emissions. A building appears only when at least <<MIN>> people logged there this quarter.
+Order follows estimated savings, which depend mostly on how many people in a building use the app. It does not show which building performs better. A building appears only when at least <<MIN>> people logged there this quarter.
 
 \begin{tabularx}{\linewidth}{@{}r l r r r X@{}}
 \toprule
-\# & Building & People & Actions & kg avoided & \\
+\# & Building & People & Actions & kg saved, est. & \\
 \midrule
 <<BROWS>>
 \bottomrule
@@ -67,16 +67,16 @@ Users can also choose the school or division they belong to. The same privacy th
 
 \begin{tabularx}{\linewidth}{@{}r l r r r X@{}}
 \toprule
-\# & School or division & People & Actions & kg avoided & \\
+\# & School or division & People & Actions & kg saved, est. & \\
 \midrule
 <<DROWS>>
 \bottomrule
 \end{tabularx}
 
 \section{Methods}
-\textbf{Trips.} Walking, biking, JHU shuttle, MTA transit and free city or college buses count as car miles not driven, at 0.40 kg CO\textsubscript{2} per mile, the U.S. EPA figure for a typical passenger vehicle. A two-person carpool counts half; driving alone counts zero. This is an upper estimate, because buses also emit unless electric.
+\textbf{Trips.} Saving = what the person said they would otherwise have done, minus what they did. Factors are US EPA 2025 averages (GHG Emission Factors Hub, Table 10): car 0.299, average bus 0.067, light rail or metro 0.093 kg CO\textsubscript{2}e per mile; walking and cycling count as zero. JHU shuttles use the average-bus figure. With no comparison, no saving is counted.
 
-\textbf{Meals.} Each meal is assumed to contain 25 g of protein. Footprints are global median values per 100 g of protein from Poore \& Nemecek (2018), via Our World in Data. Avoided emissions are measured against a beef meal.
+\textbf{Meals.} Each meal is taken as 25 g of protein. Footprints are global medians per 100 g of protein from Poore \& Nemecek (2018), via Our World in Data, compared with the meal the person said they would otherwise have eaten.
 
 \textbf{Habits} are counted but not converted to carbon.
 

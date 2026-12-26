@@ -1,14 +1,14 @@
 {
-  "name": "Green Jays — JHU campus app",
+  "name": "Green Jays",
   "short_name": "Green Jays",
   "description": "One app for Johns Hopkins: classes, deadlines, shuttles, food, safety and guides, plus campus sustainability and your own impact.",
   "id": "./",
   "start_url": "./?source=app#home",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait-primary",
-  "background_color": "#06080c",
-  "theme_color": "#06080c",
+  "orientation": "any",
+  "background_color": "#081713",
+  "theme_color": "#081713",
   "categories": [
     "education",
     "lifestyle",

@@ -33,6 +33,9 @@ jobs:
       - name: Refresh open data (buildings, Maryland covered buildings, news, events, green places)
         run: python scripts/fetch_open_data.py
 
+      - name: Check the refreshed files and keep the last good copy of any that fail
+        run: python scripts/validate_data.py --restore
+
       - name: Build quarterly report data
         id: q
         env:

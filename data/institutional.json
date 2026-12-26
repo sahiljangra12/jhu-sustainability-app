@@ -1,0 +1,228 @@
+{
+ "about": "Figures Johns Hopkins University has published. Copied by hand from the linked reports in December 2026. Nothing here is measured by Green Jays.",
+ "checked": "2026-12",
+ "metrics": [
+  {
+   "id": "s12",
+   "name": "Scope 1 and 2 emissions compared with 2008",
+   "unit": "% of 2008 level",
+   "better": "down",
+   "label": "University-reported",
+   "scope": "Whole university",
+   "goal": {
+    "year": 2040,
+    "value": 0,
+    "text": "Net zero by 2040"
+   },
+   "points": [
+    [
+     2008,
+     100,
+     "Baseline"
+    ],
+    [
+     2022,
+     43,
+     "2023 annual report"
+    ],
+    [
+     2024,
+     40,
+     "2025 Progress Report"
+    ],
+    [
+     2025,
+     38,
+     "2026 Progress Report"
+    ]
+   ],
+   "src": [
+    [
+     "2026 Progress Report, Climate Action",
+     "https://sustainability.jhu.edu/who-we-are/our-progress/progressreport-2026/climate-action/"
+    ],
+    [
+     "2025 Progress Report",
+     "https://sustainability.jhu.edu/progressreport-2025/climate-action"
+    ]
+   ],
+   "limits": "Years between the points were not in the reports we used. Market-based accounting, which credits clean power contracts."
+  },
+  {
+   "id": "div",
+   "name": "Waste kept out of landfill and incineration",
+   "unit": "%",
+   "better": "up",
+   "label": "University-reported",
+   "scope": "Whole university",
+   "goal": {
+    "year": 2030,
+    "value": 50,
+    "text": "50% by 2030 (Plan objective 7.1)"
+   },
+   "points": [
+    [
+     2008,
+     21,
+     "2021 annual report"
+    ],
+    [
+     2020,
+     30,
+     "2021 annual report"
+    ],
+    [
+     2022,
+     33,
+     "2023 annual report"
+    ],
+    [
+     2024,
+     37,
+     "2025 Progress Report"
+    ],
+    [
+     2025,
+     37,
+     "2026 Progress Report"
+    ]
+   ],
+   "break": 2023,
+   "src": [
+    [
+     "2026 Progress Report, Responsible Consumption",
+     "https://sustainability.jhu.edu/who-we-are/our-progress/progressreport-2026/responsible-consumption/"
+    ]
+   ],
+   "limits": "Fiscal years before 2024 and calendar years from 2024, so do not read the 2022 to 2024 change as exact. No contamination rate is published."
+  },
+  {
+   "id": "clean",
+   "name": "Clean electricity",
+   "unit": "% of electricity bought",
+   "better": "up",
+   "label": "University-reported",
+   "scope": "Whole university",
+   "goal": {
+    "year": 2030,
+    "value": 100,
+    "text": "100% by 2030"
+   },
+   "points": [
+    [
+     2025,
+     74,
+     "2026 Progress Report"
+    ]
+   ],
+   "src": [
+    [
+     "2026 Progress Report, Climate Action",
+     "https://sustainability.jhu.edu/who-we-are/our-progress/progressreport-2026/climate-action/"
+    ]
+   ],
+   "limits": "One year only, so no trend is drawn."
+  },
+  {
+   "id": "rides",
+   "name": "Rides on JHU buses and shuttles",
+   "unit": "million rides",
+   "better": "up",
+   "label": "University-reported",
+   "scope": "Whole university",
+   "points": [
+    [
+     2024,
+     1.1,
+     "2026 Progress Report"
+    ],
+    [
+     2025,
+     1.5,
+     "2026 Progress Report"
+    ]
+   ],
+   "src": [
+    [
+     "2026 Progress Report, Transportation",
+     "https://sustainability.jhu.edu/who-we-are/our-progress/progressreport-2026/transportation-mobility/"
+    ]
+   ],
+   "limits": "Published as “more than 1.5 million”. Rides are not the same as people."
+  }
+ ],
+ "tables": [
+  {
+   "id": "scopes",
+   "name": "Emissions by source",
+   "unit": "t CO2e",
+   "label": "University-reported, verified by The Climate Registry",
+   "cols": [
+    "Source",
+    "2024",
+    "2025"
+   ],
+   "rows": [
+    [
+     "Stationary combustion (boilers, power plant)",
+     42421,
+     45390.552
+    ],
+    [
+     "Vehicles",
+     3800,
+     3626.649
+    ],
+    [
+     "Refrigerant and other leaks",
+     2518,
+     2314.046
+    ],
+    [
+     "Scope 1 total",
+     48739,
+     51331.247
+    ],
+    [
+     "Scope 2, market-based",
+     70961,
+     63544.896
+    ],
+    [
+     "Scope 2, location-based",
+     148905,
+     150602.41
+    ]
+   ],
+   "src": [
+    [
+     "The Climate Registry, JHU 2025 Emissions Report",
+     "https://theclimateregistry.org/wp-content/uploads/2026/06/Johns-Hopkins-University-2025-Emissions-Report.pdf"
+    ]
+   ],
+   "limits": "Operational control boundary. The two Scope 2 lines are two ways to count the same power. Never add them."
+  }
+ ],
+ "gaps": [
+  [
+   "Energy by building",
+   "JHU does not publish meter readings by building.",
+   "A monthly meter export from Facilities, in the format below"
+  ],
+  [
+   "Water use",
+   "No public water series was found.",
+   "Monthly water meter totals"
+  ],
+  [
+   "Waste contamination",
+   "No public contamination rate was found.",
+   "Physical waste audits, as proposed in the Living Lab pilot"
+  ],
+  [
+   "Student participation",
+   "Green Jays has no connected campus database, so there are no shared totals.",
+   "The database set up and students who choose to share"
+  ]
+ ]
+}
