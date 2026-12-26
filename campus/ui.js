@@ -394,7 +394,7 @@ function openNowHTML(){
   const pill = (id) => { const st = HOURS.status(id); const p = HOURS[id];
     return `<a class="open-pill ${st.known ? (st.open ? (st.closingSoon ? "soon" : "open") : "closed") : "unknown"}" href="${p.url}" target="_blank" rel="noopener">
       <span class="dot" aria-hidden="true"></span><b>${esc(p.short)}</b><span>${esc(st.text)}</span></a>`; };
-  return `<div class="open-row" aria-label="Right now"><span class="open-pill wx" id="wxPill" hidden></span><a class="open-pill bus" id="jhmiPill" href="#shuttles" data-tab="move" hidden></a>${pill("rec")}${pill("brody")}
+  return `<div class="open-row" aria-label="Right now"><a class="open-pill bus" id="jhmiPill" href="#shuttles" data-tab="move" hidden></a>${pill("rec")}${pill("brody")}
     <a class="open-pill unknown" href="https://studentaffairs.jhu.edu/dining/where-to-eat/" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span><b>Dining</b><span>Today's hours</span></a></div>`;
 }
 
@@ -445,12 +445,7 @@ async function refreshLive(which = ["wx", "jhmi", "events"]){
   paintLive();
 }
 function paintLive(){
-  const wxPill = $("#wxPill"), jp = $("#jhmiPill"), note = $("#wxNote");
-  if (wxPill && live.wx){
-    const nextRain = live.wx.hours.find(h => h.t > new Date() && h.t < new Date(Date.now() + 12 * 36e5) && h.rain >= 50);
-    wxPill.hidden = false;
-    wxPill.innerHTML = `<span class="wx-ic" aria-hidden="true">${svg(nextRain ? "rain" : "sun")}</span><b>${live.wx.temp}°F</b><span>${esc(live.wx.text)}${nextRain ? ` · rain ${nextRain.t.toLocaleTimeString([], { hour: "numeric" })}` : ""}</span>`;
-  }
+  const jp = $("#jhmiPill"), note = $("#wxNote");
   if (note && live.wx){
     const n = nextClass(), now = new Date();
     let adv = null;
@@ -531,15 +526,15 @@ async function paintShuttles(){
   }
 }
 
-function planHTML(){
+function planHTML(show = 3){
   const ids = checklistIds(profile), done = ids.filter(id => doneSet.has(id)).length, left = ids.filter(id => !doneSet.has(id));
   const pct = ids.length ? Math.round(done / ids.length * 100) : 0;
   if (!profile) return "";
   return left.length ? `<section class="tile next-steps" aria-label="Your checklist">
       <div class="cl-head"><div><span class="eyebrow">${profile.status === "new" ? "Your first weeks" : "Your checklist"}</span><span class="cl-count">${done} of ${ids.length} done</span></div>
       <span class="ring" style="--p:${pct}"><span>${pct}%</span></span></div>
-      <ul class="cl">${left.slice(0, 3).map(id => checkRow(id)).join("")}</ul>
-      ${left.length > 3 ? `<button class="linkbtn" type="button" data-checklist>See all ${ids.length} steps</button>` : ""}
+      <ul class="cl">${left.slice(0, show).map(id => checkRow(id)).join("")}</ul>
+      ${left.length > show ? `<button class="linkbtn" type="button" data-checklist>See all ${ids.length} steps</button>` : ""}
     </section>` : "";
 }
 const setupHTML = () => `<section class="tile setup">
@@ -555,8 +550,8 @@ function viewToday(){
   ${openNowHTML()}
   ${keyDateHTML()}`;
 }
-// Today, further down: checklist, the card that follows the time of day, and events.
-const viewPlan = () => `${planHTML()}${contextCard()}<section class="tile events-tile" id="eventsCard" aria-label="Events" hidden></section>`;
+// Today, further down: the card that follows the time of day, events, and the next checklist step.
+const viewPlan = () => `${contextCard()}<section class="tile events-tile" id="eventsCard" aria-label="Events" hidden></section>${planHTML(1)}`;
 // The Campus tab: everything students need, one tap away.
 function viewCampus(){
   const favItems = D.items.filter(it => favs.has(it.t)), picks = picksFor(profile).filter(p => !favs.has(p.t));

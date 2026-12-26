@@ -8,7 +8,7 @@
 <meta name="description" content="One app for Johns Hopkins students: classes, deadlines, shuttles, food, safety and guides, plus campus sustainability data, a which-bin guide and your own impact. No login.">
 <meta name="theme-color" content="#06080c">
 <script>(function(d){d.classList.add("app","spatial");try{var P=JSON.parse(localStorage.getItem("greenjay.prefs")||"{}");if(P.calm)d.classList.add("calm");if(P.solid===true||(P.solid==null&&matchMedia("(prefers-reduced-transparency: reduce)").matches))d.classList.add("solid");if(P.text)d.classList.add("big")}catch(e){}if(!sessionStorage.getItem("gj.l"))d.classList.add("launching");if(matchMedia("(min-width:761px)").matches)d.classList.add("wide")})(document.documentElement)</script>
-<link rel="stylesheet" href="css/app.css?v=46">
+<link rel="stylesheet" href="css/app.css?v=47">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <meta name="robots" content="index,follow">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="preload" href="css/campus.css?v=46" as="style">
+<link rel="preload" href="css/campus.css?v=47" as="style">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 
 </head>
@@ -187,7 +187,6 @@
    <div class="adhin">
     <img class="adjay" src="icons/mark.svg" alt="" width="40" height="40">
     <h2 class="adslogan" id="adSlogan">Small habits. A greener Hopkins.</h2>
-    <p>Johns Hopkins is <b>62%</b> of the way from 2008 emissions to net zero by 2040.</p>
     <a class="adwx" href="#live" id="adWx"><span id="adWxT">—</span><span id="adWxC">Loading weather…</span><span class="adaq" id="adAq"></span></a>
    </div>
   </div>
@@ -203,26 +202,24 @@
    <a href="#involved"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>Events</a>
   </div>
   <div id="cxToday" class="cxhost"></div>
-  <div class="adsec"><h3 id="adNearFrom">Near you</h3><button type="button" class="locbtn" id="adNearBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 3.8 10.4c-.8.3-.7 1.5.1 1.7l6.6 1.5 1.5 6.6c.2.8 1.4.9 1.7.1z"/></svg><span>Use my location</span></button></div>
-  <div class="hscroll" id="adNear"></div>
   <a class="adcard adweek" href="#tracker">
    <div><small>Your week</small><b><span id="adMine">0.0</span> kg CO₂e avoided</b><span id="adWeekD">Tap + to log your first action</span></div>
    <svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18"/><circle id="adRing" cx="22" cy="22" r="18" pathLength="100" stroke-dasharray="0 100"/></svg>
   </a>
+  <div class="adsec"><h3 id="adNearFrom">Near you</h3><button type="button" class="locbtn" id="adNearBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 3.8 10.4c-.8.3-.7 1.5.1 1.7l6.6 1.5 1.5 6.6c.2.8 1.4.9 1.7.1z"/></svg><span>Use my location</span></button></div>
+  <div class="hscroll" id="adNear"></div>
   <div id="cxPlan" class="cxhost"></div>
-  <div class="adsec"><h3>Green events</h3><a href="#involved">All</a></div>
-  <div class="hscroll" id="adEvents"></div>
-  <div class="adsec"><h3>Campus progress</h3><a href="#footprint">Details</a></div>
-  <div class="hscroll">
+  <div class="adsec"><h3>Green at Hopkins</h3></div>
+  <div class="ptabs" role="group" aria-label="Green at Hopkins" data-tabs="adg"><button type="button" data-pane="events" aria-pressed="true">Events</button><button type="button" data-pane="progress" aria-pressed="false">Progress</button><button type="button" data-pane="groups" aria-pressed="false">Groups</button><button type="button" data-pane="news" aria-pressed="false">News</button></div>
+  <div data-in="adg" data-p="events"><div class="hscroll" id="adEvents"></div><a class="adall" href="#eventsCard">All green events</a></div>
+  <div data-in="adg" data-p="progress" hidden><div class="hscroll">
    <a class="adstat" href="#footprint"><b>62%</b><span>less CO₂ than 2008</span><i style="--w:62%;--c:#30d158"></i><small>Goal: net zero 2040</small></a>
    <a class="adstat" href="#footprint"><b>74%</b><span>clean electricity</span><i style="--w:74%;--c:#64d2ff"></i><small>Goal: 100% by 2030</small></a>
    <a class="adstat" href="#waste"><b>37%</b><span>waste diverted</span><i style="--w:74%;--c:#ffd60a"></i><small>Goal: 50% by 2030</small></a>
    <a class="adstat" href="#waste"><b>1.5M+</b><span>bus and shuttle rides</span><i style="--w:100%;--c:#bf5af2"></i><small>in 2025</small></a>
-  </div>
-  <div class="adsec"><h3>Green groups</h3><a href="#involved">See all <span id="adGroupsN"></span></a></div>
-  <div class="hscroll" id="adGroups"></div>
-  <div class="adsec"><h3>News</h3><a href="#live">More</a></div>
-  <div class="adnews" id="adNews"></div>
+  </div><a class="adall" href="#footprint">See the campus data</a></div>
+  <div data-in="adg" data-p="groups" hidden><div class="hscroll" id="adGroups"></div><a class="adall" href="#groupsCard">All <span id="adGroupsN"></span> groups</a></div>
+  <div data-in="adg" data-p="news" hidden><div class="adnews" id="adNews"></div><a class="adall" href="#newsCard">More news</a></div>
  </div>
 
  <div class="hero1" id="hero1">
@@ -390,11 +387,16 @@
  <div class="wrap sec">
   <div class="head rv"><h2>Your week, in <em class="s">carbon you didn't emit.</em></h2><p>Log a trip, a meal or a habit and it counts for your building. Green Jays estimates what you avoided against driving alone or eating beef. No name, no login: your phone gets a random code.</p></div>
   <div class="b">
-   <div class="g t s5 rv" style="--d:1;align-self:start">
-    <div class="field"><label for="myBuilding">Your building</label><select id="myBuilding"><option value="">Choose where you live or study…</option></select></div>
-    <div class="field"><label for="myDept">School or division</label><select id="myDept"></select></div>
-    <div class="quick" id="quick" aria-label="One-tap logs"></div>
-    <p class="lbl" style="margin:8px 0 -2px">Or log with exact details</p>
+   <div class="g t s7 rv" id="weekCard">
+    <div class="wktop"><div><span class="lbl">Avoided this week</span><div class="big"><span id="kAvoid">0</span><small> kg CO₂e</small></div><p class="src" id="equiv"></p></div>
+     <div class="wkfigs"><div><b id="kStreak">0</b><span>day streak</span></div><div><b id="kHab">0</b><span>habits</span></div></div></div>
+    <div class="week" id="week" role="img" aria-label="Avoided emissions in the last 7 days, in kilograms"></div>
+   </div>
+   <div class="g t s5 rv" id="quickCard" style="--d:1">
+    <span class="lbl">What did you do today?</span>
+    <p class="src">One tap and it counts for your building.</p>
+    <div class="qlog" id="quick"></div>
+    <details class="more-opt" id="exact"><summary>Log with exact details</summary>
     <div class="seg" role="group" aria-label="What to log"><button type="button" data-k="trip" aria-pressed="true">Trip</button><button type="button" data-k="meal" aria-pressed="false">Meal</button><button type="button" data-k="habit" aria-pressed="false">Habit</button></div>
     <form class="form" id="f-trip">
      <div class="field"><label for="tmode">How did you travel?</label><select id="tmode"><option value="walk">Walked</option><option value="bike">Biked or scooted</option><option value="shuttle">JHU shuttle</option><option value="transit">MTA bus, Light Rail or Metro</option><option value="circ">Circulator or Collegetown</option><option value="carpool">Carpool (2+ people)</option><option value="car">Drove alone</option></select></div>
@@ -404,16 +406,17 @@
     <form class="form" id="f-meal" hidden><div class="field"><label>Main protein</label><div class="opts" id="mealOpts"></div></div><button class="btn full" type="submit">Log meal</button></form>
     <form class="form" id="f-habit" hidden><div class="field"><label>What did you do?</label><div class="opts" id="habitOpts"></div></div><button class="btn full" type="submit">Log habit</button></form>
     <p class="src" id="preview"></p>
+    </details>
+   </div>
+   <div class="g t s7 rv" id="chalCard"><span class="lbl">This week's challenges</span><div id="chal" class="chlist"></div></div>
+   <div class="g t s5 rv" style="--d:1"><span class="lbl">Recent</span><div class="log" id="log"></div></div>
+   <div class="g t s12 rv" id="badgesCard"><div class="ph"><span class="lbl">Badges</span><span class="src" id="bdgN"></span></div><div class="badges" id="badges"></div></div>
+   <div class="g t s7 rv" id="routinesCard"><div class="ph"><span class="lbl">Routines that log themselves</span><button type="button" class="sbtn sm ghost" id="editSetup">Edit</button></div><div id="routines" class="rlist"></div></div>
+   <div class="g t s5 rv" style="--d:1"><span class="lbl">You count for</span>
+    <div class="field"><label for="myBuilding">Your building</label><select id="myBuilding"><option value="">Choose where you live or study…</option></select></div>
+    <div class="field"><label for="myDept">School or division</label><select id="myDept"></select></div>
     <p class="chip" id="syncChip"></p>
    </div>
-   <div class="s7 stack">
-    <div class="g t rv" style="--d:2"><div class="kp"><div><span class="lbl">Avoided this week</span><div class="big"><span id="kAvoid">0</span><small> kg CO₂e</small></div><p class="src" id="equiv"></p></div><div class="figs"><div class="fig"><b id="kStreak">0</b><span>day streak</span></div><div class="fig"><b id="kHab">0</b><span>habits this week</span></div></div></div></div>
-    <div class="g t rv" style="--d:3"><span class="lbl">Avoided emissions, last 7 days (kg)</span><div class="week" id="week"></div></div>
-    <div class="g t rv" style="--d:4"><span class="lbl">Recent entries</span><div class="log" id="log"></div></div>
-   </div>
-   <div class="c" id="chal"></div>
-   <div class="g t s12 rv" id="routinesCard"><div class="ph"><span class="lbl">Automatic routines · logged for you every day</span><button type="button" class="sbtn sm" id="editSetup">Edit setup</button></div><div id="routines" class="rlist"></div></div>
-   <div class="g t s12 rv"><span class="lbl">Badges</span><div class="badges" id="badges"></div></div>
    <details class="g t s12 rv">
     <summary>How the numbers are worked out</summary>
     <p class="mute">Trips: a typical U.S. passenger car emits about 400 g of CO₂ per mile (EPA). Walking, biking, shuttle or transit counts as car miles not driven, 0.40 kg per mile; this is an upper estimate, since buses also emit unless electric. A carpool of two counts half. Driving alone avoids nothing.</p>
@@ -429,28 +432,35 @@
 <section class="view" id="v-involved" data-photo="4">
  <div class="wrap sec">
   <div class="head rv"><h2>Find <em class="s">your people.</em></h2><p>Join a green group in one tap, and see what's on this week. Groups are checked against Hopkins Groups; events come from the Office of Climate &amp; Sustainability calendar and refresh every morning.</p></div>
+  <div class="ptabs" role="group" aria-label="Get involved" data-tabs="inv"><button type="button" data-pane="events" aria-pressed="true">Events</button><button type="button" data-pane="groups" aria-pressed="false">Groups</button><button type="button" data-pane="money" aria-pressed="false">Grants &amp; jobs</button></div>
+  <div data-in="inv" data-p="events">
   <div class="g t s12 rv evwrap" id="eventsCard">
-   <div class="ph"><span class="lbl">Upcoming events · <span id="evUpd">Office calendar</span></span>
+   <div class="ph"><span class="lbl">Coming up <small id="evUpd">Office calendar</small></span>
     <div class="toggle" role="group" aria-label="Event type" id="evFilt"><button type="button" data-v="all" aria-pressed="true">All</button><button type="button" data-v="hop" aria-pressed="false">Hopkins</button><button type="button" data-v="com" aria-pressed="false">Community</button></div></div>
    <div class="evlist" id="events"></div>
    <div class="gact"><a class="sbtn sm ghost" href="https://sustainability.jhu.edu/events/" target="_blank" rel="noopener">Full calendar</a><a class="sbtn sm ghost" href="https://sustainability.jhu.edu/events/list/?ical=1">Add all to calendar</a><a class="sbtn sm ghost" href="https://jhu.campusgroups.com/events" target="_blank" rel="noopener">Hopkins Groups events</a></div>
   </div>
-  <div class="b" style="margin-top:14px"><div class="g t s12 grpwrap">
-   <div class="ph"><span class="lbl">Green groups · <span id="grpCount">23</span> to join</span></div>
+  <h3 class="ct out">Every year</h3>
+  <div class="b yearly">
+   <div class="g t s4 rv"><span class="mon">October</span><h3>Campus Sustainability Month</h3><p class="mute">The Office, student groups and partners run a month of events.</p></div>
+   <div class="g t s4 rv" style="--d:1"><span class="mon">April</span><h3>Earth Week &amp; Earth Fest</h3><p class="mute">JHU's yearly Earth Week, with Earth Fest co-hosted by the Office and SHIP.</p></div>
+   <div class="g t s4 rv" style="--d:2"><span class="mon">All year</span><h3>Picnic for the Planet &amp; more</h3><p class="mute">Picnic attendance grew 25% in a year. Check the Office calendar for this semester's dates.</p></div>
+  </div></div>
+  <div data-in="inv" data-p="groups" hidden>
+  <div class="b"><div class="g t s12 grpwrap" id="groupsCard">
+   <div class="ph"><span class="lbl"><span id="grpCount">23</span> green groups to join</span></div>
    <div class="gfind"><input id="grpQ" type="search" placeholder="Find a group…" aria-label="Find a group" autocomplete="off"><div class="filt" id="filt" role="group" aria-label="Filter by campus"></div></div>
    <div class="glist" id="orgs"></div>
    <p class="via">Join opens the group on Hopkins Groups, JHU's student-group site; sign in with your JHED ID. Tap a group for its page and events.</p>
   </div></div>
-  <div class="b" style="margin-top:16px">
-   <div class="g t s4 rv"><span class="mon">October</span><h3>Campus Sustainability Month</h3><p class="mute">The Office, student groups and partners run a month of events.</p></div>
-   <div class="g t s4 rv" style="--d:1"><span class="mon">April</span><h3>Earth Week &amp; Earth Fest</h3><p class="mute">JHU's yearly Earth Week, with Earth Fest co-hosted by the Office and SHIP.</p></div>
-   <div class="g t s4 rv" style="--d:2"><span class="mon">All year</span><h3>Picnic for the Planet &amp; more</h3><p class="mute">Picnic attendance grew 25% in a year. Check the Office calendar for this semester's dates.</p></div>
+  </div>
+  <div data-in="inv" data-p="money" hidden><div class="b">
    <div class="g t s12 rv" id="livinglab"><span class="mon" id="llWhen">Apply by January 29, 2027</span><h3>Campus as a Living Lab: up to $50,000 for your idea</h3><p class="mute">Open to all JHU students, faculty, researchers and staff. Test a sustainability idea on a JHU campus. Seed awards go up to $5,000, Project awards to $15,000 and Impact awards to $50,000. Student-led projects need an administrative partner to manage the money. Decisions come in February 2027.</p><div class="gact"><a class="sbtn sm" href="https://jhu.infoready4.com/#freeformCompetitionDetail/2044214" target="_blank" rel="noopener">Apply</a><a class="sbtn sm ghost" href="https://sustainability.jhu.edu/research/livinglab" target="_blank" rel="noopener">Rules and scoring</a></div></div>
    <a class="g t s3 tile-link rv" href="https://sustainability.jhu.edu/engage/internship-program/" target="_blank" rel="noopener"><h3>Become an intern</h3><p class="mute">The Office has hired student interns since it began, to build campus solutions.</p><span class="arrow">Internship Program →</span></a>
    <a class="g t s3 tile-link rv" style="--d:1" href="https://sustainability.jhu.edu/engage/student-organization-sustainability-grants/" target="_blank" rel="noopener"><h3>Student group grants</h3><p class="mute">Student Organization Sustainability Grants fund green projects by student groups.</p><span class="arrow">Apply →</span></a>
    <a class="g t s3 tile-link rv" style="--d:2" href="https://sustainability.jhu.edu/engage/green-labs/" target="_blank" rel="noopener"><h3>Green your lab</h3><p class="mute">My Green Lab certification and the Freezer Challenge, where a JHU lab has topped the global rankings every year since 2023.</p><span class="arrow">Green Labs →</span></a>
    <a class="g t s3 tile-link rv" style="--d:3" href="https://sustainability.jhu.edu/news-and-listserv/" target="_blank" rel="noopener"><h3>Stay in the loop</h3><p class="mute">The Office newsletter and listserv, or email sustainability@jhu.edu.</p><span class="arrow">Subscribe →</span></a>
-  </div>
+  </div></div>
  </div>
 </section>
 
@@ -459,30 +469,35 @@
  <div class="wrap sec">
   <div class="head rv"><h2>Campus, <em class="s">right now.</em></h2><p>Live weather and air quality for Homewood and East Baltimore, every JHU building on one map, and the latest sustainability news.</p></div>
   <div class="b">
-   <div class="c" id="wxCards"></div>
    <div class="g t s12 rv" id="findCard">
-    <div class="ph"><span class="lbl">Find green spots · bins, water, compost, bikes and more</span></div>
     <div class="pchips" id="pchips" role="group" aria-label="What to show on the map"></div>
-    <div class="findbar"><button type="button" class="sbtn sm" id="nearMe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>Near me</button><select id="findFrom" aria-label="Measure distance from"><option value="hw">From Homewood campus</option></select></div>
-    <div class="nearlist" id="nearList"></div>
-    <p class="src" id="placesSrc">Places: OpenStreetMap contributors, refreshed daily, plus JHU's official food-scrap drop-offs. Your location is used only on this device and never saved.</p>
-   </div>
-   <div class="g t s12 rv" id="mapCard">
-    <div class="maptools"><span class="lbl" style="margin-inline-end:auto">Campus map · buildings colored by this week's avoided emissions</span>
-     <label><input type="checkbox" id="lyrBld" checked> JHU buildings</label>
-     <label><input type="checkbox" id="lyrBeps"> Maryland energy-standard buildings</label>
+    <div class="finder">
+     <div id="mapCard"><div class="mapbox" id="map"><div class="mapnote" id="mapNote">Loading the map…</div></div></div>
+     <div class="closest">
+      <div class="findbar"><button type="button" class="sbtn sm" id="nearMe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>Near me</button><select id="findFrom" aria-label="Measure distance from"><option value="hw">From Homewood campus</option></select></div>
+      <h3 class="ct">Closest to you</h3>
+      <div class="nearlist" id="nearList"></div>
+     </div>
     </div>
-    <div class="mapbox" id="map"><div class="mapnote" id="mapNote">Loading the map…</div></div>
-    <div class="legend"><span><i style="background:#5fe09a"></i>High</span><span><i style="background:#8cc4f2"></i>Some activity</span><span><i style="background:rgba(255,255,255,.35)"></i>No logs yet</span><span><i style="background:#f5cf3a;border-radius:50%"></i>Covered by Maryland BEPS</span></div>
-    <p class="src" id="mapSrc">Map data and building outlines © OpenStreetMap contributors · Covered buildings: Maryland Department of the Environment.</p>
+    <details class="more-opt"><summary>Map layers and sources</summary>
+     <div class="maptools">
+      <label><input type="checkbox" id="lyrBld" checked> JHU buildings</label>
+      <label><input type="checkbox" id="lyrBeps"> Buildings under Maryland's energy rules</label>
+     </div>
+     <p class="src">Building colors show this week's avoided emissions.</p>
+     <div class="legend"><span><i style="background:#5fe09a"></i>High</span><span><i style="background:#8cc4f2"></i>Some activity</span><span><i style="background:rgba(255,255,255,.35)"></i>No logs yet</span><span><i style="background:#f5cf3a;border-radius:50%"></i>Maryland energy rules</span></div>
+     <p class="src" id="placesSrc">Places: OpenStreetMap contributors, refreshed daily, plus JHU's official food-scrap drop-offs. Your location is used only on this device and never saved.</p>
+     <p class="src" id="mapSrc">Map data and building outlines © OpenStreetMap contributors · Covered buildings: Maryland Department of the Environment.</p>
+    </details>
    </div>
-   <div class="g t s7 rv"><span class="lbl">Sustainability news</span><div class="news" id="news"></div><p class="src" id="newsSrc"></p></div>
-   <div class="g t s5 rv" style="--d:1">
-    <span class="lbl">Where this comes from</span>
+   <div class="c" id="wxCards"></div>
+   <div class="g t s12 rv" id="newsCard"><span class="lbl">Sustainability news</span><div class="news" id="news"></div><p class="src" id="newsSrc"></p></div>
+   <details class="g t s12 rv">
+    <summary>Where this comes from</summary>
     <p class="mute">Weather and air quality: Open-Meteo, refreshed every 15 minutes, no tracking. Air quality is modeled, not a sensor reading.</p>
     <p class="mute">Buildings: OpenStreetMap, refreshed daily. Maryland energy-standard buildings: the state's list of buildings 35,000 sq ft and larger covered by its Building Energy Performance Standards. The list doesn't say who owns each building.</p>
     <p class="mute">News: the Office of Climate &amp; Sustainability's news page, which collects sustainability stories from across JHU. Refreshed every morning.</p>
-   </div>
+   </details>
   </div>
  </div>
 </section>
@@ -653,19 +668,19 @@
 <div class="launch" id="launch" aria-hidden="true"><img src="icons/mark.svg" alt="" width="96" height="96"><b>Green Jays</b><small>Small habits. A greener Hopkins.</small></div>
 <div class="wgrab" aria-hidden="true"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="js/config.js?v=46"></script>
-<script src="js/data.js?v=46"></script>
-<script src="js/app.js?v=46"></script>
-<script src="campus/data.js?v=46"></script>
-<script src="campus/guides.js?v=46"></script>
-<script src="campus/photos.js?v=46"></script>
-<script src="campus/hours.js?v=46"></script>
-<script src="campus/canvas.js?v=46"></script>
-<script src="campus/import.js?v=46"></script>
-<script src="campus/live.js?v=46"></script>
-<script src="campus/ui.js?v=46"></script>
-<script src="campus/tools.js?v=46"></script>
-<script src="campus/near.js?v=46"></script>
+<script src="js/config.js?v=47"></script>
+<script src="js/data.js?v=47"></script>
+<script src="js/app.js?v=47"></script>
+<script src="campus/data.js?v=47"></script>
+<script src="campus/guides.js?v=47"></script>
+<script src="campus/photos.js?v=47"></script>
+<script src="campus/hours.js?v=47"></script>
+<script src="campus/canvas.js?v=47"></script>
+<script src="campus/import.js?v=47"></script>
+<script src="campus/live.js?v=47"></script>
+<script src="campus/ui.js?v=47"></script>
+<script src="campus/tools.js?v=47"></script>
+<script src="campus/near.js?v=47"></script>
 
 </body>
 </html>

@@ -104,11 +104,14 @@ function route(){
  if(document.startViewTransition&&!R.classList.contains('wide')){const t=document.startViewTransition(doRoute);t.finished.finally(()=>{delete R.dataset.nav});return}
  doRoute();clearTimeout(route.t);route.t=setTimeout(()=>{delete R.dataset.nav},600);
 }
+/* small in-page tabs: buttons in [data-tabs=x] show the matching [data-in=x][data-p] block */
+function showPane(set,p){$$(`[data-tabs="${set}"] button`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.pane===p));$$(`[data-in="${set}"]`).forEach(d=>{const on=d.dataset.p===p;d.hidden=!on;if(on)d.querySelectorAll('.rv').forEach(x=>x.classList.add('in'))})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tabs] button');if(b)showPane(b.closest('[data-tabs]').dataset.tabs,b.dataset.pane)});
 function doRoute(){
  let h=location.hash.slice(1)||'home',anchor=null;
  if(h==='settings')h=current||'home';
  if(h==='log'){history.replaceState(null,'',location.pathname+location.search+'#'+(current||'home'));openLog();if(current)return;h='home'}
- if(!VIEWS.includes(h)){const el=document.getElementById(h);const v=el&&el.closest('.view');if(v){anchor=el;h=v.id.slice(2)}else h='home'}
+ if(!VIEWS.includes(h)){const el=document.getElementById(h);const v=el&&el.closest('.view');if(v){anchor=el;h=v.id.slice(2);const pn=el.closest('[data-in]');if(pn)showPane(pn.dataset.in,pn.dataset.p)}else h='home'}
  const view=$('#v-'+(LIFE.includes(h)?'campus':h));
  $$('.view').forEach(v=>v.classList.toggle('on',v===view));
  $$('.nlinks a,.menu a,.appbar a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
@@ -178,8 +181,6 @@ function log(e,msg){if(needBuilding())return;const before=earned();GJ.add({...e,
 $('#f-trip').addEventListener('submit',e=>{e.preventDefault();const mi=Math.min(100,Math.max(0,+$('#tmiles').value||0));if(!mi)return;const m=$('#tmode').value;log({k:'trip',mode:m,mi,kg:tripAvoid(m,mi)},`${MODE[m]} ${mi} mi · ${tripAvoid(m,mi).toFixed(2)} kg avoided`)});
 $('#f-meal').addEventListener('submit',e=>{e.preventDefault();log({k:'meal',p:meal,kg:mealAvoid(meal)},`${MEALS.find(m=>m[0]===meal)[1]} meal · ${mealAvoid(meal).toFixed(2)} kg avoided`)});
 $('#f-habit').addEventListener('submit',e=>{e.preventDefault();log({k:'habit',h:habit,kg:0},(HABITS.find(h=>h[0]===habit)||['',''])[1]+' · logged')});
-const QUICK=[['Walked to class · 0.5 mi',{k:'trip',mode:'walk',mi:.5,kg:.2}],['Took the shuttle · 3 mi',{k:'trip',mode:'shuttle',mi:3,kg:1.2}],['Plant-based meal',{k:'meal',p:'beans',kg:mealAvoid('beans')}],['Reusable cup',{k:'habit',h:'cup',kg:0}],['Composted',{k:'habit',h:'compost',kg:0}]];
-$('#quick').innerHTML='<button type="button" class="sbtn logbtn" data-log>+ Log an action</button><button type="button" class="sbtn ghost" data-setup>Routines &amp; setup</button>';
 
 const BADGES=[
  {id:'first',h:'First step',p:'Log anything',f:E=>E.length>=1,ic:'<path d="M12 21V8M6 14l6-6 6 6"/>'},
@@ -201,11 +202,12 @@ function renderTracker(){
  const per=[];for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const k=dayKey(x);per.push([x,S.entries.filter(e=>dayKey(e.t)===k).reduce((a,e)=>a+(e.kg||0),0),i===0])}
  const mx=Math.max(1,...per.map(p=>p[1]));
  $('#week').innerHTML=per.map(p=>`<div class="day${p[2]?' today':''}"><em>${p[1]?p[1].toFixed(1):''}</em><i class="${p[1]?'':'zero'}" style="height:${p[1]?Math.max(6,p[1]/mx*110):3}px"></i><small>${p[0].toLocaleDateString('en-US',{weekday:'short'})}</small></div>`).join('');
- $('#log').innerHTML=S.entries.length?S.entries.slice(0,30).map(e=>{const when=new Date(e.t).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'});const name=e.k==='trip'?`${MODE[e.mode]||'Trip'}, ${e.mi} mi`:e.k==='meal'?`${(MEALS.find(m=>m[0]===e.p)||['','Meal'])[1]} meal`:(HABITS.find(h=>h[0]===e.h)||['','Habit'])[1];return `<div class="ent"><div>${esc(name)}<small>${esc(when)}${e.building?' · '+esc(e.building):''}</small></div><b>${e.k==='habit'?'habit':'−'+(e.kg||0).toFixed(2)+' kg'}</b><button type="button" data-l="${esc(e.lid)}" aria-label="Delete entry">✕</button></div>`}).join(''):'<p class="mute">Nothing logged yet. Pick your building, then tap a quick log above.</p>';
+ $('#log').innerHTML=S.entries.length?S.entries.slice(0,30).map(e=>{const when=new Date(e.t).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'});const name=e.k==='trip'?`${MODE[e.mode]||'Trip'}, ${e.mi} mi`:e.k==='meal'?`${(MEALS.find(m=>m[0]===e.p)||['','Meal'])[1]} meal`:(HABITS.find(h=>h[0]===e.h)||['','Habit'])[1];return `<div class="ent"><div>${esc(name)}<small>${esc(when)}${e.building?' · '+esc(e.building):''}</small></div><b>${e.k==='habit'?'habit':'−'+(e.kg||0).toFixed(2)+' kg'}</b><button type="button" data-l="${esc(e.lid)}" aria-label="Delete entry">✕</button></div>`}).join(''):'<p class="mute">Nothing yet. Tap something you did today.</p>';
  $$('#log button').forEach(b=>b.addEventListener('click',()=>GJ.remove(b.dataset.l)));
- $('#equiv').textContent=kg>0?`≈ ${fmt(kg/CAR)} fewer miles driven in a typical car.`:'';
- $('#chal').innerHTML=CHAL.map(c=>{const n=wk.filter(c.f).length,pct=Math.min(100,n/c.goal*100);return `<div class="g t s4 ch rv in"><span class="lbl">Challenge</span><h3>${c.h}</h3><p class="mute" style="font-size:15px">${c.p}</p><div class="trk"><i style="width:${pct}%"></i></div><b style="font-weight:500">${Math.min(n,c.goal)} / ${c.goal}${n>=c.goal?' · done':''}</b></div>`}).join('');
+ $('#equiv').textContent=kg>0?`About ${fmt(kg/CAR)} fewer miles in a typical car.`:'Your first action starts the chart.';$('#weekCard').classList.toggle('empty',!S.entries.length);
+ $('#chal').innerHTML=CHAL.map(c=>{const n=wk.filter(c.f).length,pct=Math.min(100,n/c.goal*100),dn=n>=c.goal;return `<div class="chrow${dn?' done':''}"><div><b>${c.h}</b><small>${c.p}</small></div><em>${dn?'Done':Math.min(n,c.goal)+' of '+c.goal}</em><i><u style="width:${pct}%"></u></i></div>`}).join('');
  const got=earned();
+ $('#bdgN').textContent=got.length?`${got.length} of ${BADGES.length} earned`:'Log something to earn the first';
  $('#badges').innerHTML=BADGES.map(b=>`<div class="badge${got.includes(b.id)?' got':''}"><svg viewBox="0 0 24 24" fill="none" stroke="${got.includes(b.id)?'#f5cf3a':'currentColor'}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${b.ic}</svg><b>${b.h}</b><span>${b.p}</span></div>`).join('');
  const chip=$('#syncChip'),pend=GJ.pending();
  chip.className='chip'+(GJ.live?' on':'');
@@ -344,7 +346,7 @@ function focusB(name){const s=shapes[name];if(!s||!map)return;map.setView(s.getB
 function styleMap(){if(!map)return;Object.entries(shapes).forEach(([n,s])=>{const [col]=scoreColor(n);s.setStyle({color:col,fillColor:col})})}
 
 /* ---------- news ---------- */
-function drawNews(){$('#news').innerHTML=D.news.length?D.news.slice(0,8).map(n=>`<a href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(n.title)}</b><small>${esc(n.date?new Date(n.date+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'')} · ${esc(n.source)}</small></a>`).join(''):'<p class="mute">No news loaded.</p>'}
+function drawNews(){$('#news').innerHTML=D.news.length?D.news.slice(0,5).map(n=>`<a href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(n.title)}</b><small>${esc(n.date?new Date(n.date+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'')} · ${esc(n.source)}</small></a>`).join(''):'<p class="mute">No news loaded.</p>'}
 
 /* ---------- reports ---------- */
 function nextQuarterStart(){const d=new Date(),q=Math.floor(d.getMonth()/3);return new Date(d.getFullYear()+(q===3?1:0),(q+1)%4*3,1)}
@@ -423,7 +425,7 @@ function drawOverview(){
  spark($('#spC'),D.daily&&D.daily.length>1?D.daily.slice(-14).map(r=>+r.kg):per,'#f5cf3a');
  const yl=Math.max(0,2040-new Date().getFullYear());$('#yrsBar').style.width=Math.min(100,(2040-2008-yl)/(2040-2008)*100).toFixed(0)+'%';
  const nx=nextQuarterStart(),days=Math.ceil((nx-Date.now())/864e5);$('#ovDays').innerHTML=`${days}<small> days</small>`;$('#ovNext').textContent=`Until the ${qOf(Date.now()).replace('-',' ')} report publishes on ${nx.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}.`;
- {const am=$('#adMine');if(am){am.textContent=fmt(mine,1);const pct=Math.min(100,mine/5*100);$('#adRing').setAttribute('stroke-dasharray',pct.toFixed(0)+' 100');const on=S.routines.filter(r=>r.on).length,st=streak();$('#adWeekD').textContent=S.entries.length?`${st} day streak${on?' · '+on+' routine'+(on>1?'s':'')+' on autopilot':''} · goal 5 kg a week`:'Tap + to log your first action'}
+ {const am=$('#adMine');if(am){am.textContent=fmt(mine,1);const pct=Math.min(100,mine/5*100);$('#adRing').setAttribute('stroke-dasharray',pct.toFixed(0)+' 100');const on=S.routines.filter(r=>r.on).length,st=streak();$('#adWeekD').textContent=S.entries.length?`${st}-day streak${on?' · '+on+' routine'+(on>1?'s':'')+' on autopilot':''} · goal 5 kg a week`:'Tap + to log your first action'}
  const an=$('#adNews');if(an)an.innerHTML=D.news.slice(0,3).map(n=>`<a href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(n.title)}</b><small>${esc((n.source||'')+(n.date?' · '+new Date(n.date+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}):''))}</small></a>`).join('')}
  $('#ovNews').innerHTML=D.news.slice(0,3).map(n=>`<a href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(n.title)}</b><small>${esc(n.date?new Date(n.date+'T12:00').toLocaleDateString('en-US',{month:'short',year:'numeric'}):'')}</small></a>`).join('')||'<p class="mute">Loading…</p>'}
 $('#ovQuick').innerHTML='<button type="button" class="sbtn sm logbtn" data-log>+ Log an action</button>';
@@ -436,11 +438,14 @@ $('#filt').innerHTML=FILT.map(f=>`<button type="button" data-c="${f[0]}" aria-pr
 const ARR='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
 const host=u=>u.startsWith('mailto:')?'Email':u.includes('campusgroups')?'Hopkins Groups':u.replace(/^https?:\/\/(www\.)?/,'').split('/')[0];
 let gq='';
+let gAll=false;
 function drawOrgs(){const q=gq.trim().toLowerCase();const L=GROUPS.filter(o=>(oc==='all'||o[1]===oc)&&(!q||(o[0]+' '+o[2]).toLowerCase().includes(q)));
- $('#orgs').innerHTML=L.length?L.map(o=>{const hg=o[3].includes('campusgroups')&&!o[3].includes('/sga/');const jl=o[3].startsWith('mailto:')?'Email':o[3].includes('/sga/')?'How to join':hg?'Join':'Sign up';
+ const cap=!gAll&&!q&&L.length>10?8:L.length;
+ $('#orgs').innerHTML=L.length?L.slice(0,cap).map(o=>{const hg=o[3].includes('campusgroups')&&!o[3].includes('/sga/');const jl=o[3].startsWith('mailto:')?'Email':o[3].includes('/sga/')?'How to join':hg?'Join':'Sign up';
  const links=[o[4]&&o[4]!==o[3]?`<a href="${esc(o[4])}" target="_blank" rel="noopener">Group page${ARR}</a>`:'',o[5]?`<a href="${esc(o[5])}" target="_blank" rel="noopener">Events${ARR}</a>`:''].join('');
  return `<div class="grp"><h3>${esc(o[0])}</h3><span class="gmeta">${OCAMP[o[1]]}${hg?'':' · '+host(o[3])}</span><a class="sbtn sm join" href="${esc(o[3])}" target="_blank" rel="noopener">${jl}${ARR}</a>
- <details><summary>About</summary><p>${esc(o[2])}</p>${links?`<div class="glinks">${links}</div>`:''}</details></div>`}).join(''):'<p class="none">No group matches. Try another word or campus.</p>';
+ <details><summary>About</summary><p>${esc(o[2])}</p>${links?`<div class="glinks">${links}</div>`:''}</details></div>`}).join('')+(cap<L.length?`<button type="button" class="sbtn sm ghost evmore" id="grpMore">Show all ${L.length} groups</button>`:''):'<p class="none">No group matches. Try another word or campus.</p>';
+ {const m=$('#grpMore');if(m)m.addEventListener('click',()=>{gAll=true;drawOrgs()})}
  const c=$('#grpCount');if(c)c.textContent=GROUPS.length}
 $('#grpQ').addEventListener('input',e=>{gq=e.target.value;drawOrgs()});
 $$('#filt button').forEach(b=>b.addEventListener('click',()=>{oc=b.dataset.c;$$('#filt button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawOrgs()}));
@@ -495,10 +500,17 @@ function lsItems(){const mi=usualMi();return [
  ['Composted','compost',{k:'habit',h:'compost'}],['Sorted waste','sort',{k:'habit',h:'sort'}],['Free food','food',{k:'habit',h:'ffa'}],
  ['Secondhand','used',{k:'habit',h:'used'}],['Lights off','bolt',{k:'habit',h:'lights'}],['Own bag','bag',{k:'habit',h:'bag'}]]}
 const kgOf=e=>e.k==='trip'?tripAvoid(e.mode,e.mi):e.k==='meal'?mealAvoid(e.p):0;
+/* one-tap tiles on My impact: the six everyday ones, then everything else in the sheet */
+function logItem(it){const e={...it[2]};e.kg=kgOf(e);log(e,it[0]+(e.kg?' · '+e.kg.toFixed(2)+' kg avoided':' · logged'));buzz(12)}
+const QPICK=['Walked','Shuttle','Plant meal','Reusable cup','Composted'];
+function drawQuick(){const L=lsItems(),el=$('#quick');if(!el)return;
+ el.innerHTML=QPICK.map(n=>{const it=L.find(x=>x[0]===n);return `<button type="button" data-n="${n}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[it[1]]}</svg><span>${n}</span></button>`}).join('')+'<button type="button" data-log><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>More</span></button>';
+ $$('#quick [data-n]').forEach(b=>b.addEventListener('click',()=>logItem(lsItems().find(x=>x[0]===b.dataset.n))))}
+drawQuick();
 function openLog(){if(!S.building){openSetup(1);return}
  $('#lsBuilding').textContent=S.building;
  $('#lsGrid').innerHTML=lsItems().map((it,i)=>{const kg=kgOf(it[2]);return `<button type="button" data-i="${i}"><svg viewBox="0 0 24 24">${IC[it[1]]}</svg><span>${it[0]}</span><small class="${kg?'':'hb'}">${kg?'−'+kg.toFixed(2)+' kg':'habit'}</small></button>`}).join('');
- $$('#lsGrid button').forEach(b=>b.addEventListener('click',()=>{const it=lsItems()[+b.dataset.i];const e={...it[2]};e.kg=kgOf(e);log(e,it[0]+(e.kg?' · '+e.kg.toFixed(2)+' kg avoided':' · logged'));buzz(12);closeSheets()}));
+ $$('#lsGrid button').forEach(b=>b.addEventListener('click',()=>{logItem(lsItems()[+b.dataset.i]);closeSheets()}));
  const on=S.routines.filter(r=>r.on).length;$('#lsRoutine').textContent=on?`${on} routine${on>1?'s':''} log${on>1?'':'s'} automatically every day. Trips use your usual ${usualMi()} mi.`:'Tip: set up routines once and your usual week logs itself.';
  openSheet($('#logSheet'))}
 $('#fab').addEventListener('click',openLog);
@@ -586,9 +598,9 @@ function drawChips(){const cnt={};PLACES.forEach(p=>cnt[p.cat]=(cnt[p.cat]||0)+1
  $$('#pchips button').forEach(b=>b.addEventListener('click',()=>{const c=b.dataset.c;pOn.has(c)?pOn.delete(c):pOn.add(c);b.setAttribute('aria-pressed',pOn.has(c));drawPlaces();drawNear()}))}
 function drawPlaces(){if(!map||!window.L||!PLACES.length)return;if(pLayer)map.removeLayer(pLayer);pLayer=L.layerGroup();
  PLACES.filter(p=>pOn.has(p.cat)).forEach(p=>{L.marker([p.lat,p.lon],{icon:L.divIcon({className:'pmark',html:pin(p.cat),iconSize:[22,22],iconAnchor:[11,11]}),title:pName(p),keyboard:true}).bindPopup(pPopup(p)).addTo(pLayer)});pLayer.addTo(map)}
-function drawNear(){const el=$('#nearList');if(!el)return;const from=origin().pt;
+function drawNear(){const el=$('#nearList');if(!el)return;{const o=origin();$('.closest .ct').textContent='Closest to '+(o.kind==='gps'?'you':o.label)}const from=origin().pt;
  const L2=PLACES.filter(p=>pOn.has(p.cat)&&p.cat!=='bus'||pOn.has('bus')&&p.cat==='bus').map(p=>({p,d:dist(from,[p.lat,p.lon])})).sort((a,b)=>a.d-b.d);
- const pick=[];const per={};for(const x of L2){per[x.p.cat]=(per[x.p.cat]||0)+1;if(per[x.p.cat]<=3)pick.push(x);if(pick.length>=9)break}
+ const pick=[];const per={};for(const x of L2){per[x.p.cat]=(per[x.p.cat]||0)+1;if(per[x.p.cat]<=2)pick.push(x);if(pick.length>=9)break}
  el.innerHTML=pick.length?pick.map(({p,d})=>`<button type="button" class="near" data-id="${esc(p.id)}">${pin(p.cat)}<b>${esc(pName(p))}</b><small>${esc([pName(p).toLowerCase().includes(PC[p.cat][1].toLowerCase().replace(/s$/,'').split(' ')[0])?'':PC[p.cat][1],pDetail(p)||p.campus].filter(Boolean).join(' · '))}</small><em>${d<322?Math.round(d*3.281/10)*10+' ft':(d/1609).toFixed(1)+' mi'}<span>${Math.max(1,Math.round(d/80))} min walk</span></em></button>`).join(''):'<p class="mute">Pick a category above.</p>';
  $$('#nearList .near').forEach(b=>b.addEventListener('click',()=>{const p=PLACES.find(x=>x.id===b.dataset.id);if(!p)return;if(map){$('#mapCard').scrollIntoView({behavior:'smooth',block:'center'});map.setView([p.lat,p.lon],18);setTimeout(()=>{pLayer&&pLayer.eachLayer(m=>{const ll=m.getLatLng();if(ll.lat===p.lat&&ll.lng===p.lon)m.openPopup()})},450)}else window.open(`https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}&travelmode=walking`,'_blank')}))}
 /* where "near" is measured from: your phone's location, else your building, else a campus */
@@ -612,7 +624,7 @@ const NEARKINDS=['bin','recycle','compost','water','bikepark','fridge'];
 function drawNearHome(){const el=$('#adNear');if(!el||!PLACES.length)return;const o=origin();
  const cards=NEARKINDS.map(c=>{let best=null,bd=1e12;for(const p of PLACES){if(p.cat!==c)continue;const d=dist(o.pt,[p.lat,p.lon]);if(d<bd){bd=d;best=p}}return best&&bd<3200?{p:best,d:bd}:null}).filter(Boolean);
  el.innerHTML=cards.map(({p,d})=>`<button type="button" class="adnear" data-id="${esc(p.id)}">${pin(p.cat)}<b>${esc({bin:'Bin',recycle:'Recycling',compost:'Compost',water:'Water refill',bikepark:'Bike rack',fridge:'Free fridge'}[p.cat]||PC[p.cat][1])}</b><span>${d<322?Math.round(d*3.281/10)*10+' ft':(d/1609).toFixed(1)+' mi'} · ${Math.max(1,Math.round(d/80))} min</span><small>${esc(pName(p))}</small></button>`).join('')||'<p class="mute">Nothing mapped close by yet.</p>';
- $('#adNearFrom').textContent=o.kind==='gps'?'Near you':o.kind==='bld'?'Near '+o.label:'Near '+o.label;
+ $('#adNearFrom').textContent=o.kind==='gps'?'Near you':'Near '+o.label;
  {const nb=$('#adNearBtn');nb.classList.toggle('on',o.kind==='gps');nb.querySelector('span').textContent=o.kind==='gps'?'Using your location':'Use my location'}
  $$('#adNear .adnear').forEach(b=>b.addEventListener('click',()=>focusPlace(b.dataset.id)))}
 function focusPlace(id){const p=PLACES.find(x=>x.id===id);if(!p)return;if(!pOn.has(p.cat)){pOn.add(p.cat);drawChips();drawPlaces()}location.hash='#mapCard';
@@ -747,7 +759,7 @@ document.addEventListener('change',e=>{const r=e.target.closest('.strow');const 
 var tempF=null;
 function nowTick(){const d=$('#ahDate');if(!d)return;
  d.textContent=new Intl.DateTimeFormat('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'America/New_York'}).format(new Date());
- $('#ahTemp').textContent=tempF==null?'':Math.round(tempF)+'°F · '+Math.round((tempF-32)*5/9)+'°C'}
+ $('#ahTemp').textContent=tempF==null||document.body.classList.contains('home')?'':Math.round(tempF)+'°F · '+Math.round((tempF-32)*5/9)+'°C'}
 nowTick();setInterval(nowTick,30000);
 if(window.ResizeObserver){const ah=$('#apphead');new ResizeObserver(()=>{if(!ah.classList.contains('sc'))document.documentElement.style.setProperty('--ahh',ah.offsetHeight+'px')}).observe(ah)}
 /* ---------- slogans ---------- */
