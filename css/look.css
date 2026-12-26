@@ -164,7 +164,7 @@ html.app.spatial #logSheet .lsgrid button :is(span,i):has(svg){background:rgb(va
 .c3.full{top:var(--demoh,0px)}html.c3open .appban{visibility:hidden}html.c3open :is(.adhero,.adq,.toast.never){z-index:0}
 html.app.spatial #logSheet .lsgrid :is(svg,span,i){background:none!important;background-image:none!important;box-shadow:none!important;filter:none!important}html.app.spatial #logSheet .lsgrid svg{width:30px;height:30px;padding:0;border-radius:0}
 #v-live .c3.full,.c3.full{border-radius:0}
-html.c3open :is(.main,.view,.wrap,.g,.apphome,.apphome>*,.b,.sec):has(.c3.full){contain:none!important;content-visibility:visible!important;transform:none!important;filter:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;animation:none!important;will-change:auto!important}
+html.c3open :is(.main,.view,.wrap,.g,.apphome,.apphome>*,.b,.sec):has(.c3.full){contain:none!important;content-visibility:visible!important;transform:none!important;filter:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;will-change:auto!important}
 html.app.spatial [data-mod=campus3d]{animation:none!important;transform:none!important}
 html.spatial .apphead.sc,html.spatial.wide .main>.apphead.sc{background:color-mix(in srgb,var(--bg) 88%,transparent)!important}
 [data-mod=campus3d]{display:grid;gap:12px;min-width:0}[data-mod=campus3d] .c3cap{margin-top:0}
