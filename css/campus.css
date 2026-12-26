@@ -424,3 +424,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--acc)}
 :focus-visible,:is(.opt,.fb-kind,.days label,.seg label) input:focus-visible+span,.drop:focus-within{outline:3px solid var(--blue);outline-offset:2px}
 .mini,.act,.iconx{min-height:44px}.iconx,.star{min-width:44px}
 .sec-ic{background:color-mix(in srgb,var(--blue) 15%,transparent)!important;color:var(--blue);box-shadow:none!important}.sec-ic svg{stroke:currentColor!important}:is(.s-safety,.s-health) .sec-ic{background:color-mix(in srgb,var(--red) 14%,transparent)!important;color:var(--red)}
+
+.ev-main{min-width:0;grid-template-columns:minmax(0,1fr)}.ev-main :is(b,span){min-width:0;overflow-wrap:anywhere}
+.light .later{color:var(--tx2)}
+@media(max-width:359px){.times{flex-wrap:wrap;gap:2px 8px;justify-content:flex-end;white-space:normal}li>span,li b,.l{min-width:0;overflow-wrap:anywhere;hyphens:auto}}

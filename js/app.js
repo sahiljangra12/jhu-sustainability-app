@@ -647,7 +647,7 @@ function drawChips(){const cnt={};PLACES.forEach(p=>cnt[p.cat]=(cnt[p.cat]||0)+1
  $('#pchips').innerHTML=PCAT.filter(c=>cnt[c[0]]).map(c=>`<button type="button" data-c="${c[0]}" aria-pressed="${pOn.has(c[0])}"><i style="background:${c[2]}"></i>${c[1]} <b>${cnt[c[0]]}</b></button>`).join('');
  $$('#pchips button').forEach(b=>b.addEventListener('click',()=>{const c=b.dataset.c;pOn.has(c)?pOn.delete(c):pOn.add(c);b.setAttribute('aria-pressed',pOn.has(c));drawPlaces();drawNear()}))}
 function drawPlaces(){if(!map||!window.L||!PLACES.length)return;if(pLayer)map.removeLayer(pLayer);pLayer=L.layerGroup();
- PLACES.filter(p=>pOn.has(p.cat)).forEach(p=>{L.marker([p.lat,p.lon],{icon:L.divIcon({className:'pmark',html:pin(p.cat),iconSize:[22,22],iconAnchor:[11,11]}),title:pName(p),keyboard:true}).bindPopup(pPopup(p)).addTo(pLayer)});pLayer.addTo(map)}
+ PLACES.filter(p=>pOn.has(p.cat)).forEach(p=>{L.marker([p.lat,p.lon],{icon:L.divIcon({className:'pmark',html:pin(p.cat),iconSize:[28,28],iconAnchor:[14,14]}),title:pName(p),keyboard:true}).bindPopup(pPopup(p)).addTo(pLayer)});pLayer.addTo(map)}
 function drawNear(){const el=$('#nearList');if(!el)return;{const o=origin();$('.closest .ct').textContent='Closest to '+(o.kind==='gps'?'you':o.label)}const from=origin().pt;
  const L2=PLACES.filter(p=>pOn.has(p.cat)&&p.cat!=='bus'||pOn.has('bus')&&p.cat==='bus').map(p=>({p,d:dist(from,[p.lat,p.lon])})).sort((a,b)=>a.d-b.d);
  const pick=[];const per={};for(const x of L2){per[x.p.cat]=(per[x.p.cat]||0)+1;if(per[x.p.cat]<=2)pick.push(x);if(pick.length>=9)break}

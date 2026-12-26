@@ -200,9 +200,9 @@ function card(it, i = 0, words = []){
   </article>`;
 }
 function bCard([n, type], i = 0, words = []){
-  return `<a class="card bcard reveal" style="--i:${i}" href="${MAPS(n)}" target="_blank" rel="noopener" aria-label="${esc(n)}, ${esc(type)}. Walking directions">
+  return `<a class="card bcard reveal" style="--i:${i}" href="${MAPS(n)}" target="_blank" rel="noopener">
     <div class="bimg">${BLD_PIC[n] ? photo(BLD_PIC[n], n) : `<span class="bimg-ic">${svg("building")}</span>`}</div>
-    <div class="card-body"><h3 class="t">${highlight(n, words)}</h3><div class="meta"><span class="chip">${esc(type)}</span><span class="note">Directions ›</span></div></div>
+    <div class="card-body"><h3 class="t">${highlight(n, words)}</h3><div class="meta"><span class="chip">${esc(type)}</span><span class="note"><span class="vh">Walking </span>Directions ›</span></div></div>
   </a>`;
 }
 function guideCard(id, i = 0, words = []){

@@ -179,3 +179,14 @@ html.spatial .yearly .mon,html.spatial .view .mon{color:var(--amber)!important}
 .answer{--fg:currentColor}.answer .top2 svg{stroke:currentColor!important}.answer .top2 svg *{stroke:currentColor!important}
 html.spatial .answer:is(.compost,.recycle,.trash,.special){color:#fff!important;--tx:#fff;--tx2:#fff;--mute:#fff}html.light.spatial .answer.compost{background:#0f6e4d!important}html.light.spatial .answer.recycle{background:#1b5f98!important}html.light.spatial .answer:is(.trash,.special){background:#42544c!important}
 html.spatial .answer.compost{background:#14694c!important}html.spatial .answer.recycle{background:#1d5a90!important}html.spatial .answer:is(.trash,.special){background:#3a4d45!important}.answer:is(.compost,.recycle,.trash,.special) :is(h3,p){color:#fff!important}
+
+/* map pins: the drawing stays small, the part you can tap does not */
+.leaflet-div-icon.pmark{display:grid;place-items:center}
+/* small print on tinted boxes needs the stronger grey in light mode */
+html.light .evd span{color:var(--tx2)!important}html.light .kd.up{color:#0f6e4d}html.light .kd.down{color:#8a5a00}html.light #v-reports .count{color:#8a5a00}
+.sbtn{max-width:100%;white-space:normal}
+/* the narrowest phones (320) and large text */
+@media(max-width:389px){.ptabs{flex-wrap:wrap}.ptabs :is(button,a){flex:1 1 auto;min-width:max-content;padding:0 9px;font-size:13.5px}}
+@media(max-width:359px){html .ahnow{display:none}html.app .kpi .kv,html.app .kpi .kv[style]{font-size:20px!important}.fx b{font-size:20px;overflow-wrap:anywhere}}
+html.light .dt .ch.up{color:#0f6e4d!important}html.light .dt .ch.down{color:#8a5a00!important}
+@media(max-width:359px){#v-living .kpi b,#v-living .bignum{font-size:20px!important}}

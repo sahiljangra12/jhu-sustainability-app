@@ -413,7 +413,7 @@
   <div class="b">
    <div class="g t s12 rv" id="askCard" hidden><div class="ph"><h3 class="lbl">Did you do these?</h3><button type="button" class="linkb" id="askAll">Yes to all</button></div><p class="src">From your routines. Nothing is counted until you say yes.</p><div class="asklist" id="askList"></div></div>
    <div class="g t s7 rv" id="weekCard">
-    <div class="ptabs sm" role="group" aria-label="Period" id="rng"><button type="button" data-r="today" aria-pressed="false">Today</button><button type="button" data-r="week" aria-pressed="true">Week</button><button type="button" data-r="month" aria-pressed="false">Month</button><button type="button" data-r="term" aria-pressed="false" aria-label="Semester">Term</button><button type="button" data-r="custom" aria-pressed="false">Dates</button></div>
+    <div class="ptabs sm" role="group" aria-label="Period" id="rng"><button type="button" data-r="today" aria-pressed="false">Today</button><button type="button" data-r="week" aria-pressed="true">Week</button><button type="button" data-r="month" aria-pressed="false">Month</button><button type="button" data-r="term" aria-pressed="false" aria-label="Term, this semester">Term</button><button type="button" data-r="custom" aria-pressed="false">Dates</button></div>
     <div class="rngdates" id="rngDates" hidden><label>From <input type="date" id="rFrom"></label><label>To <input type="date" id="rTo"></label></div>
     <div class="wktop"><div><h3 class="lbl" id="kTitle">Estimated savings this week</h3><div class="big"><span id="kAvoid">0</span><small> kg CO₂e</small></div><p class="src" id="equiv"></p></div>
      <div class="wkfigs"><div><b id="kActs">0</b><span>activities</span></div><div class="game"><b id="kStreak">0</b><span>day streak</span></div></div></div>
@@ -446,7 +446,7 @@
    <div class="g t s5 rv" id="goalCard" style="--d:1"><h3 class="lbl">Your goal</h3><div class="two"><div class="field"><label for="gKind">Each week I want to</label><select id="gKind"><option value="">No goal</option><option value="active">Walk or bike trips</option><option value="shared">Take the bus, shuttle or rail</option><option value="plant">Eat plant-based meals</option><option value="habit">Do low-waste habits</option></select></div><div class="field"><label for="gN">Times a week</label><input type="number" id="gN" min="1" max="50" step="1" value="3"></div></div><div id="gBar"></div></div>
    <div class="g t s7 rv game" id="chalCard"><h3 class="lbl">This week's challenges</h3><div id="chal" class="chlist"></div></div>
    <div class="g t s5 rv" style="--d:1"><h3 class="lbl">Your entries</h3><div class="log" id="log" tabindex="0" role="region" aria-label="Your entries"></div><button type="button" class="sbtn sm ghost" id="logCsv">Download my entries (CSV)</button></div>
-   <div class="g t s12 rv game" id="badgesCard"><div class="ph"><h3 class="lbl">Badges for taking part</h3><span class="src" id="bdgN"></span></div><div class="badges" id="badges"></div></div>
+   <div class="g t s12 rv game" id="badgesCard"><div class="ph"><h3 class="lbl">Badges for taking part</h3><span class="src" id="bdgN"></span></div><div class="badges" id="badges" tabindex="0" role="group" aria-label="Badges"></div></div>
    <div class="g t s7 rv" id="routinesCard"><div class="ph"><h3 class="lbl">Your routines</h3><button type="button" class="sbtn sm ghost" id="editSetup">Edit</button></div><div id="routines" class="rlist"></div></div>
    <div class="g t s5 rv" style="--d:1"><h3 class="lbl">You count for</h3>
     <div class="field"><label for="myBuilding">Your building</label><select id="myBuilding"><option value="">Choose where you live or study…</option></select></div>
@@ -527,7 +527,7 @@
      <p class="src" id="mapSrc">Map data and building outlines © OpenStreetMap contributors · Covered buildings: Maryland Department of the Environment.</p>
     </details>
    </div>
-   <div class="c" id="wxCards"></div>
+   <div class="c" id="wxCards" tabindex="0" role="group" aria-label="Next hours"></div>
    <div class="g t s12 rv" id="newsCard"><span class="lbl">Sustainability news</span><div class="news" id="news"></div><p class="src" id="newsSrc"></p></div>
    <details class="g t s12 rv">
     <summary>Where this comes from</summary>

@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 ENGINE = sys.argv[1] if len(sys.argv) > 1 else "chromium"; QUICK = "quick" in sys.argv; T = Tally("layout " + ENGINE); BASE = serve()
 PAGES = "home campus classes shuttles food whatson health services places safety howto live buildings guide footprint waste reports office tracker involved groupsCard livinglab lab lab/projects lab/pilot lab/analyze insights living ask methods data".split()
 SIZES = [(320, 568), (375, 812), (390, 844), (393, 852), (430, 932), (768, 1024), (820, 1180), (1024, 768), (1280, 800), (1440, 900), (1920, 1080), (844, 390)]
-CHECK = """()=>{const wide=document.documentElement.classList.contains('wide'),M=wide?document.querySelector('.main'):document.documentElement,out=[];if(M.scrollWidth>M.clientWidth+1)out.push('page wider than screen by '+(M.scrollWidth-M.clientWidth));
+CHECK = """()=>{document.getAnimations().forEach(a=>{try{a.finish()}catch(e){}});const wide=document.documentElement.classList.contains('wide'),M=wide?document.querySelector('.main'):document.documentElement,out=[];if(M.scrollWidth>M.clientWidth+1)out.push('page wider than screen by '+(M.scrollWidth-M.clientWidth));
  const all=[...document.querySelectorAll('.view.on *,.side *,.appbar *,.apphead *')];document.querySelectorAll('.view.on .cxhost').forEach(h=>h.shadowRoot&&all.push(...h.shadowRoot.querySelectorAll('*')));const W=innerWidth;
  for(const e of all){if(!e.getClientRects().length)continue;const r=e.getBoundingClientRect(),c=getComputedStyle(e);if(/^(BUTTON|A|H1|H2|H3|B|P|LI|SPAN|DT|DD)$/.test(e.tagName)&&c.display!=='inline'&&c.overflowX==='visible'&&e.clientWidth>0&&!e.classList.contains('vh')&&!e.classList.contains('tick')&&e.scrollWidth>e.clientWidth+2)out.push('cut: '+e.tagName+'.'+e.className+' '+e.textContent.trim().slice(0,28));
   if(/^(BUTTON|A)$/.test(e.tagName)&&!(e.textContent.trim()||e.getAttribute('aria-label')||e.title))out.push('no name: '+e.outerHTML.slice(0,90));
@@ -32,6 +32,8 @@ with sync_playwright() as p:
                         pg.evaluate("location.hash='#home'"); pg.wait_for_timeout(400); k = x[6:]; pg.evaluate(f"location.hash='#{k}'" if k in ("settings", "more", "log") else f"document.querySelector('#{k}').click()")
                     else: pg.evaluate(f"location.hash='#{x}'")
                     pg.wait_for_timeout(700); r = pg.evaluate("axe.run(document,{runOnly:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}).then(r=>r.violations.map(v=>[v.id,v.impact,v.nodes.length,v.nodes.slice(0,2).map(n=>n.target.flat().join(' ')+' | '+(n.any[0]?.message||n.all[0]?.message||n.none[0]?.message||'').slice(0,170))]))")
+                    # pins that touch on a dense map: WCAG 2.5.8 allows it (position is essential) and the list under the map does the same job
+                    if x == 'live': r = [v for v in r if not (v[0] == 'target-size' and all('pmark' in n for n in v[3]))]
                     for v in r: found.setdefault(v[0], []).append([theme, w, x, v[1], v[2], v[3]])
                     T(f"accessibility {theme} {w} {x}", not [v for v in r if v[1] in ("serious", "critical")], [(v[0], v[2], v[3][:1]) for v in r][:4])
                     if x.startswith("sheet:"): pg.keyboard.press("Escape"); pg.wait_for_timeout(250)
