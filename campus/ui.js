@@ -140,7 +140,7 @@ if (!Array.isArray(classes)) classes = [];
 classes.forEach(c => { if (!c.mode) c.mode = "inperson"; });
 const realClasses = () => classes.filter(c => !c.ex);
 const saveClasses = () => store.set("bjb-classes", classes);
-const where = c => c.mode === "online" ? "Online" : `${c.bldg}${c.room ? ", room " + c.room : ""}${c.mode === "hybrid" ? " · hybrid" : ""}`;
+const where = c => c.mode === "online" ? "Online" : `${c.bldg || "Place not set"}${c.room ? ", room " + c.room : ""}${c.mode === "hybrid" ? " · hybrid" : ""}`;
 
 /* Deadlines: Canvas feed items + ones the student adds by hand. Stored only in this browser. */
 let due = Object.assign({ feed: "", items: [], manual: [], done: [], last: 0, error: "" }, store.get("bjb-due", {}));

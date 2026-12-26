@@ -90,7 +90,7 @@ const PAGES={lab:['Research','Research Lab','Plan a study, check a dataset and r
  howto:['Student life','How-to guides','Step-by-step help, with app download links.'],
  live:['Dashboard','Live campus','Weather and air quality right now, every JHU building on the map, and the latest sustainability news.'],
  buildings:['Track','Buildings','Totals from entries people choose to share. They follow how many people use the app, not how well a building performs.'],
- tracker:['Track','My impact','Log trips, meals and habits. Your actions count for your building. No name, no login.'],
+ tracker:['Track','My impact','Log trips, meals and habits. Kept on this device. No name, no login.'],
  reports:['Track','Quarterly reports','Published each quarter as a web page, a typeset PDF and open CSV data.'],
  footprint:['Campus data','Emissions','JHU Scope 1 and 2 greenhouse gas emissions, goals and year-over-year change.'],
  waste:['Campus data','Waste, food & transport','Diversion, dining, transportation and green labs, from JHU\'s 2026 Progress Report.'],
@@ -108,7 +108,7 @@ function route(){
  if(!current||target===current||reduce||want==='log'){doRoute();return}
  const a=TABORD.indexOf(current),b=TABORD.indexOf(target);
  R.dataset.nav=(a>-1&&b>-1)?(b>a?'right':'left'):(b>-1?'pop':'push');
- if(document.startViewTransition&&!R.classList.contains('wide')){const t=document.startViewTransition(doRoute);t.finished.finally(()=>{delete R.dataset.nav});return}
+ if(document.startViewTransition&&!R.classList.contains('wide')){const t=document.startViewTransition(doRoute);t.ready.catch(()=>{});/* a quick second tap skips the animation, which is fine */t.finished.finally(()=>{delete R.dataset.nav}).catch(()=>{});return}
  doRoute();clearTimeout(route.t);route.t=setTimeout(()=>{delete R.dataset.nav},600);
 }
 /* small in-page tabs: buttons in [data-tabs=x] show the matching [data-in=x][data-p] block */
@@ -154,7 +154,7 @@ const POP=['coffee cup (paper)','pizza box','plastic water bottle (#1)','chip ba
 $('#chips').innerHTML=POP.map(p=>`<button type="button">${esc(p)}</button>`).join('');
 $$('#chips button').forEach(b=>b.addEventListener('click',()=>{$('#q').value=b.textContent;sortItem()}));
 function streamNote(){const c=$('#campus').value;$('#stream').textContent=(DUAL.includes(c)?`${CNAME[c]} uses dual-stream recycling: paper and cardboard go in a separate bin from cans, bottles and containers.`:`${CNAME[c]} uses single-stream recycling: all recyclables share one bin.`)+(c==='pea'?' Compost at Peabody is only in the dining hall.':'')}
-function sortItem(){const q=$('#q').value.trim().toLowerCase(),c=$('#campus').value;streamNote();if(!q)return;
+function sortItem(){const q=$('#q').value.trim().toLowerCase(),c=$('#campus').value;streamNote();document.documentElement.classList.toggle('asked',!!q);if(!q)return;
  const it=ITEMS.find(i=>i[0]===q)||ITEMS.find(i=>i[0].includes(q))||ITEMS.find(i=>q.split(/\s+/).some(w=>w.length>2&&i[0].includes(w)));const box=$('#answer');
  if(!it){box.className='g t s5 answer rv in';box.innerHTML=`<div class="top2">${ICON.special}<h3>Not on our list yet</h3></div><p>Check the bin sign. JHU's rule when unsure: gray trash, so it doesn't spoil a bin of recycling or compost.</p>`;return}
  let bin=it[1],msg=it[2];

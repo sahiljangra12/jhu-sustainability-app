@@ -3,7 +3,7 @@ Writes tests/out/summary.json. A check that cannot run here is reported as NOT T
 import json, os, re, shutil, subprocess, sys, time
 from pathlib import Path
 R = Path(__file__).resolve().parent.parent; O = R / "tests" / "out"; O.mkdir(exist_ok=True); quick = "quick" in sys.argv; eng = os.environ.get("BROWSERS", "chromium").split(","); py = sys.executable
-jobs = [("Calculations and statistics", ["node", "tests/unit.mjs"]), ("Database rules", ["node", "tests/db.mjs"]), ("Data validation", [py, "tests/test_validate.py"]), ("Data files", [py, "scripts/validate_data.py""]), ("Code style", ["npx", "eslint", ".", "--quiet"]), ("HTML", ["npx", "html-validate", "index.html", "privacy.html", "widget.html", "display.html"]), ("Grant budget arithmetic", [py, "grant/build.py", "--check"])]
+jobs = [("Calculations and statistics", ["node", "tests/unit.mjs"]), ("Database rules", ["node", "tests/db.mjs"]), ("Data validation", [py, "tests/test_validate.py"]), ("Data files", [py, "scripts/validate_data.py""]), ("Code style", ["npx", "eslint", ".", "--quiet"]), ("HTML", ["npx", "html-validate", "index.html", "privacy.html", "widget.html", "display.html"])]  + ([("Grant budget arithmetic", [py, "grant/build.py", "--check"])] if (R / "grant").exists() else [])
 for e in eng: jobs += [(f"Existing features, {e}", [py, "tests/regression.py", e, "ph,dk" if quick else "ph,sm,pad,dk"]), (f"New features, {e}", [py, "tests/features.py", e]), (f"Offline and updates, {e}", [py, "tests/offline.py", e]), (f"Layout, {e}", [py, "tests/layout.py", e] + (["quick"] if quick or e != "chromium" else []))]
 jobs += [("Generated notebook", [py, "tests/notebook.py"])] + ([] if quick else [("Speed", [py, "tests/perf.py"])]); res = []
 for n, c in jobs:

@@ -16,9 +16,9 @@ class S:
             if block and block(r.request.url): return r.abort()
             self.h(r)
         self.c.route("**/*", route); self.c.add_init_script("try{sessionStorage.setItem('gj.l','1')}catch(e){}" + (f"if(!sessionStorage.getItem('seeded')){{sessionStorage.setItem('seeded','1');{''.join(f'localStorage.setItem({json.dumps(k)},{json.dumps(v if isinstance(v, str) else json.dumps(v))});' for k, v in store.items())}}}" if store else "") + init)
-        self.p = self.page(now); self.p.goto(BASE + query + "#" + hash); self.w(1400)
-    def page(self, now=NOW):
-        p = self.c.new_page(); p.clock.install(time=now); p.on("pageerror", lambda e: self.er.append((e.stack or str(e))[:400])); p.on("console", lambda m: self.er.append(m.text[:250]) if m.type == "error" and "Failed to load resource" not in m.text and "ERR_FAILED" not in m.text and "CORS" not in m.text and "access control" not in m.text else None); p.on("dialog", lambda d: d.accept()); return p
+        self.c.clock.install(time=now); self.p = self.page(); self.p.goto(BASE + query + "#" + hash); self.w(1400)
+    def page(self):
+        p = self.c.new_page(); p.on("pageerror", lambda e: self.er.append((e.stack or str(e))[:400])); p.on("console", lambda m: self.er.append(m.text[:250]) if m.type == "error" and "Failed to load resource" not in m.text and "ERR_FAILED" not in m.text and "CORS" not in m.text and "access control" not in m.text else None); p.on("dialog", lambda d: d.accept()); return p
     def w(self, ms=300): self.p.wait_for_timeout(ms)
     def go(self, h, ms=900): self.p.evaluate(f"location.hash='#{h}'"); self.w(ms)
     def t(self, s): return self.p.locator(s).first.inner_text()

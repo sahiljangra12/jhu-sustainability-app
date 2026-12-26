@@ -29,7 +29,6 @@ jobs:
       - run: python scripts/validate_data.py
       - run: npx eslint . --quiet
       - run: npx html-validate index.html privacy.html widget.html display.html
-      - run: python grant/build.py --check
       - name: Outside links (live, information only)
         continue-on-error: true
         run: node scripts/check_links.mjs

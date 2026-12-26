@@ -193,3 +193,7 @@ html.light .dt .ch.up{color:#0f6e4d!important}html.light .dt .ch.down{color:#8a5
 /* figures shrink to fit their card instead of being cut */
 .kpi{container-type:inline-size}html.spatial .kpi .kv{font-size:clamp(19px,19cqi,40px)!important}
 #v-office h3{white-space:normal;overflow-wrap:anywhere;min-width:0}
+/* once an item is typed, the answer comes straight under the box on a phone */
+@media(max-width:1099px){html.asked #v-guide .popbox{display:none}}
+.gact.noprint{margin-bottom:14px}
+html.spatial .view .g .popbox>.lbl{display:block;margin-bottom:10px;font:650 17px/1.25 var(--sans)!important;letter-spacing:-.012em!important;color:var(--tx)!important;text-transform:none}

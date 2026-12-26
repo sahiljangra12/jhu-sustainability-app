@@ -7,7 +7,7 @@
     hyp: "H1: contamination falls more at stations that get the messages than at comparison stations. H2: sorting quiz scores rise more where messages run. No difference, or a rise in contamination, counts against H1.",
     outcome: "Recycling contamination rate", unit: "% by weight", num: "Contaminant weight in the sampled recycling stream, kg", den: "Total weight of the same sample, kg",
     second: "Compost contamination rate, by weight\nSorting knowledge, 10-item quiz\nTaking part and staying in, from opt-in app records\nConfirmed sorting activities (self-reported)\nWhat staff say about cost and effort",
-    pop: "Planning targets, not commitments: 4 Homewood residence halls or similar sites and about 300 students who opt in. Bin stations inside the halls are the units we measure.",
+    pop: "Planning targets, not commitments: 4 Homewood residence halls or similar sites and about 300 students who opt in. We plan 16 bin stations, four in each hall. Stations are the units we measure.",
     base: "Weeks 1 to 4. Weekly audits at every station, before any message is sent.", compare: "Comparison sites, chosen at random",
     interv: "A weekly message naming the three items most often in the wrong bin at that station, with the right bin for each, plus the Green Jays bin search. Comparison stations keep the current signs.",
     dates: "Baseline weeks 1 to 4, messages weeks 5 to 10, follow-up weeks 11 to 12",
