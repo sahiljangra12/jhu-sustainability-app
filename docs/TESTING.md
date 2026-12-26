@@ -21,9 +21,9 @@ Every number below comes from a run, not an estimate. GitHub run: https://github
 | Generated Python notebook runs from top to bottom | PASS |
 | ESLint, HTML validation | PASS, no errors |
 | Lighthouse budgets | PASS, 13 of 13 |
-| Outside links, live | 91 open, 60 refuse robots, 2 to look at |
+| Outside links, live | 91 open, 59 refuse robots, 2 to look at |
 
-The two links: `myhealth.wellbeing.jhu.edu` answers 400 to a robot, and opens a login for people. A link to this repository's `tests` folder did not exist on `main`; it now points to the repository. The 60 refusals are mostly `jhu.edu` pages that block robots. They still need a look by hand.
+The two links: `myhealth.wellbeing.jhu.edu` answered 400 and `linktr.ee/jhualtprotein` answered 406. Both may be refusing robots. Open them by hand. The 59 refusals are mostly `jhu.edu` pages that block robots, and they need the same.
 
 ## Sizes
 
