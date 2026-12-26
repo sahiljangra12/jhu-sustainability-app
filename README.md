@@ -9,7 +9,7 @@ Blue Jay Buddy, the earlier student hub, is now part of Green Jays. Classes, dea
 ## Student life
 - **Today** — next class with a leave-by time, what's due, weather advice, the next JHMI shuttle, what's open, key dates, a checklist and a card that follows the time of day
 - **Campus** — every section and tool in one place, pinned cards and picks for your program
-- **Classes** — week view from an SIS PDF, screenshot or pasted text (read on the device), Canvas deadlines, reminders, calendar export, key dates, GPA, final-grade and focus-timer tools
+- **Classes** — week view from an SIS PDF, screenshot or pasted text (read on the device), deadlines from the Canvas calendar file, reminders, calendar export, key dates, GPA, final-grade and focus-timer tools
 - **Shuttles** — live arrivals every 30 seconds, a live bus map, the stops nearest to you, night rides and city buses
 - **Food, Events & rec, Health, Services, Find a building, Safety, How-to guides** — official links and phone numbers, each with the month it was last checked
 - **Search** — one search across student services, guides, buildings, bins and green groups (press `/` on a computer)
@@ -61,13 +61,13 @@ Students stay anonymous: each device creates a random code. The database accepts
 | `campus/ui.js` → `TERMS` | First and last day of classes for each term |
 | `data/campus_events.json` | Hopkins Groups events, refreshed every 2 hours by `campus-events.yml` |
 
-`link-check.yml` checks every link on the 1st of each month and opens an issue if any fail. The Canvas helper and push reminders run as Netlify functions from the [blue-jay-buddy](https://github.com/sahiljangra12/blue-jay-buddy) repository (`blue-jay-buddy.netlify.app/api/*`), so keep that site running.
+`link-check.yml` checks every link on the 1st of each month and opens an issue if any fail. Push reminders run as Netlify functions from the [blue-jay-buddy](https://github.com/sahiljangra12/blue-jay-buddy) repository (`blue-jay-buddy.netlify.app/api/*`), so keep that site running.
 
 ## Code layout
 - `index.html` — page structure
 - `css/app.css` — main stylesheet · `css/campus.css` — student-life stylesheet, loaded inside shadow roots so the two never clash
 - `js/app.js` — interface, router and logic · `js/data.js` — storage and database sync · `js/config.js` — database keys
-- `campus/ui.js` — student-life screens and sheets · `campus/tools.js` — study tools, emergency card, map, backup, feedback · `campus/near.js` — nearest shuttle stops · `campus/live.js` — weather, shuttle and event feeds · `campus/canvas.js`, `campus/import.js` — Canvas feed and SIS schedule readers
+- `campus/ui.js` — student-life screens and sheets · `campus/tools.js` — study tools, emergency card, map, backup, feedback · `campus/near.js` — nearest shuttle stops · `campus/live.js` — weather, shuttle and event feeds · `campus/canvas.js`, `campus/import.js` — Canvas calendar file and SIS schedule readers
 - `widget.html`, `display.html` — embeddable widget and lobby screen (self-contained)
 
 When you change a file, bump the `?v=` numbers in `index.html` and `V` in `sw.js`.

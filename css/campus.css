@@ -29,8 +29,8 @@ svg{flex:none;width:20px;height:20px}
 .sec-head{display:grid;gap:12px}
 .sec-head h2{font-size:24px}
 .sec-head .intro{margin-top:5px;font-size:14.5px;line-height:1.45;color:var(--faint);max-width:62ch}
-.wide .sec-head{grid-template-columns:minmax(0,1fr) auto;align-items:end}
-.wide .sec-head>div:only-child{grid-column:1/-1}
+.wide .sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end}
+.wide .sec-head>div:first-child{flex:1 1 320px}
 section+section>.sec-head{margin-top:10px}
 
 /* buttons */

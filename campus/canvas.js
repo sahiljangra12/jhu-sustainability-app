@@ -1,6 +1,5 @@
-// Canvas deadlines from the student's private Canvas Calendar Feed (no password, no Canvas login here).
-// The feed is fetched through a small helper on Netlify, because browsers block reading Canvas directly.
-// If that helper can't be reached, students can upload the downloaded .ics file instead.
+// Canvas deadlines from the calendar (.ics) file a student downloads from Canvas. Read on the device only.
+// API is the small Netlify helper that sends deadline notifications.
 (() => {
 "use strict";
 const API = location.hostname.endsWith("netlify.app") || location.hostname === "localhost" && location.port === "8888"
@@ -18,7 +17,7 @@ function icsDate(v){
 const shortCourse = c => { const m = (c || "").match(/([A-Z]{2})\.?(\d{3})\.?(\d{3})/); return m ? `${m[1]}.${m[2]}.${m[3]}` : (c || "").split(/\s+/).slice(0, 3).join(" "); };
 
 function parseICS(ics){
-  if (!/BEGIN:VCALENDAR/.test(ics)) throw new Error("That isn't a calendar file. Copy the Calendar Feed link from Canvas again.");
+  if (!/BEGIN:VCALENDAR/.test(ics)) throw new Error("That isn't a calendar file. Open the Calendar Feed link in Canvas and choose the .ics file it downloads.");
   const out = [];
   unfold(ics).split("BEGIN:VEVENT").slice(1).forEach(block => {
     const get = k => { const m = block.match(new RegExp("^" + k + "(?:;[^:\\n]*)?:(.*)$", "m")); return m ? m[1].trim() : ""; };
@@ -32,27 +31,5 @@ function parseICS(ics){
   return out.sort((a, b) => new Date(a.due) - new Date(b.due));
 }
 
-function checkFeed(link){
-  let u;
-  try { u = new URL(link.trim()); } catch { throw new Error("Paste the whole link. It starts with https://canvas.jhu.edu/feeds/calendars/"); }
-  if (u.protocol !== "https:" || u.username || u.password || u.port || !/^(canvas\.jhu\.edu|[\w-]+\.instructure\.com)$/i.test(u.hostname) || !u.pathname.startsWith("/feeds/calendars/"))
-    throw new Error("That isn't a Canvas Calendar Feed link. It should start with https://canvas.jhu.edu/feeds/calendars/");
-  return u.href;
-}
-
-async function fetchFeed(link){
-  const feed = checkFeed(link);
-  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 15000);
-  try {
-    const r = await fetch(`${API}/api/ics`, { method:"POST", body:feed, credentials:"omit", referrerPolicy:"no-referrer", cache:"no-store", signal:ctl.signal });
-    const body = await r.text();
-    if (!r.ok) { let msg = ""; try { msg = JSON.parse(body).error; } catch {} throw new Error(msg || `Canvas couldn't be reached (${r.status}).`); }
-    return parseICS(body);
-  } catch (e) {
-    if (e.name === "AbortError" || e instanceof TypeError) { const err = new Error("Couldn't reach Canvas from here."); err.offline = true; throw err; }
-    throw e;
-  } finally { clearTimeout(t); }
-}
-
-window.BJB_CANVAS = { parseICS, fetchFeed, checkFeed, API };
+window.BJB_CANVAS = { parseICS, API };
 })();

@@ -144,8 +144,11 @@ const where = c => c.mode === "online" ? "Online" : `${c.bldg}${c.room ? ", room
 
 /* Deadlines: Canvas feed items + ones the student adds by hand. Stored only in this browser. */
 let due = Object.assign({ feed: "", items: [], manual: [], done: [], last: 0, error: "" }, store.get("bjb-due", {}));
+// Canvas at JHU doesn't let other servers read calendar links, so deadlines come from the calendar file instead.
+// Forget any link saved by an earlier version; the deadlines already loaded stay.
+if (due.feed || due.error){ due.feed = ""; due.error = ""; store.set("bjb-due", due); }
 const saveDue = () => { store.set("bjb-due", due); if (typeof syncPushSoon === "function") syncPushSoon(); };
-const hasDue = () => !!(due.feed || due.items.length || due.manual.length);
+const hasDue = () => !!(due.items.length || due.manual.length);
 function deadlines(){
   const done = new Set(due.done);
   return [...due.items.filter(i => i.assignment), ...due.manual]
@@ -165,18 +168,6 @@ function relDue(iso){
   if (d.toDateString() === tmr.toDateString()) return { text: `tomorrow ${time}`, soon: diff < 864e5 };
   return { text: `${d.toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" })} ${time}` };
 }
-async function syncCanvas(quiet = true){
-  if (!due.feed || !CANVAS) return;
-  try {
-    const source = due.feed, items = await CANVAS.fetchFeed(source); if (due.feed !== source) return; due.items = items; due.last = Date.now(); due.error = ""; saveDue();
-    if (!quiet) toast(`Canvas updated · ${upcoming(7).length} due this week`);
-  } catch (e) {
-    due.error = e.message; saveDue();
-    if (!quiet) toast(e.message);
-  }
-  if (tab === "home" || tab === "academics") render(true);
-}
-
 /* Page names in the address bar, and the section each one shows. */
 const HASH = { home:"home", campus:"campus", classes:"academics", shuttles:"move", food:"food", whatson:"fun", health:"health", services:"services", places:"map", safety:"safety", howto:"guides" };
 const TO_HASH = Object.fromEntries(Object.entries(HASH).map(([h, t]) => [t, h]));
@@ -345,12 +336,11 @@ function dueTileHTML(limit = 4){
   if (!hasDue()) return `<div class="tile due-tile">
       <span class="eyebrow">Due soon</span>
       <span class="big2">See every Canvas deadline here.</span>
-      <p class="note">Paste your private Canvas calendar link once. No password needed.</p>
-      <div class="row"><button class="pill primary" type="button" data-canvas>${svg("link")}Connect Canvas</button><button class="pill secondary" type="button" data-adddue>Add a deadline</button></div></div>`;
+      <p class="note">Add your Canvas calendar file. It is read on this device, with no password.</p>
+      <div class="row"><button class="pill primary" type="button" data-canvas>${svg("upload")}Add from Canvas</button><button class="pill secondary" type="button" data-adddue>Add a deadline</button></div></div>`;
   return `<div class="tile due-tile">
       <div class="cl-head"><div><span class="eyebrow">Due in the next 7 days</span><span class="cl-count">${list.length ? `${list.length} to do` : "All clear"}</span></div>
       <button class="mini" type="button" data-tab="academics">See all</button></div>
-      ${due.error ? `<p class="warn">${esc(due.error)} <button class="linkbtn" type="button" data-canvas>Fix</button></p>` : ""}
       ${list.length ? `<ul class="due-list">${list.slice(0, limit).map(dueItem).join("")}</ul>${list.length > limit ? `<button class="linkbtn" type="button" data-tab="academics">+ ${list.length - limit} more</button>` : ""}`
         : `<p class="note">Nothing due this week. Nice.</p>`}
     </div>`;
@@ -374,7 +364,7 @@ function contextCard(){
     const counts = [1,2,3,4,5].map(x => classes.filter(c => !c.ex && c.days.includes(x)).length);
     eyebrow = "Sunday evening"; title = "Your week ahead";
     rows = [ row("cal", "Classes this week", realClasses().length ? ["Mon","Tue","Wed","Thu","Fri"].map((n, i) => `${n} ${counts[i]}`).join(" · ") : "Add your schedule to plan the week.", `<button class="mini" type="button" data-tab="academics">Plan</button>`),
-             row("guide", "Due this week", hasDue() ? `${upcoming(7).length} things` : "Connect Canvas to see them here.", hasDue() ? `<button class="mini" type="button" data-tab="academics">See</button>` : `<button class="mini" type="button" data-canvas>Connect</button>`),
+             row("guide", "Due this week", hasDue() ? `${upcoming(7).length} things` : "Add your Canvas calendar to see them here.", hasDue() ? `<button class="mini" type="button" data-tab="academics">See</button>` : `<button class="mini" type="button" data-canvas>Connect</button>`),
              row("food", "Groceries and meals", "Plan cheap meals before the week gets busy.", link("https://studentaffairs.jhu.edu/dining/where-to-eat/")) ];
   } else if (d === 6 || d === 0 || (d === 5 && h >= 15)){
     eyebrow = "Weekend"; title = "Get off campus a little";
@@ -657,14 +647,14 @@ function viewGuides(){
 function viewDue(){
   const all = deadlines(), now = Date.now();
   const open = all.filter(d => !d.isDone && new Date(d.due) > now - 3 * 864e5), finished = all.filter(d => d.isDone).slice(-5);
-  const synced = due.last ? `Updated ${new Date(due.last).toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" })}` : "";
+  const synced = due.last ? `Updated ${new Date(due.last).toLocaleString([], { month: "short", day: "numeric" })}` : "";
   return `<section id="due" >
-    ${head("Deadlines", "Due", due.feed || due.items.length ? `From your Canvas calendar${synced ? " · " + synced : ""}. Tick things off as you finish them.` : "Connect Canvas once and every assignment shows up here. You can also add your own.",
-      `<div class="week-actions">${due.feed ? `<button class="pill secondary" type="button" data-sync>${svg("refresh")}Refresh</button>` : `<button class="pill primary" type="button" data-canvas>${svg("link")}Connect Canvas</button>`}<button class="pill secondary" type="button" data-adddue>${svg("plus")}Add a deadline</button><button class="pill secondary" type="button" data-reminders>${svg("bell")}Reminders</button></div>`)}
-    ${due.error ? `<p class="warn">${esc(due.error)} <button class="linkbtn" type="button" data-canvas>Fix the link</button></p>` : ""}
+    ${head("Deadlines", "Due", due.items.length ? `From your Canvas calendar${synced ? " · " + synced : ""}. Tick things off as you finish them.` : "Add your Canvas calendar file and every assignment shows up here. You can also add your own.",
+      `<div class="week-actions">${due.items.length ? `<button class="pill secondary" type="button" data-canvas>${svg("refresh")}Update from Canvas</button>` : `<button class="pill primary" type="button" data-canvas>${svg("upload")}Add from Canvas</button>`}<button class="pill secondary" type="button" data-adddue>${svg("plus")}Add a deadline</button><button class="pill secondary" type="button" data-reminders>${svg("bell")}Reminders</button></div>`)}
+    ${due.items.length && Date.now() - due.last > 7 * 864e5 ? `<p class="warn">Your Canvas file is more than a week old. New assignments may be missing. <button class="linkbtn" type="button" data-canvas>Update it</button></p>` : ""}
     ${open.length ? `<ul class="due-list big">${open.map(dueItem).join("")}</ul>` : `<div class="empty">${hasDue() ? "Nothing coming up. Enjoy it." : "No deadlines yet."}</div>`}
     ${finished.length ? `<details class="done-list"><summary>Recently done (${finished.length})</summary><ul class="due-list">${finished.map(dueItem).join("")}</ul></details>` : ""}
-    ${due.feed ? `<p class="note">Gradescope deadlines show here when your instructor syncs them to Canvas. <button class="linkbtn" type="button" data-canvas>Change Canvas link</button></p>` : ""}
+    ${due.items.length ? `<p class="note">Gradescope deadlines show here when your instructor syncs them to Canvas.</p>` : ""}
   </section>`;
 }
 function toolsTile(){
@@ -820,7 +810,7 @@ function settingsSheet(){
       <button type="button" data-wizard>${svg("edit")}<span>My plan</span><em>${profile ? "Edit" : "Set up"}</em></button>
       <button type="button" data-import>${svg("upload")}<span>Upload my SIS schedule</span></button>
       <button type="button" data-addclass>${svg("plus")}<span>Add a class</span></button>
-      <button type="button" data-canvas>${svg("link")}<span>Canvas deadlines</span><em>${due.feed ? "Connected" : "Off"}</em></button>
+      <button type="button" data-canvas>${svg("link")}<span>Canvas deadlines</span><em>${due.items.length ? "Added" : "Off"}</em></button>
       <button type="button" data-reminders>${svg("bell")}<span>Deadline reminders</span></button>
       <button type="button" data-tools="gpa">${svg("calc")}<span>Study tools</span></button>
       <button type="button" data-sos>${svg("alert")}<span>Emergency card</span></button>
@@ -963,23 +953,16 @@ function saveImport(){
 /* ================= Canvas + deadlines ================= */
 function canvasSheet(){
   openSheet(`<div class="wiz-top"><span class="eyebrow">Canvas deadlines</span><button class="iconx" type="button" data-close aria-label="Close">${svg("close")}</button></div>
-    <h2 id="sheetTitle">Connect Canvas</h2>
-    <p class="note">Your private calendar link lists your assignments. It is not your password and can't change anything in Canvas.</p>
+    <h2 id="sheetTitle">${due.items.length ? "Update from Canvas" : "Add from Canvas"}</h2>
     <ol class="steps">
-      <li>Open <a href="https://canvas.jhu.edu/calendar" target="_blank" rel="noopener">Canvas → Calendar</a> on a computer.</li>
-      <li>At the bottom right, click <b>Calendar Feed</b>.</li>
-      <li>Copy the link and paste it here.</li>
+      <li>Open <a href="https://canvas.jhu.edu/calendar" target="_blank" rel="noopener">your Canvas calendar</a> in a browser and sign in. A computer is easiest.</li>
+      <li>At the bottom right, click <b>Calendar Feed</b>, then open the link it shows. Your browser downloads a file ending in <b>.ics</b>.</li>
+      <li>Choose that file here.</li>
     </ol>
-    <form id="canvasForm" class="addc">
-      <label for="cvFeed">Calendar Feed link<input id="cvFeed" type="url" inputmode="url" required placeholder="https://canvas.jhu.edu/feeds/calendars/user_…" value="${esc(due.feed)}"></label>
-      <div class="sheet-actions"><button class="pill primary" type="submit">${svg("link")}Connect</button>${due.feed ? `<button class="pill ghost" type="button" data-disconnect>Disconnect</button>` : ""}</div>
-      <p class="status" id="cvStatus" role="status" aria-live="polite"></p>
-    </form>
-    <details class="paste" open><summary>Import a calendar file on this device</summary>
-      <p class="note">Open the Calendar Feed link in your browser. It downloads a file ending in <b>.ics</b>. Choose that file here. Re-upload it whenever you want fresh deadlines.</p>
-      <label class="drop alt" for="cvFile">${svg("upload",'width="22" height="22"')}<b>Choose the .ics file</b><input id="cvFile" type="file" accept=".ics,text/calendar" class="vh"></label>
-    </details>
-    <p class="note">Link sync sends the private link to the Green Jays helper on each refresh. File import stays in this browser and replaces link sync. <a href="privacy.html">Privacy</a></p>`);
+    <label class="drop" for="cvFile">${svg("upload",'width="26" height="26"')}<b>Choose the .ics file</b><span class="note">Only read on this device</span><input id="cvFile" type="file" accept=".ics,text/calendar" class="vh"></label>
+    <p class="status" id="cvStatus" role="status" aria-live="polite"></p>
+    ${due.items.length ? `<div class="sheet-actions"><button class="pill ghost" type="button" data-disconnect>${svg("trash")}Remove Canvas deadlines</button></div>` : ""}
+    <p class="note">New assignments don't appear by themselves. Repeat this every week or two; what you ticked off stays ticked. Don't share the Calendar Feed link with anyone. <a href="privacy.html">Privacy</a></p>`);
 }
 function dueSheet(){
   const d = new Date(Date.now() + 864e5); d.setHours(23, 59, 0, 0);
@@ -996,20 +979,6 @@ function dueSheet(){
 }
 doc.addEventListener("submit", async e => {
   const id = e.target.id; // read now: a shadow root clears e.target once we await
-  if (id === "canvasForm"){
-    e.preventDefault();
-    const st = $("#cvStatus"), link = $("#cvFeed").value.trim();
-    try { CANVAS.checkFeed(link); } catch (err) { st.textContent = err.message; return; }
-    st.textContent = "Connecting to Canvas…";
-    try {
-      const items = await CANVAS.fetchFeed(link);
-      Object.assign(due, { feed: link, items, last: Date.now(), error: "" }); saveDue();
-      closeSheet(); toast(`Connected · ${items.filter(i => i.assignment).length} assignments found`); go(tab === "home" ? "home" : "academics"); render(true);
-    } catch (err) {
-      st.innerHTML = err.offline ? `Couldn't reach Canvas from here right now. Use <b>Upload the calendar file</b> below instead.` : esc(err.message);
-      $("#sheetBody details.paste")?.setAttribute("open", "");
-    }
-  }
   if (id === "dueForm"){
     e.preventDefault();
     const when = new Date($("#dWhen").value);
@@ -1028,7 +997,7 @@ doc.addEventListener("change", async e => {
 });
 doc.addEventListener("click", e => {
   if (e.target.id === "impParse"){ const t = $("#impText").value; importPreview(IMPORT.parseSchedule(t, D.buildings.map(([b]) => b)), t); }
-  if (e.target.closest("[data-disconnect]")){ Object.assign(due, { feed: "", items: [], last: 0, error: "" }); saveDue(); closeSheet(); toast("Canvas disconnected"); render(true); }
+  if (e.target.closest("[data-disconnect]")){ Object.assign(due, { feed: "", items: [], last: 0, error: "" }); saveDue(); closeSheet(); toast("Canvas deadlines removed"); render(true); }
 });
 
 /* ================= reminders ================= */
@@ -1201,7 +1170,6 @@ doc.addEventListener("click", e => {
   if ((el = T("[data-import]"))){ e.preventDefault(); if (sheet.open && sheet.classList.contains("wizard")) { importFromWizard = true; readWizStep(); } else if (!sheet.open) importFromWizard = false; importSheet(); return; }
   if ((el = T("[data-canvas]"))){ canvasSheet(); return; }
   if ((el = T("[data-adddue]"))){ dueSheet(); return; }
-  if ((el = T("[data-sync]"))){ syncCanvas(false); return; }
   if ((el = T("[data-checklist]"))){ checklistSheet(); return; }
   if ((el = T("[data-done]"))){
     const id = el.dataset.done, on = !due.done.includes(id);
@@ -1254,8 +1222,6 @@ document.addEventListener("keydown", e => {
 setInterval(() => { if (!document.hidden && tab === "home") refreshLive(["jhmi"]); }, 30000);
 setInterval(() => { if (!document.hidden && tab !== "none") refreshLive(["wx", "events"]); }, 20 * 6e4);
 document.addEventListener("visibilitychange", () => { if (!document.hidden && tab === "home") refreshLive(["jhmi", "wx"]); });
-// Refresh Canvas deadlines when the app opens (at most every 30 minutes).
-if (due.feed && Date.now() - due.last > 30 * 6e4) syncCanvas(true);
 setInterval(() => { if ((tab === "home" || tab === "academics") && !sheet.open && !document.hidden && !doc.active()?.closest?.("form,details")) render(true); }, 60000);
 // Reminders turned on in Blue Jay Buddy: move them to this app once, so they keep arriving (and only once).
 if (push.on && !push.gj && "serviceWorker" in navigator) navigator.serviceWorker.ready.then(async reg => {
