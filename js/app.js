@@ -695,7 +695,7 @@ function greet(){const h=new Date().getHours();return h<5?'Good night':h<12?'Goo
 function appHead(h){const pg=PAGES[h]||['',''];const home=h==='home';
  $('#ahKick').textContent=home?greet()+(S.building?' · '+S.building:''):(KICK[h]||pg[0]);
  $('#ahTitle').textContent=home?'Today':({places:'Directions',howto:'Guides',live:'Map',involved:'Community',tracker:'My impact',living:'Living Lab',ask:'Ask',insights:'Performance',data:'Data',waste:'Waste & food',footprint:'Emissions',reports:'Reports',office:'For the Office'})[h]||pg[1];
- {const v=$('#v-'+h),t=v&&v.querySelector('h2,h3,h4');if(v&&!v.querySelector(':scope>h2.vh')&&!(t&&t.tagName==='H2')){const e=document.createElement('h2');e.className='vh';e.textContent=$('#ahTitle').textContent+': details';v.prepend(e)}}
+ {const v=$('#v-'+h);if(v&&!v.querySelector(':scope>h2.vh')){const e=document.createElement('h2');e.className='vh';e.textContent=$('#ahTitle').textContent+': details';v.prepend(e)}}
  $('#ahBack').hidden=TABS.includes(h);$('#ahNow').hidden=!home;nowTick()}
 let hops=0;addEventListener('hashchange',()=>hops++);
 $('#ahBack').addEventListener('click',()=>{if(hops>0){hops-=2;history.back()}else location.hash=LIFE.includes(current)?'#campus':'#home'});
