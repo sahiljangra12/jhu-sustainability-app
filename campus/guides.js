@@ -12,7 +12,7 @@ window.BJB_GUIDES = {
       "Use <b>Search</b> on Today for anything. Plain words work: \"lost ID\", \"printing\", \"pizza box\", \"bus to Penn Station\".",
       "Cards have two buttons: <b>Open</b> takes you to the official site, <b>How to</b> shows steps like these.",
       "Tap the star on a card to pin it to Campus.",
-      "Tap the green <b>+</b> to log a walk, a shuttle ride or a reusable cup. It counts for your building.",
+      "Tap the green <b>+</b> to log a walk, a shuttle ride or a reusable cup. A saving shows only once you say what you would have done otherwise.",
       "Add it to your home screen. iPhone: Share → Add to Home Screen. Android: menu ⋮ → Add to Home screen. It then opens like an app, even offline.",
     ],
     tips: ["Your answers and classes stay on your device only. Clearing your browser data removes them."],

@@ -10,7 +10,7 @@
 
 Each step is independent: if one source is down, the previous file is kept.
 """
-import json, re, sys, time, datetime as dt, urllib.request, urllib.parse
+import json, os, re, sys, time, datetime as dt, urllib.error, urllib.request, urllib.parse
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -38,8 +38,24 @@ def http(url, data=None, timeout=90):
         if "jhu.edu" in url:
             raise OSError("not in browser cache: " + url)
     req = urllib.request.Request(url, data=data, headers=UA)
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+    for go in range(3):  # two retries, 5 then 20 seconds apart; a 4xx answer is final
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code < 500 and e.code != 429 or go == 2:
+                raise
+        except OSError:
+            if go == 2:
+                raise
+        time.sleep((5, 20)[go])
+
+
+def write(path, text):
+    """Write to a temporary file, then swap, so a crash never leaves half a file."""
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    os.replace(tmp, path)
 
 
 def norm(s):
@@ -145,7 +161,7 @@ def fetch_buildings():
                     "lat": o["lat"], "lon": o["lon"], "poly": o["poly"], "osm": o["osm"],
                     "levels": o["tags"].get("building:levels"), "start": o["tags"].get("start_date"),
                     "address": " ".join(x for x in (o["tags"].get("addr:housenumber"), o["tags"].get("addr:street")) if x) or None})
-    path.write_text(json.dumps({"updated": NOW,
+    write(path, json.dumps({"updated": NOW,
         "source": "Building names from the Green Jays seed list; outlines, centers and extra JHU buildings from OpenStreetMap contributors (ODbL)",
         "buildings": out}, indent=1))
     print("buildings:", len(out), "with coordinates:", sum(1 for b in out if b.get("lat")))
@@ -194,7 +210,7 @@ def fetch_covered():
             continue
         props = {k: v for k, v in (f.get("properties") or {}).items() if v not in (None, "") and not k.startswith(":")}
         keep.append({"campus": camp, "lat": round(cen[0], 6), "lon": round(cen[1], 6), "properties": props})
-    path.write_text(json.dumps({"updated": NOW, "total_in_maryland": len(gj["features"]),
+    write(path, json.dumps({"updated": NOW, "total_in_maryland": len(gj["features"]),
         "source": "Maryland Department of the Environment, Building Energy Performance Standards covered buildings (opendata.maryland.gov, b6vg-xryq). Buildings near JHU campuses only; ownership is not stated in the data.",
         "buildings": keep}, indent=1))
     print("covered buildings near campuses:", len(keep))
@@ -266,7 +282,7 @@ def fetch_news():
             continue
         seen.add(k)
         merged.append(i)
-    path.write_text(json.dumps({"updated": NOW, "items": merged[:14]}, indent=1, ensure_ascii=False))
+    write(path, json.dumps({"updated": NOW, "items": merged[:14]}, indent=1, ensure_ascii=False))
     return True
 
 
@@ -315,7 +331,7 @@ def fetch_events():
     if not events:
         return False
     events.sort(key=lambda e: e["start"])
-    path.write_text(json.dumps({"source": "JHU Office of Climate & Sustainability calendar", "source_url": "https://sustainability.jhu.edu/events/",
+    write(path, json.dumps({"source": "JHU Office of Climate & Sustainability calendar", "source_url": "https://sustainability.jhu.edu/events/",
                                 "updated": NOW, "events": events}, indent=1, ensure_ascii=False))
     print("events:", len(events))
     return True
@@ -450,7 +466,7 @@ def fetch_places():
     counts = {}
     for r in uniq:
         counts[r["cat"]] = counts.get(r["cat"], 0) + 1
-    (DATA / "places.json").write_text(json.dumps({"updated": NOW, "source": "OpenStreetMap contributors (ODbL) and JHU Office of Climate & Sustainability",
+    write((DATA / "places.json"), json.dumps({"updated": NOW, "source": "OpenStreetMap contributors (ODbL) and JHU Office of Climate & Sustainability",
                                                   "counts": counts, "places": uniq}, separators=(",", ":"), ensure_ascii=False))
     print("places total", len(uniq), counts)
     return True

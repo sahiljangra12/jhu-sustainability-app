@@ -18,12 +18,12 @@ function surface(id, name, extra = ""){
   link.addEventListener("load", ok); link.addEventListener("error", ok);
   ROOTS[name] = r; return box;
 }
-const LEAF = '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">';
+const LEAF = '<link rel="stylesheet" href="vendor/leaflet/leaflet.css">';
 const todayBox = surface("cxToday", "today"), planBox = surface("cxPlan", "plan"), pageBox = surface("cxPage", "page", LEAF), popBox = surface("cxPop", "pop");
 popBox.innerHTML = `<dialog id="sheet" class="sheet" aria-labelledby="sheetTitle"><div class="sheet-grab" aria-hidden="true"></div><div id="sheetBody" class="sheet-body"></div></dialog><div class="toast" id="toast" popover="manual" role="status" aria-live="polite"></div>`;
 const roots = Object.values(ROOTS);
 // Mirror the app's display settings (set on <html>) onto every surface.
-const mirror = () => roots.forEach(r => { const c = document.documentElement.classList; r.querySelector(".cx").className = `cx ${Object.keys(ROOTS).find(k => ROOTS[k] === r)} ${["solid","calm","hc","wide","big"].filter(x => c.contains(x)).join(" ")}`; });
+const mirror = () => roots.forEach(r => { const c = document.documentElement.classList; r.querySelector(".cx").className = `cx ${Object.keys(ROOTS).find(k => ROOTS[k] === r)} ${["light","solid","calm","hc","wide","big"].filter(x => c.contains(x)).join(" ")}`; });
 new MutationObserver(mirror).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] }); mirror();
 // Works like document, but looks inside the surfaces.
 const doc = {
@@ -140,7 +140,7 @@ if (!Array.isArray(classes)) classes = [];
 classes.forEach(c => { if (!c.mode) c.mode = "inperson"; });
 const realClasses = () => classes.filter(c => !c.ex);
 const saveClasses = () => store.set("bjb-classes", classes);
-const where = c => c.mode === "online" ? "Online" : `${c.bldg}${c.room ? ", room " + c.room : ""}${c.mode === "hybrid" ? " · hybrid" : ""}`;
+const where = c => c.mode === "online" ? "Online" : `${c.bldg || "Place not set"}${c.room ? ", room " + c.room : ""}${c.mode === "hybrid" ? " · hybrid" : ""}`;
 
 /* Deadlines: Canvas feed items + ones the student adds by hand. Stored only in this browser. */
 let due = Object.assign({ feed: "", items: [], manual: [], done: [], last: 0, error: "" }, store.get("bjb-due", {}));
@@ -200,9 +200,9 @@ function card(it, i = 0, words = []){
   </article>`;
 }
 function bCard([n, type], i = 0, words = []){
-  return `<a class="card bcard reveal" style="--i:${i}" href="${MAPS(n)}" target="_blank" rel="noopener" aria-label="${esc(n)}, ${esc(type)}. Walking directions">
+  return `<a class="card bcard reveal" style="--i:${i}" href="${MAPS(n)}" target="_blank" rel="noopener">
     <div class="bimg">${BLD_PIC[n] ? photo(BLD_PIC[n], n) : `<span class="bimg-ic">${svg("building")}</span>`}</div>
-    <div class="card-body"><h3 class="t">${highlight(n, words)}</h3><div class="meta"><span class="chip">${esc(type)}</span><span class="note">Directions ›</span></div></div>
+    <div class="card-body"><h3 class="t">${highlight(n, words)}</h3><div class="meta"><span class="chip">${esc(type)}</span><span class="note"><span class="vh">Walking </span>Directions ›</span></div></div>
   </a>`;
 }
 function guideCard(id, i = 0, words = []){

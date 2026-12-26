@@ -18,7 +18,7 @@ REPORTS = ROOT / "reports"
 cfg = (ROOT / "js" / "config.js").read_text()
 URL = (re.search(r'SUPABASE_URL:\s*"([^"]*)"', cfg) or [None, ""])[1].rstrip("/")
 KEY = (re.search(r'SUPABASE_ANON_KEY:\s*"([^"]*)"', cfg) or [None, ""])[1]
-MIN = int((re.search(r"MIN_PARTICIPANTS:\s*(\d+)", cfg) or [None, "3"])[1])
+MIN = int((re.search(r"MIN_PARTICIPANTS:\s*(\d+)", cfg) or [None, "10"])[1])
 
 
 def out(key, val):
@@ -43,7 +43,8 @@ def tex(s):
     return re.sub(r"([&%$#_{}])", r"\\\1", str(s)).replace("~", r"\textasciitilde{}").replace("^", r"\^{}")
 
 
-LABELS = {"walk": "Walked", "bike": "Biked", "shuttle": "JHU shuttle", "transit": "MTA transit", "circ": "Circulator / Collegetown",
+CAR_KG = 0.297 + 0.0059 * 28 / 1000 + 0.0053 * 265 / 1000  # US EPA 2025, passenger car, kg CO2e per mile
+LABELS = {"rail": "Light Rail or Metro", "suv": "Drove alone (SUV or truck)", "walk": "Walked", "bike": "Biked", "shuttle": "JHU shuttle", "transit": "MTA bus", "circ": "Circulator / Collegetown",
           "carpool": "Carpool", "car": "Drove alone", "beef": "Beef", "lamb": "Lamb", "cheese": "Cheese", "pork": "Pork",
           "chicken": "Chicken", "eggs": "Eggs", "fish": "Farmed fish", "tofu": "Tofu", "nuts": "Nuts", "beans": "Beans",
           "peas": "Peas or lentils", "cup": "Reusable cup or bottle", "compost": "Composted scraps", "sort": "Sorted waste right",
@@ -63,45 +64,29 @@ def main():
         print(quarter, "already published")
         return
 
-    campus = get(f"quarterly_campus?select=*&quarter=eq.{quarter}")
-    if not campus or not campus[0]["actions"]:
-        print("No entries for", quarter)
+    # The database applies the privacy threshold before anything leaves it (supabase/migrations/002).
+    def fix(r):
+        return {**r, "kg_avoided": float(r["saved_kg"]), "miles": float(r.get("miles") or 0)}
+
+    campus = [fix(r) for r in get(f"safe_quarterly_campus?select=*&quarter=eq.{quarter}")]
+    if not campus:
+        print("Too few people shared entries in", quarter, "to publish safely")
         return
     c = campus[0]
-    bl = get(f"quarterly_buildings?select=*&quarter=eq.{quarter}")
-    bd = get(f"quarterly_breakdown?select=*&quarter=eq.{quarter}")
-    try:
-        dl = get(f"quarterly_depts?select=*&quarter=eq.{quarter}")
-    except Exception:
-        dl = []  # older database without the dept columns
-    dshown = sorted([d for d in dl if d["participants"] >= MIN], key=lambda d: float(d["kg_avoided"]), reverse=True)
-    dother = [d for d in dl if d["participants"] < MIN]
+    groups = [fix(r) for r in get(f"safe_quarterly_groups?select=*&quarter=eq.{quarter}")]
+    by_kg = lambda r: -r["kg_avoided"]
+    shown = sorted(({**g, "building": g["name"]} for g in groups if g["by"] == "building" and g["participants"] >= MIN), key=by_kg)
+    dshown = sorted(({**g, "dept": g["name"]} for g in groups if g["by"] == "dept" and g["participants"] >= MIN), key=by_kg)
+    dother, other = [], {"count": 0, "actions": 0, "kg_avoided": 0.0, "miles": 0.0}
     prev_q = prev_quarter(dt.date(int(quarter[:4]), (int(quarter[-1]) - 1) * 3 + 1, 15))
-    pc = get(f"quarterly_campus?select=*&quarter=eq.{prev_q}")
+    pc = [fix(r) for r in get(f"safe_quarterly_campus?select=*&quarter=eq.{prev_q}")]
     pc = pc[0] if pc else None
-
-    # privacy: merge buildings with fewer than MIN participants
-    shown, other = [], {"actions": 0, "kg_avoided": 0.0, "miles": 0.0, "participants": 0, "count": 0}
-    for b in bl:
-        if b["participants"] >= MIN:
-            shown.append(b)
-        else:
-            other["actions"] += b["actions"]; other["kg_avoided"] += float(b["kg_avoided"]); other["miles"] += float(b["miles"])
-            other["participants"] += b["participants"]; other["count"] += 1
-    shown.sort(key=lambda b: float(b["kg_avoided"]), reverse=True)
-
-    # campus-wide action breakdown (no building split, so no small cells)
-    acts = {}
-    for r in bd:
-        k = (r["kind"], r["detail"])
-        a = acts.setdefault(k, {"kind": r["kind"], "detail": r["detail"], "actions": 0, "miles": 0.0, "kg_avoided": 0.0})
-        a["actions"] += r["actions"]; a["miles"] += float(r["miles"]); a["kg_avoided"] += float(r["kg_avoided"])
-    acts = sorted(acts.values(), key=lambda a: (-a["actions"]))
+    acts = sorted((fix(r) for r in get(f"safe_quarterly_actions?select=*&quarter=eq.{quarter}")), key=lambda a: -a["actions"])
 
     folder.mkdir(parents=True, exist_ok=True)
     with open(folder / f"greenjay-{quarter}-buildings.csv", "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["quarter", "building", "actions", "kg_co2e_avoided", "miles_logged", "participants"])
+        w.writerow(["quarter", "building", "actions", "estimated_saving_kg_co2e", "miles_logged", "participants"])
         for b in shown:
             w.writerow([quarter, b["building"], b["actions"], b["kg_avoided"], b["miles"], b["participants"]])
         if other["count"]:
@@ -109,7 +94,7 @@ def main():
                         round(other["kg_avoided"], 2), round(other["miles"], 2), "suppressed"])
     with open(folder / f"greenjay-{quarter}-schools.csv", "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["quarter", "school_or_division", "actions", "kg_co2e_avoided", "miles_logged", "participants"])
+        w.writerow(["quarter", "school_or_division", "actions", "estimated_saving_kg_co2e", "miles_logged", "participants"])
         for d in dshown:
             w.writerow([quarter, d["dept"], d["actions"], d["kg_avoided"], d["miles"], d["participants"]])
         if dother:
@@ -117,7 +102,7 @@ def main():
                         round(sum(float(d["kg_avoided"]) for d in dother), 2), round(sum(float(d["miles"]) for d in dother), 2), "suppressed"])
     with open(folder / f"greenjay-{quarter}-actions.csv", "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["quarter", "kind", "detail", "label", "actions", "miles_logged", "kg_co2e_avoided"])
+        w.writerow(["quarter", "kind", "detail", "label", "actions", "miles_logged", "estimated_saving_kg_co2e"])
         for a in acts:
             w.writerow([quarter, a["kind"], a["detail"], LABELS.get(a["detail"], a["detail"]), a["actions"], round(a["miles"], 2), round(a["kg_avoided"], 2)])
 
@@ -156,7 +141,7 @@ def main():
     tpl = (ROOT / "scripts" / "report_template.tex").read_text()
     for k, v in {
         "QUARTER": tex(quarter), "PUBLISHED": dt.date.today().strftime("%B %-d, %Y"),
-        "KG": f"{kg:,.0f}", "MILES": f"{float(c['miles']):,.0f}", "CARMI": f"{kg/0.4:,.0f}",
+        "KG": f"{kg:,.0f}", "MILES": f"{float(c['miles']):,.0f}", "CARMI": f"{kg/CAR_KG:,.0f}",
         "ACTIONS": f"{c['actions']:,}", "PEOPLE": f"{c['participants']:,}", "BUILDINGS": f"{c['buildings']:,}",
         "TRIPS": f"{c['trips']:,}", "MEALS": f"{c['meals']:,}", "HABITS": f"{c['habits']:,}", "DELTA": delta or "first quarter on record",
         "BROWS": rows, "DROWS": drows, "AROWS": arows, "MIN": str(MIN),

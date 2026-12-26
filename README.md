@@ -17,12 +17,16 @@ Blue Jay Buddy, the earlier student hub, is now part of Green Jays. Classes, dea
 ## Sustainability
 - **Campus data** — goal rings (clean power, waste, emissions), 2025 emissions breakdown with market/location-based toggle, transport, dining, labs
 - **Green guide** — campus-aware "which bin?" search, special items, car-free transport, low-waste food and moving tips
-- **My impact** — trip/meal/habit tracker with weekly chart, streak and challenges (stored in the browser)
+- **My impact** — trip, meal and habit tracker. Savings are shown only against your own comparison ([method](docs/METHODOLOGY.md))
+- **Research Lab** — projects, dataset checks, tested statistics, reports and Python notebooks
+- **Campus performance** — published JHU figures with sources, and gaps marked as gaps
+- **Ask Green Jays** — rule-based answers with sources, made on your device
+- **Living Lab** — a proposed waste-sorting pilot and a [reviewer demonstration](https://sahiljangra12.github.io/jhu-sustainability-app/?demo=1). Not funded, approved or started
 - **Get involved** — green student groups filterable by campus, events, internships, grants (including Campus as a Living Lab), Green Labs, newsletter
 
 ## Phone app, automation and widgets
 - **Install**: open the site on a phone → *Add to Home Screen* (iPhone: Share menu; Android/Chrome: Install). It opens full-screen with an app bar, works offline (`sw.js`) and has shortcuts to Log, Buildings and Live.
-- **Set up once**: building, school or division, usual commute and everyday habits. These become *routines* that log themselves each day they apply (missed days are filled in up to 7 days back). Routines can be paused from the tracker.
+- **Set up once**: building, school or division, usual commute and everyday habits. These become *routines*: the app asks about them each day they apply, up to 7 days back, and counts only what you confirm.
 - **One-tap log**: the round + button opens a sheet with 12 common actions.
 - **Departments**: leaderboards and quarterly tables for schools and divisions as well as buildings.
 - **Widgets**: `widget.html?scope=campus|building|dept&name=…&size=s|m|l&theme=dark|light` — embed with an iframe; refreshes every 10 minutes. Build one on the *For the Office* page.
@@ -31,7 +35,7 @@ Blue Jay Buddy, the earlier student hub, is now part of Green Jays. Classes, dea
 Note: real iOS/Android home-screen widgets need a native app; the installable web app plus these web widgets cover the same need without app-store review.
 
 ## Data sources
-JHU 2026 Progress Report (calendar-2025 data) and earlier annual reports, The Climate Registry JHU 2025 Emissions Report, JHU recycling and student-org pages, JHU Transportation Services, EPA (400 g CO2/mile), Our World in Data / Poore & Nemecek 2018 (median kg CO2e per 100 g protein). Full links are in the site footer.
+JHU 2026 Progress Report (calendar-2025 data) and earlier annual reports, The Climate Registry JHU 2025 Emissions Report, JHU recycling and student-org pages, JHU Transportation Services, EPA Emission Factors Hub 2025, Our World in Data / Poore & Nemecek 2018 (median kg CO2e per 100 g protein). Full links are in the site footer.
 
 Not an official Johns Hopkins University product.
 
@@ -46,7 +50,7 @@ Not an official Johns Hopkins University product.
 2. SQL Editor → paste `supabase/schema.sql` → Run.
 3. Project Settings → API → copy the Project URL and the anon public key into `js/config.js`.
 
-Students stay anonymous: each device creates a random code. The database accepts writes only through `log_entry()`, recalculates every number on the server, limits each device to 40 entries a day, and exposes only aggregate views.
+Then run `supabase/migrations/002_green_jays_2.sql`. Entries carry a random device code and no name. Sharing is off until a person turns it on. The database recalculates every number, limits each device to 40 entries a day, and shows a group only when 10 or more people are in it. See [docs/DATABASE.md](docs/DATABASE.md) and [docs/PRIVACY.md](docs/PRIVACY.md).
 
 ### Automation
 `.github/workflows/open-data.yml` runs daily: it refreshes `data/buildings.json`, `data/covered_buildings.json` and `data/news.json`, and on the first run after a quarter ends it publishes that quarter's report. Run it by hand from the Actions tab; enter a quarter such as `2026-Q4` to force a report.
@@ -70,4 +74,15 @@ Students stay anonymous: each device creates a random code. The database accepts
 - `campus/ui.js` — student-life screens and sheets · `campus/tools.js` — study tools, emergency card, map, backup, feedback · `campus/near.js` — nearest shuttle stops · `campus/live.js` — weather, shuttle and event feeds · `campus/canvas.js`, `campus/import.js` — Canvas calendar file and SIS schedule readers
 - `widget.html`, `display.html` — embeddable widget and lobby screen (self-contained)
 
-When you change a file, bump the `?v=` numbers in `index.html` and `V` in `sw.js`.
+- `js/boot.js` — theme, demonstration mode · `js/shell.js` — sidebar and Today · `lab/` — impact engine, statistics, Research Lab
+
+## Run and test
+```
+python3 -m http.server 8101     # open http://localhost:8101
+python3 tests/verify.py         # every check, one command
+```
+Details: [setup](docs/SETUP.md) · [deployment](docs/DEPLOYMENT.md) · [rollback](docs/ROLLBACK.md) · [maintenance](docs/MAINTENANCE.md)
+
+More: [architecture](docs/ARCHITECTURE.md) · [features](docs/FEATURES.md) · [design](docs/DESIGN.md) · [data sources](docs/DATA_SOURCES.md) · [research methods](docs/RESEARCH.md) · [test report](docs/TESTING.md) · [accessibility](docs/ACCESSIBILITY.md) · [performance](docs/PERFORMANCE.md) · [limits](docs/LIMITATIONS.md) · [changes](docs/CHANGELOG.md)
+
+When you change a file, raise the version in `index.html` (`?v=`), `js/shell.js` and `sw.js`.

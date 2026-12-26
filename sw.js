@@ -2,8 +2,9 @@
    Pages, scripts and data: network first, cache as fallback (so updates arrive at once).
    Icons and other static files: cache first, refreshed in the background.
    Live APIs (weather, database) are never cached. */
-const V = "greenjays-v47";
-const SHELL = ["./", "index.html", "css/app.css", "js/config.js", "js/data.js", "js/app.js", "manifest.webmanifest", "fonts/inter.woff2",
+const V = "greenjays-v48";
+const SHELL = ["./", "index.html", "css/app.css", "css/theme.css", "css/lab.css", "js/boot.js", "js/config.js", "js/data.js", "js/app.js", "js/shell.js", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css",
+  ...["factors", "impact", "stats", "data", "store", "kit", "research", "pilot", "insights", "ask", "pages"].map(f => `lab/${f}.js`), "data/registry.json", "data/institutional.json", "data/places.json", "manifest.webmanifest", "fonts/inter.woff2",
   "icons/icon-192.png", "icons/icon-512.png", "icons/mark.svg", "data/events.json", "data/buildings.json", "data/news.json", "data/covered_buildings.json", "reports/index.json",
   "css/campus.css", "privacy.html", "data/campus_events.json", ...["data", "guides", "photos", "hours", "canvas", "import", "live", "ui", "tools", "near"].map(f => `campus/${f}.js`)];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
@@ -13,8 +14,10 @@ self.addEventListener("fetch", e => {
   if (e.request.method !== "GET" || u.origin !== location.origin) return;
   const fresh = e.request.mode === "navigate" || /\.(html|js|css|json|webmanifest)$/.test(u.pathname) || u.pathname.endsWith("/");
   if (fresh) {
-    e.respondWith(fetch(e.request).then(r => { if (r.ok) { const cp = r.clone(); caches.open(V).then(c => c.put(e.request, cp)); } return r; })
-      .catch(() => caches.match(e.request, { ignoreSearch: true }).then(h => h || caches.match("index.html"))));
+    const slow = new Promise((_, no) => setTimeout(no, 5000));   /* weak Wi-Fi: use the saved copy after 5 seconds */
+    const net = fetch(e.request).then(r => { if (r.ok) { const cp = r.clone(); caches.open(V).then(c => c.put(e.request, cp)); } return r; });
+    net.catch(() => {});
+    e.respondWith(Promise.race([net, slow]).catch(() => caches.match(e.request, { ignoreSearch: true }).then(h => h || net).catch(() => e.request.mode === "navigate" ? caches.match("index.html") : Response.error())));
     return;
   }
   e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(hit => {

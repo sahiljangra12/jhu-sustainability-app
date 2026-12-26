@@ -19,11 +19,13 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/build_campus_events.mjs
+      - name: Check the file; keep the last good copy if it fails
+        run: python3 scripts/validate_data.py --restore
       - name: Commit if changed
         run: |
           if git diff --quiet -- data/campus_events.json; then echo "No change"; exit 0; fi
           git config user.name "sahiljangra12"
           git config user.email "sfnu1@jh.edu"
-          git add data/campus_events.json
+          git add data/campus_events.json data/status.json
           git commit -m "Refresh campus events"
           git pull --rebase -q && git push

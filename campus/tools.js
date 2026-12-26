@@ -106,13 +106,8 @@ function sosVCF(){
 }
 
 /* ================= Live shuttle map ================= */
-const LEAFLET_JS = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";
-const LEAFLET_CSS = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";
 let map = null, layer = null, mapTimer = null, routesCache = null;
-const loadLeaflet = () => window.L ? Promise.resolve() : new Promise((ok, bad) => {
-  const c = document.createElement("link"); c.rel = "stylesheet"; c.href = LEAFLET_CSS; document.head.appendChild(c);
-  const s = document.createElement("script"); s.src = LEAFLET_JS; s.onload = ok; s.onerror = () => bad(new Error("map")); document.head.appendChild(s);
-});
+const loadLeaflet = () => window.GJLeaflet();
 function decode(str){ // Google encoded polyline
   let i = 0, lat = 0, lng = 0; const out = [];
   while (i < str.length){

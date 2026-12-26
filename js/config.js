@@ -7,8 +7,9 @@
 window.GREENJAY_CONFIG = {
   SUPABASE_URL: "",
   SUPABASE_ANON_KEY: "",
-  // Hide a building's numbers until at least this many people have logged there (privacy).
-  MIN_PARTICIPANTS: 3,
+  // Hide a building's numbers until at least this many people have logged there. A threshold lowers the risk of
+  // singling someone out; it does not remove it. See docs/PRIVACY.md.
+  MIN_PARTICIPANTS: 10,
   // Live conditions points
   PLACES: [
     { id: "hw",  name: "Homewood",       lat: 39.3299, lon: -76.6205 },
