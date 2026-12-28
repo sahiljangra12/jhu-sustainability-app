@@ -83,6 +83,32 @@
     const N = U.length, m = A.length; if (N <= 20) { let tot = 0, ext = 0; const ch = U.map(s => s.change), all = sum(ch); (function go(i, left, s) { if (!left) { tot++; const d = s / m - (all - s) / (N - m); if (Math.abs(d) >= Math.abs(est) - 1e-12) ext++; return; } if (N - i < left) return; go(i + 1, left - 1, s + ch[i]); go(i + 1, left, s); })(0, m, 0); o.perm = ext / tot; o.assignments = tot; o.minP = (N === 2 * m ? 2 : 1) / tot; }
     o.leaveOut = U.length > 3 ? U.map(s => { const a = A.filter(z => z !== s), b = B.filter(z => z !== s); return a.length && b.length ? { site: s.site, est: mean(a.map(z => z.change)) - mean(b.map(z => z.change)) } : null; }).filter(Boolean) : []; return o;
   }
+  /* ---- randomized within blocks (for example bin stations inside halls) ----
+     units: [{ id, block, z: true if treated, v: change or null if missing }].
+     Estimate = average over blocks of (treated mean - comparison mean), each block weighing the same.
+     p-value: reshuffles treatment only inside each block, exactly as it was drawn. Units with missing v keep their place in the draw.
+     Interval: every constant effect the reshuffling test does not reject at 5% (test inversion, solved exactly for each assignment). */
+  const choose = (n, k) => { let r = 1; for (let i = 1; i <= k; i++) r = r * (n - k + i) / i; return Math.round(r); };
+  function combos(n, k) { const out = [], c = []; (function go(i) { if (c.length === k) { out.push([...c]); return; } for (let j = i; j <= n - (k - c.length); j++) { c.push(j); go(j + 1); c.pop(); } })(0); return out; }
+  function rng(seed) { let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function countAssignments(sizes) { return sizes.reduce((p, [n, k]) => p * choose(n, k), 1); }
+  function blocked(units, opt) {
+    const o = opt || {}, alpha = o.alpha || .05, cap = o.maxExact || 200000, B = new Map(); const seen = new Set();
+    units.forEach(u => { if (u.block == null || u.block === "") fail("Every station needs a hall (block)."); if (seen.has(u.id)) fail(`Station "${u.id}" appears twice.`); seen.add(u.id); if (!B.has(u.block)) B.set(u.block, []); B.get(u.block).push(u); });
+    const ok = v => typeof v === "number" && isFinite(v), blocks = [...B].map(([block, L]) => { const k = L.filter(u => u.z).length, T = L.filter(u => u.z && ok(u.v)), C = L.filter(u => !u.z && ok(u.v)); return { block, L, k, size: L.length, nT: T.length, nC: C.length, diff: T.length && C.length ? mean(T.map(u => u.v)) - mean(C.map(u => u.v)) : null }; });
+    const used = blocks.filter(b => b.diff != null); if (!used.length) fail("No hall has both a message station and a comparison station with a baseline and a later audit.");
+    const est = mean(used.map(b => b.diff)), total = countAssignments(blocks.map(b => [b.size, b.k]));
+    /* per block, every possible draw: its difference d, and e = how much of a constant effect that draw would still pick up */
+    const lists = blocks.map(b => (b.size > 24 ? null : combos(b.size, b.k)) || fail("A hall has too many stations for this method.")).map((cs, i) => cs.map(c => { const S2 = new Set(c), b = blocks[i]; let t = 0, nt = 0, s = 0, ns = 0, ez = 0, es = 0; b.L.forEach((u, j) => { if (!ok(u.v)) return; if (S2.has(j)) { t += u.v; nt++; ez += u.z ? 1 : 0; } else { s += u.v; ns++; es += u.z ? 1 : 0; } }); return nt && ns ? [t / nt - s / ns, ez / nt - es / ns] : null; }));
+    const exact = total <= cap, tol = 1e-9 * Math.max(1, Math.abs(est)), up = [], dn = []; let n = 0, ext = 0;
+    /* a draw still counts against an effect of (est + t) while |g - t E| >= |t|. That is an interval around t = 0 with these two ends. */
+    const reach = (g, E) => { const s = Math.abs(g) <= tol ? 0 : Math.sign(g); if (!s) return Math.abs(E) > 1 - 1e-12 ? [Infinity, Infinity] : [0, 0]; const h = d => d < 1e-12 ? Infinity : Math.abs(g) / d; return [h(1 + s * E), h(1 - s * E)]; };
+    const add = (D, E, m) => { if (!m) return; D /= m; E /= m; n++; if (Math.abs(D) >= Math.abs(est) - tol) ext++; const [u, d] = reach(D - est * E, E); up.push(u); dn.push(d); };
+    if (exact) (function go(i, D, E, m) { if (i === lists.length) { add(D, E, m); return; } for (const x of lists[i]) x ? go(i + 1, D + x[0], E + x[1], m + 1) : go(i + 1, D, E, m); })(0, 0, 0, 0);
+    else { const r = rng(o.seed == null ? 1 : o.seed), draws = o.draws || 19999; add(...blocks.reduce((a, b, i) => { const x = lists[i][combos(b.size, b.k).findIndex(c => c.every(j => b.L[j].z))]; return x ? [a[0] + x[0], a[1] + x[1], a[2] + 1] : a; }, [0, 0, 0])); for (let q = 0; q < draws; q++) { let D = 0, E = 0, m = 0; for (const L of lists) { const x = L[Math.floor(r() * L.length)]; if (x) { D += x[0]; E += x[1]; m++; } } add(D, E, m); } }
+    const p = ext / n, k = Math.floor(alpha * n + 1e-9), desc = (a, b) => a === b ? 0 : b - a; up.sort(desc); dn.sort(desc); const high = isFinite(up[k]) ? est + up[k] : null, low = isFinite(dn[k]) ? est - dn[k] : null;
+    return { est, p, lo: low, hi: high, alpha, assignments: total, exact, draws: exact ? n : n - 1, seed: exact ? null : (o.seed == null ? 1 : o.seed), mcse: exact ? 0 : Math.sqrt(p * (1 - p) / n), minP: exact ? (blocks.every(b => b.size === 2 * b.k) ? 2 : 1) / total : 1 / n, blocks: blocks.map(b => ({ block: b.block, diff: b.diff, nT: b.nT, nC: b.nC, size: b.size, k: b.k })), used: used.length };
+  }
   /* ---- power: two group means, two-sided, exact noncentral t by numerical integration ---- */
   function nctTail(tc, v, nc) { /* P(|T| > tc) */ const lnC = v / 2 * Math.log(v / 2) - lgamma(v / 2), f = s => { if (s <= 0) return 0; const dens = 2 * Math.exp(lnC + (v - 1) * Math.log(s) - v * s * s / 2); return dens * (normCdf(nc - tc * s) + normCdf(-nc - tc * s)); }; const w = 10 / Math.sqrt(2 * v), lo = Math.max(0, 1 - w), hi = 1 + Math.max(w, v < 6 ? 6 : 0), N = 1200, h = (hi - lo) / N; let s = f(lo) + f(hi); for (let i = 1; i < N; i++) s += f(lo + i * h) * (i % 2 ? 4 : 2); return Math.min(1, s * h / 3); }
   function power({ d, n1, n2, alpha }) { const a = alpha || .05, m = n2 || n1; if (!(d > 0)) fail("Enter a difference above zero."); if (n1 < 2 || m < 2) fail("Each group needs at least 2."); const v = n1 + m - 2, nc = d * Math.sqrt(n1 * m / (n1 + m)); return nctTail(tInv(1 - a / 2, v), v, nc); }
@@ -90,5 +116,5 @@
   /* Cluster design: people in the same place are alike, so each extra person adds less. */
   function clusterPlan({ d, icc, m, clusters, alpha }) { if (!(icc >= 0 && icc < 1)) fail("The similarity within a site (ICC) must be from 0 to just under 1."); if (!(m >= 1)) fail("Each site needs at least 1 observation."); if (!Number.isInteger(clusters) || clusters < 2) fail("Each group needs at least 2 sites for a variance between sites."); const de = 1 + (m - 1) * icc, v = 2 * (clusters - 1), nc = d * Math.sqrt(clusters * m / (2 * de)); return { designEffect: de, effectiveN: clusters * m / de, power: nctTail(tInv(1 - (alpha || .05) / 2, v), v, nc), df: v }; }
   function trend(t, y) { return ols(y, t.map(v => [v]), ["Change per step"]); }
-  return { clean, sum, mean, variance, sd, quantile, describe, proportion, histogram, welch, paired, twoProp, corr, ols, logistic, did, power, sampleSize, clusterPlan, trend, dist: { normCdf, normInv, tCdf, tInv, tP2, fSf, chi2Sf, lgamma, ibeta } };
+  return { choose, combos, rng, countAssignments, blocked, clean, sum, mean, variance, sd, quantile, describe, proportion, histogram, welch, paired, twoProp, corr, ols, logistic, did, power, sampleSize, clusterPlan, trend, dist: { normCdf, normInv, tCdf, tInv, tP2, fSf, chi2Sf, lgamma, ibeta } };
 });
