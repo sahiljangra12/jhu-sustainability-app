@@ -2,7 +2,7 @@
 
 One no-login app for campus life and sustainability at Johns Hopkins. Students get their classes, deadlines, shuttles, food, safety and guides; the community and the JHU Office of Climate & Sustainability get campus data, building leaderboards and quarterly reports. Static files on GitHub Pages; installs on phones like an app.
 
-**Live:** https://sahiljangra12.github.io/jhu-sustainability-app/
+**Live:** https://sustainability.sahillab.com/
 
 Blue Jay Buddy, the earlier student hub, is now part of Green Jays. Classes, deadlines and settings saved there on the same browser carry over by themselves.
 
@@ -21,7 +21,8 @@ Blue Jay Buddy, the earlier student hub, is now part of Green Jays. Classes, dea
 - **Research Lab** — projects, dataset checks, tested statistics, reports and Python notebooks
 - **Campus performance** — published JHU figures with sources, and gaps marked as gaps
 - **Ask Green Jays** — rule-based answers with sources, made on your device
-- **Living Lab** — a proposed waste-sorting pilot and a [reviewer demonstration](https://sahiljangra12.github.io/jhu-sustainability-app/?demo=1). Not funded, approved or started
+- **Living Lab** — a proposed waste-sorting pilot and a [reviewer demonstration](https://sustainability.sahillab.com/?demo=1). Not funded, approved or started
+- **For reviewers and Pilot workspace** — `#review` and `#pilot`: a guided tour, station registry, audit form, messages, blocked statistics and exports. All example data is simulated
 - **Get involved** — green student groups filterable by campus, events, internships, grants (including Campus as a Living Lab), Green Labs, newsletter
 
 ## Phone app, automation and widgets
