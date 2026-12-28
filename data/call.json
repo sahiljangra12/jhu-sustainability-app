@@ -1,0 +1,669 @@
+{
+ "version": "2026-12-28",
+ "checked": "2026-12-28",
+ "title": "Green Jays: A Data-Driven Living Lab for Improving Waste Sorting and Sustainable Behavior at Johns Hopkins University",
+ "question": "Can recurring, station-specific digital feedback informed by physical waste audits reduce recycling contamination at Johns Hopkins residence halls compared with existing standard signage?",
+ "contribution": "A repeatable system connecting verified physical audits, station-specific educational feedback, intervention delivery, follow-up measurement and operational decision-making.",
+ "design": {
+  "halls": 4,
+  "stations": 4,
+  "treated": 2,
+  "weeks": 12,
+  "base": 4,
+  "interv": 6,
+  "follow": 2,
+  "people": 300
+ },
+ "deadlines": [
+  [
+   "InfoReady portal, internal submission deadline",
+   "2026-12-31",
+   "https://jhu.infoready4.com/#competitionDetail/2044214"
+  ],
+  [
+   "InfoReady portal, “Funding Open Until”",
+   "2027-01-15",
+   "https://jhu.infoready4.com/#competitionDetail/2044214"
+  ],
+  [
+   "InfoReady portal, funding organization’s deadline",
+   "2027-01-18",
+   "https://jhu.infoready4.com/#competitionDetail/2044214"
+  ],
+  [
+   "CALL program page",
+   "2027-01-29",
+   "https://sustainability.jhu.edu/research/livinglab/"
+  ]
+ ],
+ "budget": {
+  "total": 15000,
+  "lines": [
+   {
+    "item": "Student research assistants, 2 people × 150 hours",
+    "qty": 300,
+    "unit": 20,
+    "per": "hour",
+    "why": "Trained people have to weigh and sort the samples every week.",
+    "gives": "192 planned audits, plus repeat audits for quality",
+    "cheaper": "Course credit or volunteers for part of the hours, if the program allows it",
+    "basis": "$20 an hour is a proposal. JHU’s stated minimum is $15.",
+    "status": "Planning assumption, not a quote"
+   },
+   {
+    "item": "Data and software support",
+    "qty": 100,
+    "unit": 20,
+    "per": "hour",
+    "why": "Checks data each week and keeps the audit form, code and reports working.",
+    "gives": "Weekly data checks, open code, reproducible analysis",
+    "cheaper": "The student lead does this unpaid",
+    "basis": "Same hourly rate as above. Not assigned to a named person.",
+    "status": "Planning assumption, not a quote"
+   },
+   {
+    "item": "Measurement equipment sets",
+    "qty": 4,
+    "unit": 300,
+    "per": "set",
+    "why": "One scale and containers for each team, so weights are comparable.",
+    "gives": "Calibrated weights at every audit",
+    "cheaper": "Borrow scales from Facilities or a lab",
+    "basis": "Estimate for a bench scale, a check weight and tubs. No quote yet.",
+    "status": "Planning assumption, not a quote"
+   },
+   {
+    "item": "Field materials and protective equipment",
+    "qty": 1,
+    "unit": 1200,
+    "per": "allowance",
+    "why": "Auditors need gloves, eye protection, tarps, bags and cleaning supplies.",
+    "gives": "Safe audits for 12 weeks and training",
+    "cheaper": "Use supplies Facilities already stocks",
+    "basis": "Estimate for 12 weeks and two teams. No quote yet.",
+    "status": "Planning assumption, not a quote"
+   },
+   {
+    "item": "Station signs, 16 × $50",
+    "qty": 16,
+    "unit": 50,
+    "per": "sign",
+    "why": "Shows the station number and a code to its sorting page.",
+    "gives": "Signs at 8 message stations during the study, and 8 comparison stations after it ends",
+    "cheaper": "Print on campus and reuse frames",
+    "basis": "Estimate for printing and mounting. Designs need approval.",
+    "status": "Planning assumption, not a quote"
+   },
+   {
+    "item": "Training and workshops",
+    "qty": 3,
+    "unit": 400,
+    "per": "session",
+    "why": "Auditors, hall staff and students need the same method.",
+    "gives": "Safety and method training, a mid-study check, a findings workshop",
+    "cheaper": "Free campus rooms, no catering",
+    "basis": "Estimate for materials and room costs.",
+    "status": "Planning assumption, not a quote"
+   },
+   {
+    "item": "Specialist consultation, 20 hours",
+    "qty": 20,
+    "unit": 75,
+    "per": "hour",
+    "why": "A statistician and a waste specialist review the method before data collection.",
+    "gives": "Signed-off analysis plan and audit method",
+    "cheaper": "Free advice from a faculty member or the JHU biostatistics center",
+    "basis": "$75 an hour is a proposal. Not assigned to a named person.",
+    "status": "Planning assumption, not a quote"
+   },
+   {
+    "item": "Dissemination and education",
+    "qty": 1,
+    "unit": 1100,
+    "per": "allowance",
+    "why": "Results help others only if they are easy to find and reuse.",
+    "gives": "Printed toolkit, poster, hall briefings",
+    "cheaper": "Digital only",
+    "basis": "Estimate. No quote yet.",
+    "status": "Planning assumption, not a quote"
+   }
+  ],
+  "fringe": {
+   "rate": 0.08,
+   "note": "The program’s sample budget adds 8% for student benefits. If that applies, the hours drop so each line stays inside its limit: 2 × 138 hours × $20 × 1.08 = $5,961.60, and 92 hours × $20 × 1.08 = $1,987.20."
+  }
+ },
+ "seed": {
+  "max": 5000,
+  "lines": [
+   {
+    "item": "Student research assistant",
+    "qty": 100,
+    "unit": 20,
+    "per": "hour",
+    "why": "Weighs and sorts samples.",
+    "gives": "64 planned audits",
+    "cheaper": "Volunteers for part of the hours",
+    "basis": "Proposed rate.",
+    "status": "Planning assumption, not a quote"
+   },
+   {
+    "item": "Data and software support",
+    "qty": 20,
+    "unit": 20,
+    "per": "hour",
+    "why": "Checks the data.",
+    "gives": "Clean dataset and short report",
+    "cheaper": "Student lead, unpaid",
+    "basis": "Proposed rate.",
+    "status": "Planning assumption, not a quote"
+   },
+   {
+    "item": "Measurement equipment set",
+    "qty": 1,
+    "unit": 300,
+    "per": "set",
+    "why": "One team needs one scale.",
+    "gives": "Weighed samples",
+    "cheaper": "Borrow a scale",
+    "basis": "Estimate.",
+    "status": "Planning assumption, not a quote"
+   },
+   {
+    "item": "Field materials and protective equipment",
+    "qty": 1,
+    "unit": 500,
+    "per": "allowance",
+    "why": "Safe handling.",
+    "gives": "Safe audits for 8 weeks",
+    "cheaper": "Facilities supplies",
+    "basis": "Estimate.",
+    "status": "Planning assumption, not a quote"
+   },
+   {
+    "item": "Station signs",
+    "qty": 8,
+    "unit": 50,
+    "per": "sign",
+    "why": "Station number and sorting code.",
+    "gives": "Signs for 8 stations",
+    "cheaper": "Print on campus",
+    "basis": "Estimate.",
+    "status": "Planning assumption, not a quote"
+   },
+   {
+    "item": "Training session",
+    "qty": 1,
+    "unit": 300,
+    "per": "session",
+    "why": "One shared method.",
+    "gives": "Trained team",
+    "cheaper": "Free room",
+    "basis": "Estimate.",
+    "status": "Planning assumption, not a quote"
+   },
+   {
+    "item": "Specialist consultation",
+    "qty": 8,
+    "unit": 75,
+    "per": "hour",
+    "why": "Method review.",
+    "gives": "Reviewed plan",
+    "cheaper": "Free faculty advice",
+    "basis": "Proposed rate.",
+    "status": "Planning assumption, not a quote"
+   },
+   {
+    "item": "Dissemination",
+    "qty": 1,
+    "unit": 300,
+    "per": "allowance",
+    "why": "Share the method and findings.",
+    "gives": "Digital toolkit",
+    "cheaper": "None",
+    "basis": "Estimate.",
+    "status": "Planning assumption, not a quote"
+   }
+  ]
+ },
+ "criteria": [
+  {
+   "n": 1,
+   "t": "Clear alignment with the Climate Action & Sustainability Plan",
+   "need": "The project advances named goals in the plan.",
+   "resp": "Objective 7.1 asks for 50% waste diversion by 2030. Contamination is one reason sorted material is lost. Objective 2.2 names the Living Laboratory as a place for students to learn.",
+   "see": [
+    [
+     "Targets",
+     "insights"
+    ],
+    [
+     "Sources",
+     "review/sources"
+    ]
+   ],
+   "status": "Documented",
+   "dep": "None",
+   "act": "Keep the page references current",
+   "role": "Student lead"
+  },
+  {
+   "n": 2,
+   "t": "Connection to a JHU campus",
+   "need": "The work happens on, and is about, a JHU campus.",
+   "resp": "The study objects are Homewood residence hall waste stations. The results go to the people who run them.",
+   "see": [
+    [
+     "Station registry",
+     "pilot/stations"
+    ],
+    [
+     "Campus map",
+     "live"
+    ]
+   ],
+   "status": "Documented. Sites are proposed",
+   "dep": "Housing and Facilities permission",
+   "act": "Request a meeting about sites",
+   "role": "Student lead"
+  },
+  {
+   "n": 3,
+   "t": "Innovation",
+   "need": "The project tries something new here.",
+   "resp": "Each station’s own audit decides what its message says, and a comparison group shows whether it worked. We found no public description of this at Hopkins. Internal work may exist.",
+   "see": [
+    [
+     "Tour",
+     "review"
+    ],
+    [
+     "Message engine",
+     "pilot/messages"
+    ]
+   ],
+   "status": "Working demonstration",
+   "dep": "Ask the Office about unpublished audits",
+   "act": "Ask before claiming novelty",
+   "role": "Student lead"
+  },
+  {
+   "n": 4,
+   "t": "Collaboration",
+   "need": "Several groups work together.",
+   "resp": "Roles are written for the Office, Facilities, custodial staff, Housing, faculty and student groups.",
+   "see": [
+    [
+     "Roles",
+     "review/team"
+    ]
+   ],
+   "status": "Proposed. Nobody has confirmed",
+   "dep": "Written confirmation from each partner",
+   "act": "Send the outreach drafts",
+   "role": "Student lead"
+  },
+  {
+   "n": 5,
+   "t": "Student engagement and learning opportunities",
+   "need": "Students learn by doing.",
+   "resp": "Students run the audits, the data checks and the analysis. Ten short modules teach the skills.",
+   "see": [
+    [
+     "Learning modules",
+     "lab/learn"
+    ],
+    [
+     "Pilot workspace",
+     "pilot"
+    ]
+   ],
+   "status": "Modules work now",
+   "dep": "Faculty supervisor",
+   "act": "Ask a faculty member to supervise",
+   "role": "Student lead"
+  },
+  {
+   "n": 6,
+   "t": "Measurable outcomes supported by metrics",
+   "need": "Outcomes can be measured.",
+   "resp": "The main outcome is contamination by weight. The analysis is fixed in advance and tested against Python.",
+   "see": [
+    [
+     "Protocol",
+     "pilot/protocol"
+    ],
+    [
+     "Analysis",
+     "pilot/results"
+    ]
+   ],
+   "status": "Method tested on made-up data",
+   "dep": "Audit method approved by Facilities and safety staff",
+   "act": "Agree on the audit method",
+   "role": "Facilities reviewer"
+  },
+  {
+   "n": 7,
+   "t": "Creates transferable knowledge",
+   "need": "Others can use what is learned.",
+   "resp": "The audit form, rules, code and analysis files are open and can be rerun without this app.",
+   "see": [
+    [
+     "Reports and exports",
+     "pilot/reports"
+    ],
+    [
+     "Methods",
+     "methods"
+    ]
+   ],
+   "status": "Exports work now",
+   "dep": "None for the method. Results need the study",
+   "act": "Name a home for the toolkit",
+   "role": "Student lead"
+  },
+  {
+   "n": 8,
+   "t": "Distinctive contribution",
+   "need": "The project offers something extra.",
+   "resp": "A repeatable system connecting verified physical audits, station-specific educational feedback, intervention delivery, follow-up measurement and operational decision-making.",
+   "see": [
+    [
+     "Dashboard",
+     "pilot"
+    ],
+    [
+     "Tour",
+     "review"
+    ]
+   ],
+   "status": "Working demonstration",
+   "dep": "Staff agreement to use it",
+   "act": "Show the dashboard to Facilities",
+   "role": "Student lead"
+  }
+ ],
+ "timeline": [
+  [
+   "Dec 2026 to Jan 2027",
+   "Submit and talk to stakeholders",
+   "Funding request. Outreach to possible partners",
+   "Confirm the deadline first"
+  ],
+  [
+   "Feb 2027",
+   "Funding decision",
+   "The program plans to announce decisions",
+   "Outside our control"
+  ],
+  [
+   "Mar to May 2027",
+   "Supervision and permissions",
+   "Faculty PI, IRB decision, Facilities, Housing and safety agreement, technical checks",
+   "Finals in May"
+  ],
+  [
+   "Jun to Aug 2027",
+   "Verify stations and train",
+   "Walk each hall, register stations, train auditors, buy equipment",
+   "Few residents in summer"
+  ],
+  [
+   "Sep 2027",
+   "Baseline",
+   "Weeks 1 to 4. Weekly audits, no messages",
+   "Starts after move-in settles"
+  ],
+  [
+   "Oct to Nov 2027",
+   "Messages and follow-up",
+   "Weeks 5 to 10 with messages, weeks 11 to 12 without",
+   "Fall break and Thanksgiving. Move an audit rather than skip it"
+  ],
+  [
+   "Dec 2027",
+   "Data checks and first results",
+   "Lock the data, run the planned analysis",
+   "Finals and closing halls"
+  ],
+  [
+   "Jan to Feb 2028",
+   "Evaluation",
+   "Final analysis, staff views, cost review",
+   "None"
+  ],
+  [
+   "Mar 2028",
+   "Share findings",
+   "Report, workshop, open files",
+   "Spring break"
+  ],
+  [
+   "Apr to May 2028",
+   "Train successors and hand over",
+   "Second team runs the method alone",
+   "The student lead graduates in May 2028"
+  ],
+  [
+   "Jun 2028",
+   "Close out",
+   "Spend and report all funds by the program limit",
+   "Hard limit: June 2028"
+  ]
+ ],
+ "roles": [
+  [
+   "Student lead",
+   "Runs the project and reports progress",
+   "Sahil",
+   "Confirmed"
+  ],
+  [
+   "Faculty principal investigator",
+   "Supervises research with people. Homewood IRB requires a faculty PI",
+   "Not found yet",
+   "Proposed"
+  ],
+  [
+   "Administrative partner",
+   "Receives and manages the funds. Required for student-led projects. Cannot be paid from the grant",
+   "Not found yet",
+   "Proposed"
+  ],
+  [
+   "Office of Climate & Sustainability",
+   "Checks sorting rules, shares past audits",
+   "Not contacted",
+   "Proposed"
+  ],
+  [
+   "Homewood Facilities",
+   "Approves the audit method, storage and safety",
+   "Not contacted",
+   "Proposed"
+  ],
+  [
+   "Custodial staff representative",
+   "Says what the method costs in time, and can stop it",
+   "Not contacted",
+   "Proposed"
+  ],
+  [
+   "Housing and Residence Life",
+   "Approves halls, access and messages",
+   "Not contacted",
+   "Proposed"
+  ],
+  [
+   "Student research assistants",
+   "Audit, sort and enter data",
+   "Not hired",
+   "Proposed"
+  ],
+  [
+   "Statistical adviser",
+   "Reviews the analysis plan before data collection",
+   "Not found yet",
+   "Proposed"
+  ]
+ ],
+ "sources": [
+  {
+   "id": "S1",
+   "t": "Campus as a Living Lab",
+   "by": "JHU Office of Climate & Sustainability",
+   "url": "https://sustainability.jhu.edu/research/livinglab/",
+   "pub": "Not dated",
+   "at": "Funding, how to apply, questions",
+   "fact": "Eight criteria. Project Award is $5,001 to $15,000. A student-led project needs an administrative partner. Funds are used by June 2028. Page shows January 29, 2027 with December 31, 2026 crossed out.",
+   "use": "review",
+   "lim": "Conflicts with the portal on the deadline",
+   "ok": "Read in a browser"
+  },
+  {
+   "id": "S2",
+   "t": "CALL criteria and rubric",
+   "by": "JHU Office of Climate & Sustainability",
+   "url": "https://canva.link/qom0wg5atmmn0ry",
+   "pub": "Not dated",
+   "at": "Rubric",
+   "fact": "Eight criteria, 5 points each. Full marks needed on the first two, at least 2 on the next five, no minimum on the last, 24 of 40 overall.",
+   "use": "review/criteria",
+   "lim": "Scoring thresholds confirmed again on the program page",
+   "ok": "Read December 26, 2026. Thresholds rechecked December 28"
+  },
+  {
+   "id": "S3",
+   "t": "Campus as a Living Lab Project Submission",
+   "by": "JHU InfoReady",
+   "url": "https://jhu.infoready4.com/#competitionDetail/2044214",
+   "pub": "Opened November 3, 2026",
+   "at": "Details",
+   "fact": "Shows December 31, 2026, January 15, 2027 and January 18, 2027 as deadlines. No gift cards or indirect costs.",
+   "use": "review",
+   "lim": "Form fields sit behind a JHU sign-in and were not seen",
+   "ok": "Read in a browser. Form not seen"
+  },
+  {
+   "id": "S4",
+   "t": "CALL Application Budget Template",
+   "by": "JHU InfoReady",
+   "url": "https://jhu.infoready4.com/#competitionDetail/2044214",
+   "pub": "Dates in file: May 1, 2027 to June 30, 2028",
+   "at": "Sheet 1",
+   "fact": "Optional template. Student benefits example is 8%. Administrative partners cannot be paid. Pay is at least $15 an hour.",
+   "use": "review/budget",
+   "lim": "An example, not a rate confirmation",
+   "ok": "Cells read in a browser"
+  },
+  {
+   "id": "S5",
+   "t": "Climate Action & Sustainability Plan",
+   "by": "Johns Hopkins University",
+   "url": "https://sustainability.jhu.edu/wp-content/uploads/2025/01/Final-Sustainability-Plan_1.27.25.pdf",
+   "pub": "January 27, 2025",
+   "at": "p. 9 and p. 26",
+   "fact": "Objective 7.1: 50% diversion by 2030, and 10% less waste per person from 2022. Objective 2.2 names the Living Laboratory program.",
+   "use": "insights",
+   "lim": "Targets, not results",
+   "ok": "Read"
+  },
+  {
+   "id": "S6",
+   "t": "Our commitments",
+   "by": "JHU Office of Climate & Sustainability",
+   "url": "https://sustainability.jhu.edu/our-commitments/",
+   "pub": "Not dated",
+   "at": "Responsible consumption",
+   "fact": "Restates the waste commitment without numbers.",
+   "use": "review/criteria",
+   "lim": "No figures",
+   "ok": "Read, stored copy"
+  },
+  {
+   "id": "S7",
+   "t": "2026 Progress Report, summary",
+   "by": "JHU Office of Climate & Sustainability",
+   "url": "https://sustainability.jhu.edu/who-we-are/our-progress/progressreport-2026/summary/",
+   "pub": "2026, covers 2025",
+   "at": "Summary",
+   "fact": "2025 is the first full year of the plan.",
+   "use": "insights",
+   "lim": "Few numbers",
+   "ok": "Read, stored copy"
+  },
+  {
+   "id": "S8",
+   "t": "2026 Progress Report, responsible consumption",
+   "by": "JHU Office of Climate & Sustainability",
+   "url": "https://sustainability.jhu.edu/who-we-are/our-progress/progressreport-2026/responsible-consumption/",
+   "pub": "2026, covers 2025",
+   "at": "Waste",
+   "fact": "37% of waste was diverted. Waste audits took place at several campuses, including Homewood. No contamination rate is given.",
+   "use": "waste",
+   "lim": "Audit results are not published there",
+   "ok": "Read, stored copy"
+  },
+  {
+   "id": "S9",
+   "t": "2026 Progress Report, research and teaching",
+   "by": "JHU Office of Climate & Sustainability",
+   "url": "https://sustainability.jhu.edu/who-we-are/our-progress/progressreport-2026/research-teaching-scholarship/",
+   "pub": "2026, covers 2025",
+   "at": "Campus as a Living Lab",
+   "fact": "10 of 35 projects that asked for funding shared $211,520.",
+   "use": "review",
+   "lim": "Earlier round. Not a forecast",
+   "ok": "Read, stored copy"
+  },
+  {
+   "id": "S10",
+   "t": "Waste Infrastructure Standards",
+   "by": "Johns Hopkins University",
+   "url": "https://sustainability.jhu.edu/wp-content/uploads/2026/12/Waste-Infrastructure-Standards_2026.pdf",
+   "pub": "December 2026",
+   "at": "pp. 23 to 26",
+   "fact": "Recycling is blue, compost green, trash gray. Approved university signs go above the bin. Consult custodial staff.",
+   "use": "pilot/stations",
+   "lim": "Older bins may differ",
+   "ok": "Read, stored copy"
+  },
+  {
+   "id": "S11",
+   "t": "Recycle properly",
+   "by": "JHU Office of Climate & Sustainability",
+   "url": "https://sustainability.jhu.edu/engage/live-sustainably/recycle-properly/",
+   "pub": "Not dated",
+   "at": "Accepted and not accepted lists",
+   "fact": "Homewood is dual stream. Glass is accepted only in Homewood academic buildings. Food paper, including coffee cups and pizza boxes, is compost.",
+   "use": "guide",
+   "lim": "Does not cover batteries or lids",
+   "ok": "Read, stored copy"
+  },
+  {
+   "id": "S12",
+   "t": "Sustainable practices, residence halls",
+   "by": "JHU Student Affairs",
+   "url": "https://studentaffairs.jhu.edu/on-campus-living/living-at-hopkins/residence-halls/sustainable-practices/",
+   "pub": "Not dated",
+   "at": "Recycling",
+   "fact": "Residence halls use one mixed recycling bin. Electronics, batteries and TerraCycle bins are in lobbies.",
+   "use": "guide",
+   "lim": "Says recycling bins are green, which conflicts with S10",
+   "ok": "Read, stored copy"
+  },
+  {
+   "id": "S13",
+   "t": "Investigator qualifications",
+   "by": "Homewood Institutional Review Board",
+   "url": "https://homewoodirb.jhu.edu/investigator-qualifications/",
+   "pub": "Not dated",
+   "at": "Principal investigators",
+   "fact": "A student needs a faculty principal investigator. Everyone listed completes training first.",
+   "use": "pilot/people",
+   "lim": "The IRB decides what applies here",
+   "ok": "Read, stored copy"
+  }
+ ]
+}

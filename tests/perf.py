@@ -13,7 +13,7 @@ class Z(http.server.SimpleHTTPRequestHandler):  # GitHub Pages compresses text, 
         if z: self.send_header("Content-Encoding", "gzip")
         self.end_headers(); self.wfile.write(d)
 s = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Z); threading.Thread(target=s.serve_forever, daemon=True).start(); B = f"http://localhost:{s.server_address[1]}/jhu-sustainability-app/"; rows = {}
-for h in ("", "#tracker", "#guide", "#lab", "#insights", "#living"):
+for h in ("", "#tracker", "#guide", "#lab", "#insights", "#living", "#review", "#pilot"):
     o = OUT / "lh.json"; o.unlink(missing_ok=True); subprocess.run(["npx", "lighthouse", B + h, "--quiet", "--output=json", f"--output-path={o}", "--chrome-flags=--headless=new --no-sandbox"], cwd=ROOT, env={**os.environ, "CHROME_PATH": os.environ.get("CHROME", "/usr/bin/google-chrome")}, capture_output=True, timeout=240)
     if not o.exists(): T((h or "home") + " measured", False, "Lighthouse did not finish"); continue
     r = json.loads(o.read_text()); c = {k: round((v["score"] or 0) * 100) for k, v in r["categories"].items()}; a = r["audits"]; g = lambda k: round(a[k].get("numericValue") or 0, 3); rows[h or "home"] = {**c, "LCP_ms": g("largest-contentful-paint"), "CLS": g("cumulative-layout-shift"), "TBT_ms": g("total-blocking-time"), "FCP_ms": g("first-contentful-paint"), "KB": round(g("total-byte-weight") / 1024), "failed": [k for k, v in a.items() if v.get("score") == 0 and v.get("scoreDisplayMode") == "binary"]}; print(h or "home", rows[h or "home"], flush=True)

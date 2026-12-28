@@ -2,7 +2,7 @@ name: Tests
 # Runs on every change. Needs no secrets and writes nothing back. It does not deploy.
 on:
   push:
-    branches: [main, green-jays-2.0]
+    branches: [main, green-jays-2.0, feature/green-jays-call-3]
     paths-ignore: ["data/**", "reports/**", "**.md"]
   pull_request:
   workflow_dispatch:
@@ -24,6 +24,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: npm ci
       - run: node tests/unit.mjs
+      - run: node tests/unit-pilot.mjs
       - run: node tests/db.mjs
       - run: python tests/test_validate.py
       - run: python scripts/validate_data.py
@@ -35,7 +36,7 @@ jobs:
   browser:
     name: ${{ matrix.engine }}
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix: { engine: [chromium, firefox, webkit] }
@@ -46,13 +47,18 @@ jobs:
         with: { node-version: 22, cache: npm }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: npm ci && pip install playwright && playwright install --with-deps ${{ matrix.engine }}
+      - run: npm ci && pip install playwright numpy pandas openpyxl && playwright install --with-deps ${{ matrix.engine }}
       - name: Existing features
         if: always()
         run: python tests/regression.py ${{ matrix.engine }} ph,sm,pad,dk
       - name: New features
         if: always()
         run: python tests/features.py ${{ matrix.engine }}
+      - name: Pilot workspace and reviewer pages
+        if: always()
+        run: |
+          [ "${{ matrix.engine }}" = chromium ] && sudo apt-get update -q && sudo apt-get install -y -q r-base-core r-cran-jsonlite poppler-utils > /dev/null || true
+          python tests/pilot.py ${{ matrix.engine }}
       - name: Offline and updates
         if: always()
         run: python tests/offline.py ${{ matrix.engine }}

@@ -1,5 +1,19 @@
 # Rollback
 
+## Version 3.0
+
+Last version before it: `173641f20eaeb0c72939b244e766b7158f7404e7`.
+
+```
+git checkout main
+git revert -m 1 <merge commit of the version 3 pull request>
+git push
+```
+
+Before pushing, check that `CNAME` is unchanged. Student data is not touched by version 3: it adds one browser database, `greenjays-pilot`, and one key, `gj.learn`. Older versions ignore both. The database migration 003 was never run on a live project. If it is ever run, `003_rollback.sql` removes it and refuses while audits, consents or answers exist.
+
+## Version 2.0
+
 Last version before 2.0: `9999ed548860f201d6e6eb4d0bb2c074b8cb523d`.
 
 ## The app

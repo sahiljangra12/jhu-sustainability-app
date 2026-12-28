@@ -1,5 +1,21 @@
 # Change log
 
+## 3.0.0 (December 2026)
+
+**Added**
+- For reviewers (`#review`): overview, 10-step tour with three simulated outcomes, criteria, budget, timeline, team, sources, downloads.
+- Pilot workspace (`#pilot`): stations, audits, messages, results, study size, protocol, data quality, participants, costs, reports.
+- Station page (`#station/ID/place`), opened by a printed code.
+- Ten lessons (`#lab/learn`).
+- Statistics for groups drawn inside halls, in the pilot workspace and in the Research Lab.
+- Pilot database, migration 003, tested and not connected.
+
+**Fixed**
+- Glass. The bin search told people outside Homewood to recycle it. JHU accepts glass only in Homewood academic buildings.
+- Recycling in residence halls now says one mixed bin, as Student Affairs does.
+- A tap on an answer button could be lost when leaving the search box.
+- The proposal budget now matches the application, line by line.
+
 ## 2.1.0 (December 2026)
 
 **New look.** Black and neutral, edge-to-edge photos, large folding titles, a floating tab bar, white main buttons. Dark is now the default.
