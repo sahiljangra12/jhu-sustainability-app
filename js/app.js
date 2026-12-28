@@ -21,7 +21,7 @@ function confetti(){if(reduce)return;const c=$('#fx'),x=c.getContext('2d');c.wid
 
 /* ---------- photography (Wikimedia Commons, chris.rycroft) ---------- */
 const FP=(f,w=1920)=>f.startsWith('campus/')?f+(w>1300?'-1600':'-800')+'.webp':'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width='+w;
-const PPH={campus:'campus/photos/quad-spring',classes:'campus/photos/gilman-tower',shuttles:'campus/photos/penn',food:'campus/photos/levering',whatson:'campus/photos/shriver',health:'campus/photos/north-gate',services:'campus/photos/maryland',places:'campus/photos/decker',safety:'campus/photos/quad-dusk',howto:'campus/photos/peabody-library',live:'Panorama_of_the_Keyser_Quad_from_the_steps_of_Gilman_Hall.jpg',buildings:'Panorama_of_buildings_on_the_Decker_Quad.jpg',tracker:'Gilman_Hall_and_the_Keyser_Quad.jpg',reports:'Clark_Hall_on_the_Decker_Quad.jpg',footprint:'Gilman_Hall_on_Keyser_Quad.jpg',waste:'Clark_Hall_on_the_Decker_Quad.jpg',guide:'Gilman_Hall_and_the_Keyser_Quad.jpg',office:'Gilman_Hall_on_Keyser_Quad.jpg',involved:'Panorama_of_the_Keyser_Quad_from_the_steps_of_Gilman_Hall.jpg'};
+const PPH={review:'campus/photos/gilman-tower',pilot:'campus/photos/decker',station:'campus/photos/levering',campus:'campus/photos/quad-spring',classes:'campus/photos/gilman-tower',shuttles:'campus/photos/penn',food:'campus/photos/levering',whatson:'campus/photos/shriver',health:'campus/photos/north-gate',services:'campus/photos/maryland',places:'campus/photos/decker',safety:'campus/photos/quad-dusk',howto:'campus/photos/peabody-library',live:'Panorama_of_the_Keyser_Quad_from_the_steps_of_Gilman_Hall.jpg',buildings:'Panorama_of_buildings_on_the_Decker_Quad.jpg',tracker:'Gilman_Hall_and_the_Keyser_Quad.jpg',reports:'Clark_Hall_on_the_Decker_Quad.jpg',footprint:'Gilman_Hall_on_Keyser_Quad.jpg',waste:'Clark_Hall_on_the_Decker_Quad.jpg',guide:'Gilman_Hall_and_the_Keyser_Quad.jpg',office:'Gilman_Hall_on_Keyser_Quad.jpg',involved:'Panorama_of_the_Keyser_Quad_from_the_steps_of_Gilman_Hall.jpg'};
 function wireImg(im){if(!im)return;const ok=()=>im.classList.add('ok');im.addEventListener('load',ok);im.addEventListener('error',()=>{im.style.display='none'});if(im.complete&&im.naturalWidth)ok()}
 $$('.hero1 img,.feat img').forEach(wireImg);
 const pImg=$('#pheroImg');wireImg(pImg);
@@ -69,11 +69,14 @@ const bById=id=>D.buildings.find(b=>b.id===id),bByName=n=>D.buildings.find(b=>b.
 /* ---------- router ---------- */
 /* student-life pages: one view, drawn by campus/ui.js */
 const LIFE=['campus','classes','shuttles','food','whatson','health','services','places','safety','howto'];
-const LAB=['lab','insights','living','ask','methods','data'];
+const LAB=['lab','insights','living','review','pilot','station','ask','methods','data'];
 const VIEWS=[...LIFE,...LAB,'home','live','buildings','tracker','reports','footprint','waste','guide','involved','office'];
 const PAGES={lab:['Research','Research Lab','Plan a study, check a dataset and run the right analysis. Everything stays on this device.'],
  insights:['Campus performance','Campus performance','University-reported targets and trends, with the gaps marked.'],
  living:['Research','Living Lab proposal','A proposed waste-sorting study for Campus as a Living Lab 2027.'],
+ review:['Research','For reviewers','A proposed Living Lab study, shown step by step with simulated data.'],
+ pilot:['Research','Pilot workspace','Stations, audits, messages and results for the proposed waste study.'],
+ station:['Take action','Bin station','Look up any item for the bins in front of you.'],
  ask:['Help','Ask Green Jays','Answers from checked campus information, with links to the source.'],
  methods:['Research','Methods','Every factor, formula and assumption behind a number in this app.'],
  data:['Data','Data sources','Where each dataset comes from, when it was refreshed and what it cannot tell you.'],
@@ -154,18 +157,23 @@ const POP=['coffee cup (paper)','pizza box','plastic water bottle (#1)','chip ba
 $('#chips').innerHTML=POP.map(p=>`<button type="button">${esc(p)}</button>`).join('');
 $$('#chips button').forEach(b=>b.addEventListener('click',()=>{$('#q').value=b.textContent;sortItem()}));
 function streamNote(){const c=$('#campus').value;$('#stream').textContent=(DUAL.includes(c)?`${CNAME[c]} uses dual-stream recycling: paper and cardboard go in a separate bin from cans, bottles and containers.`:`${CNAME[c]} uses single-stream recycling: all recyclables share one bin.`)+(c==='pea'?' Compost at Peabody is only in the dining hall.':'')}
-function sortItem(){const q=$('#q').value.trim().toLowerCase(),c=$('#campus').value;streamNote();document.documentElement.classList.toggle('asked',!!q);if(!q)return;
+function sortItem(){sortItem.seen=$('#q').value+$('#campus').value;const q=$('#q').value.trim().toLowerCase(),c=$('#campus').value;streamNote();document.documentElement.classList.toggle('asked',!!q);if(!q)return;
  const it=ITEMS.find(i=>i[0]===q)||ITEMS.find(i=>i[0].includes(q))||ITEMS.find(i=>q.split(/\s+/).some(w=>w.length>2&&i[0].includes(w)));const box=$('#answer');
  if(!it){box.className='g t s5 answer rv in';box.innerHTML=`<div class="top2">${ICON.special}<h3>Not on our list yet</h3></div><p>Check the bin sign. JHU's rule when unsure: gray trash, so it doesn't spoil a bin of recycling or compost.</p>`;return}
  let bin=it[1],msg=it[2];
- if(bin==='glass'){bin='recycle';msg=c==='hw'?'At Homewood, glass is accepted only in recycling bins in academic buildings. In residence halls and dining areas, use trash.':'Clean, empty glass goes in recycling with cans and bottles. Check the bin sign, as glass rules vary.'}
+ /* sourced rules first; ask for the kind of building only when it changes the answer */
+ {const U=window.GJRules,place=c==='hw'?(sortItem.place||'hw'):c,r=U.classify(it[0],place,sortItem.pick);
+  if(r.status==='ask'){box.className='g t s5 answer rv in';box.innerHTML=`<div class="top2">${ICON.special}<div><p class="src">${esc(it[0])} · ${esc(CNAME[c])}</p><h3>${esc(r.q)}</h3></div></div><div class="chips">${r.o.map((o,i)=>`<button type="button" data-o="${i}">${esc(o[0].replace('Homewood ','').replace(/^./,x=>x.toUpperCase()))}</button>`).join('')}</div>`;box.querySelectorAll('[data-o]').forEach(b=>b.addEventListener('click',()=>{const o=r.o[+b.dataset.o];if(o[2])sortItem.place=o[2];else sortItem.pick=o[1];sortItem();sortItem.pick=null}));return}
+  if(it[0]==='glass bottle'||r.stream==='mixed'&&place==='hw-res'){box.className='g t s5 answer rv in '+r.bin;box.innerHTML=`<div class="top2">${ICON[r.bin]}<div><p class="src" style="color:rgba(255,255,255,.8)">${esc(it[0])} · ${esc(r.place)}</p><h3>${LABEL[r.bin]}</h3></div></div><p>${esc((r.say||it[2])+(r.stream==='mixed'?' Residence halls use one mixed recycling bin.':''))}</p>`+(place.startsWith('hw-')?'<button type="button" class="btn glass" id="notHere">Different building</button>':'');const n=$('#notHere');if(n)n.addEventListener('click',()=>{sortItem.place=null;sortItem()});return}
+ }
  if(it[3]==='tc'){if(c==='hw'){bin='special';msg='At Homewood, chip bags and wrappers can go to TerraCycle (request by work order). Otherwise, gray trash.'}else msg='Gray trash. TerraCycle collection is Homewood-only.'}
  if(bin==='compost'&&c==='pea')msg+=' At Peabody, compost bins are only in the dining hall; elsewhere use trash.';
  let extra='';if(bin==='recycle'&&it[3])extra=DUAL.includes(c)?(it[3]==='paper'?' On this campus: the paper and cardboard bin.':' On this campus: the cans, bottles and containers bin, not the paper bin.'):' On this campus all recyclables share one bin.';
  box.className='g t s5 answer rv in '+bin;box.innerHTML=`<div class="top2">${ICON[bin]}<div><p class="src" style="color:rgba(255,255,255,.8)">${esc(it[0])} · ${esc(CNAME[c])}</p><h3>${LABEL[bin]}</h3></div></div><p>${esc(msg+extra)}</p>`}
 $('#q').addEventListener('input',()=>{if(ITEMS.some(i=>i[0]===$('#q').value.trim().toLowerCase()))sortItem()});
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sortItem()}});
-$('#q').addEventListener('change',sortItem);
+/* leaving the box must not redraw an answer whose buttons are about to be tapped */
+$('#q').addEventListener('change',()=>{if(sortItem.seen!==$('#q').value+$('#campus').value)sortItem()});
 $('#campus').addEventListener('change',()=>{streamNote();sortItem()});
 streamNote();
 
@@ -690,7 +698,7 @@ const wideMQ=matchMedia('(min-width:761px)');
 wideMQ.addEventListener&&wideMQ.addEventListener('change',e=>{document.documentElement.classList.toggle('wide',e.matches);if(map)setTimeout(()=>map.invalidateSize(),250);setTimeout(drawCharts,250)});
 {const mn=$('.main'),ah=$('#apphead');if(mn&&ah)mn.prepend(ah)}
 const TABS=['home','campus','tracker','involved'];
-const KICK={campus:'Student life',classes:'Schedule and deadlines',shuttles:'Live arrivals',food:'Dining',whatson:'This week',health:'Care and support',services:'Offices',places:'Directions',safety:'Help, any time',howto:'Step by step',live:'Weather · map · news',involved:'Groups and events',tracker:'Activities and estimates',lab:'Campus as a Living Lab',insights:'Targets and trends',living:'Proposal, not started',ask:'Rule-based, with sources',methods:'How numbers are made',data:'Freshness and limits',footprint:'Campus data',waste:'Campus data',buildings:'Leaderboards',guide:'Which bin?',reports:'Open data',office:'For the Office'};
+const KICK={campus:'Student life',classes:'Schedule and deadlines',shuttles:'Live arrivals',food:'Dining',whatson:'This week',health:'Care and support',services:'Offices',places:'Directions',safety:'Help, any time',howto:'Step by step',live:'Weather · map · news',involved:'Groups and events',tracker:'Activities and estimates',lab:'Campus as a Living Lab',insights:'Targets and trends',living:'Proposal, not started',review:'Proposed study, simulated data',pilot:'Proposed, not started',station:'Sorting help',ask:'Rule-based, with sources',methods:'How numbers are made',data:'Freshness and limits',footprint:'Campus data',waste:'Campus data',buildings:'Leaderboards',guide:'Which bin?',reports:'Open data',office:'For the Office'};
 function greet(){const h=new Date().getHours();return h<5?'Good night':h<12?'Good morning':h<17?'Good afternoon':'Good evening'}
 function appHead(h){const pg=PAGES[h]||['',''];const home=h==='home';
  $('#ahKick').textContent=home?greet()+(S.building?' · '+S.building:''):(KICK[h]||pg[0]);
