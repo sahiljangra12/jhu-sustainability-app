@@ -2,9 +2,9 @@
    Pages, scripts and data: network first, cache as fallback (so updates arrive at once).
    Icons and other static files: cache first, refreshed in the background.
    Live APIs (weather, database) are never cached. */
-const V = "greenjays-v49";
-const SHELL = ["./", "index.html", "css/app.css", "css/theme.css", "css/look.css", "css/lab.css", "js/boot.js", "js/config.js", "js/data.js", "js/app.js", "js/shell.js", "js/feel.js", "js/campus3d.js", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css",
-  ...["factors", "impact", "stats", "data", "store", "kit", "research", "pilot", "insights", "ask", "pages"].map(f => `lab/${f}.js`), "data/registry.json", "data/institutional.json", "data/places.json", "manifest.webmanifest", "fonts/inter.woff2",
+const V = "greenjays-v50";
+const SHELL = ["./", "index.html", "css/app.css", "css/theme.css", "css/look.css", "css/lab.css", "css/pilot.css", "js/boot.js", "js/config.js", "js/data.js", "js/app.js", "js/shell.js", "js/feel.js", "js/campus3d.js", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css",
+  ...["factors", "impact", "stats", "data", "store", "kit", "research", "pilot", "insights", "ask", "pages", "rules", "pcore", "pstore", "pexport", "pilotws", "pworker", "review", "learn"].map(f => `lab/${f}.js`), "data/call.json", "vendor/qrcode.min.js", "lab/repro/analysis.py", "lab/repro/analysis.R", "data/registry.json", "data/institutional.json", "data/places.json", "manifest.webmanifest", "fonts/inter.woff2",
   "icons/icon-192.png", "icons/icon-512.png", "icons/mark.svg", "data/events.json", "data/buildings.json", "data/news.json", "data/covered_buildings.json", "reports/index.json",
   "css/campus.css", "privacy.html", "data/campus_events.json", ...["data", "guides", "photos", "hours", "canvas", "import", "live", "ui", "tools", "near"].map(f => `campus/${f}.js`)];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
@@ -12,7 +12,7 @@ self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Pr
 self.addEventListener("fetch", e => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== location.origin) return;
-  const fresh = e.request.mode === "navigate" || /\.(html|js|css|json|webmanifest)$/.test(u.pathname) || u.pathname.endsWith("/");
+  const fresh = e.request.mode === "navigate" || /\.(html|js|css|json|webmanifest|py|R)$/.test(u.pathname) || u.pathname.endsWith("/");
   if (fresh) {
     const slow = new Promise((_, no) => setTimeout(no, 5000));   /* weak Wi-Fi: use the saved copy after 5 seconds */
     const net = fetch(e.request).then(r => { if (r.ok) { const cp = r.clone(); caches.open(V).then(c => c.put(e.request, cp)); } return r; });

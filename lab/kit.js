@@ -30,8 +30,11 @@
     if (s) { const v = document.getElementById(s.dataset.svg), q = v.cloneNode(true), cs = getComputedStyle; const a = v.querySelectorAll("*"), b = q.querySelectorAll("*"); a.forEach((n, i) => { const k = cs(n); ["fill", "stroke", "stroke-width", "stroke-dasharray", "font-size", "font-weight"].forEach(p => b[i].setAttribute(p, k.getPropertyValue(p))); b[i].removeAttribute("class"); if (n.tagName === "text") b[i].setAttribute("font-family", "Helvetica, Arial, sans-serif"); }); const bg = document.createElementNS("http://www.w3.org/2000/svg", "rect"); bg.setAttribute("width", "100%"); bg.setAttribute("height", "100%"); bg.setAttribute("fill", document.documentElement.classList.contains("light") ? "#ffffff" : "#1c1c1e"); q.prepend(bg); q.setAttribute("xmlns", "http://www.w3.org/2000/svg"); q.setAttribute("width", 1280); A.saveFile(s.dataset.name + ".svg", '<?xml version="1.0"?>\n' + q.outerHTML, "image/svg+xml"); }
     if (c) { const [h, r] = JSON.parse(c.dataset.csv); A.saveFile(c.dataset.name + ".csv", csv(h, r), "text/csv"); }
   });
+  /* bring the chosen tab into view when the row is wider than the screen */
+  document.addEventListener("gj:drawn", () => document.querySelectorAll(".view.on .labtabs").forEach(n => { const a = n.querySelector("[aria-current]"); if (a && n.scrollWidth > n.clientWidth) n.scrollLeft = a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2; }));
   const tabs = (items, cur, name) => `<nav class="ptabs labtabs" aria-label="${esc(name)}">${items.map(([h, t]) => `<a href="#${h}"${h === cur ? ' aria-current="page"' : ""}>${esc(t)}</a>`).join("")}</nav>`;
   const demoTag = () => window.GJ_DEMO ? `<p class="demonote">${label("Demonstration")} Made-up records for showing how this works. Not Hopkins data.</p>` : "";
-  window.GJKit = { esc, tag, label, card, f, pv, table, chart, csv, tabs, demoTag };
+  const top = () => { const m = document.documentElement.classList.contains("wide") && document.querySelector(".main"); (m || window).scrollTo(0, 0); };
+  window.GJKit = { top, esc, tag, label, card, f, pv, table, chart, csv, tabs, demoTag };
   window.GJPages = window.GJPages || {};
 })();

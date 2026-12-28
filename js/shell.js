@@ -1,6 +1,6 @@
 /* Green Jays shell: sidebar and workspaces, the Today screen's own choices, on-demand loading of the research side, demonstration mode. */
 (function () {
-  const A = window.GJApp, GJ = window.GJ, { $, $$, esc, P, savePrefs, toast } = A, V = "?v=49", DEMO = window.GJ_DEMO;
+  const A = window.GJApp, GJ = window.GJ, { $, $$, esc, P, savePrefs, toast } = A, V = window.GJVer = "?v=50", DEMO = window.GJ_DEMO;
   const I = {
     today: '<path d="M4 11l8-7 8 7M6 10v10h4v-6h4v6h4V10"/>', campus: '<path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5"/>', classes: '<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4"/>', shuttles: '<rect x="4" y="4" width="16" height="13" rx="2.5"/><path d="M4 11h16M7.5 20v-3M16.5 20v-3"/>', food: '<path d="M7 3v7a2.5 2.5 0 0 0 5 0V3M9.5 3v18M17 3c-2 2-2 6 0 8v10"/>', whatson: '<path d="M4 7h16v4a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM14 7v11"/>', health: '<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.500A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>', services: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.5-2 5.5-2 6 0M14 10h4M14 14h4"/>', places: '<path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>', safety: '<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4"/>', howto: '<path d="M5 4h11l3 3v13H5zM8 10h8M8 14h8"/>',
     map: '<path d="M9 4l-5 2v14l5-2 6 2 5-2V4l-5 2-6-2zM9 4v14M15 6v14"/>', buildings: '<path d="M4 20V8l8-4 8 4v12M4 20h16M9 20v-5h6v5M8 10h.01M12 10h.01M16 10h.01"/>', guide: '<path d="M5 7h14M9 7V5h6v2M7 7l1 13h8l1-13"/>', emissions: '<path d="M4 20V4M4 20h16M7 8l4 5 3-2 5 5"/>', waste: '<path d="M7 9l3-5 3 5M17 15l-3 5-3-5M4 15h6M20 15h-3l-3-5"/>', impact: '<path d="M5 19c0-8 6-14 15-14-1 9-7 15-15 14zM5 19l7-7"/>', people: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 5.500a3 3 0 0 1 0 5.600M18 14.500c2 .8 3 2.6 3 5.5"/>', lab: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"/>', pilot: '<path d="M12 21V11M12 11c0-4 3-7 7-7 0 4-3 7-7 7zM12 14c0-3-2-5-6-5 0 3 2 5 6 5z"/>', analyze: '<path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/>', methods: '<path d="M6 4h12l-6 8 6 8H6"/>', data: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 4 14 4 14 0V6M5 12c0 4 14 4 14 0"/>', ask: '<path d="M4 5h16v11H9l-5 4z"/>', reports: '<path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/>', office: '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>', log: '<path d="M12 5v14M5 12h14"/>', water: '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>', bike: '<circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-8h5l3 8M13 8l-2 8"/>', search: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.5-4.5"/>', gear: '<circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.600l2.2 2.200M16.2 16.200l2.2 2.200M5.6 18.400l2.2-2.200M16.2 7.800l2.2-2.2"/>', fold: '<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M9.5 5v14"/>'
@@ -11,7 +11,7 @@
     life: ["Student life", [["home", "Today", "today"], ["campus", "Campus", "campus"], ["classes", "Classes", "classes"], ["shuttles", "Shuttles", "shuttles"], ["food", "Food", "food"], ["whatson", "Events and rec", "whatson"], ["places", "Find a building", "places"], ["safety", "Safety", "safety"], ["health", "Health", "health"], ["services", "Services", "services"], ["howto", "How-to guides", "howto"]]],
     smart: ["Smart campus", [["live", "Campus map", "map"], ["buildings", "Buildings", "buildings"], ["guide", "Which bin?", "guide"], ["footprint", "Emissions", "emissions"], ["waste", "Waste, food, transport", "waste"], ["data", "Data sources", "data"]]],
     impact: ["My impact", [["tracker", "My impact", "impact"], ["involved", "Community", "people"], ["methods", "Methods", "methods"]]],
-    lab: ["Research Lab", [["lab", "Overview", "lab"], ["lab/projects", "My projects", "howto"], ["lab/pilot", "Waste pilot plan", "pilot"], ["lab/analyze", "Analyze a dataset", "analyze"], ["living", "Living Lab proposal", "campus"], ["methods", "Methods", "methods"]]],
+    lab: ["Research Lab", [["lab", "Overview", "lab"], ["lab/projects", "My projects", "howto"], ["lab/pilot", "Waste pilot plan", "pilot"], ["lab/analyze", "Analyze a dataset", "analyze"], ["living", "Living Lab proposal", "campus"], ["review", "For reviewers", "guide"], ["pilot", "Pilot workspace", "analyze"], ["lab/learn", "Lessons", "howto"], ["methods", "Methods", "methods"]]],
     inst: ["Campus performance", [["insights", "Dashboard", "analyze"], ["reports", "Quarterly reports", "reports"], ["office", "Widgets and screens", "office"], ["data", "Data sources", "data"]]]
   };
   let ws = "life"; const side = $("#side");
@@ -27,11 +27,11 @@
     side.querySelector("[data-fold]").addEventListener("click", () => { P.side = P.side === false; savePrefs(); document.documentElement.classList.toggle("sidemin", P.side === false); drawSide(cur); side.querySelector("[data-fold]").focus(); setTimeout(() => dispatchEvent(new Event("resize")), 260); });
   }
   /* ---- on-demand research side ---- */
-  const NEED = { lab: ["stats", "data", "store", "kit", "research", "pilot"], insights: ["data", "store", "kit", "insights"], ask: ["kit", "ask"], living: ["kit", "pages"], methods: ["kit", "pages"], data: ["kit", "pages"] };
+  const NEED = { lab: ["stats", "data", "store", "kit", "research", "pilot", "learn"], insights: ["data", "store", "kit", "insights"], ask: ["kit", "ask"], living: ["rules", "stats", "pcore", "kit", "review", "pages"], review: ["stats", "rules", "pcore", "pstore", "kit", "review"], station: ["stats", "rules", "pcore", "pstore", "kit", "review"], pilot: ["stats", "data", "rules", "pcore", "pexport", "pstore", "kit", "pilotws"], methods: ["kit", "pages"], data: ["kit", "pages"] };
   let turn = 0;
   async function openLab(h, sub) {
     const root = $("#" + h + "Root"), t = ++turn;
-    try { await Promise.all(["css/lab.css", ...NEED[h].map(f => `lab/${f}.js`)].map(f => window.GJLoad(f + V))); if (t !== turn) return; await window.GJPages[h](root, sub || ""); document.dispatchEvent(new CustomEvent("gj:drawn", { detail: h })); }
+    try { await Promise.all(["css/lab.css", "css/pilot.css", ...NEED[h].map(f => `lab/${f}.js`)].map(f => window.GJLoad(f + V))); if (t !== turn) return; await window.GJPages[h](root, sub || ""); document.dispatchEvent(new CustomEvent("gj:drawn", { detail: h })); }
     catch (e) { if (t !== turn) return; console.error(e); root.innerHTML = `<div class="g t s12 in"><h3 class="lbl">This page did not load</h3><p class="mute">Check your connection and try again. The rest of the app still works.</p><button type="button" class="sbtn" data-again>Try again</button></div>`; root.querySelector("[data-again]").addEventListener("click", () => openLab(h, sub)); }
   }
   /* ---- Today ---- */
@@ -77,7 +77,7 @@
   }
   window.GJShell = {
     show(h, sub) { const full = sub ? h + "/" + sub : h; remember(h); drawSide(NEED[h] && sub ? (Object.values(WS).flatMap(w => w[1]).some(x => x[0] === full) ? full : h + "/" + sub.split("/")[0]) : h); demoBar(full); if (NEED[h]) openLab(h, sub); if (h === "home") drawToday(); },
-    svg, I, nearest, version: "2.0", eraseLab() { try { indexedDB.deleteDatabase("greenjays-lab"); } catch (e) {} }
+    svg, I, nearest, version: "2.0", eraseLab() { try { indexedDB.deleteDatabase("greenjays-lab"); indexedDB.deleteDatabase("greenjays-pilot"); } catch (e) {} }
   };
   drawToday(); drawSide(A.current || "home"); { const [h, ...r] = (location.hash.slice(1) || "home").split("/"); if (A.VIEWS.includes(h) || h === "home") window.GJShell.show(h, r.join("/")); else demoBar("home"); }
 })();

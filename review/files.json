@@ -1,0 +1,74 @@
+[
+ {
+  "t": "One-page brief",
+  "d": "The idea, the test and what is missing",
+  "f": "one-page-brief.pdf",
+  "kb": 26
+ },
+ {
+  "t": "Demonstration guide",
+  "d": "What to open, in 2 or 10 minutes",
+  "f": "demonstration-guide.pdf",
+  "kb": 22
+ },
+ {
+  "t": "Research protocol, draft",
+  "d": "Design, outcomes, threats, stopping rules",
+  "f": "research-protocol-draft.pdf",
+  "kb": 26
+ },
+ {
+  "t": "Statistical analysis plan, draft",
+  "d": "Main quantity, test, checks, study size",
+  "f": "analysis-plan-draft.pdf",
+  "kb": 36
+ },
+ {
+  "t": "Waste audit protocol, draft",
+  "d": "Not permission to handle waste",
+  "f": "waste-audit-protocol-draft.pdf",
+  "kb": 26
+ },
+ {
+  "t": "Plan alignment",
+  "d": "Objectives and page numbers",
+  "f": "plan-alignment.pdf",
+  "kb": 20
+ },
+ {
+  "t": "Timeline",
+  "d": "Phases, dependencies, milestones",
+  "f": "timeline.pdf",
+  "kb": 22
+ },
+ {
+  "t": "Budget workbook",
+  "d": "Live formulas and a benefits check",
+  "f": "budget.xlsx",
+  "kb": 10
+ },
+ {
+  "t": "Scaling",
+  "d": "What others can reuse",
+  "f": "scaling.pdf",
+  "kb": 21
+ },
+ {
+  "t": "Reproducibility guide",
+  "d": "How to repeat every number",
+  "f": "reproducibility-guide.pdf",
+  "kb": 25
+ },
+ {
+  "t": "Source register",
+  "d": "13 official sources with limits",
+  "f": "source-register.xlsx",
+  "kb": 9
+ },
+ {
+  "t": "Data dictionary",
+  "d": "Every exported column",
+  "f": "data-dictionary.xlsx",
+  "kb": 7
+ }
+]
