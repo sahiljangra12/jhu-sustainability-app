@@ -1,61 +1,61 @@
 {
- "checked": "2026-12-28T20:05Z",
+ "checked": "2026-12-29T17:20Z",
  "files": {
   "data/buildings.json": {
    "ok": true,
    "rows": 68,
-   "updated": "2026-12-28T20:05Z",
+   "updated": "2026-12-29T17:19Z",
    "notes": [],
-   "checked": "2026-12-28T20:05Z"
+   "checked": "2026-12-29T17:20Z"
   },
   "data/covered_buildings.json": {
    "ok": true,
    "rows": 91,
-   "updated": "2026-12-28T20:05Z",
+   "updated": "2026-12-29T17:19Z",
    "notes": [],
-   "checked": "2026-12-28T20:05Z"
+   "checked": "2026-12-29T17:20Z"
   },
   "data/places.json": {
    "ok": true,
-   "rows": 428,
-   "updated": "2026-12-28T20:05Z",
+   "rows": 429,
+   "updated": "2026-12-29T17:19Z",
    "notes": [],
-   "checked": "2026-12-28T20:05Z"
+   "checked": "2026-12-29T17:20Z"
   },
   "data/events.json": {
    "ok": true,
    "rows": 20,
    "updated": "2026-12-23T09:53Z",
    "notes": [],
-   "checked": "2026-12-28T20:05Z"
+   "checked": "2026-12-29T17:20Z"
   },
   "data/campus_events.json": {
    "ok": true,
    "rows": 1,
    "updated": "2026-12-28T19:11:52.438Z",
    "notes": [],
-   "checked": "2026-12-28T20:05Z"
+   "checked": "2026-12-29T17:20Z"
   },
   "data/news.json": {
    "ok": true,
    "rows": 9,
    "updated": "2026-12-23T09:53Z",
    "notes": [],
-   "checked": "2026-12-28T20:05Z"
+   "checked": "2026-12-29T17:20Z"
   },
   "data/institutional.json": {
    "ok": true,
    "rows": 4,
    "updated": null,
    "notes": [],
-   "checked": "2026-12-28T20:05Z"
+   "checked": "2026-12-29T17:20Z"
   },
   "data/registry.json": {
    "ok": true,
    "rows": 12,
    "updated": null,
    "notes": [],
-   "checked": "2026-12-28T20:05Z"
+   "checked": "2026-12-29T17:20Z"
   }
  }
 }
