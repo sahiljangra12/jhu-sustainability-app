@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sustainability.sahillab.com/sitemap.xml
