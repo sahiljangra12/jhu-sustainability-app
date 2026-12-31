@@ -1,6 +1,6 @@
 /* How the app feels under the hand: sliding thumbs, photos that move with the scroll, pressable charts, the 3D campus. */
 (function () {
-  const A = window.GJApp, { $, $$, P } = A, R = document.documentElement, V = "?v=50";
+  const A = window.GJApp, { $, $$, P } = A, R = document.documentElement, V = "?v=51";
   /* pages that open with a photo behind the title */
   const cover = () => R.classList.toggle("cover", document.body.dataset.page === "home" || getComputedStyle($("#appBan")).display !== "none"); new MutationObserver(cover).observe(document.body, { attributes: true, attributeFilter: ["data-page"] }); cover();
   /* photo drifts slower than the page */

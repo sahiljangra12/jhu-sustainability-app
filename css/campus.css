@@ -79,7 +79,7 @@ section+section>.sec-head{margin-top:10px}
 /* Today */
 .dash{display:grid;gap:12px}
 @container (min-width:680px){.dash{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.next{background-image:linear-gradient(140deg,rgba(94,92,230,.34),rgba(94,92,230,.05) 65%);--acc:#7d7aff}
+.next{background-image:linear-gradient(140deg,rgba(94,92,230,0.34) 0%,rgba(94,92,230,0.31) 13%,rgba(94,92,230,0.258) 22.75%,rgba(94,92,230,0.195) 32.5%,rgba(94,92,230,0.132) 42.25%,rgba(94,92,230,0.08) 52%,rgba(94,92,230,0.05) 65%);--acc:#7d7aff}
 .today .due-tile{--acc:#ff9f0a;--accink:#1a1000}
 .today .setup{--acc:#7d7aff}
 .pill.primary,.route-chip,.opt,.fb-kind,.days label{--fill:color-mix(in srgb,var(--acc) 76%,#000)}
@@ -270,7 +270,7 @@ mark{background:rgba(255,214,10,.28);color:inherit;border-radius:4px;padding:0 1
 .bento::-webkit-scrollbar{display:none}
 .ph{position:relative;flex:none;width:min(290px,78vw);height:200px;border-radius:24px;overflow:hidden;scroll-snap-align:center;background:#1a1f27}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(6,8,12,.88));pointer-events:none}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,8,12,0) 35%,rgba(6,8,12,0.092) 48%,rgba(6,8,12,0.248) 57.75%,rgba(6,8,12,0.44) 67.5%,rgba(6,8,12,0.632) 77.25%,rgba(6,8,12,0.788) 87%,rgba(6,8,12,0.88) 100%);pointer-events:none}
 .ph figcaption{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;display:grid;gap:3px;pointer-events:none}
 .ph b{font-size:17px}.ph span{font-size:13.5px;line-height:1.35;color:rgb(var(--w)/.85)}
 .ph>a{position:absolute;inset:0;z-index:2;border-radius:inherit}
@@ -336,7 +336,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--acc)}
 .dots{display:flex;gap:6px}.dots span{flex:1;height:4px;border-radius:4px;background:rgb(var(--w)/.16)}.dots .on{background:var(--acc)}
 .sheet-actions{display:flex;flex-wrap:wrap;gap:9px}
 .wiz-nav{justify-content:space-between}
-.sticky-acts{position:sticky;bottom:-26px;margin:0 -20px -26px;padding:14px 20px 26px;background:linear-gradient(180deg,transparent,#12151b 32%)}
+.sticky-acts{position:sticky;bottom:-26px;margin:0 -20px -26px;padding:14px 20px 26px;background:linear-gradient(180deg,rgba(18,21,27,0) 0%,rgba(18,21,27,0.104) 6.4%,rgba(18,21,27,0.282) 11.2%,rgba(18,21,27,0.5) 16%,rgba(18,21,27,0.718) 20.8%,rgba(18,21,27,0.896) 25.6%,rgba(18,21,27,1) 32%)}
 .call-sheet{display:grid;justify-items:center;gap:11px;text-align:center;padding-top:8px}
 .call-sheet .num{font:700 30px/1.1 var(--disp);font-variant-numeric:tabular-nums}
 .call-sheet .sheet-actions{justify-content:center}
@@ -444,3 +444,8 @@ input[type=checkbox],input[type=radio]{accent-color:var(--acc)}
 .applink,.chiplink,.searchbar{background:var(--s1)!important;box-shadow:var(--spec)!important}
 .mini,.tile .mini,.card .mini{background:rgb(var(--w)/.12);color:var(--fg);box-shadow:none!important}.mini.call{background:color-mix(in srgb,var(--green) 18%,transparent)!important;color:var(--green)!important}
 .act,.card .act,a.act{background:rgb(var(--w)/.12)!important;color:var(--fg)!important;box-shadow:none!important}
+/* Polish: slashed zeros in code, hanging quote marks, highlights that stick out past the text, a focus ring on every control */
+code,kbd,samp,pre{font-variant-numeric:slashed-zero tabular-nums}
+blockquote,q,.quote{hanging-punctuation:first last}
+mark{padding:.06em .22em;margin-inline:-.22em;border-radius:.22em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+:where(a,button,input,select,textarea,summary,[tabindex]):where(:focus-visible){outline:2px solid currentColor;outline-offset:3px}
