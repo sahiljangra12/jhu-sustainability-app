@@ -170,3 +170,10 @@ html.spatial .apphead.sc,html.spatial.wide .main>.apphead.sc{background:color-mi
 [data-mod=campus3d]{display:grid;gap:12px;min-width:0}[data-mod=campus3d] .c3cap{margin-top:0}
 html{--ahh:72px}html.wide{--ahh:86px}
 html:not(.wide) .main{display:flow-root}body:not([data-page]) .appban{display:none!important}
+/* Polish: slashed zeros in code, hanging quote marks, highlights that stick out past the text, a focus ring on every control */
+code,kbd,samp,pre{font-variant-numeric:slashed-zero tabular-nums}
+blockquote,q,.quote{hanging-punctuation:first last}
+mark{padding:.06em .22em;margin-inline:-.22em;border-radius:.22em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+:where(a,button,input,select,textarea,summary,[tabindex]):where(:focus-visible){outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:1100px){.side nav a span{white-space:nowrap;letter-spacing:-.02em;font-size:14px}}
+.near em span{font-size:12px}

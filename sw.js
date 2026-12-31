@@ -2,7 +2,7 @@
    Pages, scripts and data: network first, cache as fallback (so updates arrive at once).
    Icons and other static files: cache first, refreshed in the background.
    Live APIs (weather, database) are never cached. */
-const V = "greenjays-v51";
+const V = "greenjays-v52";
 const SHELL = ["./", "index.html", "css/app.css", "css/theme.css", "css/look.css", "css/lab.css", "css/pilot.css", "js/boot.js", "js/config.js", "js/data.js", "js/app.js", "js/shell.js", "js/feel.js", "js/campus3d.js", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css",
   ...["factors", "impact", "stats", "data", "store", "kit", "research", "pilot", "insights", "ask", "pages", "rules", "pcore", "pstore", "pexport", "pilotws", "pworker", "review", "learn"].map(f => `lab/${f}.js`), "data/call.json", "vendor/qrcode.min.js", "lab/repro/analysis.py", "lab/repro/analysis.R", "data/registry.json", "data/institutional.json", "data/places.json", "manifest.webmanifest", "fonts/inter.woff2",
   "icons/icon-192.png", "icons/icon-512.png", "icons/mark.svg", "data/events.json", "data/buildings.json", "data/news.json", "data/covered_buildings.json", "reports/index.json",
