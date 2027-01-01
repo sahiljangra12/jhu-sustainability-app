@@ -22,7 +22,7 @@ async function imageText(img, step){
 async function pdfText(file, step){
   await loadScript(PDFJS);
   const lib = window.pdfjsLib; lib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
-  const doc = await lib.getDocument({ data: await file.arrayBuffer() }).promise;
+  const doc = await lib.getDocument({ data: await file.arrayBuffer(), isEvalSupported: false }).promise;
   let text = "";
   for (let p = 1; p <= doc.numPages; p++){
     step(`Reading page ${p} of ${doc.numPages}…`);
