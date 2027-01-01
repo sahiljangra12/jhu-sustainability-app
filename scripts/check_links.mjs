@@ -2,7 +2,7 @@
 // Run: node scripts/check_links.mjs   (exit code 1 if any link is broken)
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 
-const files = ["campus/data.js", "campus/guides.js", "campus/hours.js", "index.html", "privacy.html", "js/app.js", "js/shell.js", ...readdirSync("lab").map(f => "lab/" + f), "data/registry.json", "data/institutional.json"];
+const files = ["campus/data.js", "campus/guides.js", "campus/hours.js", "index.html", "privacy.html", "js/app.js", "js/shell.js", ...readdirSync("lab", { withFileTypes: true }).filter(d => d.isFile()).map(d => "lab/" + d.name), "data/registry.json", "data/institutional.json"];
 const urls = new Map();
 for (const f of files) {
   const text = readFileSync(f, "utf8");
