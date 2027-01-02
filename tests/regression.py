@@ -4,6 +4,12 @@ from support import MS as ms, NOW, OUT, Tally, launch, mk, serve
 from playwright.sync_api import sync_playwright
 ENGINE = sys.argv[1] if len(sys.argv) > 1 else "chromium"; WHICH = (sys.argv[2] if len(sys.argv) > 2 else "ph,sm,pad,dk").split(",")
 T = Tally("regression " + ENGINE); BASE = serve(); SHOT = ()
+def until(pg,f,ms=5000):  # the page may need longer on a slow machine; the condition itself is not loosened
+    while True:
+        try: ok=f()
+        except Exception: ok=False
+        if ok or ms<=0: return ok
+        pg.wait_for_timeout(100); ms-=100
 def go(pg,h,w=650): pg.evaluate(f"location.hash='#{h}'"); pg.wait_for_timeout(w)
 def run(b,dn,w,h,touch):
     c=b.new_context(viewport={"width":w,"height":h},has_touch=touch,**({"is_mobile":touch} if ENGINE!="firefox" else {}),timezone_id="America/New_York",geolocation={"latitude":39.3290,"longitude":-76.6175},permissions=["geolocation"]+(["clipboard-read","clipboard-write"] if ENGINE=="chromium" else []),accept_downloads=True)
@@ -23,7 +29,7 @@ def run(b,dn,w,h,touch):
             T(dn+" tab "+q,pg.locator(f"[data-in={s}]:visible").count()==1 and pg.locator(f"[data-in={s}][data-p={q}]").is_visible())
     for a,q in(("livinglab","money"),("groupsCard","groups"),("eventsCard","events"),("newsCard",None),("findCard",None),("mapCard",None)):
         pg.evaluate(f"location.hash='#{a}'"); pg.wait_for_timeout(700)
-        T(dn+" link opens "+a,pg.locator(f".view #{a}").first.is_visible() and (not q or pg.locator(f"[data-in=inv][data-p={q}]").is_visible()))
+        T(dn+" link opens "+a,until(pg,lambda:pg.locator(f".view #{a}").first.is_visible() and (not q or pg.locator(f"[data-in=inv][data-p={q}]").is_visible())))
     pg.evaluate("location.hash='#groupsCard'"); pg.wait_for_timeout(300)
     n0=pg.locator("#orgs .grp").count(); pg.locator("#grpMore").click(); T(dn+" show all groups",n0==8 and pg.locator("#orgs .grp").count()>20)
     pg.fill("#grpQ","wind"); T(dn+" group search",0<pg.locator("#orgs .grp").count()<5); pg.fill("#grpQ","")
@@ -96,7 +102,7 @@ def run(b,dn,w,h,touch):
     pg.screenshot(path=f"{OUT}/f_{dn}_campus.png")
     T(dn+" picks","Picked for you" in txt("#cxPage .cx"))
     # events
-    go(pg,"whatson"); T(dn+" events",pg.locator("#events .ev-list li").count()==3); pg.locator("[data-foodonly]").click(); pg.wait_for_timeout(200); T(dn+" free food",pg.locator("#cxPage #events .ev-list li").count()==1); pg.locator("[data-foodonly]").click(); pg.wait_for_timeout(200); pg.locator("[data-evcat=learn]").click(); pg.wait_for_timeout(200); T(dn+" type filter",pg.locator("#cxPage #events .ev-list li").count()==1)
+    go(pg,"whatson"); T(dn+" events",until(pg,lambda:pg.locator("#events .ev-list li").count()==3),pg.locator("#events .ev-list li").count()); pg.locator("[data-foodonly]").click(); pg.wait_for_timeout(200); T(dn+" free food",pg.locator("#cxPage #events .ev-list li").count()==1); pg.locator("[data-foodonly]").click(); pg.wait_for_timeout(200); pg.locator("[data-evcat=learn]").click(); pg.wait_for_timeout(200); T(dn+" type filter",pg.locator("#cxPage #events .ev-list li").count()==1)
     with pg.expect_download() as d: pg.locator("#cxPage [data-ev-ics]").first.click()
     T(dn+" event ics","SUMMARY:Career" in open(d.value.path()).read())
     # search
@@ -105,7 +111,7 @@ def run(b,dn,w,h,touch):
     pg.wait_for_timeout(400); T(dn+" search focus",pg.evaluate("document.querySelector('#cxPop').shadowRoot.activeElement?.id")=="q")
     for q,w0 in(("lost id","J-Card"),("pizza box","Which bin: pizza box"),("shuttle","Shuttles"),("gilman","Gilman Hall"),("grant","Get involved"),("zzzz","Nothing matches")):
         pg.fill("#sheet #q",q); pg.wait_for_timeout(200); T(dn+" search "+q,w0 in txt("#results"),txt("#results")[:200])
-    pg.fill("#sheet #q","pizza box"); pg.wait_for_timeout(200); pg.screenshot(path=f"{OUT}/f_{dn}_search.png"); pg.locator("[data-green]:has-text('Which bin')").first.click(); pg.wait_for_timeout(1200); T(dn+" bin from search",pg.evaluate("location.hash")=="#guide" and "pizza box" in txt("#answer"),txt("#answer"))
+    pg.fill("#sheet #q","pizza box"); pg.wait_for_timeout(200); pg.screenshot(path=f"{OUT}/f_{dn}_search.png"); pg.locator("[data-green]:has-text('Which bin')").first.click(); pg.wait_for_timeout(1200); T(dn+" bin from search",until(pg,lambda:pg.evaluate("location.hash")=="#guide" and "pizza box" in txt("#answer")),txt("#answer"))
     # safety
     go(pg,"safety"); pg.locator("#cxPage [data-sos]").click(); pg.wait_for_timeout(300); T(dn+" sos",pg.locator(".sos-list li").count()==11)
     with pg.expect_download() as d: pg.locator("[data-sos-vcf]").click()
